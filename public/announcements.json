@@ -26,6 +26,12 @@
           "detail": "新增黄斑与中央凹、视盘（生理盲点）、前房角与小梁网、瞳孔、眼后房与睫状体、视神经管、眶下裂、泪点与泪湖、上斜肌滑车区、眶尖总腱环 10 个临床地标；左侧新增「眼部」快捷视图，一键居中聚焦并锚定 90 mm 眼球剖切轴。"
         }
       ],
+      "links": [
+        {
+          "label": "下载 v1.1.1 三端离线安装包 (GitHub Release)",
+          "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.1.1"
+        }
+      ],
       "closing": "欢迎大家体验全新的眼部精细视图，祝学业顺利！有任何缺失部位继续随时反馈至 senki.z1p@foxmail.com。"
     },
     {

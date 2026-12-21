@@ -1,4 +1,4 @@
-const CACHE_SHELL = 'anatomy-pro-shell-v4';
+const CACHE_SHELL = 'anatomy-pro-shell-v5';
 const CACHE_MODELS = 'anatomy-pro-models-v3';
 
 self.addEventListener('install', event => {

@@ -1076,6 +1076,7 @@ export default function AnatomyScene({
           // Load supplemental packs sequentially in background (small -> large) without blocking initial render
           const supPacks = [
             '/models/supplemental-eye.glb',
+            '/models/supplemental-organs.glb',
             '/models/supplemental-fascia.glb',
             '/models/supplemental-zanatomy.glb',
             '/models/supplemental-extra.glb',
@@ -1554,6 +1555,9 @@ export default function AnatomyScene({
             isFascia &&
             /(颈筋膜|胸筋膜|腹壁被覆|三角肌筋膜|臂筋膜|前臂筋膜|手背筋膜|阔筋膜|腘筋膜|小腿深筋膜|帽状腱膜|锁胸筋膜)/.test(meta?.zh ?? '');
           const isPalpebralLid = supId.startsWith('SUP_Palpebral_part_of_orbicularis_oculi');
+          const isLungLobe = supId.includes('_lobe_of_') && supId.endsWith('_lung');
+          const isLiverSegment = supId.includes('_segment_of_liver_');
+          const isSpinalDura = supId === 'SUP_Spinal_dura';
           const sysOn = metaSystemVisible(meta);
           const inRegionSup =
             !s.regionFocus ||
@@ -1565,7 +1569,7 @@ export default function AnatomyScene({
               !!meta &&
               !isPalpebralLid &&
               (meta.group === 'eye_orbit' ||
-                /(视神经|视交叉|视束|动眼|滑车|眼神经|展神经|眼上静脉|眼下静脉|泪腺动脉|眶上动脉|眶下动脉|滑车上动脉|总腱环|眼球悬韧带|上睑提肌|泪小管)/.test(meta.zh)));
+                /(视神经|视交叉|视束|动眼|滑车|眼神经|展神经|眼上静脉|眼下静脉|泪腺动脉|眶上动脉|眶下动脉|滑车上动脉|视网膜中央动脉|总腱环|眼球悬韧带|上睑提肌|泪小管)/.test(meta.zh)));
           const allowed =
             !motionActive &&
             !hiddenSet.has(supId) &&
@@ -1595,6 +1599,17 @@ export default function AnatomyScene({
             mat.opacity = 0.24;
             mat.depthWrite = false;
             mesh.renderOrder = 7;
+            mat.color.copy(baseColor);
+            mat.emissive.set('#000000');
+            mat.emissiveIntensity = 0;
+          } else if (isLungLobe || isLiverSegment || isSpinalDura) {
+            // Translucent parenchyma / dural sheath so internal bronchial tree, biliary tree/portal veins & spinal cord remain clearly visible!
+            mat.transparent = true;
+            mat.opacity = isSpinalDura ? 0.30 : isLungLobe ? 0.44 : 0.54;
+            mat.depthWrite = false;
+            mat.roughness = isLiverSegment ? 0.28 : 0.34;
+            mat.clearcoat = isLiverSegment ? 0.48 : 0.34;
+            mesh.renderOrder = isSpinalDura ? 5 : 4;
             mat.color.copy(baseColor);
             mat.emissive.set('#000000');
             mat.emissiveIntensity = 0;

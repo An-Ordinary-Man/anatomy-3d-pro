@@ -68,7 +68,7 @@ export const SEARCH_ALIASES:Record<string,string> = {
  tendon:'肌腱', fascia:'筋膜', fasciae:'筋膜', aponeurosis:'腱膜', retinaculum:'支持带', septum:'肌间隔', sheath:'腱鞘', skull:'颅骨', rib:'肋骨', vertebra:'椎骨', vertebrae:'椎骨',
  lung:'肺', lungs:'肺', kidney:'肾', kidneys:'肾', esophagus:'食管', oesophagus:'食管',
  intestine:'肠', colon:'结肠', bladder:'膀胱', uterus:'子宫', ovary:'卵巢',
- testis:'睾丸', prostate:'前列腺', eye:'眼', eyeball:'眼球', cornea:'角膜', sclera:'巩膜', iris:'虹膜', retina:'视网膜', lens:'晶状体', vitreous:'玻璃体', pupil:'瞳孔', macula:'黄斑', lacrimal:'泪腺', chiasm:'视交叉', ear:'耳', tongue:'舌', skin:'皮肤'
+ testis:'睾丸', prostate:'前列腺', thyroid:'甲状腺', parathyroid:'甲状旁腺', 'spinal cord':'脊髓', coccyx:'尾骨', azygos:'奇静脉', cerebellum:'小脑', hypothalamus:'下丘脑', pineal:'松果体', eye:'眼', eyeball:'眼球', cornea:'角膜', sclera:'巩膜', iris:'虹膜', retina:'视网膜', lens:'晶状体', vitreous:'玻璃体', pupil:'瞳孔', macula:'黄斑', lacrimal:'泪腺', chiasm:'视交叉', ear:'耳', tongue:'舌', skin:'皮肤'
 };
 export const EXPLANATIONS:Record<string,string> = {
  '心脏':'位于胸腔内的肌性泵。右心将血液泵往肺部，左心则将血液泵入体循环。',

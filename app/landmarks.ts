@@ -79,7 +79,7 @@ export const SUPPLEMENT_GROUP_META: Record<SupplementGroup, {label: string; colo
   cranial_nerve:    {label: '12 对脑神经与神经丛', color: '#ebd057'},
   lymph_nodes:      {label: '全身淋巴结体系', color: '#79b87a'},
   joint_ligament:   {label: '大关节与脊柱核心韧带', color: '#9dc7bd'},
-  viscera_gland:    {label: '涎腺、甲状旁腺与中/内耳', color: '#cfa678'},
+  viscera_gland:    {label: '甲状腺、双肺、肝脏、脊髓与腺体/耳部', color: '#cfa678'},
   peripheral_nerve: {label: '四肢周围神经', color: '#e6c24a'},
   ligament:         {label: '膝关节交叉韧带与半月板', color: '#9dc7bd'},
   fascia_bursa:     {label: '网膜、胸膜与关节滑囊', color: '#d0cab8'},

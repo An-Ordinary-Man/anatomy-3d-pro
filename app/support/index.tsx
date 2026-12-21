@@ -1,6 +1,6 @@
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
-import {Coffee, Copy, Download, X} from 'lucide-react';
+import {Coffee, Heart, Copy, Download, X} from 'lucide-react';
 import wechat from './wechat.jpg';
 import alipay from './alipay.jpg';
 import './support.css';
@@ -10,9 +10,45 @@ const methods = [
   {name: '支付宝', image: alipay, id: 'alipay'},
 ];
 
+const tiers = [
+  [3, '请作者喝杯可乐'], [5, '请作者吃根烤肠'],
+  [12, '请作者喝杯咖啡'], [30, '支持长期维护'],
+] as const;
+
+function Confetti() {
+  const layer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = layer.current!;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !box.animate) return;
+    const colors = ['#188473', '#f1ac31', '#ea6872', '#6496ef', '#ad76dd'];
+    for (let i = 0; i < 76; i++) {
+      const piece = document.createElement('i');
+      const side = i % 2 ? 1 : -1;
+      const x = side * box.clientWidth * (0.18 + Math.random() * 0.84);
+      const up = 380 + Math.random() * 450;
+      const spin = side * (300 + Math.random() * 660);
+      piece.style.left = side === 1 ? '0' : '100%';
+      piece.style.background = colors[i % colors.length];
+      box.appendChild(piece);
+      const frames = Array.from({length: 31}, (_, j) => {
+        const t = j / 30;
+        return {
+          transform: `translate(${x*t*(2-t)}px,${(up+115)*t*t-up*t}px) rotate(${spin*t}deg) rotateY(${spin*t*2}deg)`,
+          opacity: Math.min(1, (1-t)*5),
+        };
+      });
+      piece.animate(frames, {duration: 1400 + Math.random()*500, delay: Math.random()*220})
+        .onfinish = () => piece.remove();
+    }
+    return () => box.replaceChildren();
+  }, []);
+  return <div className="support-confetti" aria-hidden="true" ref={layer}/>;
+}
+
 export function AuthorSupport() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [preset, setPreset] = useState<number | null>(6);
+  const [thanks, setThanks] = useState(false);
+  const [preset, setPreset] = useState<number | null>(5);
   const [custom, setCustom] = useState('');
   const [method, setMethod] = useState(methods[0]);
   const [notice, setNotice] = useState('');
@@ -38,15 +74,22 @@ export function AuthorSupport() {
       <dialog ref={dialog} className="author-support" aria-labelledby="support-heading"
         onKeyDown={e => e.stopPropagation()}
         onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}
-        onClose={() => { setNotice(''); setCustom(''); setPreset(6); }}>
+        onClose={() => { setNotice(''); setCustom(''); setPreset(5); setThanks(false); }}>
         <section>
           <button className="dismiss" aria-label="关闭赞赏窗口" onClick={() => dialog.current?.close()}><X size={19}/></button>
-          <h2 id="support-heading"><Coffee size={23}/>请作者喝杯咖啡</h2>
+          {thanks ? <div className="support-thanks">
+            <Confetti/>
+            <Heart size={44} fill="#d8f1e9" color="#216b62"/>
+            <h2 id="support-heading" role="status">谢谢你的支持！</h2>
+            <p>愿这份图谱陪你学好解剖，探索更多人体奥秘。</p>
+            <button autoFocus onClick={() => dialog.current?.close()}>返回图谱</button>
+          </div> : <>
+          <h2 id="support-heading"><Coffee size={23}/>支持作者</h2>
           <p>赞赏将用于服务器维护和模型完善。所有功能免费开放，是否赞赏由你决定。</p>
           <div className="amounts" role="group" aria-label="推荐金额">
-            {[3,6,12,30].map(value =>
+            {tiers.map(([value, label]) =>
               <button key={value} aria-pressed={preset === value}
-                onClick={() => { setPreset(value); setCustom(''); setNotice(''); }}>¥{value}</button>)}
+                onClick={() => { setPreset(value); setCustom(''); setNotice(''); }}>¥{value}<small>{label}</small></button>)}
           </div>
           <label className="custom-amount">自定义金额
             <input inputMode="decimal" placeholder="输入金额" value={custom}
@@ -70,6 +113,10 @@ export function AuthorSupport() {
           <p role="status" id="amount-hint">{amount === null
             ? '请输入大于 0 的金额，整数最多 7 位，小数最多 2 位。'
             : notice || '扫码或保存后从相册识别，金额需在'+method.name+'中手动填写。'}</p>
+          {amount !== null && <button className="support-done" onClick={() => setThanks(true)}>
+            <Heart size={16}/>我已打赏
+          </button>}
+          </>}
         </section>
       </dialog>,document.body)}
   </>;

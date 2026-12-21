@@ -53,3 +53,18 @@
   }
   .top-actions:has(.support-trigger) button {height:38px; min-height:38px}
 }
+.author-support .amounts {grid-template-columns:repeat(2,1fr)}
+.author-support .amounts button {padding:6px; line-height:1.35}
+.author-support .amounts small {display:block; font-size:12px; font-weight:400; margin-top:2px}
+.author-support button.support-done,.author-support .support-thanks button {
+  display:flex; align-items:center; justify-content:center; gap:7px; width:100%;
+  background:#216b62; color:white; border-radius:10px; min-height:44px; margin-top:12px;
+}
+.author-support button.support-done:hover,.author-support .support-thanks button:hover {background:#16564e}
+.author-support .support-actions button {background:#edf8f5; color:#19665e}
+.author-support .support-actions button:hover {background:#d8f1e9}
+.author-support .support-thanks {display:grid; justify-items:center; text-align:center; padding-top:32px}
+.author-support .support-thanks h2 {margin-top:16px}
+.support-confetti {position:absolute; inset:0; overflow:hidden; pointer-events:none}
+.support-confetti i {position:absolute; top:73%; width:7px; height:12px; border-radius:2px}
+.support-confetti i:nth-child(3n) {height:7px; border-radius:50%}

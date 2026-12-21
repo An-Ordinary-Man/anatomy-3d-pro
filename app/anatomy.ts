@@ -29,6 +29,7 @@ export interface Atlas {version:string;sex?:Sex;source?:string;scope?:string;par
 export type View = 'three-quarter'|'front'|'back'|'side';
 import type {ClippingState} from './medical-kb';
 import type {LandmarkCategory, SupplementGroup} from './landmarks';
+import type {MotionState} from './joint-motion';
 export interface SceneState {
   inspectorOpen?: boolean;
   explode: number;
@@ -54,6 +55,7 @@ export interface SceneState {
   supplementGroups?: SupplementGroup[];
   pinMode?: boolean;
   regionFocus?: 'pharynx_larynx' | 'eye_orbit' | null;
+  motion?: MotionState;
 }
 export const DEFAULT_VISIBLE:SystemId[] = ['cardiac','sensory','skeletal','muscular','fascia','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','connective'];
 export const DEFAULT_VISIBLE_FEMALE:SystemId[] = ['cardiac','sensory','skeletal','muscular','fascia','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','mammary','connective'];

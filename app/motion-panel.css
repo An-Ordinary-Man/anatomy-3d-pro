@@ -1,0 +1,304 @@
+.top-actions button.motion-trigger {
+  color: #8f2d1b;
+  background: #fff1ed;
+  border: 1px solid #f2bfb1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.top-actions button.motion-trigger:hover {
+  background: #ffe3db;
+  border-color: #e69d89;
+}
+.top-actions button.motion-trigger.active {
+  color: #ffffff;
+  background: #c84028;
+  border-color: #b4341d;
+}
+
+.motion-panel {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  width: min(352px, calc(100vw - 24px));
+  max-height: calc(100dvh - 102px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 26;
+  color: #19303d;
+}
+
+.motion-body {
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.motion-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.motion-chip {
+  padding: 6px 4px;
+  border-radius: 9px;
+  border: 1px solid #d7e3e8;
+  background: rgba(255, 255, 255, 0.72);
+  color: #36505e;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.motion-chip:hover {
+  border-color: #9ec0cc;
+  background: #ffffff;
+}
+.motion-chip.active {
+  background: #175c6e;
+  border-color: #175c6e;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(23, 92, 110, 0.22);
+}
+
+.motion-stage-card {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(242, 249, 251, 0.88) 100%);
+  border: 1px solid #d5e4ea;
+}
+.motion-stage-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.motion-stage-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #132c38;
+}
+.motion-angle-readout {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #c84028;
+  letter-spacing: -0.02em;
+}
+.motion-angle-readout small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #5a7280;
+  margin-right: 4px;
+}
+.motion-stage-sub {
+  font-size: 11.5px;
+  color: #5e7482;
+  margin: 2px 0 9px;
+}
+
+.motion-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.motion-slider-row input[type='range'] {
+  flex: 1;
+  accent-color: #c84028;
+  cursor: pointer;
+}
+.motion-bound {
+  font-size: 11px;
+  color: #6b808c;
+  font-variant-numeric: tabular-nums;
+  min-width: 30px;
+  text-align: center;
+}
+
+.motion-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+}
+.motion-play-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: #c84028;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+.motion-play-btn:hover {
+  background: #b1351f;
+}
+.motion-mini-btn {
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid #d4e1e7;
+  background: #ffffff;
+  color: #36505e;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.motion-mini-btn.active {
+  background: #e9f5f8;
+  border-color: #8cc2d0;
+  color: #0e5a6d;
+}
+
+.motion-toggles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #dde8ec;
+  font-size: 12px;
+  color: #334e5c;
+}
+.motion-toggle-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.motion-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: #5b7280;
+  padding: 0 2px;
+}
+.motion-legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.motion-legend-dot i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.motion-legend-dot i.contract { background: #e84828; }
+.motion-legend-dot i.neutral { background: #a85b50; }
+.motion-legend-dot i.stretch { background: #3b8fd4; }
+
+.motion-muscle-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.motion-sec-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #46606e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.motion-muscle-card {
+  width: 100%;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid #dfe9ed;
+  background: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.motion-muscle-card:hover {
+  border-color: #9ec0cc;
+  background: #ffffff;
+}
+.motion-muscle-card.focused {
+  border-color: #17867c;
+  background: #eefaf8;
+  box-shadow: 0 0 0 1px #17867c44;
+}
+.motion-muscle-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.motion-muscle-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #18323f;
+}
+.motion-strain-badge {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.motion-strain-badge.contract {
+  background: #fee6e0;
+  color: #c2331b;
+}
+.motion-strain-badge.stretch {
+  background: #e2f0fc;
+  color: #1c65a6;
+}
+.motion-strain-badge.neutral {
+  background: #eef2f4;
+  color: #607482;
+}
+.motion-bar-track {
+  height: 5px;
+  border-radius: 999px;
+  background: #e7eff2;
+  overflow: hidden;
+  margin-bottom: 3px;
+}
+.motion-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.06s linear;
+}
+.motion-bar-fill.contract {
+  background: linear-gradient(90deg, #f2744a, #df381e);
+}
+.motion-bar-fill.stretch {
+  background: linear-gradient(90deg, #62b1eb, #2a78c2);
+}
+.motion-bar-fill.neutral {
+  background: #9fb2bc;
+}
+.motion-muscle-note {
+  font-size: 11px;
+  color: #607684;
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .motion-panel {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 50dvh;
+  }
+}

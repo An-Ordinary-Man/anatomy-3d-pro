@@ -1,4 +1,12 @@
 import {isEyeOrbitPart, isPharynxLarynxPart} from './anatomy';
+import {
+  collectMotionParts,
+  computeMuscleStrain,
+  getMotionPreset,
+  type JointMotionId,
+  type JointMotionPreset,
+  type MotionMuscleSpec,
+} from './joint-motion';
 import {useEffect, useRef} from 'react';
 import * as T from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
@@ -267,6 +275,339 @@ export default function AnatomyScene({
     // 3D Landmark pins & active beacon
     const lmPinGroup = new T.Group();
     scene.add(lmPinGroup);
+
+    // Real-time Joint Motion & Constant-Volume Muscle Deformation Rig
+    const motionGroup = new T.Group();
+    motionGroup.visible = false;
+    scene.add(motionGroup);
+
+    interface MotionMuscleRuntime {
+      spec: MotionMuscleSpec;
+      mesh: T.Mesh;
+      geo: T.BufferGeometry;
+      mat: T.MeshPhysicalMaterial;
+      basePos: Float32Array;
+      tArr: Float32Array;
+      radialArr: Float32Array;
+      lastNormalAngle: number;
+    }
+
+    let motionBuiltId: JointMotionId | null = null;
+    let motionPresetRef: JointMotionPreset | null = null;
+    let motionAllActiveIds = new Set<string>();
+    let motionDistalPivot: T.Group | null = null;
+    let motionPatellaPivot: T.Group | null = null;
+    let motionMuscles: MotionMuscleRuntime[] = [];
+    let motionDisposables: (T.BufferGeometry | T.Material)[] = [];
+    let lastMotionRenderKey = '';
+    const partIndexById = new Map(atlas.parts.map((p, idx) => [p.id, idx]));
+
+    const clearMotionRig = () => {
+      while (motionGroup.children.length > 0) {
+        motionGroup.remove(motionGroup.children[0]);
+      }
+      motionDisposables.forEach(d => d.dispose());
+      motionDisposables = [];
+      motionMuscles = [];
+      motionDistalPivot = null;
+      motionPatellaPivot = null;
+      motionBuiltId = null;
+      motionPresetRef = null;
+      motionAllActiveIds = new Set<string>();
+      lastMotionRenderKey = '';
+    };
+
+    const rebuildMotionRig = (preset: JointMotionPreset): boolean => {
+      const collected = collectMotionParts(atlas, preset);
+      // Wait until all required picker geometries have finished streaming
+      for (const id of collected.allActiveIds) {
+        const idx = partIndexById.get(id);
+        if (idx === undefined || !pickers[idx]) return false;
+      }
+      clearMotionRig();
+      motionBuiltId = preset.id;
+      motionPresetRef = preset;
+      motionAllActiveIds = collected.allActiveIds;
+
+      const boneMatProx = new T.MeshPhysicalMaterial({
+        color: '#e6dec2',
+        roughness: 0.56,
+        metalness: 0.02,
+        clearcoat: 0.08,
+        side: T.DoubleSide,
+      });
+      const boneMatDist = new T.MeshPhysicalMaterial({
+        color: '#eee6cc',
+        roughness: 0.52,
+        metalness: 0.02,
+        clearcoat: 0.12,
+        side: T.DoubleSide,
+      });
+      motionDisposables.push(boneMatProx, boneMatDist);
+
+      // 1. Proximal stationary bones
+      for (const id of collected.proximalIds) {
+        const idx = partIndexById.get(id)!;
+        const geo = pickers[idx]!.geometry.clone();
+        motionDisposables.push(geo);
+        const mesh = new T.Mesh(geo, boneMatProx);
+        motionGroup.add(mesh);
+      }
+
+      // 2. Distal moving bones under joint pivot group
+      const piv = new T.Vector3(...preset.pivot);
+      const distalPivot = new T.Group();
+      distalPivot.position.copy(piv);
+      motionGroup.add(distalPivot);
+      motionDistalPivot = distalPivot;
+
+      for (const id of collected.distalIds) {
+        const idx = partIndexById.get(id)!;
+        const geo = pickers[idx]!.geometry.clone();
+        motionDisposables.push(geo);
+        const mesh = new T.Mesh(geo, boneMatDist);
+        mesh.position.copy(piv).negate();
+        distalPivot.add(mesh);
+      }
+
+      // 3. Optional patella gliding group for knee flexion
+      if (collected.patellaId) {
+        const idx = partIndexById.get(collected.patellaId)!;
+        const patPivot = new T.Group();
+        patPivot.position.copy(piv);
+        motionGroup.add(patPivot);
+        const geo = pickers[idx]!.geometry.clone();
+        motionDisposables.push(geo);
+        const mesh = new T.Mesh(geo, boneMatDist);
+        mesh.position.copy(piv).negate();
+        patPivot.add(mesh);
+        motionPatellaPivot = patPivot;
+      }
+
+      // 4. Joint pivot axis ring gizmo (clinical rotation axis indicator)
+      const axisVec = new T.Vector3(...preset.axis).normalize();
+      const ringGeo = new T.TorusGeometry(0.022, 0.0014, 12, 36);
+      const ringMat = new T.MeshBasicMaterial({color: '#18a69d', transparent: true, opacity: 0.72, depthTest: false});
+      const ringMesh = new T.Mesh(ringGeo, ringMat);
+      ringMesh.position.copy(piv);
+      ringMesh.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), axisVec);
+      ringMesh.renderOrder = 25;
+      const dotGeo = new T.SphereGeometry(0.0055, 14, 14);
+      const dotMat = new T.MeshBasicMaterial({color: '#18a69d', transparent: true, opacity: 0.9, depthTest: false});
+      const dotMesh = new T.Mesh(dotGeo, dotMat);
+      dotMesh.position.copy(piv);
+      dotMesh.renderOrder = 26;
+      motionDisposables.push(ringGeo, ringMat, dotGeo, dotMat);
+      motionGroup.add(ringMesh, dotMesh);
+
+      // 5. Deformable muscles with precomputed fiber coordinate t & per-slice radial belly offsets
+      const SLICES = 12;
+      for (const spec of collected.muscles) {
+        const idx = partIndexById.get(spec.id)!;
+        const srcGeo = pickers[idx]!.geometry;
+        const geo = srcGeo.clone();
+        const posAttr = geo.getAttribute('position') as T.BufferAttribute;
+        const basePos = new Float32Array(posAttr.array as Float32Array);
+        const vc = posAttr.count;
+        const tArr = new Float32Array(vc);
+        const radialArr = new Float32Array(vc * 3);
+
+        // Compute fiber coordinate t in [0, 1] from proximal origin (0) to distal insertion (1)
+        const useX = spec.fiberAxis === 'x_out';
+        let minCoord = Infinity;
+        let maxCoord = -Infinity;
+        for (let vi = 0; vi < vc; vi++) {
+          const c = useX ? basePos[vi * 3] : basePos[vi * 3 + 1];
+          if (c < minCoord) minCoord = c;
+          if (c > maxCoord) maxCoord = c;
+        }
+        const span = Math.max(1e-4, maxCoord - minCoord);
+        const sliceSumX = new Float64Array(SLICES);
+        const sliceSumY = new Float64Array(SLICES);
+        const sliceSumZ = new Float64Array(SLICES);
+        const sliceCnt = new Int32Array(SLICES);
+
+        for (let vi = 0; vi < vc; vi++) {
+          const c = useX ? basePos[vi * 3] : basePos[vi * 3 + 1];
+          // Both y_down (maxY=origin -> minY=insertion) and x_out on right side (maxX=medial origin -> minX=lateral insertion) go from maxCoord -> minCoord
+          const t = Math.max(0, Math.min(1, (maxCoord - c) / span));
+          tArr[vi] = t;
+          const si = Math.min(SLICES - 1, Math.floor(t * SLICES));
+          sliceSumX[si] += basePos[vi * 3];
+          sliceSumY[si] += basePos[vi * 3 + 1];
+          sliceSumZ[si] += basePos[vi * 3 + 2];
+          sliceCnt[si]++;
+        }
+        const sliceCx = new Float32Array(SLICES);
+        const sliceCy = new Float32Array(SLICES);
+        const sliceCz = new Float32Array(SLICES);
+        for (let si = 0; si < SLICES; si++) {
+          if (sliceCnt[si] > 0) {
+            sliceCx[si] = sliceSumX[si] / sliceCnt[si];
+            sliceCy[si] = sliceSumY[si] / sliceCnt[si];
+            sliceCz[si] = sliceSumZ[si] / sliceCnt[si];
+          }
+        }
+        for (let vi = 0; vi < vc; vi++) {
+          const si = Math.min(SLICES - 1, Math.floor(tArr[vi] * SLICES));
+          radialArr[vi * 3] = basePos[vi * 3] - sliceCx[si];
+          radialArr[vi * 3 + 1] = basePos[vi * 3 + 1] - sliceCy[si];
+          radialArr[vi * 3 + 2] = basePos[vi * 3 + 2] - sliceCz[si];
+        }
+
+        const mat = new T.MeshPhysicalMaterial({
+          color: '#a85b50',
+          roughness: 0.40,
+          metalness: 0.04,
+          clearcoat: 0.24,
+          clearcoatRoughness: 0.28,
+          side: T.DoubleSide,
+        });
+        const mesh = new T.Mesh(geo, mat);
+        motionDisposables.push(geo, mat);
+        motionGroup.add(mesh);
+        motionMuscles.push({
+          spec,
+          mesh,
+          geo,
+          mat,
+          basePos,
+          tArr,
+          radialArr,
+          lastNormalAngle: 9999,
+        });
+      }
+
+      // Frame camera smoothly on the active joint
+      const target = new T.Vector3(...preset.focusCenter);
+      const dir = new T.Vector3(...preset.cameraDir).normalize();
+      const dist = Math.max(0.32, (preset.focusRadius / Math.tan(T.MathUtils.degToRad(camera.fov / 2))) * 1.15);
+      controls.target.copy(target);
+      camera.position.copy(target).addScaledVector(dir, dist);
+      controls.update();
+      return true;
+    };
+
+    const restMuscleColor = new T.Color('#a85b50');
+    const contractMuscleColor = new T.Color('#ef4322');
+    const stretchMuscleColor = new T.Color('#378ed8');
+    const tmpColor = new T.Color();
+
+    const updateMotionPose = (
+      preset: JointMotionPreset,
+      angleDeg: number,
+      heatmap: boolean,
+      focusedMuscleId: string | null | undefined,
+    ) => {
+      const angleRad = T.MathUtils.degToRad(angleDeg);
+      const axLen = Math.hypot(preset.axis[0], preset.axis[1], preset.axis[2]) || 1;
+      const ax = preset.axis[0] / axLen;
+      const ay = preset.axis[1] / axLen;
+      const az = preset.axis[2] / axLen;
+      const px = preset.pivot[0];
+      const py = preset.pivot[1];
+      const pz = preset.pivot[2];
+      const axisVec = new T.Vector3(ax, ay, az);
+
+      if (motionDistalPivot) {
+        motionDistalPivot.quaternion.setFromAxisAngle(axisVec, angleRad);
+      }
+      if (motionPatellaPivot) {
+        motionPatellaPivot.quaternion.setFromAxisAngle(axisVec, angleRad * 0.62);
+      }
+
+      for (const m of motionMuscles) {
+        const strainPct = computeMuscleStrain(m.spec, angleDeg, preset);
+        const eps = strainPct / 100;
+        // Constant-volume radial belly bulge (>0 when contracting/shortening, <0 when stretching/thinning)
+        const rawBulge = 1 / Math.sqrt(Math.max(0.55, 1 + eps)) - 1;
+        const bulgeGain = Math.max(-0.22, Math.min(0.42, rawBulge * 1.55));
+
+        const posAttr = m.geo.getAttribute('position') as T.BufferAttribute;
+        const out = posAttr.array as Float32Array;
+        const base = m.basePos;
+        const tArr = m.tArr;
+        const rad = m.radialArr;
+        const follow = m.spec.distalFollow;
+        const vc = posAttr.count;
+
+        for (let vi = 0; vi < vc; vi++) {
+          const t = tArr[vi];
+          const w = t * t * (3 - 2 * t) * follow;
+          const th = angleRad * w;
+          const c = Math.cos(th);
+          const sn = Math.sin(th);
+          const omc = 1 - c;
+
+          const i3 = vi * 3;
+          const vx = base[i3] - px;
+          const vy = base[i3 + 1] - py;
+          const vz = base[i3 + 2] - pz;
+          // Rodrigues rotation of (v - pivot) around axis
+          const dot = ax * vx + ay * vy + az * vz;
+          const cx = ay * vz - az * vy;
+          const cy = az * vx - ax * vz;
+          const cz = ax * vy - ay * vx;
+          let nx = px + vx * c + cx * sn + ax * dot * omc;
+          let ny = py + vy * c + cy * sn + ay * dot * omc;
+          let nz = pz + vz * c + cz * sn + az * dot * omc;
+
+          // Apply constant-volume belly bulge / thinning rotated with fiber
+          const env = Math.sin(Math.PI * t) * bulgeGain;
+          if (Math.abs(env) > 1e-4) {
+            const rx = rad[i3];
+            const ry = rad[i3 + 1];
+            const rz = rad[i3 + 2];
+            const rdot = ax * rx + ay * ry + az * rz;
+            const rcx = ay * rz - az * ry;
+            const rcy = az * rx - ax * rz;
+            const rcz = ax * ry - ay * rx;
+            nx += (rx * c + rcx * sn + ax * rdot * omc) * env;
+            ny += (ry * c + rcy * sn + ay * rdot * omc) * env;
+            nz += (rz * c + rcz * sn + az * rdot * omc) * env;
+          }
+
+          out[i3] = nx;
+          out[i3 + 1] = ny;
+          out[i3 + 2] = nz;
+        }
+        posAttr.needsUpdate = true;
+        if (Math.abs(angleDeg - m.lastNormalAngle) >= 7) {
+          m.geo.computeVertexNormals();
+          m.lastNormalAngle = angleDeg;
+        }
+
+        // Tension heatmap coloring
+        if (heatmap && strainPct <= -1.5) {
+          const k = Math.min(1, Math.abs(strainPct) / 24);
+          tmpColor.copy(restMuscleColor).lerp(contractMuscleColor, k);
+          m.mat.color.copy(tmpColor);
+          m.mat.emissive.set('#7a1604');
+          m.mat.emissiveIntensity = k * 0.38;
+        } else if (heatmap && strainPct >= 1.5) {
+          const k = Math.min(1, strainPct / 24);
+          tmpColor.copy(restMuscleColor).lerp(stretchMuscleColor, k);
+          m.mat.color.copy(tmpColor);
+          m.mat.emissive.set('#0b355e');
+          m.mat.emissiveIntensity = k * 0.25;
+        } else {
+          m.mat.color.copy(restMuscleColor);
+          m.mat.emissive.set('#000000');
+          m.mat.emissiveIntensity = 0;
+        }
+
+        const isFocused = !!focusedMuscleId && focusedMuscleId === m.spec.id;
+        const dimOthers = !!focusedMuscleId && focusedMuscleId !== m.spec.id;
+        if (isFocused) {
+          m.mat.emissive.set('#148f85');
+          m.mat.emissiveIntensity = Math.max(m.mat.emissiveIntensity, 0.42);
+        }
+        m.mat.transparent = dimOthers;
+        m.mat.opacity = dimOthers ? 0.24 : 1.0;
+        m.mat.depthWrite = !dimOthers;
+        m.mat.needsUpdate = true;
+      }
+    };
     const pinGeo = new T.SphereGeometry(0.0038, 14, 14);
     const pinMeshes: {mesh: T.Mesh; lm: LandmarkItem}[] = [];
 
@@ -993,9 +1334,37 @@ export default function AnatomyScene({
         dirty = true;
       }
 
+      // Sync real-time Joint Motion & Muscle Deformation Rig
+      const motionActive = !!s.motion?.active;
+      if (motionActive && s.motion) {
+        const preset = getMotionPreset(s.motion.motionId);
+        if (motionBuiltId !== preset.id) {
+          const built = rebuildMotionRig(preset);
+          if (built) {
+            lastState = null;
+            lastSupKey = '';
+          }
+        }
+        if (motionBuiltId === preset.id && motionPresetRef) {
+          motionGroup.visible = true;
+          const mKey = `${preset.id}|${s.motion.angleDeg.toFixed(2)}|${s.motion.heatmap}|${s.motion.focusedMuscleId ?? ''}`;
+          if (mKey !== lastMotionRenderKey) {
+            updateMotionPose(motionPresetRef, s.motion.angleDeg, s.motion.heatmap, s.motion.focusedMuscleId);
+            lastMotionRenderKey = mKey;
+            dirty = true;
+          }
+        }
+      } else if (motionGroup.visible || motionBuiltId !== null) {
+        motionGroup.visible = false;
+        clearMotionRig();
+        lastState = null;
+        lastSupKey = '';
+        dirty = true;
+      }
+
       // Sync supplemental Z-Anatomy meshes with BOTH supplementGroups AND left-panel system visibility / ghost state!
       const supGroups = s.supplementGroups ?? ['fascia', 'eye_orbit', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
-      const supKey = `${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
+      const supKey = `${motionActive}|${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
       if (supKey !== lastSupKey && lmDataRef.current) {
         const hiddenSet = new Set(s.hiddenParts ?? []);
         const visSet = new Set(s.visible);
@@ -1053,6 +1422,7 @@ export default function AnatomyScene({
               (meta.group === 'eye_orbit' ||
                 /(视神经|视交叉|视束|动眼|滑车|眼神经|展神经|眼上静脉|眼下静脉|泪腺动脉|眶上动脉|眶下动脉|滑车上动脉|总腱环|眼球悬韧带|上睑提肌|泪小管)/.test(meta.zh)));
           const allowed =
+            !motionActive &&
             !hiddenSet.has(supId) &&
             amount <= 0.05 &&
             (isSel || (!s.isolate && inRegionSup && sysOn && (!meta || groupSet.has(meta.group))));
@@ -1144,7 +1514,10 @@ export default function AnatomyScene({
         lastState?.relatedBones !== s.relatedBones ||
         lastState?.relatedArteries !== s.relatedArteries ||
         lastState?.relatedNerves !== s.relatedNerves ||
-        lastState?.regionFocus !== s.regionFocus;
+        lastState?.regionFocus !== s.regionFocus ||
+        lastState?.motion?.active !== s.motion?.active ||
+        lastState?.motion?.motionId !== s.motion?.motionId ||
+        lastState?.motion?.showBodyGhost !== s.motion?.showBodyGhost;
 
       const moving = Math.abs(amount - s.explode) > 0.0001;
       if (moving) {
@@ -1211,7 +1584,12 @@ export default function AnatomyScene({
           const isPeeled = hidden.has(p.id);
 
           let visMode = 0;
-          if (!isPeeled) {
+          if (motionActive) {
+            // Hide active moving bones/muscles from static buffer; optionally show rest of skeleton as subtle ghost reference
+            if (!motionAllActiveIds.has(p.id) && s.motion?.showBodyGhost && p.system === 'skeletal') {
+              visMode = 2;
+            }
+          } else if (!isPeeled) {
             const inRegion =
               !s.regionFocus ||
               (s.regionFocus === 'pharynx_larynx' && isPharynxLarynxPart(p)) ||
@@ -1412,6 +1790,7 @@ export default function AnatomyScene({
       cancelAnimationFrame(frame);
       observer.disconnect();
       controls.dispose();
+      clearMotionRig();
       geometries.forEach(g => g.dispose());
       materials.forEach(m => m.dispose());
       pinGeo.dispose();

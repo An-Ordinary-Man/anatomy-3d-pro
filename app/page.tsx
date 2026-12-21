@@ -1,6 +1,15 @@
 import {AuthorAnnouncements} from './announcements';
 import {AuthorSupport} from './support';
 import {FundingTracker} from './funding';
+import {
+  DEFAULT_MOTION_STATE,
+  JOINT_MOTIONS,
+  classifyMuscleState,
+  computeMuscleStrain,
+  getMotionPreset,
+  type JointMotionId,
+} from './joint-motion';
+import './motion-panel.css';
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
@@ -21,6 +30,7 @@ import {
   MapPin,
   Network,
   Pause,
+  Play,
   Plus,
   RotateCcw,
   RotateCw,
@@ -101,6 +111,7 @@ const initial: SceneState = {
   selectedSupplementId: null,
   supplementGroups: DEFAULT_SUP_GROUPS,
   pinMode: false,
+  motion: DEFAULT_MOTION_STATE,
 };
 
 type ClipKey = 'sagittal' | 'coronal' | 'transverse';
@@ -120,7 +131,7 @@ export default function Home() {
   const [state, setState] = useState<SceneState>(initial);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
-  const [panel, setPanel] = useState<'layers' | 'search' | 'clip' | 'landmarks' | null>(null);
+  const [panel, setPanel] = useState<'layers' | 'search' | 'clip' | 'landmarks' | 'motion' | null>(null);
   const [expandedSystem, setExpandedSystem] = useState<SystemId | null>(null);
   const [systemFilter, setSystemFilter] = useState('');
   const [lmSearch, setLmSearch] = useState('');
@@ -753,7 +764,89 @@ export default function Home() {
     setActiveRelMode('none');
   };
 
+  // Smooth sinusoidal joint-motion animation loop when playing
+  const motionPhaseRef = useRef(0);
+  useEffect(() => {
+    const m = state.motion;
+    if (!m?.active || !m.playing) return;
+    const preset = getMotionPreset(m.motionId);
+    const span = preset.maxDeg - preset.minDeg;
+    if (span > 0) {
+      const norm01 = Math.max(0, Math.min(1, (m.angleDeg - preset.minDeg) / span));
+      motionPhaseRef.current = Math.acos(1 - 2 * norm01);
+    }
+    let raf = 0;
+    let lastTs = performance.now();
+    const step = (ts: number) => {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      motionPhaseRef.current += dt * 1.45 * (m.speed || 1);
+      const frac = 0.5 - 0.5 * Math.cos(motionPhaseRef.current);
+      const nextAngle = preset.minDeg + frac * span;
+      setState(s =>
+        s.motion?.active && s.motion.playing && s.motion.motionId === preset.id
+          ? {...s, motion: {...s.motion, angleDeg: nextAngle}}
+          : s,
+      );
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [state.motion?.active, state.motion?.playing, state.motion?.motionId, state.motion?.speed]);
+
+  const toggleMotionLab = () => {
+    const nextActive = !state.motion?.active;
+    if (nextActive) {
+      setDetails(false);
+      setPanel('motion');
+      const preset = getMotionPreset(state.motion?.motionId ?? 'elbow_flex');
+      setState(s => ({
+        ...s,
+        explode: 0,
+        isolate: false,
+        rotate: false,
+        pinMode: false,
+        peelMode: false,
+        regionFocus: null,
+        clipping: DEFAULT_CLIPPING,
+        motion: {
+          ...(s.motion ?? DEFAULT_MOTION_STATE),
+          active: true,
+          playing: true,
+          angleDeg: preset.defaultDeg,
+          focusedMuscleId: null,
+        },
+      }));
+    } else {
+      setPanel(p => (p === 'motion' ? null : p));
+      setState(s => ({
+        ...s,
+        motion: {...(s.motion ?? DEFAULT_MOTION_STATE), active: false, playing: false, focusedMuscleId: null},
+        reset: s.reset + 1,
+      }));
+    }
+  };
+
+  const selectJointMotion = (motionId: JointMotionId) => {
+    const preset = getMotionPreset(motionId);
+    motionPhaseRef.current = 0;
+    setState(s => ({
+      ...s,
+      motion: {
+        ...(s.motion ?? DEFAULT_MOTION_STATE),
+        active: true,
+        motionId,
+        angleDeg: preset.defaultDeg,
+        playing: true,
+        focusedMuscleId: null,
+      },
+    }));
+  };
+
   const openPanel = (next: 'layers' | 'search' | 'clip' | 'landmarks') => {
+    if (state.motion?.active) {
+      setState(s => ({...s, motion: {...(s.motion ?? DEFAULT_MOTION_STATE), active: false, playing: false}}));
+    }
     if (next !== 'clip') setDetails(false);
     setPanel(p => (p === next ? null : next));
   };
@@ -866,6 +959,15 @@ export default function Home() {
         >
           <Eye size={17} />
           <span>幽灵</span>
+        </Button>
+        <Button
+          variant="ghost"
+          className={`motion-trigger ${state.motion?.active ? 'active' : ''}`}
+          onClick={toggleMotionLab}
+          title="实时关节运动与肌肉舒张/收缩仿真"
+        >
+          <Activity size={16} />
+          <span>关节运动</span>
         </Button>
         <AuthorAnnouncements/>
         <FundingTracker/>
@@ -1315,6 +1417,224 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* Real-time Joint Motion & Muscle Contraction/Relaxation Lab Panel */}
+      {panel === 'motion' && state.motion?.active && (() => {
+        const mState = state.motion;
+        const preset = getMotionPreset(mState.motionId);
+        const angle = mState.angleDeg;
+        const angleLabel =
+          angle < -1 && preset.negativeLabel
+            ? `${preset.negativeLabel} ${Math.abs(Math.round(angle))}°`
+            : `${preset.positiveLabel} ${Math.round(Math.max(0, angle))}°`;
+        const liveRows = preset.muscles.map(spec => {
+          const strain = computeMuscleStrain(spec, angle, preset);
+          const st = classifyMuscleState(strain);
+          return {spec, strain, st};
+        });
+        const contracting = liveRows.filter(r => r.st.kind === 'contract').sort((a, b) => a.strain - b.strain);
+        const stretching = liveRows.filter(r => r.st.kind === 'stretch').sort((a, b) => b.strain - a.strain);
+        const neutral = liveRows.filter(r => r.st.kind === 'neutral');
+        const renderMuscleRow = (r: (typeof liveRows)[number]) => {
+          const isFocused = mState.focusedMuscleId === r.spec.id;
+          const pctWidth = Math.min(100, (Math.abs(r.strain) / 30) * 100);
+          return (
+            <button
+              key={r.spec.id}
+              type="button"
+              className={`motion-muscle-card ${isFocused ? 'focused' : ''}`}
+              onClick={() =>
+                setState(s => ({
+                  ...s,
+                  motion: {
+                    ...(s.motion ?? DEFAULT_MOTION_STATE),
+                    focusedMuscleId: s.motion?.focusedMuscleId === r.spec.id ? null : r.spec.id,
+                  },
+                }))
+              }
+            >
+              <div className="motion-muscle-top">
+                <span className="motion-muscle-name">{r.spec.name}</span>
+                <span className={`motion-strain-badge ${r.st.kind}`}>
+                  {r.strain > 0 ? '+' : ''}
+                  {r.strain.toFixed(1)}% · {r.st.label}
+                </span>
+              </div>
+              <div className="motion-bar-track">
+                <div className={`motion-bar-fill ${r.st.kind}`} style={{width: `${Math.max(6, pctWidth)}%`}} />
+              </div>
+              <div className="motion-muscle-note">{r.spec.note}</div>
+            </button>
+          );
+        };
+        return (
+          <section className="motion-panel glass" aria-label="关节运动与肌肉舒缩仿真">
+            <div className="panel-heading">
+              <span>关节运动 · 肌肉舒缩仿真</span>
+              <Button variant="ghost" className="icon-button" onClick={toggleMotionLab} aria-label="退出关节运动模式">
+                <X size={18} />
+              </Button>
+            </div>
+
+            <div className="motion-body">
+              <div className="motion-presets">
+                {JOINT_MOTIONS.map(jm => (
+                  <button
+                    key={jm.id}
+                    type="button"
+                    className={`motion-chip ${jm.id === preset.id ? 'active' : ''}`}
+                    onClick={() => selectJointMotion(jm.id)}
+                  >
+                    {jm.shortTitle}
+                  </button>
+                ))}
+              </div>
+
+              <div className="motion-stage-card">
+                <div className="motion-stage-head">
+                  <span className="motion-stage-title">{preset.title}</span>
+                  <span className="motion-angle-readout">
+                    <small>{angle < -1 && preset.negativeLabel ? preset.negativeLabel : preset.positiveLabel}</small>
+                    {Math.abs(Math.round(angle))}°
+                  </span>
+                </div>
+                <div className="motion-stage-sub">{preset.subtitle}（{angleLabel}）</div>
+
+                <div className="motion-slider-row">
+                  <span className="motion-bound">{preset.minDeg}°</span>
+                  <input
+                    type="range"
+                    min={preset.minDeg}
+                    max={preset.maxDeg}
+                    step={0.5}
+                    value={angle}
+                    onChange={e =>
+                      setState(s => ({
+                        ...s,
+                        motion: {
+                          ...(s.motion ?? DEFAULT_MOTION_STATE),
+                          playing: false,
+                          angleDeg: Number(e.target.value),
+                        },
+                      }))
+                    }
+                  />
+                  <span className="motion-bound">{preset.maxDeg}°</span>
+                </div>
+
+                <div className="motion-controls">
+                  <button
+                    type="button"
+                    className="motion-play-btn"
+                    onClick={() =>
+                      setState(s => ({
+                        ...s,
+                        motion: {...(s.motion ?? DEFAULT_MOTION_STATE), playing: !s.motion?.playing},
+                      }))
+                    }
+                  >
+                    {mState.playing ? <Pause size={14} /> : <Play size={14} />}
+                    <span>{mState.playing ? '暂停动画' : '循环播放'}</span>
+                  </button>
+                  {[0.5, 1, 1.5].map(sp => (
+                    <button
+                      key={sp}
+                      type="button"
+                      className={`motion-mini-btn ${mState.speed === sp ? 'active' : ''}`}
+                      onClick={() =>
+                        setState(s => ({
+                          ...s,
+                          motion: {...(s.motion ?? DEFAULT_MOTION_STATE), speed: sp},
+                        }))
+                      }
+                    >
+                      {sp}x
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className="motion-mini-btn"
+                    title="复位至 0° 解剖位"
+                    onClick={() =>
+                      setState(s => ({
+                        ...s,
+                        motion: {...(s.motion ?? DEFAULT_MOTION_STATE), playing: false, angleDeg: 0},
+                      }))
+                    }
+                  >
+                    0°
+                  </button>
+                </div>
+              </div>
+
+              <div className="motion-toggles">
+                <label className="motion-toggle-item">
+                  <span>收缩/舒张热力着色</span>
+                  <Switch
+                    checked={mState.heatmap}
+                    onCheckedChange={checked =>
+                      setState(s => ({...s, motion: {...(s.motion ?? DEFAULT_MOTION_STATE), heatmap: checked}}))
+                    }
+                  />
+                </label>
+                <label className="motion-toggle-item">
+                  <span>全身骨骼参照</span>
+                  <Switch
+                    checked={mState.showBodyGhost}
+                    onCheckedChange={checked =>
+                      setState(s => ({...s, motion: {...(s.motion ?? DEFAULT_MOTION_STATE), showBodyGhost: checked}}))
+                    }
+                  />
+                </label>
+              </div>
+
+              <div className="motion-legend">
+                <span className="motion-legend-dot"><i className="contract" /> 向心收缩（缩短隆起）</span>
+                <span className="motion-legend-dot"><i className="neutral" /> 静息</span>
+                <span className="motion-legend-dot"><i className="stretch" /> 舒张拉伸（拉长变细）</span>
+              </div>
+
+              {contracting.length > 0 && (
+                <div className="motion-muscle-section">
+                  <div className="motion-sec-title">
+                    <span>正在收缩 · 原动 / 协同肌 ({contracting.length})</span>
+                    {mState.focusedMuscleId && (
+                      <button
+                        type="button"
+                        className="motion-mini-btn"
+                        onClick={() =>
+                          setState(s => ({...s, motion: {...(s.motion ?? DEFAULT_MOTION_STATE), focusedMuscleId: null}}))
+                        }
+                      >
+                        取消聚焦
+                      </button>
+                    )}
+                  </div>
+                  {contracting.map(renderMuscleRow)}
+                </div>
+              )}
+
+              {stretching.length > 0 && (
+                <div className="motion-muscle-section">
+                  <div className="motion-sec-title">
+                    <span>正在舒张拉伸 · 拮抗肌 ({stretching.length})</span>
+                  </div>
+                  {stretching.map(renderMuscleRow)}
+                </div>
+              )}
+
+              {neutral.length > 0 && (
+                <div className="motion-muscle-section">
+                  <div className="motion-sec-title">
+                    <span>静息态肌肉 ({neutral.length})</span>
+                  </div>
+                  {neutral.map(renderMuscleRow)}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Real-time 3-Axis Clipping Panel (Target-Anchored or Global) */}
       {panel === 'clip' && (() => {

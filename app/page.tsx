@@ -1,4 +1,5 @@
 import {AuthorSupport} from './support';
+import {FundingTracker} from './funding';
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
@@ -833,6 +834,7 @@ export default function Home() {
           <Eye size={17} />
           <span>幽灵</span>
         </Button>
+        <FundingTracker/>
         <AuthorSupport/>
         <Button
           variant="ghost"

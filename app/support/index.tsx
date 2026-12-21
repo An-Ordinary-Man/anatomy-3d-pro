@@ -52,6 +52,12 @@ export function AuthorSupport() {
   const [custom, setCustom] = useState('');
   const [method, setMethod] = useState(methods[0]);
   const [notice, setNotice] = useState('');
+
+  useEffect(() => {
+    const onOpen = () => dialog.current?.showModal();
+    window.addEventListener('open-author-support', onOpen);
+    return () => window.removeEventListener('open-author-support', onOpen);
+  }, []);
   const raw = custom.trim();
   const valid = /^\d{1,7}(\.\d{1,2})?$/.test(raw) && Number(raw) > 0;
   const amount = preset ?? (valid ? Number(raw) : null);
@@ -112,7 +118,7 @@ export function AuthorSupport() {
           </>}
           <p role="status" id="amount-hint">{amount === null
             ? '请输入大于 0 的金额，整数最多 7 位，小数最多 2 位。'
-            : notice || '扫码或保存后从相册识别，金额需在'+method.name+'中手动填写。'}</p>
+            : notice || '扫码或保存后从相册识别，金额需在'+method.name+'中手动填写；备注昵称可登记至「集款」鸣谢榜。'}</p>
           {amount !== null && <button className="support-done" onClick={() => setThanks(true)}>
             <Heart size={16}/>我已打赏
           </button>}

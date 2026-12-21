@@ -1,0 +1,21 @@
+{
+  "updatedAt": "2026-12-21",
+  "currency": "¥",
+  "milestones": [
+    {
+      "id": "domain",
+      "stage": "阶段一",
+      "title": "购置专属独立域名",
+      "target": 75,
+      "desc": "绑定独立域名接入全球加速，解决国内部分网络打不开默认域名的问题"
+    },
+    {
+      "id": "ios",
+      "stage": "阶段二",
+      "title": "上架 iOS App Store",
+      "target": 750,
+      "desc": "支付苹果开发者账号年费（$99），让 iPhone / iPad 用户可直接在商店免费下载"
+    }
+  ],
+  "donors": []
+}

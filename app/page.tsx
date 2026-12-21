@@ -48,6 +48,7 @@ import {Switch} from '@/components/ui/switch';
 import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui/sheet';
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene from './scene';
+import {fetchJsonWithRetry} from './model-download';
 import {
   DEFAULT_VISIBLE,
   DEFAULT_VISIBLE_FEMALE,
@@ -130,7 +131,14 @@ export default function Home() {
   const [customLandmarks, setCustomLandmarks] = useState<LandmarkItem[]>(() => loadCustomLandmarks());
   const [state, setState] = useState<SceneState>(initial);
   const [progress, setProgress] = useState(0);
+  const [loadStatus, setLoadStatus] = useState('');
+  const [loadElapsed, setLoadElapsed] = useState(0);
+  const [retrySeed, setRetrySeed] = useState(0);
   const [error, setError] = useState('');
+  const isInAppBrowser = useMemo(
+    () => typeof navigator !== 'undefined' && /aweme|bytedance|toutiao|micromessenger|qq\//i.test(navigator.userAgent),
+    [],
+  );
   const [panel, setPanel] = useState<'layers' | 'search' | 'clip' | 'landmarks' | 'motion' | null>(null);
   const [expandedSystem, setExpandedSystem] = useState<SystemId | null>(null);
   const [systemFilter, setSystemFilter] = useState('');
@@ -175,9 +183,17 @@ export default function Home() {
   const [pinNote, setPinNote] = useState('');
 
   useEffect(() => {
+    if (progress >= 100 || error) return;
+    const t = setInterval(() => setLoadElapsed(s => s + 1), 1000);
+    return () => clearInterval(t);
+  }, [progress, error, sex, retrySeed]);
+
+  useEffect(() => {
     const abort = new AbortController();
     const isFemale = sex === 'female';
     setProgress(0);
+    setLoadStatus('');
+    setLoadElapsed(0);
     setError('');
     setAtlas(null);
     setKb(null);
@@ -193,32 +209,38 @@ export default function Home() {
     setState({...initial, visible: isFemale ? DEFAULT_VISIBLE_FEMALE : DEFAULT_VISIBLE});
 
     const base = import.meta.env.BASE_URL;
-    fetch(`${base}models/${isFemale ? 'atlas-female.json' : 'atlas.json'}`, {signal: abort.signal})
-      .then(r => {
-        if (!r.ok) throw new Error('无法加载解剖结构目录。');
-        return r.json();
+    fetchJsonWithRetry<Atlas>(`${base}models/${isFemale ? 'atlas-female.json' : 'atlas.json'}`, {
+      signal: abort.signal,
+      timeoutMs: 16000,
+      retries: 3,
+      onRetry: attempt => setLoadStatus(`目录加载较慢，正在自动重试 (${attempt}/2)…`),
+    })
+      .then(data => {
+        setLoadStatus('');
+        setAtlas(data);
       })
-      .then(data => setAtlas(data as Atlas))
       .catch(e => {
-        if (e.name !== 'AbortError') setError(e.message);
+        if (e.name !== 'AbortError') setError(e.message || '无法加载解剖结构目录，请检查网络后重试。');
       });
 
-    fetch(`${base}models/${isFemale ? 'medical-kb-female.json' : 'medical-kb.json'}`, {signal: abort.signal})
-      .then(r => (r.ok ? r.json() : null))
-      .then(data => {
-        if (data) setKb(data as MedicalKB);
-      })
+    fetchJsonWithRetry<MedicalKB>(`${base}models/${isFemale ? 'medical-kb-female.json' : 'medical-kb.json'}`, {
+      signal: abort.signal,
+      timeoutMs: 16000,
+      retries: 2,
+    })
+      .then(data => setKb(data))
       .catch(() => {});
 
-    fetch(`${base}models/${isFemale ? 'landmarks-female.json' : 'landmarks.json'}`, {signal: abort.signal})
-      .then(r => (r.ok ? r.json() : null))
-      .then(data => {
-        if (data) setLandmarksData(data as LandmarksDataset);
-      })
+    fetchJsonWithRetry<LandmarksDataset>(`${base}models/${isFemale ? 'landmarks-female.json' : 'landmarks.json'}`, {
+      signal: abort.signal,
+      timeoutMs: 16000,
+      retries: 2,
+    })
+      .then(data => setLandmarksData(data))
       .catch(() => {});
 
     return () => abort.abort();
-  }, [sex]);
+  }, [sex, retrySeed]);
 
   const undoPeel = useCallback(() => {
     setState(s => {
@@ -858,6 +880,7 @@ export default function Home() {
     <main className="studio">
       {atlas && (
         <AnatomyScene
+          key={`${sex}-${retrySeed}`}
           atlas={atlas}
           kb={kb}
           landmarksData={landmarksData}
@@ -870,8 +893,12 @@ export default function Home() {
           onPeel={handlePeelPart}
           onProgress={n => {
             setProgress(n);
-            if (n === 100) setError('');
+            if (n === 100) {
+              setError('');
+              setLoadStatus('');
+            }
           }}
+          onStatus={setLoadStatus}
           onError={setError}
         />
       )}
@@ -914,6 +941,15 @@ export default function Home() {
       </header>
 
       <nav className="top-actions" aria-label="探索面板">
+        <Button
+          variant="ghost"
+          className={`motion-trigger ${state.motion?.active ? 'active' : ''}`}
+          onClick={toggleMotionLab}
+          title="实时关节运动与肌肉舒张/收缩仿真"
+        >
+          <Activity size={16} />
+          <span>关节运动</span>
+        </Button>
         <Button
           variant="ghost"
           className={panel === 'search' ? 'active' : ''}
@@ -959,15 +995,6 @@ export default function Home() {
         >
           <Eye size={17} />
           <span>幽灵</span>
-        </Button>
-        <Button
-          variant="ghost"
-          className={`motion-trigger ${state.motion?.active ? 'active' : ''}`}
-          onClick={toggleMotionLab}
-          title="实时关节运动与肌肉舒张/收缩仿真"
-        >
-          <Activity size={16} />
-          <span>关节运动</span>
         </Button>
         <AuthorAnnouncements/>
         <FundingTracker/>
@@ -2073,16 +2100,37 @@ export default function Home() {
       </footer>
 
       {progress < 100 && !error && (
-        <div className="loading glass" role="status">
+        <div className={`loading glass ${progress > 0 ? 'loading-compact' : ''}`} role="status">
           <Activity size={18} />
-          <div>
-            <strong>正在加载高精度解剖模型</strong>
-            <span>
-              {progress}% · 2,265 个实体网格 + 799 个 3D 地标
+          <div className="loading-body">
+            <strong>{progress > 0 ? `正在补全精细结构 · ${progress}%` : '正在加载高精度解剖模型'}</strong>
+            <span className="loading-sub">
+              {progress > 0
+                ? '已可拖动旋转查看，其余组织后台渐进加载中'
+                : `${atlas ? '目录就绪，正在拉取骨骼与肌肉分片…' : '正在连接解剖目录…'} (${progress}%)`}
             </span>
+            {loadStatus && <span className="loading-status">{loadStatus}</span>}
             <div className="loading-track">
-              <i style={{width: `${progress}%`}} />
+              <i style={{width: `${Math.max(progress, atlas ? 6 : 2)}%`}} />
             </div>
+            {loadElapsed >= 8 && (
+              <div className="loading-tip">
+                <span>
+                  {isInAppBrowser
+                    ? '检测到正在内置浏览器中打开，若加载较慢，请点右上角「…」选择系统浏览器（Safari / Chrome）打开。'
+                    : '首次加载高精度三维模型受网速影响约需 10–30 秒，加载完成后将自动离线缓存秒开。'}
+                </span>
+                <div className="loading-retry-row">
+                  <button
+                    type="button"
+                    className="loading-retry-btn"
+                    onClick={() => setRetrySeed(s => s + 1)}
+                  >
+                    <RotateCw size={12} /> 重试加载
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -2090,9 +2138,19 @@ export default function Home() {
       {error && (
         <div className="loading glass error" role="alert">
           <p>{error}</p>
-          <Button variant="ghost" onClick={() => location.reload()}>
-            重新加载
-          </Button>
+          {isInAppBrowser && (
+            <span className="loading-sub">
+              提示：抖音/微信内置浏览器偶尔限流，建议点右上角「…」选择在系统浏览器打开。
+            </span>
+          )}
+          <div className="loading-retry-row">
+            <Button variant="ghost" onClick={() => setRetrySeed(s => s + 1)}>
+              重新加载模型
+            </Button>
+            <Button variant="ghost" onClick={() => location.reload()}>
+              刷新页面
+            </Button>
+          </div>
         </div>
       )}
 

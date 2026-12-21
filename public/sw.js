@@ -1,4 +1,4 @@
-const CACHE_SHELL = 'anatomy-pro-shell-v3';
+const CACHE_SHELL = 'anatomy-pro-shell-v4';
 const CACHE_MODELS = 'anatomy-pro-models-v3';
 
 self.addEventListener('install', event => {
@@ -66,7 +66,7 @@ self.addEventListener('fetch', event => {
         const cached = await cache.match(req);
         if (cached) return cached;
         const resp = await fetch(req);
-        if (resp && resp.ok) {
+        if (resp && resp.status === 200) {
           cache.put(req, resp.clone()).catch(() => {});
         }
         return resp;

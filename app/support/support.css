@@ -3,11 +3,7 @@
   display:inline-flex; justify-content:center; align-items:center;
 }
 @media(max-width:1150px){
-  .top-actions:has(.support-trigger) button span,.top-actions:has(.support-trigger) kbd {display:none}
-  .top-actions:has(.support-trigger) button {padding:0; width:40px; min-width:40px; justify-content:center}
-}
-@media(max-width:359px){
-  .top-actions:has(.support-trigger) button {width:36px; min-width:36px}
+  .top-actions:has(.support-trigger) kbd {display:none}
 }
 .author-support {
   margin:auto; padding:0; width:min(400px,94vw); max-height:94dvh; border:none;
@@ -47,11 +43,6 @@
   .studio:has(.support-trigger) .identity-title-row {justify-content:space-between; flex-wrap:nowrap}
   .studio:has(.support-trigger) .identity h1 {margin:0; font-size:22px}
   .studio:has(.support-trigger) .identity-meta {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .top-actions:has(.support-trigger) {
-    top:max(64px,calc(env(safe-area-inset-top) + 52px)); left:12px; right:12px;
-    justify-content:center; flex-wrap:nowrap; gap:4px;
-  }
-  .top-actions:has(.support-trigger) button {height:38px; min-height:38px}
 }
 .author-support .amounts {grid-template-columns:repeat(2,1fr)}
 .author-support .amounts button {padding:6px; line-height:1.35}

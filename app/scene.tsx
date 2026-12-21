@@ -14,7 +14,7 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {createExplosionLayout} from './explosion-layout';
-import {decodeModelResponse, resolveModelAssetUrl} from './model-download';
+import {fetchModelChunk, resolveModelAssetUrl} from './model-download';
 import {PointerTap} from './pointer-tap';
 import {SYSTEMS, type Atlas, type SceneState, type SystemId} from './anatomy';
 import {getPartMeta, type MedicalKB} from './medical-kb';
@@ -37,6 +37,7 @@ interface Props {
   onPickPoint?: (pos: [number, number, number]) => void;
   onPeel?: (id: string) => void;
   onProgress: (n: number) => void;
+  onStatus?: (s: string) => void;
   onError: (s: string) => void;
 }
 
@@ -99,6 +100,7 @@ export default function AnatomyScene({
   onPickPoint,
   onPeel,
   onProgress,
+  onStatus,
   onError,
 }: Props) {
   const host = useRef<HTMLDivElement>(null);
@@ -108,6 +110,7 @@ export default function AnatomyScene({
   const selectSupRef = useRef(onSelectSupplement);
   const pickPointRef = useRef(onPickPoint);
   const peelRef = useRef(onPeel);
+  const statusRef = useRef(onStatus);
   const kbRef = useRef(kb);
   const lmDataRef = useRef(landmarksData);
   const customLmRef = useRef(customLandmarks);
@@ -118,6 +121,7 @@ export default function AnatomyScene({
   selectSupRef.current = onSelectSupplement;
   pickPointRef.current = onPickPoint;
   peelRef.current = onPeel;
+  statusRef.current = onStatus;
   kbRef.current = kb;
   lmDataRef.current = landmarksData;
   customLmRef.current = customLandmarks;
@@ -940,56 +944,77 @@ export default function AnatomyScene({
       return p.system;
     };
 
-    // Load supplemental Z-Anatomy GLB asynchronously (shared calibrated BodyParts3D coordinate space for both Male & Female!)
+    // Load supplemental Z-Anatomy GLB asynchronously AFTER core body chunks finish (prevents mobile first-paint starvation!)
     const gltfLoader = new GLTFLoader();
-    const loadSupGlb = (relPath: string) => {
-      gltfLoader.load(
-        resolveModelAssetUrl(relPath),
-        gltf => {
-          if (disposed) return;
-          const supList = lmDataRef.current?.supplements ?? [];
-          const byId = new Map(supList.map(s => [s.id, s]));
-          gltf.scene.traverse(obj => {
-            if (!(obj instanceof T.Mesh)) return;
-            const cleanName = obj.name.replace(/\.00\d+$/, '');
-            const meta = byId.get(obj.name) ?? byId.get(cleanName);
-            const hex = meta?.color ?? '#d88a8f';
-            const baseColor = new T.Color(hex);
-            const mat = new T.MeshPhysicalMaterial({
-              color: baseColor.clone(),
-              roughness: 0.34,
-              metalness: 0.04,
-              clearcoat: 0.38,
-              clearcoatRoughness: 0.22,
-              side: T.DoubleSide,
-              clippingPlanes: activeClipPlanes,
+    const loadSupGlb = (relPath: string) =>
+      new Promise<void>(resolve => {
+        if (disposed) {
+          resolve();
+          return;
+        }
+        gltfLoader.load(
+          resolveModelAssetUrl(relPath),
+          gltf => {
+            if (disposed) {
+              resolve();
+              return;
+            }
+            const supList = lmDataRef.current?.supplements ?? [];
+            const byId = new Map(supList.map(s => [s.id, s]));
+            gltf.scene.traverse(obj => {
+              if (!(obj instanceof T.Mesh)) return;
+              const cleanName = obj.name.replace(/\.00\d+$/, '');
+              const meta = byId.get(obj.name) ?? byId.get(cleanName);
+              const hex = meta?.color ?? '#d88a8f';
+              const baseColor = new T.Color(hex);
+              const mat = new T.MeshPhysicalMaterial({
+                color: baseColor.clone(),
+                roughness: 0.34,
+                metalness: 0.04,
+                clearcoat: 0.38,
+                clearcoatRoughness: 0.22,
+                side: T.DoubleSide,
+                clippingPlanes: activeClipPlanes,
+              });
+              obj.material = mat;
+              obj.userData.supId = meta?.id ?? cleanName;
+              materials.push(mat);
+              supMeshes.set(obj.userData.supId, {mesh: obj, baseColor, mat});
             });
-            obj.material = mat;
-            obj.userData.supId = meta?.id ?? cleanName;
-            materials.push(mat);
-            supMeshes.set(obj.userData.supId, {mesh: obj, baseColor, mat});
-          });
-          supGroup.add(gltf.scene);
-          lastSupKey = '';
-          dirty = true;
-        },
-        undefined,
-        () => {
-          // Supplemental GLB optional
-        },
-      );
-    };
-    loadSupGlb('/models/supplemental-zanatomy.glb');
-    loadSupGlb('/models/supplemental-extra.glb');
-    loadSupGlb('/models/supplemental-fascia.glb');
-    loadSupGlb('/models/supplemental-eye.glb');
+            supGroup.add(gltf.scene);
+            lastSupKey = '';
+            dirty = true;
+            resolve();
+          },
+          undefined,
+          () => {
+            // Supplemental GLB optional
+            resolve();
+          },
+        );
+      });
+
+    // Prioritize chunks containing skeletal & muscular structures so the body appears on screen immediately
+    const chunkPriority = atlas.chunks.map((_, ci) => {
+      let score = 0;
+      for (const p of atlas.parts) {
+        if (p.chunk !== ci) continue;
+        if (p.system === 'skeletal') score += 4;
+        else if (p.system === 'muscular') score += 3;
+        else if (p.system === 'cardiac' || p.system === 'respiratory' || p.system === 'digestive') score += 1;
+      }
+      return {ci, score};
+    });
+    chunkPriority.sort((a, b) => b.score - a.score || a.ci - b.ci);
+    const orderedChunks = chunkPriority.map(x => x.ci);
 
     let loaded = 0;
     const loadChunk = async (ci: number) => {
       const chunk = atlas.chunks[ci];
-      const compressed = !!chunk.gzip && typeof DecompressionStream !== 'undefined';
-      const response = await fetch(resolveModelAssetUrl(compressed ? chunk.gzip! : chunk.url), {signal: abort.signal});
-      const buffer = await decodeModelResponse(response, chunk.bytes, compressed);
+      const buffer = await fetchModelChunk(chunk, {
+        signal: abort.signal,
+        onRetry: msg => statusRef.current?.(msg),
+      });
       if (disposed) return;
 
       const groups = new Map<string, T.BufferGeometry[]>();
@@ -1027,6 +1052,7 @@ export default function AnatomyScene({
 
       lastState = null;
       loaded++;
+      statusRef.current?.('');
       onProgress(Math.round((loaded / atlas.chunks.length) * 100));
       dirty = true;
     };
@@ -1034,20 +1060,33 @@ export default function AnatomyScene({
     (async () => {
       try {
         let cursor = 0;
+        const concurrency = el.clientWidth < 768 ? 2 : 3;
         await Promise.all(
-          Array.from({length: 3}, async () => {
-            while (cursor < atlas.chunks.length) {
-              const i = cursor++;
-              await loadChunk(i);
+          Array.from({length: concurrency}, async () => {
+            while (cursor < orderedChunks.length) {
+              const ci = orderedChunks[cursor++];
+              await loadChunk(ci);
             }
           }),
         );
         if (!disposed) {
           ready = true;
+          statusRef.current?.('');
           dirty = true;
+          // Load supplemental packs sequentially in background (small -> large) without blocking initial render
+          const supPacks = [
+            '/models/supplemental-eye.glb',
+            '/models/supplemental-fascia.glb',
+            '/models/supplemental-zanatomy.glb',
+            '/models/supplemental-extra.glb',
+          ];
+          for (const pack of supPacks) {
+            if (disposed) break;
+            await loadSupGlb(pack);
+          }
         }
       } catch (e) {
-        if (!disposed) onError(e instanceof Error ? e.message : '无法加载人体解剖模型。');
+        if (!disposed) onError(e instanceof Error ? e.message : '无法加载人体解剖模型，请检查网络后重试。');
       }
     })();
 
@@ -1276,7 +1315,7 @@ export default function AnatomyScene({
 
     const up = (e: PointerEvent) => {
       const validTap = tap.up(e.pointerId, e.clientX, e.clientY);
-      if (!validTap || !ready) return;
+      if (!validTap || loaded === 0) return;
       const rect = renderer.domElement.getBoundingClientRect();
 
       // Pin Calibrator Mode: capture exact 3D surface hit point!

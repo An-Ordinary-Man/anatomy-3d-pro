@@ -292,13 +292,20 @@
   line-height: 1.35;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .motion-panel {
     top: auto;
-    bottom: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
     left: 10px;
     right: 10px;
     width: auto;
-    max-height: 50dvh;
+    max-height: 48dvh;
+    z-index: 35;
+  }
+  body:has(.motion-panel) .bottom-dock,
+  body:has(.motion-panel) .scene-caption,
+  body:has(.motion-panel) .studio-footer {
+    visibility: hidden;
+    pointer-events: none;
   }
 }

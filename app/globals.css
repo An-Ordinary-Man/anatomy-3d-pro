@@ -288,24 +288,40 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
   }
 
   .top-actions {
-    top: max(64px, calc(env(safe-area-inset-top) + 52px));
-    left: max(14px, env(safe-area-inset-left));
-    right: max(14px, env(safe-area-inset-right));
-    justify-content: center;
+    top: max(62px, calc(env(safe-area-inset-top) + 50px));
+    left: 0;
+    right: 0;
+    padding: 3px max(12px, env(safe-area-inset-right)) 5px max(12px, env(safe-area-inset-left));
+    justify-content: flex-start;
     flex-wrap: nowrap;
     gap: 6px;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    z-index: 15;
+  }
+  .top-actions::-webkit-scrollbar {
+    display: none;
   }
   .top-actions button,
   .top-actions .icon-button {
+    flex: 0 0 auto;
     width: auto;
-    min-width: 36px;
-    height: 36px;
-    min-height: 36px;
-    padding: 0 9px;
-    border-radius: 9px;
-    font-size: 11.5px;
-    gap: 4px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    gap: 5px;
     white-space: nowrap;
+  }
+  .top-actions .icon-button {
+    width: 34px;
+    padding: 0;
   }
   .top-actions button span {
     display: inline;
@@ -315,7 +331,7 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
   }
 
   .view-controls {
-    top: max(110px, calc(env(safe-area-inset-top) + 98px));
+    top: max(108px, calc(env(safe-area-inset-top) + 96px));
     padding: 3px;
   }
   .view-controls button {
@@ -331,22 +347,88 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
   .search-panel,
   .clip-panel,
   .landmarks-panel {
-    top: max(110px, calc(env(safe-area-inset-top) + 98px));
+    top: max(108px, calc(env(safe-area-inset-top) + 96px));
   }
 }
 
-@media (max-width: 459px) {
-  .top-actions {
-    gap: 4px;
-  }
-  .top-actions button span {
-    display: none;
-  }
-  .top-actions button,
-  .top-actions .icon-button {
-    width: 40px;
-    min-width: 40px;
-    padding: 0;
+/* Progressive non-blocking loading indicator & slow-network mobile guidance */
+.loading {
+  z-index: 24;
+  max-width: min(360px, calc(100vw - 24px));
+}
+.loading-body {
+  min-width: 0;
+  flex: 1;
+}
+.loading-sub {
+  display: block;
+  font-size: 12px;
+  color: #647280;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+.loading-status {
+  display: block;
+  font-size: 11px;
+  color: #b45309;
+  margin-top: 4px;
+}
+.loading-tip {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #18253614;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #4b5a68;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.loading-retry-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.loading-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #263b4833;
+  background: #ffffff;
+  color: #203442;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.loading-retry-btn:hover {
+  background: #edf3f6;
+}
+.loading.loading-compact {
+  top: auto;
+  bottom: 138px;
+  padding: 10px 14px;
+  gap: 10px;
+  min-width: min(260px, calc(100vw - 28px));
+  border-radius: 14px;
+  transform: translateX(-50%);
+}
+.loading.loading-compact strong {
+  font-size: 13px;
+}
+.loading.loading-compact .loading-sub {
+  margin-top: 2px;
+  font-size: 11px;
+}
+.loading.loading-compact .loading-track {
+  margin-top: 7px;
+  min-width: 150px;
+}
+@media (max-width: 767px) {
+  .loading.loading-compact {
+    bottom: calc(136px + env(safe-area-inset-bottom));
+    padding: 9px 12px;
   }
 }
 

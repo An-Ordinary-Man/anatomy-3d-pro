@@ -1,8 +1,9 @@
-export type SystemId = 'skeletal'|'muscular'|'arterial'|'venous'|'nervous'|'digestive'|'respiratory'|'urinary'|'reproductive'|'lymphatic'|'endocrine'|'integumentary'|'connective'|'sensory'|'cardiac'|'mammary'|'brain'|'pregnancy'|'donor-muscle'|'borrowed';
+export type SystemId = 'skeletal'|'muscular'|'fascia'|'arterial'|'venous'|'nervous'|'digestive'|'respiratory'|'urinary'|'reproductive'|'lymphatic'|'endocrine'|'integumentary'|'connective'|'sensory'|'cardiac'|'mammary'|'brain'|'pregnancy'|'donor-muscle'|'borrowed';
 export type Sex = 'male'|'female';
 export const SYSTEMS: {id:SystemId;name:string;color:string;description:string}[] = [
  {id:'skeletal',name:'骨骼',color:'#e2d9ba',description:'骨骼构成人体的支撑框架，保护内脏，并为肌肉提供附着点。骨组织还储存矿物质并参与血细胞生成。'},
  {id:'muscular',name:'肌肉',color:'#a85b50',description:'骨骼肌通过牵拉附着点产生运动；与肌腱协同完成关节活动、维持姿势并产热。'},
+ {id:'fascia',name:'筋膜',color:'#e6dfd3',description:'浅、深筋膜、肌间隔、腱膜、支持带与滑膜腱鞘构成全身连续张力网络，包裹分隔肌群并形成骨筋膜室、血管神经鞘与滑行平面。'},
  {id:'cardiac',name:'心脏',color:'#b96760',description:'心脏是由四个心腔组成的肌性泵。心脏瓣膜引导血液沿肺循环和体循环向前流动。'},
  {id:'sensory',name:'感觉器官',color:'#b0c8ce',description:'这些结构参与视觉、听觉和平衡觉等特殊感觉。其特化组织感受刺激，并与神经系统协作传递信息。'},
  {id:'arterial',name:'动脉',color:'#c05245',description:'心脏推动血液在循环系统中流动。动脉将血液从心脏输送至各组织；在肺循环中则输送至肺。'},
@@ -54,15 +55,15 @@ export interface SceneState {
   pinMode?: boolean;
   regionFocus?: 'pharynx_larynx' | null;
 }
-export const DEFAULT_VISIBLE:SystemId[] = ['cardiac','sensory','skeletal','muscular','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','connective'];
-export const DEFAULT_VISIBLE_FEMALE:SystemId[] = ['cardiac','sensory','skeletal','muscular','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','mammary','connective'];
+export const DEFAULT_VISIBLE:SystemId[] = ['cardiac','sensory','skeletal','muscular','fascia','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','connective'];
+export const DEFAULT_VISIBLE_FEMALE:SystemId[] = ['cardiac','sensory','skeletal','muscular','fascia','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','mammary','connective'];
 /** 常用英文检索词仅用于兼容输入，不会在界面中展示。 */
 export const SEARCH_ALIASES:Record<string,string> = {
  heart:'心脏', brain:'脑', liver:'肝脏', stomach:'胃', spleen:'脾', pancreas:'胰腺',
  'urinary bladder':'膀胱', trachea:'气管', diaphragm:'膈肌', femur:'股骨',
  artery:'动脉', arteries:'动脉', vein:'静脉', veins:'静脉', bone:'骨', bones:'骨',
  muscle:'肌', muscles:'肌', nerve:'神经', nerves:'神经', cartilage:'软骨', ligament:'韧带',
- tendon:'肌腱', skull:'颅骨', rib:'肋骨', vertebra:'椎骨', vertebrae:'椎骨',
+ tendon:'肌腱', fascia:'筋膜', fasciae:'筋膜', aponeurosis:'腱膜', retinaculum:'支持带', septum:'肌间隔', sheath:'腱鞘', skull:'颅骨', rib:'肋骨', vertebra:'椎骨', vertebrae:'椎骨',
  lung:'肺', lungs:'肺', kidney:'肾', kidneys:'肾', esophagus:'食管', oesophagus:'食管',
  intestine:'肠', colon:'结肠', bladder:'膀胱', uterus:'子宫', ovary:'卵巢',
  testis:'睾丸', prostate:'前列腺', eye:'眼', ear:'耳', tongue:'舌', skin:'皮肤'

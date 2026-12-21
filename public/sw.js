@@ -1,5 +1,5 @@
-const CACHE_SHELL = 'anatomy-pro-shell-v2';
-const CACHE_MODELS = 'anatomy-pro-models-v2';
+const CACHE_SHELL = 'anatomy-pro-shell-v3';
+const CACHE_MODELS = 'anatomy-pro-models-v3';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
@@ -23,7 +23,26 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // 3D models & immutable hashed JS/CSS: Cache-First (instant offline load on revisit!)
+  // Dynamic funding data: never cache
+  if (url.pathname.endsWith('/funding.json')) return;
+
+  // Metadata JSON under /models/: Network-First so newly added structures appear immediately while still working offline
+  if (url.pathname.includes('/models/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      fetch(req)
+        .then(resp => {
+          if (resp && resp.ok) {
+            const copy = resp.clone();
+            caches.open(CACHE_SHELL).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return resp;
+        })
+        .catch(() => caches.match(req)),
+    );
+    return;
+  }
+
+  // Large binary 3D models & immutable hashed JS/CSS: Cache-First (instant offline load on revisit!)
   if (url.pathname.includes('/models/') || url.pathname.includes('/assets/') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg')) {
     const cacheName = url.pathname.includes('/models/') ? CACHE_MODELS : CACHE_SHELL;
     event.respondWith(

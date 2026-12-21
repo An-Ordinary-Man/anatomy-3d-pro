@@ -74,8 +74,8 @@ import {
   type UnifiedSearchItem,
 } from './landmarks';
 
-const ALL_SUP_GROUPS: SupplementGroup[] = ['pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament', 'fascia_bursa'];
-const DEFAULT_SUP_GROUPS: SupplementGroup[] = ['pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
+const ALL_SUP_GROUPS: SupplementGroup[] = ['fascia', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament', 'fascia_bursa'];
+const DEFAULT_SUP_GROUPS: SupplementGroup[] = ['fascia', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
 
 const initial: SceneState = {
   explode: 0,
@@ -309,8 +309,15 @@ export default function Home() {
   );
   const conceptsById = useMemo(() => new Map(atlas?.concepts.map(c => [c.id, c])), [atlas]);
   const counts = useMemo(
-    () => Object.fromEntries(SYSTEMS.map(s => [s.id, atlas?.parts.filter(p => p.system === s.id).length ?? 0])),
-    [atlas],
+    () =>
+      Object.fromEntries(
+        SYSTEMS.map(s => [
+          s.id,
+          (atlas?.parts.filter(p => p.system === s.id).length ?? 0) +
+            (landmarksData?.supplements.filter(sp => sp.system === s.id).length ?? 0),
+        ]),
+      ),
+    [atlas, landmarksData],
   );
   const activeSystems = SYSTEMS.filter(s => counts[s.id] > 0);
   const selectedParts = state.selected.map(id => parts.get(id)).filter((p): p is NonNullable<typeof p> => !!p);
@@ -326,12 +333,20 @@ export default function Home() {
   const visibleCount = useMemo(() => {
     if (!atlas) return 0;
     const relSet = new Set([...(state.relatedBones ?? []), ...(state.relatedArteries ?? []), ...(state.relatedNerves ?? [])]);
-    return atlas.parts.filter(p => {
+    const baseVis = atlas.parts.filter(p => {
       if (hiddenSet.has(p.id)) return false;
       const hi = state.selected.includes(p.id) || relSet.has(p.id);
       return state.isolate ? hi : state.visible.includes(p.system) || hi;
     }).length;
-  }, [atlas, state, hiddenSet]);
+    const supGroupSet = new Set(state.supplementGroups ?? DEFAULT_SUP_GROUPS);
+    const supVis = (landmarksData?.supplements ?? []).filter(sp => {
+      if (hiddenSet.has(sp.id)) return false;
+      if (state.selectedSupplementId === sp.id) return true;
+      if (state.isolate) return false;
+      return supGroupSet.has(sp.group) && (!sp.system || state.visible.includes(sp.system));
+    }).length;
+    return baseVis + supVis;
+  }, [atlas, landmarksData, state, hiddenSet]);
 
   const unifiedResults = useMemo(() => {
     if (!atlas) return [];
@@ -376,6 +391,23 @@ export default function Home() {
       })
       .slice(0, 80);
   }, [atlas, kb, expandedSystem, systemFilter]);
+
+  const expandedSystemSupplements = useMemo(() => {
+    if (!landmarksData || !expandedSystem) return [];
+    const term = systemFilter.toLowerCase().trim();
+    return landmarksData.supplements
+      .filter(sp => {
+        if (sp.system !== expandedSystem) return false;
+        if (!term) return true;
+        return (
+          sp.zh.toLowerCase().includes(term) ||
+          sp.en.toLowerCase().includes(term) ||
+          sp.la.toLowerCase().includes(term) ||
+          sp.ta2.toLowerCase().includes(term)
+        );
+      })
+      .slice(0, 120);
+  }, [landmarksData, expandedSystem, systemFilter]);
 
   const clearRelations = () => {
     setActiveRelMode('none');
@@ -968,11 +1000,29 @@ export default function Home() {
                 isolate: false,
                 ghostSystems: [],
                 regionFocus: null,
-                visible: ['skeletal', 'muscular', 'connective'],
+                visible: ['skeletal', 'muscular', 'fascia', 'connective'],
               }))
             }
           >
             肌骨
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() =>
+              setState(s => ({
+                ...s,
+                selected: [],
+                selectedLandmarkId: null,
+                selectedSupplementId: null,
+                isolate: false,
+                regionFocus: null,
+                ghostSystems: ['muscular'],
+                visible: ['skeletal', 'muscular', 'fascia'],
+                supplementGroups: [...new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), 'fascia' as SupplementGroup])],
+              }))
+            }
+          >
+            筋膜
           </Button>
           <Button
             variant="ghost"
@@ -1093,7 +1143,22 @@ export default function Home() {
                           </button>
                         );
                       })}
-                      {expandedSystemParts.length === 0 && <div className="sublist-empty">无匹配结构</div>}
+                      {expandedSystemSupplements.map(sp => {
+                        const isPeeled = hiddenSet.has(sp.id);
+                        return (
+                          <button
+                            key={sp.id}
+                            className={`sublist-item ${state.selectedSupplementId === sp.id ? 'selected' : ''} ${isPeeled ? 'peeled' : ''}`}
+                            onClick={() => chooseSupplement(sp)}
+                          >
+                            <span className="sublist-zh">{sp.zh}</span>
+                            {sp.en && <span className="sublist-en">{sp.en}</span>}
+                          </button>
+                        );
+                      })}
+                      {expandedSystemParts.length === 0 && expandedSystemSupplements.length === 0 && (
+                        <div className="sublist-empty">无匹配结构</div>
+                      )}
                     </div>
                   </div>
                 )}

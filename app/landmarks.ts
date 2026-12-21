@@ -3,7 +3,7 @@ import type {ClippingState, MedicalKB} from './medical-kb';
 import {searchTrilingualConcepts} from './medical-kb';
 
 export type LandmarkCategory = 'recess' | 'foramen' | 'triangle' | 'bony' | 'custom';
-export type SupplementGroup = 'pharynx' | 'head_muscle' | 'head_artery' | 'head_vein' | 'inguinal_abdomen' | 'cranial_nerve' | 'lymph_nodes' | 'joint_ligament' | 'viscera_gland' | 'fascia_bursa' | 'peripheral_nerve' | 'ligament';
+export type SupplementGroup = 'fascia' | 'pharynx' | 'head_muscle' | 'head_artery' | 'head_vein' | 'inguinal_abdomen' | 'cranial_nerve' | 'lymph_nodes' | 'joint_ligament' | 'viscera_gland' | 'fascia_bursa' | 'peripheral_nerve' | 'ligament';
 
 export interface LandmarkMedicalInfo {
   location: string;
@@ -69,6 +69,7 @@ export const LANDMARK_CATEGORY_META: Record<LandmarkCategory, {label: string; co
 };
 
 export const SUPPLEMENT_GROUP_META: Record<SupplementGroup, {label: string; color: string}> = {
+  fascia:           {label: '全身深浅筋膜、肌间隔与腱鞘', color: '#e6dfd3'},
   pharynx:          {label: '鼻咽与咽喉黏膜', color: '#d88a8f'},
   head_muscle:      {label: '头面部表情肌与咀嚼肌', color: '#c26c64'},
   head_artery:      {label: '头面部颅外与脑膜动脉', color: '#cf484c'},
@@ -80,7 +81,7 @@ export const SUPPLEMENT_GROUP_META: Record<SupplementGroup, {label: string; colo
   viscera_gland:    {label: '涎腺、甲状旁腺与中/内耳', color: '#cfa678'},
   peripheral_nerve: {label: '四肢周围神经', color: '#e6c24a'},
   ligament:         {label: '膝关节交叉韧带与半月板', color: '#9dc7bd'},
-  fascia_bursa:     {label: '网膜、胸膜、筋膜与滑囊', color: '#d0cab8'},
+  fascia_bursa:     {label: '网膜、胸膜与关节滑囊', color: '#d0cab8'},
 };
 
 const CUSTOM_STORAGE_KEY = 'anatomy-pro-custom-landmarks-v1';

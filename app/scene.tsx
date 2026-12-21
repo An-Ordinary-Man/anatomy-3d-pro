@@ -35,6 +35,7 @@ interface Props {
 const PBR_PROFILES: Record<SystemId, {roughness: number; metalness: number; clearcoat: number; clearcoatRoughness: number}> = {
   skeletal:      {roughness: 0.60, metalness: 0.02, clearcoat: 0.06, clearcoatRoughness: 0.50},
   muscular:      {roughness: 0.44, metalness: 0.04, clearcoat: 0.16, clearcoatRoughness: 0.35},
+  fascia:        {roughness: 0.30, metalness: 0.02, clearcoat: 0.44, clearcoatRoughness: 0.24},
   cardiac:       {roughness: 0.30, metalness: 0.06, clearcoat: 0.52, clearcoatRoughness: 0.18},
   arterial:      {roughness: 0.28, metalness: 0.06, clearcoat: 0.55, clearcoatRoughness: 0.16},
   venous:        {roughness: 0.32, metalness: 0.05, clearcoat: 0.48, clearcoatRoughness: 0.20},
@@ -505,6 +506,7 @@ export default function AnatomyScene({
     };
     loadSupGlb('/models/supplemental-zanatomy.glb');
     loadSupGlb('/models/supplemental-extra.glb');
+    loadSupGlb('/models/supplemental-fascia.glb');
 
     let loaded = 0;
     const loadChunk = async (ci: number) => {
@@ -960,7 +962,7 @@ export default function AnatomyScene({
       }
 
       // Sync supplemental Z-Anatomy meshes with BOTH supplementGroups AND left-panel system visibility / ghost state!
-      const supGroups = s.supplementGroups ?? ['pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
+      const supGroups = s.supplementGroups ?? ['fascia', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
       const supKey = `${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
       if (supKey !== lastSupKey && lmDataRef.current) {
         const hiddenSet = new Set(s.hiddenParts ?? []);
@@ -974,6 +976,7 @@ export default function AnatomyScene({
           if (meta?.group === 'pharynx') return visSet.has('digestive') || visSet.has('respiratory');
           if (meta?.system) return visSet.has(meta.system);
           const g = meta?.group;
+          if (g === 'fascia') return visSet.has('fascia');
           if (g === 'peripheral_nerve') return visSet.has('nervous');
           if (g === 'ligament') return visSet.has('connective');
           if (g === 'head_muscle') return visSet.has('muscular');
@@ -985,6 +988,7 @@ export default function AnatomyScene({
           if (meta?.group === 'pharynx') return ghostSet.has('digestive') || ghostSet.has('respiratory');
           if (meta?.system) return ghostSet.has(meta.system);
           const g = meta?.group;
+          if (g === 'fascia') return ghostSet.has('fascia');
           if (g === 'peripheral_nerve') return ghostSet.has('nervous');
           if (g === 'ligament') return ghostSet.has('connective');
           if (g === 'head_muscle') return ghostSet.has('muscular');
@@ -993,32 +997,61 @@ export default function AnatomyScene({
           return false;
         };
 
+        const fasciaFocusMode = visSet.has('fascia') && (!visSet.has('muscular') || ghostSet.has('muscular'));
         supMeshes.forEach((entry, supId) => {
           const {mesh, baseColor, mat} = entry;
           const meta = byId.get(supId);
           if (meta?.color) baseColor.set(meta.color);
           const isSel = s.selectedSupplementId === supId;
+          const isFascia = meta?.system === 'fascia' || meta?.group === 'fascia';
+          const isOuterSheath =
+            isFascia &&
+            /(颈筋膜|胸筋膜|腹壁被覆|三角肌筋膜|臂筋膜|前臂筋膜|手背筋膜|阔筋膜|腘筋膜|小腿深筋膜|帽状腱膜|锁胸筋膜)/.test(meta?.zh ?? '');
           const sysOn = metaSystemVisible(meta);
           const inRegionSup =
             !s.regionFocus ||
             (s.regionFocus === 'pharynx_larynx' &&
               !!meta &&
               (meta.group === 'pharynx' ||
-                /(咽|喉|甲状旁腺|甲状腺|舌咽|迷走|舌下|腭|蝶腭|气管旁|颈前静脉)/.test(meta.zh)));
+                /(咽|喉|甲状旁腺|甲状腺|舌咽|迷走|舌下|腭|蝶腭|气管旁|颈前静脉|颈筋膜)/.test(meta.zh)));
           const allowed =
             !hiddenSet.has(supId) &&
             amount <= 0.05 &&
             (isSel || (!s.isolate && inRegionSup && sysOn && (!meta || groupSet.has(meta.group))));
           mesh.visible = allowed;
           const isGhosted = !isSel && (metaSystemGhosted(meta) || (!!s.xrayOthers && hasOtherSelection));
-          mat.transparent = isGhosted;
-          mat.opacity = isGhosted ? 0.18 : 1.0;
-          mat.depthWrite = !isGhosted;
           if (isSel) {
+            mat.transparent = false;
+            mat.opacity = 1.0;
+            mat.depthWrite = true;
+            mesh.renderOrder = 8;
             mat.color.set('#2ec4bc');
             mat.emissive.set('#146c66');
             mat.emissiveIntensity = 0.45;
+          } else if (isGhosted) {
+            mat.transparent = true;
+            mat.opacity = isFascia ? 0.12 : 0.18;
+            mat.depthWrite = false;
+            mesh.renderOrder = isFascia ? 6 : 2;
+            mat.color.copy(baseColor);
+            mat.emissive.set('#000000');
+            mat.emissiveIntensity = 0;
+          } else if (isFascia) {
+            // Default translucent silky fibrous membrane shading for fascia system
+            mat.transparent = true;
+            mat.opacity = fasciaFocusMode ? (isOuterSheath ? 0.54 : 0.78) : (isOuterSheath ? 0.28 : 0.46);
+            mat.depthWrite = false;
+            mat.roughness = 0.28;
+            mat.clearcoat = 0.46;
+            mesh.renderOrder = 6;
+            mat.color.copy(baseColor);
+            mat.emissive.set('#000000');
+            mat.emissiveIntensity = 0;
           } else {
+            mat.transparent = false;
+            mat.opacity = 1.0;
+            mat.depthWrite = true;
+            mesh.renderOrder = 0;
             mat.color.copy(baseColor);
             mat.emissive.set('#000000');
             mat.emissiveIntensity = 0;

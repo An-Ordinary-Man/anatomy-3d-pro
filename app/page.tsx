@@ -1,0 +1,2087 @@
+import {flushSync} from 'react-dom';
+import {registerAtlasTools} from './agent-tools';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {
+  Activity,
+  ArrowLeftRight,
+  ArrowUpRight,
+  ChevronDown,
+  ChevronRight,
+  Crosshair,
+  Download,
+  Eye,
+  EyeOff,
+  Focus,
+  Info,
+  Layers3,
+  Mail,
+  MapPin,
+  Network,
+  Pause,
+  Plus,
+  RotateCcw,
+  RotateCw,
+  Scissors,
+  Search,
+  Sparkles,
+  Trash2,
+  Undo2,
+  X,
+} from 'lucide-react';
+import {Button} from '@/components/ui/button';
+import {Badge} from '@/components/ui/badge';
+import {Slider} from '@/components/ui/slider';
+import {Switch} from '@/components/ui/switch';
+import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui/sheet';
+import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
+import AnatomyScene from './scene';
+import {
+  DEFAULT_VISIBLE,
+  DEFAULT_VISIBLE_FEMALE,
+  SYSTEMS,
+  EXPLANATIONS,
+  explanation,
+  type Atlas,
+  type Concept,
+  type SceneState,
+  type Sex,
+  type SystemId,
+  type View,
+} from './anatomy';
+import {
+  DEFAULT_CLIPPING,
+  getConceptMeta,
+  getConceptZh,
+  getPartMeta,
+  getPartZh,
+  resolveConceptElements,
+  type ClippingState,
+  type MedicalKB,
+} from './medical-kb';
+import {
+  LANDMARK_CATEGORY_META,
+  SUPPLEMENT_GROUP_META,
+  loadCustomLandmarks,
+  saveCustomLandmarks,
+  searchUnified,
+  type LandmarkCategory,
+  type LandmarkItem,
+  type LandmarksDataset,
+  type SupplementGroup,
+  type SupplementalItem,
+  type UnifiedSearchItem,
+} from './landmarks';
+
+const ALL_SUP_GROUPS: SupplementGroup[] = ['pharynx', 'peripheral_nerve', 'ligament'];
+
+const initial: SceneState = {
+  explode: 0,
+  visible: DEFAULT_VISIBLE,
+  selected: [],
+  isolate: false,
+  view: 'three-quarter',
+  rotate: false,
+  reset: 0,
+  hiddenParts: [],
+  ghostSystems: [],
+  xrayOthers: false,
+  peelMode: false,
+  focusRequest: 0,
+  relatedBones: [],
+  relatedArteries: [],
+  relatedNerves: [],
+  clipping: DEFAULT_CLIPPING,
+  showLandmarks: false,
+  landmarkFilter: 'curated',
+  selectedLandmarkId: null,
+  selectedSupplementId: null,
+  supplementGroups: ALL_SUP_GROUPS,
+  pinMode: false,
+};
+
+type ClipKey = 'sagittal' | 'coronal' | 'transverse';
+const CLIP_AXES: {key: ClipKey; label: string; sub: string}[] = [
+  {key: 'sagittal', label: '矢状面', sub: '左右剖切 (X)'},
+  {key: 'coronal', label: '冠状面', sub: '前后剖切 (Z)'},
+  {key: 'transverse', label: '横断面', sub: '上下剖切 (Y)'},
+];
+
+export default function Home() {
+  const detailTitle = useRef<HTMLHeadingElement>(null);
+  const [sex, setSex] = useState<Sex>('male');
+  const [atlas, setAtlas] = useState<Atlas | null>(null);
+  const [kb, setKb] = useState<MedicalKB | null>(null);
+  const [landmarksData, setLandmarksData] = useState<LandmarksDataset | null>(null);
+  const [customLandmarks, setCustomLandmarks] = useState<LandmarkItem[]>(() => loadCustomLandmarks());
+  const [state, setState] = useState<SceneState>(initial);
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState('');
+  const [panel, setPanel] = useState<'layers' | 'search' | 'clip' | 'landmarks' | null>(null);
+  const [expandedSystem, setExpandedSystem] = useState<SystemId | null>(null);
+  const [systemFilter, setSystemFilter] = useState('');
+  const [lmSearch, setLmSearch] = useState('');
+  const [details, setDetails] = useState(false);
+  const [about, setAbout] = useState(false);
+  const [query, setQuery] = useState('');
+  const [chosen, setChosen] = useState<Concept | null>(null);
+  const [chosenLandmark, setChosenLandmark] = useState<LandmarkItem | null>(null);
+  const [chosenSupplement, setChosenSupplement] = useState<SupplementalItem | null>(null);
+  const [autoClippedNotice, setAutoClippedNotice] = useState(false);
+  const [activeRelMode, setActiveRelMode] = useState<'none' | 'all' | 'bones' | 'arteries' | 'nerves'>('none');
+
+  // 3D Pin Calibrator draft state
+  const [pendingPinPos, setPendingPinPos] = useState<[number, number, number] | null>(null);
+  const [pinZh, setPinZh] = useState('');
+  const [pinEn, setPinEn] = useState('');
+  const [pinNote, setPinNote] = useState('');
+
+  useEffect(() => {
+    const abort = new AbortController();
+    const isFemale = sex === 'female';
+    setProgress(0);
+    setError('');
+    setAtlas(null);
+    setKb(null);
+    setLandmarksData(null);
+    setChosen(null);
+    setChosenLandmark(null);
+    setChosenSupplement(null);
+    setAutoClippedNotice(false);
+    setDetails(false);
+    setPanel(null);
+    setExpandedSystem(null);
+    setActiveRelMode('none');
+    setState({...initial, visible: isFemale ? DEFAULT_VISIBLE_FEMALE : DEFAULT_VISIBLE});
+
+    const base = import.meta.env.BASE_URL;
+    fetch(`${base}models/${isFemale ? 'atlas-female.json' : 'atlas.json'}`, {signal: abort.signal})
+      .then(r => {
+        if (!r.ok) throw new Error('无法加载解剖结构目录。');
+        return r.json();
+      })
+      .then(data => setAtlas(data as Atlas))
+      .catch(e => {
+        if (e.name !== 'AbortError') setError(e.message);
+      });
+
+    fetch(`${base}models/${isFemale ? 'medical-kb-female.json' : 'medical-kb.json'}`, {signal: abort.signal})
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data) setKb(data as MedicalKB);
+      })
+      .catch(() => {});
+
+    fetch(`${base}models/${isFemale ? 'landmarks-female.json' : 'landmarks.json'}`, {signal: abort.signal})
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (data) setLandmarksData(data as LandmarksDataset);
+      })
+      .catch(() => {});
+
+    return () => abort.abort();
+  }, [sex]);
+
+  const undoPeel = useCallback(() => {
+    setState(s => {
+      const hidden = s.hiddenParts ?? [];
+      if (hidden.length === 0) return s;
+      return {...s, hiddenParts: hidden.slice(0, -1)};
+    });
+  }, []);
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
+      if (typing) return;
+      if (e.key === '/') {
+        e.preventDefault();
+        setPanel('search');
+        setDetails(false);
+      } else if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        setPanel(p => (p === 'landmarks' ? null : 'landmarks'));
+      } else if (e.key === 'p' || e.key === 'P') {
+        e.preventDefault();
+        setState(s => ({...s, peelMode: !s.peelMode, pinMode: false}));
+      } else if (e.key === 'x' || e.key === 'X') {
+        e.preventDefault();
+        setState(s => ({...s, xrayOthers: !s.xrayOthers}));
+      } else if (e.key === 'c' || e.key === 'C') {
+        e.preventDefault();
+        setPanel(p => (p === 'clip' ? null : 'clip'));
+      } else if ((e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z')) {
+        e.preventDefault();
+        undoPeel();
+      } else if (e.key === 'Escape') {
+        setPanel(null);
+        setPendingPinPos(null);
+        setState(s => (s.peelMode || s.pinMode ? {...s, peelMode: false, pinMode: false} : s));
+      }
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [undoPeel]);
+
+  const parts = useMemo(() => new Map(atlas?.parts.map(p => [p.id, p])), [atlas]);
+  const bodyBounds = useMemo(() => {
+    if (!atlas || atlas.parts.length === 0) {
+      return {min: [-0.34, 0, -0.15], max: [0.34, 1.73, 0.15]};
+    }
+    const min = [Infinity, Infinity, Infinity];
+    const max = [-Infinity, -Infinity, -Infinity];
+    for (const p of atlas.parts) {
+      for (let i = 0; i < 3; i++) {
+        if (p.bounds[0][i] < min[i]) min[i] = p.bounds[0][i];
+        if (p.bounds[1][i] > max[i]) max[i] = p.bounds[1][i];
+      }
+    }
+    return {min, max};
+  }, [atlas]);
+
+  const computePartAnchor = useCallback(
+    (partIds: string[]): {origin: [number, number, number]; spanMm: number} | null => {
+      let has = false;
+      const min = [Infinity, Infinity, Infinity];
+      const max = [-Infinity, -Infinity, -Infinity];
+      for (const id of partIds) {
+        const p = parts.get(id);
+        if (!p) continue;
+        has = true;
+        for (let i = 0; i < 3; i++) {
+          if (p.bounds[0][i] < min[i]) min[i] = p.bounds[0][i];
+          if (p.bounds[1][i] > max[i]) max[i] = p.bounds[1][i];
+        }
+      }
+      if (!has) return null;
+      const origin: [number, number, number] = [
+        Number(((min[0] + max[0]) / 2).toFixed(4)),
+        Number(((min[1] + max[1]) / 2).toFixed(4)),
+        Number(((min[2] + max[2]) / 2).toFixed(4)),
+      ];
+      const maxDim = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
+      const spanMm = Math.max(120, Math.min(450, Math.ceil((maxDim * 850) / 10) * 10));
+      return {origin, spanMm};
+    },
+    [parts],
+  );
+
+  const anchorClipping = useCallback(
+    (curr: ClippingState | undefined, origin: [number, number, number] | null, originLabel: string, spanMm = 120): ClippingState => {
+      const base = curr ?? DEFAULT_CLIPPING;
+      return {
+        ...base,
+        origin,
+        originLabel,
+        spanMm,
+        sagittal: {...base.sagittal, offsetMm: 0},
+        coronal: {...base.coronal, offsetMm: 0},
+        transverse: {...base.transverse, offsetMm: 0},
+      };
+    },
+    [],
+  );
+  const conceptsById = useMemo(() => new Map(atlas?.concepts.map(c => [c.id, c])), [atlas]);
+  const counts = useMemo(
+    () => Object.fromEntries(SYSTEMS.map(s => [s.id, atlas?.parts.filter(p => p.system === s.id).length ?? 0])),
+    [atlas],
+  );
+  const activeSystems = SYSTEMS.filter(s => counts[s.id] > 0);
+  const selectedParts = state.selected.map(id => parts.get(id)).filter((p): p is NonNullable<typeof p> => !!p);
+  const selected = selectedParts[0];
+  const system = SYSTEMS.find(s => s.id === selected?.system);
+  const hiddenSet = useMemo(() => new Set(state.hiddenParts ?? []), [state.hiddenParts]);
+
+  const allLandmarks = useMemo(
+    () => [...customLandmarks, ...(landmarksData?.landmarks ?? [])],
+    [customLandmarks, landmarksData],
+  );
+
+  const visibleCount = useMemo(() => {
+    if (!atlas) return 0;
+    const relSet = new Set([...(state.relatedBones ?? []), ...(state.relatedArteries ?? []), ...(state.relatedNerves ?? [])]);
+    return atlas.parts.filter(p => {
+      if (hiddenSet.has(p.id)) return false;
+      const hi = state.selected.includes(p.id) || relSet.has(p.id);
+      return state.isolate ? hi : state.visible.includes(p.system) || hi;
+    }).length;
+  }, [atlas, state, hiddenSet]);
+
+  const unifiedResults = useMemo(() => {
+    if (!atlas) return [];
+    return searchUnified(atlas, kb, landmarksData, customLandmarks, query);
+  }, [atlas, kb, landmarksData, customLandmarks, query]);
+
+  const filteredLandmarksList = useMemo(() => {
+    const f = state.landmarkFilter ?? 'curated';
+    const q = lmSearch.toLowerCase().trim();
+    return allLandmarks
+      .filter(lm => {
+        if (q) {
+          return (
+            lm.zh.toLowerCase().includes(q) ||
+            lm.en.toLowerCase().includes(q) ||
+            lm.la.toLowerCase().includes(q) ||
+            lm.ta2.toLowerCase().includes(q) ||
+            (lm.aliases ?? []).some(a => a.toLowerCase().includes(q))
+          );
+        }
+        if (f === 'curated') return lm.curated || lm.category === 'custom';
+        if (f === 'all') return true;
+        return lm.category === f;
+      })
+      .slice(0, 120);
+  }, [allLandmarks, state.landmarkFilter, lmSearch]);
+
+  const expandedSystemParts = useMemo(() => {
+    if (!atlas || !expandedSystem) return [];
+    const term = systemFilter.toLowerCase().trim();
+    return atlas.parts
+      .filter(p => {
+        if (p.system !== expandedSystem) return false;
+        if (!term) return true;
+        const m = getPartMeta(p, kb);
+        return (
+          m.zh.toLowerCase().includes(term) ||
+          m.en.toLowerCase().includes(term) ||
+          m.la.toLowerCase().includes(term) ||
+          p.name.toLowerCase().includes(term)
+        );
+      })
+      .slice(0, 80);
+  }, [atlas, kb, expandedSystem, systemFilter]);
+
+  const clearRelations = () => {
+    setActiveRelMode('none');
+    setState(s => ({...s, relatedBones: [], relatedArteries: [], relatedNerves: []}));
+  };
+
+  const choose = useCallback(
+    (c: Concept, autoFocus = true) => {
+      setChosen(c);
+      setChosenLandmark(null);
+      setChosenSupplement(null);
+      setAutoClippedNotice(false);
+      setActiveRelMode('none');
+      const anchor = computePartAnchor(c.elements);
+      const label = getConceptZh(c, kb);
+      setState(s => ({
+        ...s,
+        selected: c.elements,
+        selectedLandmarkId: null,
+        selectedSupplementId: null,
+        hiddenParts: (s.hiddenParts ?? []).filter(id => !c.elements.includes(id)),
+        relatedBones: [],
+        relatedArteries: [],
+        relatedNerves: [],
+        isolate: false,
+        rotate: false,
+        clipping: anchor ? anchorClipping(s.clipping, anchor.origin, label, anchor.spanMm) : s.clipping,
+        focusRequest: autoFocus ? (s.focusRequest ?? 0) + 1 : s.focusRequest,
+      }));
+      setDetails(true);
+      setPanel(null);
+    },
+    [computePartAnchor, anchorClipping, kb],
+  );
+
+  useEffect(() => {
+    if (!atlas) return;
+    return registerAtlasTools(atlas, c => flushSync(() => choose(c)));
+  }, [atlas, choose]);
+
+  const choosePart = useCallback(
+    (id: string, autoFocus = false) => {
+      const p = parts.get(id);
+      if (!p) return;
+      const concept = conceptsById.get(p.conceptId);
+      setChosen(concept ? {...concept, elements: [id]} : {id: p.conceptId, name: p.name, elements: [id]});
+      setChosenLandmark(null);
+      setChosenSupplement(null);
+      setAutoClippedNotice(false);
+      setActiveRelMode('none');
+      const anchor = computePartAnchor([id]);
+      const label = getPartZh(p, kb);
+      setState(s => ({
+        ...s,
+        selected: [id],
+        selectedLandmarkId: null,
+        selectedSupplementId: null,
+        hiddenParts: (s.hiddenParts ?? []).filter(hid => hid !== id),
+        relatedBones: [],
+        relatedArteries: [],
+        relatedNerves: [],
+        isolate: false,
+        rotate: false,
+        clipping: anchor ? anchorClipping(s.clipping, anchor.origin, label, anchor.spanMm) : s.clipping,
+        focusRequest: autoFocus ? (s.focusRequest ?? 0) + 1 : s.focusRequest,
+      }));
+      setDetails(true);
+      setPanel(null);
+    },
+    [parts, conceptsById, computePartAnchor, anchorClipping, kb],
+  );
+
+  const chooseLandmark = useCallback(
+    (lm: LandmarkItem) => {
+      setChosen(null);
+      setChosenSupplement(null);
+      setChosenLandmark(lm);
+      setActiveRelMode('none');
+
+      const neighborEls = atlas && lm.neighbors ? resolveConceptElements(atlas, lm.neighbors) : [];
+      const hasAutoClip = !!lm.recommendedClip && [lm.recommendedClip.sagittal, lm.recommendedClip.coronal, lm.recommendedClip.transverse].some(a => a?.enabled);
+      setAutoClippedNotice(hasAutoClip);
+
+      const worldFromPos = (axisIdx: 0 | 1 | 2, posNorm: number) =>
+        bodyBounds.min[axisIdx] - 0.01 + (bodyBounds.max[axisIdx] - bodyBounds.min[axisIdx] + 0.02) * posNorm;
+
+      const makeAxis = (recAxis: ClippingState['sagittal'] | undefined, axisIdx: 0 | 1 | 2) => {
+        if (!recAxis) return {enabled: false, pos: 0.5, offsetMm: 0, flip: false};
+        const offsetMm =
+          recAxis.offsetMm !== undefined
+            ? recAxis.offsetMm
+            : recAxis.enabled
+              ? Number(((worldFromPos(axisIdx, recAxis.pos) - lm.pos[axisIdx]) * 1000).toFixed(1))
+              : 0;
+        return {...recAxis, offsetMm};
+      };
+
+      setState(s => {
+        const nextClip: ClippingState = lm.recommendedClip
+          ? {
+              origin: lm.pos,
+              originLabel: lm.zh,
+              spanMm: 120,
+              sagittal: makeAxis(lm.recommendedClip.sagittal, 0),
+              coronal: makeAxis(lm.recommendedClip.coronal, 2),
+              transverse: makeAxis(lm.recommendedClip.transverse, 1),
+            }
+          : anchorClipping(s.clipping, lm.pos, lm.zh, 120);
+        const nextSupGroups = s.supplementGroups?.includes('pharynx')
+          ? s.supplementGroups
+          : [...(s.supplementGroups ?? ALL_SUP_GROUPS), 'pharynx' as SupplementGroup];
+
+        return {
+          ...s,
+          explode: 0,
+          isolate: false,
+          rotate: false,
+          selected: [],
+          selectedSupplementId: null,
+          selectedLandmarkId: lm.id,
+          relatedBones: neighborEls,
+          relatedArteries: [],
+          relatedNerves: [],
+          visible: lm.recommendedSystems ? Array.from(new Set([...s.visible, ...lm.recommendedSystems])) : s.visible,
+          supplementGroups: nextSupGroups,
+          clipping: nextClip,
+          focusRequest: (s.focusRequest ?? 0) + 1,
+        };
+      });
+      setDetails(true);
+      setPanel(null);
+    },
+    [atlas, bodyBounds, anchorClipping],
+  );
+
+  const chooseSupplement = useCallback(
+    (sp: SupplementalItem) => {
+      setChosen(null);
+      setChosenLandmark(null);
+      setChosenSupplement(sp);
+      setAutoClippedNotice(false);
+      setActiveRelMode('none');
+      const b0 = sp.bounds[0];
+      const b1 = sp.bounds[1];
+      const maxDim = Math.max(b1[0] - b0[0], b1[1] - b0[1], b1[2] - b0[2]);
+      const spanMm = Math.max(120, Math.min(450, Math.ceil((maxDim * 850) / 10) * 10));
+      setState(s => ({
+        ...s,
+        explode: 0,
+        isolate: false,
+        rotate: false,
+        selected: [],
+        selectedLandmarkId: null,
+        selectedSupplementId: sp.id,
+        relatedBones: [],
+        relatedArteries: [],
+        relatedNerves: [],
+        hiddenParts: (s.hiddenParts ?? []).filter(id => id !== sp.id),
+        supplementGroups: (s.supplementGroups ?? ALL_SUP_GROUPS).includes(sp.group)
+          ? s.supplementGroups
+          : [...(s.supplementGroups ?? ALL_SUP_GROUPS), sp.group],
+        clipping: anchorClipping(s.clipping, sp.center, sp.zh, spanMm),
+        focusRequest: (s.focusRequest ?? 0) + 1,
+      }));
+      setDetails(true);
+      setPanel(null);
+    },
+    [anchorClipping],
+  );
+
+  const handlePeelPart = useCallback((id: string) => {
+    setState(s => {
+      const prev = s.hiddenParts ?? [];
+      if (prev.includes(id)) return s;
+      return {
+        ...s,
+        hiddenParts: [...prev, id],
+        selected: s.selected.filter(x => x !== id),
+        selectedSupplementId: s.selectedSupplementId === id ? null : s.selectedSupplementId,
+      };
+    });
+  }, []);
+
+  const handleSaveCustomPin = () => {
+    if (!pendingPinPos || !pinZh.trim()) return;
+    const clip = state.clipping ?? DEFAULT_CLIPPING;
+    const hasClip = clip.sagittal.enabled || clip.coronal.enabled || clip.transverse.enabled;
+    const newItem: LandmarkItem = {
+      id: `CUSTOM_${Date.now()}`,
+      zh: pinZh.trim(),
+      en: pinEn.trim() || pinZh.trim(),
+      la: '',
+      ta2: '',
+      category: 'custom',
+      curated: true,
+      pos: pendingPinPos,
+      radius: 0.009,
+      recommendedClip: hasClip ? JSON.parse(JSON.stringify(clip)) : null,
+      med: pinNote.trim()
+        ? {
+            location: `自定义 3D 坐标 (${pendingPinPos.join(', ')})`,
+            boundaries: '用户标定解剖地标',
+            relations: '可随时在剖切视图下复查周围毗邻',
+            clinical: pinNote.trim(),
+          }
+        : undefined,
+    };
+    const next = [newItem, ...customLandmarks];
+    setCustomLandmarks(next);
+    saveCustomLandmarks(next);
+    setPendingPinPos(null);
+    setPinZh('');
+    setPinEn('');
+    setPinNote('');
+    setState(s => ({...s, pinMode: false, showLandmarks: true, selectedLandmarkId: newItem.id}));
+    setChosenLandmark(newItem);
+    setChosen(null);
+    setChosenSupplement(null);
+    setDetails(true);
+  };
+
+  const deleteCustomPin = (id: string) => {
+    const next = customLandmarks.filter(x => x.id !== id);
+    setCustomLandmarks(next);
+    saveCustomLandmarks(next);
+    if (chosenLandmark?.id === id) {
+      setChosenLandmark(null);
+      setDetails(false);
+      setState(s => ({...s, selectedLandmarkId: null}));
+    }
+  };
+
+  const exportCustomPins = () => {
+    const blob = new Blob([JSON.stringify(customLandmarks, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'custom-landmarks.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const toggle = (id: SystemId) => {
+    setDetails(false);
+    setState(s => ({
+      ...s,
+      selected: [],
+      relatedBones: [],
+      relatedArteries: [],
+      relatedNerves: [],
+      isolate: false,
+      visible: s.visible.includes(id) ? s.visible.filter(x => x !== id) : [...s.visible, id],
+    }));
+  };
+
+  const toggleGhostSystem = (id: SystemId) => {
+    setState(s => {
+      const prev = s.ghostSystems ?? [];
+      const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id];
+      const vis = s.visible.includes(id) ? s.visible : [...s.visible, id];
+      return {...s, visible: vis, ghostSystems: next};
+    });
+  };
+
+  const toggleSupGroup = (g: SupplementGroup) => {
+    setState(s => {
+      const prev = s.supplementGroups ?? ALL_SUP_GROUPS;
+      const next = prev.includes(g) ? prev.filter(x => x !== g) : [...prev, g];
+      return {...s, supplementGroups: next};
+    });
+  };
+
+  const updateClip = (axis: ClipKey, patch: Partial<ClippingState[ClipKey]>) => {
+    setState(s => {
+      const curr = s.clipping ?? DEFAULT_CLIPPING;
+      return {
+        ...s,
+        clipping: {
+          ...curr,
+          [axis]: {...curr[axis], ...patch},
+        },
+      };
+    });
+  };
+
+  const activeClipCount = useMemo(() => {
+    const c = state.clipping ?? DEFAULT_CLIPPING;
+    return [c.sagittal, c.coronal, c.transverse].filter(x => x.enabled).length;
+  }, [state.clipping]);
+
+  const chosenMeta = useMemo(() => getConceptMeta(chosen?.id, kb), [chosen, kb]);
+  const chosenDisplayZh = useMemo(() => {
+    if (!chosen) return '';
+    if (selected && state.selected.length === 1) return getPartZh(selected, kb);
+    return getConceptZh(chosen, kb);
+  }, [chosen, selected, state.selected.length, kb]);
+
+  const applyRelationHighlight = (mode: 'all' | 'bones' | 'arteries' | 'nerves') => {
+    if (!atlas || !chosenMeta?.links) return;
+    if (activeRelMode === mode) {
+      clearRelations();
+      return;
+    }
+    const links = chosenMeta.links;
+    const boneEls = mode === 'all' || mode === 'bones' ? resolveConceptElements(atlas, links.bones) : [];
+    const artEls = mode === 'all' || mode === 'arteries' ? resolveConceptElements(atlas, links.arteries) : [];
+    const nerveEls =
+      mode === 'all' || mode === 'nerves'
+        ? resolveConceptElements(atlas, [...(links.nerves ?? []), ...(links.muscles ?? []), ...(links.organs ?? [])])
+        : [];
+
+    setActiveRelMode(mode);
+    setState(s => ({
+      ...s,
+      relatedBones: boneEls,
+      relatedArteries: artEls,
+      relatedNerves: nerveEls,
+      xrayOthers: true,
+      isolate: false,
+      focusRequest: (s.focusRequest ?? 0) + 1,
+    }));
+  };
+
+  const reset = () => {
+    setState(s => ({...initial, visible: sex === 'female' ? DEFAULT_VISIBLE_FEMALE : DEFAULT_VISIBLE, reset: s.reset + 1}));
+    setChosen(null);
+    setChosenLandmark(null);
+    setChosenSupplement(null);
+    setAutoClippedNotice(false);
+    setDetails(false);
+    setPanel(null);
+    setPendingPinPos(null);
+    setActiveRelMode('none');
+  };
+
+  const openPanel = (next: 'layers' | 'search' | 'clip' | 'landmarks') => {
+    if (next !== 'clip') setDetails(false);
+    setPanel(p => (p === next ? null : next));
+  };
+
+  const hiddenCount = state.hiddenParts?.length ?? 0;
+  const inspectorHasContent = (selectedParts.length > 0 && !!chosen) || !!chosenLandmark || !!chosenSupplement;
+
+  return (
+    <main className="studio">
+      {atlas && (
+        <AnatomyScene
+          atlas={atlas}
+          kb={kb}
+          landmarksData={landmarksData}
+          customLandmarks={customLandmarks}
+          state={{...state, inspectorOpen: details && inspectorHasContent}}
+          onSelect={id => choosePart(id, false)}
+          onSelectLandmark={chooseLandmark}
+          onSelectSupplement={chooseSupplement}
+          onPickPoint={pos => setPendingPinPos(pos)}
+          onPeel={handlePeelPart}
+          onProgress={n => {
+            setProgress(n);
+            if (n === 100) setError('');
+          }}
+          onError={setError}
+        />
+      )}
+      <div className="vignette" />
+
+      <header className="identity">
+        <div className="eyebrow">
+          <span className="status-dot" /> 精密三维人体解剖工作台
+        </div>
+        <div className="identity-title-row">
+          <h1>
+            人体图谱<Badge variant="outline" className="edition">PRO · TA2</Badge>
+          </h1>
+          <div className="sex-switch glass" role="radiogroup" aria-label="选择人体性别模型">
+            <button
+              type="button"
+              role="radio"
+              aria-checked={sex === 'male'}
+              className={sex === 'male' ? 'active' : ''}
+              onClick={() => setSex('male')}
+            >
+              男性
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={sex === 'female'}
+              className={sex === 'female' ? 'active' : ''}
+              onClick={() => setSex('female')}
+            >
+              女性
+            </button>
+          </div>
+        </div>
+        <div className="identity-meta">
+          {sex === 'female' ? '成年女性 · 全身满配融合版' : '成年男性 · BodyParts3D + Z-Anatomy'} <span>·</span>{' '}
+          {((atlas?.parts.length ?? 0) + (landmarksData?.stats.supplementalMeshes ?? 0)).toLocaleString()} 实体 <span>·</span>{' '}
+          {allLandmarks.length.toLocaleString()} 地标
+        </div>
+      </header>
+
+      <nav className="top-actions" aria-label="探索面板">
+        <Button
+          variant="ghost"
+          className={panel === 'search' ? 'active' : ''}
+          onClick={() => openPanel('search')}
+          aria-label="三语搜索解剖结构与隐窝地标"
+        >
+          <Search size={17} />
+          <span>三语检索</span>
+          <kbd>/</kbd>
+        </Button>
+        <Button
+          variant="ghost"
+          className={panel === 'landmarks' || state.showLandmarks || state.pinMode ? 'active' : ''}
+          onClick={() => openPanel('landmarks')}
+          title="隐窝 / 孔裂 / 骨性标志与补充实体 (快捷键 L)"
+        >
+          <MapPin size={17} />
+          <span>地标与补充</span>
+        </Button>
+        <Button
+          variant="ghost"
+          className={panel === 'clip' || activeClipCount > 0 ? 'active' : ''}
+          onClick={() => openPanel('clip')}
+          title="实时三轴剖切平面 (快捷键 C)"
+        >
+          <Scissors size={17} />
+          <span>剖切{activeClipCount > 0 ? ` (${activeClipCount})` : ''}</span>
+        </Button>
+        <Button
+          variant="ghost"
+          className={state.peelMode ? 'active peel-active' : ''}
+          onClick={() => setState(s => ({...s, peelMode: !s.peelMode, pinMode: false}))}
+          title="洋葱式逐层剥离模式 (快捷键 P)"
+        >
+          <EyeOff size={17} />
+          <span>剥离{hiddenCount > 0 ? ` (${hiddenCount})` : ''}</span>
+        </Button>
+        <Button
+          variant="ghost"
+          className={state.xrayOthers ? 'active' : ''}
+          onClick={() => setState(s => ({...s, xrayOthers: !s.xrayOthers}))}
+          title="幽灵透视周围结构 (快捷键 X)"
+        >
+          <Eye size={17} />
+          <span>幽灵</span>
+        </Button>
+        <Button
+          variant="ghost"
+          className="icon-button"
+          aria-label="关于本图谱"
+          onClick={() => {
+            setDetails(false);
+            setPanel(null);
+            setAbout(true);
+          }}
+        >
+          <Info size={18} />
+        </Button>
+      </nav>
+
+      {/* Floating Peel / Pin Calibrator Status Bar */}
+      {(state.peelMode || state.pinMode || hiddenCount > 0) && (
+        <div className="peel-banner glass" role="status">
+          <span className={`peel-dot ${state.peelMode || state.pinMode ? 'live' : ''}`} />
+          <span>
+            {state.pinMode
+              ? '3D 标点校准模式：切开任意剖面并点击模型表面，即可定位新增解剖地标'
+              : state.peelMode
+                ? '逐层剥离模式：点击任意组织即剥离（Shift+点击查看）'
+                : `已剥离隐藏 ${hiddenCount} 个结构`}
+          </span>
+          {hiddenCount > 0 && !state.pinMode && (
+            <>
+              <Button variant="ghost" className="peel-btn" onClick={undoPeel} title="撤销上一步剥离 (Ctrl+Z)">
+                <Undo2 size={14} /> 撤销 ({hiddenCount})
+              </Button>
+              <Button variant="ghost" className="peel-btn" onClick={() => setState(s => ({...s, hiddenParts: []}))}>
+                全部复原
+              </Button>
+            </>
+          )}
+          {state.peelMode && (
+            <Button variant="ghost" className="peel-btn peel-done" onClick={() => setState(s => ({...s, peelMode: false}))}>
+              退出剥离
+            </Button>
+          )}
+          {state.pinMode && (
+            <Button
+              variant="ghost"
+              className="peel-btn peel-done"
+              onClick={() => {
+                setPendingPinPos(null);
+                setState(s => ({...s, pinMode: false}));
+              }}
+            >
+              退出标点
+            </Button>
+          )}
+        </div>
+      )}
+
+      {/* Pin Calibrator Save Popup */}
+      {pendingPinPos && (
+        <div className="pin-dialog glass">
+          <div className="panel-heading">
+            <span>新增自定义 3D 解剖地标</span>
+            <Button variant="ghost" className="icon-button" onClick={() => setPendingPinPos(null)}>
+              <X size={16} />
+            </Button>
+          </div>
+          <div className="pin-coords">
+            坐标: X {pendingPinPos[0]} · Y {pendingPinPos[1]} · Z {pendingPinPos[2]}
+            {activeClipCount > 0 ? ` · 自动绑定当前 ${activeClipCount} 个剖切面` : ''}
+          </div>
+          <input
+            className="sublist-filter"
+            autoFocus
+            placeholder="中文名称（如：咽鼓管咽口 / 海氏三角）*"
+            value={pinZh}
+            onChange={e => setPinZh(e.target.value)}
+          />
+          <input
+            className="sublist-filter"
+            placeholder="英文 / 拉丁名（选填）"
+            value={pinEn}
+            onChange={e => setPinEn(e.target.value)}
+          />
+          <input
+            className="sublist-filter"
+            placeholder="位置/边界/临床要点备注（选填）"
+            value={pinNote}
+            onChange={e => setPinNote(e.target.value)}
+          />
+          <div className="detail-action-row">
+            <Button variant="ghost" className="secondary-action" onClick={() => setPendingPinPos(null)}>
+              取消
+            </Button>
+            <Button className="primary-action" disabled={!pinZh.trim()} onClick={handleSaveCustomPin}>
+              <Plus size={14} /> 保存到 3D 场景
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Left Panel: Systems & Expandable Structure Tree */}
+      <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label="解剖层次">
+        <div className="panel-heading">
+          <span>解剖系统与结构树</span>
+          <Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label="关闭系统面板">
+            <X size={18} />
+          </Button>
+          <Badge variant="secondary" className="desktop-only small-number">
+            {activeSystems.length}
+          </Badge>
+        </div>
+
+        <div className="layer-presets">
+          <Button
+            variant="ghost"
+            onClick={() => setState(s => ({...s, selected: [], isolate: false, ghostSystems: [], visible: sex === 'female' ? DEFAULT_VISIBLE_FEMALE : DEFAULT_VISIBLE}))}
+          >
+            全身
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() => setState(s => ({...s, selected: [], isolate: false, ghostSystems: [], visible: ['skeletal']}))}
+          >
+            骨骼
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() =>
+              setState(s => ({
+                ...s,
+                selected: [],
+                isolate: false,
+                ghostSystems: [],
+                visible: ['skeletal', 'muscular', 'connective'],
+              }))
+            }
+          >
+            肌骨
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() =>
+              setState(s => ({
+                ...s,
+                selected: [],
+                isolate: false,
+                ghostSystems: [],
+                visible: ['cardiac', 'arterial', 'venous', 'nervous'],
+              }))
+            }
+          >
+            脉管神经
+          </Button>
+          {sex === 'female' ? (
+            <Button
+              variant="ghost"
+              onClick={() =>
+                setState(s => ({
+                  ...s,
+                  selected: [],
+                  isolate: false,
+                  ghostSystems: [],
+                  visible: ['reproductive', 'mammary', 'urinary', 'skeletal'],
+                }))
+              }
+            >
+              盆腔生殖
+            </Button>
+          ) : (
+            <Button
+              variant="ghost"
+              onClick={() =>
+                setState(s => ({
+                  ...s,
+                  selected: [],
+                  isolate: false,
+                  ghostSystems: [],
+                  visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive'],
+                }))
+              }
+            >
+              内脏
+            </Button>
+          )}
+        </div>
+
+        <div className="system-list">
+          {activeSystems.map(s => {
+            const isVis = state.visible.includes(s.id);
+            const isGhost = (state.ghostSystems ?? []).includes(s.id);
+            const isExp = expandedSystem === s.id;
+            return (
+              <div key={s.id} className="system-group">
+                <div className={`system-row ${isVis ? 'enabled' : ''}`}>
+                  <Button
+                    variant="ghost"
+                    className="system-expand"
+                    aria-label={`展开${s.name}结构列表`}
+                    onClick={() => {
+                      setExpandedSystem(isExp ? null : s.id);
+                      setSystemFilter('');
+                    }}
+                  >
+                    {isExp ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="system-name"
+                    onClick={() => {
+                      setExpandedSystem(isExp ? null : s.id);
+                      setSystemFilter('');
+                    }}
+                  >
+                    <span className="system-dot" style={{background: s.color}} />
+                    {s.name}
+                    <span className="system-count">{counts[s.id]}</span>
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className={`ghost-toggle ${isGhost ? 'active' : ''}`}
+                    title={isGhost ? `恢复${s.name}实心显示` : `将${s.name}设为幽灵透视`}
+                    onClick={() => toggleGhostSystem(s.id)}
+                  >
+                    <Eye size={13} />
+                  </Button>
+                  <Switch checked={isVis} onCheckedChange={() => toggle(s.id)} aria-label={`显示${s.name}`} />
+                </div>
+
+                {isExp && (
+                  <div className="system-sublist">
+                    <input
+                      className="sublist-filter"
+                      placeholder={`筛选${s.name}（中/英/拉）…`}
+                      value={systemFilter}
+                      onChange={e => setSystemFilter(e.target.value)}
+                    />
+                    <div className="sublist-items">
+                      {expandedSystemParts.map(p => {
+                        const meta = getPartMeta(p, kb);
+                        const isPeeled = hiddenSet.has(p.id);
+                        return (
+                          <button
+                            key={p.id}
+                            className={`sublist-item ${state.selected.includes(p.id) ? 'selected' : ''} ${isPeeled ? 'peeled' : ''}`}
+                            onClick={() => choosePart(p.id, true)}
+                          >
+                            <span className="sublist-zh">{meta.zh}</span>
+                            {meta.en && <span className="sublist-en">{meta.en}</span>}
+                          </button>
+                        );
+                      })}
+                      {expandedSystemParts.length === 0 && <div className="sublist-empty">无匹配结构</div>}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="panel-foot">
+          <span>显示 {visibleCount.toLocaleString()} 个结构</span>
+          <Button
+            variant="ghost"
+            onClick={() => setState(s => ({...s, visible: [], selected: [], isolate: false, ghostSystems: []}))}
+          >
+            全部隐藏
+          </Button>
+        </div>
+      </section>
+
+      {/* Landmarks & Z-Anatomy Supplemental Entities Panel */}
+      {panel === 'landmarks' && (
+        <section className="landmarks-panel glass" aria-label="解剖地标与补充实体">
+          <div className="panel-heading">
+            <span>隐窝 / 孔裂 / 骨性标志 & 补充实体</span>
+            <Button variant="ghost" className="icon-button" onClick={() => setPanel(null)}>
+              <X size={18} />
+            </Button>
+          </div>
+
+          {/* Supplemental Z-Anatomy Entity Packs */}
+          <div className="sup-section">
+            <div className="sup-section-title">Z-Anatomy 缺失实体补充包（31 个 3D 实体）</div>
+            <div className="sup-toggles">
+              {ALL_SUP_GROUPS.map(g => {
+                const on = (state.supplementGroups ?? ALL_SUP_GROUPS).includes(g);
+                const meta = SUPPLEMENT_GROUP_META[g];
+                const cnt = landmarksData?.supplements.filter(s => s.group === g).length ?? 0;
+                return (
+                  <div key={g} className="sup-row">
+                    <span className="system-dot" style={{background: meta.color}} />
+                    <span className="sup-label">
+                      {meta.label} <small>({cnt})</small>
+                    </span>
+                    <Switch checked={on} onCheckedChange={() => toggleSupGroup(g)} />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 3D Pin Display Toggle & Pin Calibrator */}
+          <div className="lm-toolbar">
+            <label className="lm-pin-switch">
+              <span>在 3D 中显示地标钉标</span>
+              <Switch
+                checked={!!state.showLandmarks}
+                onCheckedChange={checked => setState(s => ({...s, showLandmarks: checked}))}
+              />
+            </label>
+            <div className="lm-calibrator-row">
+              <Button
+                variant="ghost"
+                className={`rel-btn ${state.pinMode ? 'active' : ''}`}
+                onClick={() => {
+                  setPanel(null);
+                  setState(s => ({...s, pinMode: !s.pinMode, peelMode: false, showLandmarks: true}));
+                }}
+              >
+                <Plus size={13} /> 3D 标点校准模式
+              </Button>
+              {customLandmarks.length > 0 && (
+                <Button variant="ghost" className="rel-btn" onClick={exportCustomPins} title="导出自定义地标 JSON">
+                  <Download size={13} /> 导出 ({customLandmarks.length})
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {/* Category filter chips */}
+          <div className="lm-chips">
+            {([
+              ['curated', '临床精选'],
+              ['recess', '隐窝腔隙'],
+              ['foramen', '孔裂管道'],
+              ['triangle', '三角标志'],
+              ['bony', '骨性标志'],
+              ['all', `全部(${allLandmarks.length})`],
+            ] as const).map(([key, label]) => (
+              <button
+                key={key}
+                className={`lm-chip ${(state.landmarkFilter ?? 'curated') === key ? 'active' : ''}`}
+                onClick={() => setState(s => ({...s, landmarkFilter: key, showLandmarks: true}))}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <input
+            className="sublist-filter"
+            placeholder="筛选地标：如 咽隐窝、梨状隐窝、破裂孔、foramen…"
+            value={lmSearch}
+            onChange={e => setLmSearch(e.target.value)}
+          />
+
+          <div className="lm-list">
+            {filteredLandmarksList.map(lm => {
+              const cat = LANDMARK_CATEGORY_META[lm.category];
+              return (
+                <button
+                  key={lm.id}
+                  className={`lm-item ${state.selectedLandmarkId === lm.id ? 'selected' : ''}`}
+                  onClick={() => chooseLandmark(lm)}
+                >
+                  <span className="lm-dot" style={{background: cat.color}} />
+                  <div className="lm-item-body">
+                    <span className="lm-item-zh">
+                      {lm.zh}
+                      {lm.recommendedClip && <span className="clip-badge">自动剖切</span>}
+                    </span>
+                    <span className="lm-item-en">
+                      {lm.en}
+                      {lm.ta2 ? ` · ${lm.ta2}` : ''}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+            {filteredLandmarksList.length === 0 && <div className="sublist-empty">无匹配解剖地标</div>}
+          </div>
+        </section>
+      )}
+
+      {/* Real-time 3-Axis Clipping Panel (Target-Anchored or Global) */}
+      {panel === 'clip' && (() => {
+        const clip = state.clipping ?? DEFAULT_CLIPPING;
+        const hasOrigin = !!clip.origin;
+        const spanMm = clip.spanMm ?? 120;
+        const currentTargetAnchor = chosenLandmark
+          ? {origin: chosenLandmark.pos, label: chosenLandmark.zh, spanMm: 120}
+          : chosenSupplement
+            ? {origin: chosenSupplement.center, label: chosenSupplement.zh, spanMm: 160}
+            : state.selected.length > 0
+              ? (() => {
+                  const a = computePartAnchor(state.selected);
+                  return a ? {origin: a.origin, label: chosenDisplayZh || '当前选中结构', spanMm: a.spanMm} : null;
+                })()
+              : null;
+        return (
+          <section className="clip-panel glass" aria-label="实时三维解剖剖切">
+            <div className="panel-heading">
+              <span>三维实时剖切</span>
+              <Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label="关闭剖切面板">
+                <X size={18} />
+              </Button>
+            </div>
+
+            <div className={`clip-origin-bar ${hasOrigin ? 'anchored' : ''}`}>
+              <div className="clip-origin-info">
+                <Crosshair size={13} />
+                <span>
+                  {hasOrigin ? (
+                    <>
+                      轴心：<strong>{clip.originLabel || '当前定位点'}</strong> (0 mm)
+                    </>
+                  ) : (
+                    <>轴心：<strong>全身坐标</strong> (0%–100%)</>
+                  )}
+                </span>
+              </div>
+              {hasOrigin ? (
+                <Button
+                  variant="ghost"
+                  className="clip-origin-btn"
+                  onClick={() => setState(s => ({...s, clipping: {...(s.clipping ?? DEFAULT_CLIPPING), origin: null, originLabel: ''}}))}
+                >
+                  切全身
+                </Button>
+              ) : (
+                currentTargetAnchor && (
+                  <Button
+                    variant="ghost"
+                    className="clip-origin-btn"
+                    onClick={() =>
+                      setState(s => ({
+                        ...s,
+                        clipping: anchorClipping(s.clipping, currentTargetAnchor.origin, currentTargetAnchor.label, currentTargetAnchor.spanMm),
+                      }))
+                    }
+                  >
+                    锁定目标
+                  </Button>
+                )
+              )}
+            </div>
+
+            <p className="clip-hint">
+              {hasOrigin
+                ? '以当前观测部位定位点为 0 mm 坐标轴中心（步长 0.5 mm 精细扫面）；切开后可直接点击内部结构。'
+                : '选中任意结构或地标后，剖切轴心会自动锁定至该部位定位点。'}
+            </p>
+
+            <div className="clip-axes">
+              {CLIP_AXES.map(({key, label, sub}) => {
+                const axis = clip[key];
+                const offMm = axis.offsetMm ?? 0;
+                return (
+                  <div key={key} className={`clip-axis ${axis.enabled ? 'enabled' : ''}`}>
+                    <div className="clip-axis-head">
+                      <div>
+                        <strong>{label}</strong>
+                        <span>{sub}</span>
+                      </div>
+                      <div className="clip-axis-controls">
+                        {hasOrigin && axis.enabled && Math.abs(offMm) >= 0.5 && (
+                          <Button
+                            variant="ghost"
+                            className="clip-flip"
+                            title="归零：切面直接穿过定位点中心 (0 mm)"
+                            onClick={() => updateClip(key, {offsetMm: 0})}
+                          >
+                            0mm
+                          </Button>
+                        )}
+                        <Button
+                          variant="ghost"
+                          className="clip-flip"
+                          disabled={!axis.enabled}
+                          title="翻转剖切保留侧"
+                          onClick={() => updateClip(key, {flip: !axis.flip})}
+                        >
+                          <ArrowLeftRight size={13} /> 翻转
+                        </Button>
+                        <Switch
+                          checked={axis.enabled}
+                          onCheckedChange={checked => updateClip(key, {enabled: checked})}
+                          aria-label={`启用${label}剖切`}
+                        />
+                      </div>
+                    </div>
+                    {axis.enabled && (
+                      <div className="clip-slider-row">
+                        {hasOrigin ? (
+                          <>
+                            <Slider
+                              min={-spanMm}
+                              max={spanMm}
+                              step={0.5}
+                              value={[Math.max(-spanMm, Math.min(spanMm, offMm))]}
+                              onValueChange={v => updateClip(key, {offsetMm: Array.isArray(v) ? v[0] : v})}
+                            />
+                            <span className="small-number clip-readout">
+                              {offMm > 0 ? `+${offMm.toFixed(1)}` : offMm.toFixed(1)}mm
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <Slider
+                              min={0}
+                              max={100}
+                              step={0.5}
+                              value={[axis.pos * 100]}
+                              onValueChange={v => updateClip(key, {pos: (Array.isArray(v) ? v[0] : v) / 100})}
+                            />
+                            <span className="small-number clip-readout">{Math.round(axis.pos * 100)}%</span>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <div className="clip-slab-box">
+              <div className="clip-axis-head">
+                <div>
+                  <strong>清晰断面（剔除空心内壁杂乱交错）</strong>
+                  <span>保留 3mm 断面彩边轮廓，隐藏深处空心壳体内壁</span>
+                </div>
+                <Switch
+                  checked={clip.cleanCut !== false}
+                  onCheckedChange={checked =>
+                    setState(s => ({...s, clipping: {...(s.clipping ?? DEFAULT_CLIPPING), cleanCut: checked}}))
+                  }
+                  aria-label="清晰断面模式"
+                />
+              </div>
+            </div>
+
+            <div className={`clip-slab-box ${clip.slabMode ? 'enabled' : ''}`}>
+              <div className="clip-axis-head">
+                <div>
+                  <strong>薄层断层切片（CT / MRI 模式）</strong>
+                  <span>仅保留切面后方薄层，彻底消除深层器官重叠干扰</span>
+                </div>
+                <Switch
+                  checked={!!clip.slabMode}
+                  onCheckedChange={checked =>
+                    setState(s => ({...s, clipping: {...(s.clipping ?? DEFAULT_CLIPPING), slabMode: checked}}))
+                  }
+                  aria-label="启用薄层断层切片模式"
+                />
+              </div>
+              {clip.slabMode && (
+                <div className="clip-slider-row">
+                  <Slider
+                    min={6}
+                    max={80}
+                    step={2}
+                    value={[clip.slabMm ?? 24]}
+                    onValueChange={v =>
+                      setState(s => ({
+                        ...s,
+                        clipping: {...(s.clipping ?? DEFAULT_CLIPPING), slabMm: Array.isArray(v) ? v[0] : v},
+                      }))
+                    }
+                  />
+                  <span className="small-number clip-readout">厚 {clip.slabMm ?? 24}mm</span>
+                </div>
+              )}
+            </div>
+
+            <div className="panel-foot">
+              <span>已激活 {activeClipCount} 个剖切面</span>
+              <Button
+                variant="ghost"
+                onClick={() =>
+                  setState(s => ({
+                    ...s,
+                    clipping: hasOrigin
+                      ? anchorClipping(DEFAULT_CLIPPING, clip.origin ?? null, clip.originLabel ?? '', spanMm)
+                      : DEFAULT_CLIPPING,
+                  }))
+                }
+              >
+                关闭全部剖面
+              </Button>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* Unified 3-Layer Trilingual Search Panel */}
+      {panel === 'search' && (
+        <section className="search-panel glass" aria-label="三语查找解剖结构与地标">
+          <div className="panel-heading">
+            <span>全量三语检索（实体网格 + 隐窝地标 + 补充神经/韧带）</span>
+            <Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label="关闭搜索">
+              <X size={18} />
+            </Button>
+          </div>
+          <Combobox<UnifiedSearchItem>
+            items={unifiedResults}
+            value={null}
+            onValueChange={value => {
+              if (!value) return;
+              if (value.kind === 'landmark') chooseLandmark(value.landmark);
+              else if (value.kind === 'supplement') chooseSupplement(value.supplement);
+              else choose(value.concept, true);
+            }}
+            inputValue={query}
+            onInputValueChange={setQuery}
+            itemToStringLabel={item =>
+              item.kind === 'landmark'
+                ? item.landmark.zh
+                : item.kind === 'supplement'
+                  ? item.supplement.zh
+                  : getConceptZh(item.concept, kb)
+            }
+            filter={null}
+            open
+            onOpenChange={open => {
+              if (!open) setPanel(null);
+            }}
+          >
+            <ComboboxInput
+              autoFocus
+              placeholder={sex === 'female' ? "搜 直肠子宫陷凹、子宫、卵巢、乳腺叶、咽隐窝、正中神经、胎盘…" : "搜 咽隐窝、梨状隐窝、鼻咽、正中神经、前交叉韧带、femur、TA2:2873…"}
+              aria-label="三语搜索解剖结构与地标"
+              showTrigger={false}
+            />
+            <ComboboxContent className="anatomy-search-results">
+              <ComboboxEmpty>没有找到匹配的结构或地标。可在「地标与补充 → 3D 标点校准模式」中自行新增。</ComboboxEmpty>
+              <ComboboxList>
+                {(item: UnifiedSearchItem) => {
+                  if (item.kind === 'landmark') {
+                    const lm = item.landmark;
+                    const cat = LANDMARK_CATEGORY_META[lm.category];
+                    return (
+                      <ComboboxItem key={item.id} value={item} className="trilingual-result-item">
+                        <div className="search-result-main">
+                          <span className="search-result-name">
+                            <span className="lm-dot" style={{background: cat.color}} />
+                            {lm.zh}
+                            {lm.recommendedClip && <span className="clip-badge">自动剖切</span>}
+                          </span>
+                          <span className="search-result-sub">
+                            {lm.en}
+                            {lm.la ? ` · ${lm.la}` : ''}
+                          </span>
+                        </div>
+                        <span className="small-number">{cat.label}</span>
+                      </ComboboxItem>
+                    );
+                  }
+                  if (item.kind === 'supplement') {
+                    const sp = item.supplement;
+                    return (
+                      <ComboboxItem key={item.id} value={item} className="trilingual-result-item">
+                        <div className="search-result-main">
+                          <span className="search-result-name">
+                            <span className="lm-dot" style={{background: sp.color}} />
+                            {sp.zh}
+                            <span className="sup-badge">补充实体</span>
+                          </span>
+                          <span className="search-result-sub">
+                            {sp.en}
+                            {sp.la ? ` · ${sp.la}` : ''}
+                          </span>
+                        </div>
+                        <span className="small-number">{sp.ta2}</span>
+                      </ComboboxItem>
+                    );
+                  }
+                  const c = item.concept;
+                  const meta = getConceptMeta(c.id, kb);
+                  const zh = getConceptZh(c, kb);
+                  return (
+                    <ComboboxItem key={item.id} value={item} className="trilingual-result-item">
+                      <div className="search-result-main">
+                        <span className="search-result-name">
+                          {zh}
+                          {meta?.med && <span className="clinical-dot" title="含起止点/支配/血供详解与3D联动" />}
+                        </span>
+                        {(meta?.en || meta?.la) && (
+                          <span className="search-result-sub">
+                            {meta.en}
+                            {meta.la ? ` · ${meta.la}` : ''}
+                          </span>
+                        )}
+                      </div>
+                      <span className="small-number">{meta?.ta2 ?? `${c.elements.length} 结构`}</span>
+                    </ComboboxItem>
+                  );
+                }}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+          <p className="search-note">
+            {query
+              ? '同时检索 2,265 个实体网格（含 Z-Anatomy 补充包）与 799+ 个隐窝/孔裂/骨性标志。'
+              : '可直接点击「咽隐窝」体验自动矢状剖切 + 3D 鼻咽定位，或点击正中神经、前交叉韧带查看补充实体。'}
+          </p>
+        </section>
+      )}
+
+      {/* Right Floating View Controls */}
+      <nav className="view-controls glass" aria-label="视角控制">
+        {(['three-quarter', 'front', 'side', 'back'] as View[]).map((v, i) => (
+          <Button
+            variant="ghost"
+            key={v}
+            className={state.view === v ? 'active' : ''}
+            aria-pressed={state.view === v}
+            disabled={state.explode > 0.8 && v !== 'front'}
+            onClick={() => setState(s => ({...s, view: v, reset: s.reset + 1, rotate: false}))}
+            title={['三分之四视角', '正面视角', '侧面视角', '背面视角'][i]}
+            aria-label={['三分之四视角', '正面视角', '侧面视角', '背面视角'][i]}
+          >
+            <span>{['¾', '前', '侧', '后'][i]}</span>
+          </Button>
+        ))}
+        <i />
+        <Button
+          variant="ghost"
+          disabled={state.explode >= 0.4}
+          aria-label={state.rotate ? '暂停旋转' : '旋转人体'}
+          title="自动旋转"
+          className={state.rotate ? 'active' : ''}
+          onClick={() => setState(s => ({...s, rotate: !s.rotate}))}
+        >
+          {state.rotate ? <Pause size={17} /> : <RotateCw size={18} />}
+        </Button>
+        <Button variant="ghost" aria-label="重置视角和图层" title="重置全部" onClick={reset}>
+          <RotateCcw size={17} />
+        </Button>
+      </nav>
+
+      <div className="scene-caption">
+        <span className="caption-line" />
+        <span>
+          {chosenLandmark
+            ? `📍 ${chosenLandmark.zh}`
+            : chosenSupplement
+              ? `✦ ${chosenSupplement.zh}`
+              : state.isolate
+                ? chosenDisplayZh || '选定结构'
+                : activeClipCount > 0
+                  ? `实时剖切视图（${activeClipCount} 切面）`
+                  : state.explode > 0.95
+                    ? '解剖结构总览'
+                    : state.explode > 0.05
+                      ? '分离显示的结构'
+                      : sex === 'female' ? '成年女性 · 精密三维解剖' : '成年男性 · 精密三维解剖'}
+        </span>
+        <span className="caption-line" />
+      </div>
+
+      {/* Bottom Dock */}
+      <div className="bottom-dock glass">
+        <Button variant="ghost" className="mobile-only dock-layers" onClick={() => openPanel('layers')} aria-label="打开系统图层">
+          <Layers3 size={20} />
+          <span>系统</span>
+        </Button>
+        <div className="explode-control">
+          <div className="explode-label">
+            <label id="explode-label">展开解剖结构</label>
+            <output>
+              {Math.round(state.explode * 100)}
+              <span>%</span>
+            </output>
+          </div>
+          <Slider
+            aria-labelledby="explode-label"
+            min={0}
+            max={100}
+            step={1}
+            value={[state.explode * 100]}
+            onValueChange={v =>
+              setState(s => ({
+                ...s,
+                explode: (Array.isArray(v) ? v[0] : v) / 100,
+                view: (Array.isArray(v) ? v[0] : v) > 80 ? 'front' : s.view,
+                rotate: false,
+              }))
+            }
+          />
+          <div className="slider-endpoints">
+            <span>组合状态</span>
+            <span>显示全部结构</span>
+          </div>
+        </div>
+        <Button variant="ghost" className="dock-reset" onClick={reset} aria-label="组合并重置">
+          <RotateCcw size={18} />
+          <span>重置</span>
+        </Button>
+      </div>
+
+      <footer className="studio-footer">
+        <span>
+          快捷键：`/` 检索 · `L` 地标 · `C` 剖切 · `P` 剥离 · `X` 幽灵
+        </span>
+        <div className="footer-links">
+          <a className="feedback-link" href="mailto:senki.z1p@foxmail.com" title="发送问题反馈或结构补充建议">
+            <Mail size={12} /> 反馈：senki.z1p@foxmail.com
+          </a>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setDetails(false);
+              setPanel(null);
+              setAbout(true);
+            }}
+          >
+            来源与致谢 <ArrowUpRight size={12} />
+          </Button>
+        </div>
+      </footer>
+
+      {progress < 100 && !error && (
+        <div className="loading glass" role="status">
+          <Activity size={18} />
+          <div>
+            <strong>正在加载高精度解剖模型</strong>
+            <span>
+              {progress}% · 2,265 个实体网格 + 799 个 3D 地标
+            </span>
+            <div className="loading-track">
+              <i style={{width: `${progress}%`}} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {error && (
+        <div className="loading glass error" role="alert">
+          <p>{error}</p>
+          <Button variant="ghost" onClick={() => location.reload()}>
+            重新加载
+          </Button>
+        </div>
+      )}
+
+      {/* Right Medical Inspector Sheet (Supports Entity Concepts, 3D Landmarks/Recesses, AND Supplemental Meshes!) */}
+      <Sheet open={details && inspectorHasContent} modal={false} disablePointerDismissal onOpenChange={setDetails}>
+        <SheetContent
+          initialFocus={detailTitle}
+          className={`detail-sheet glass ${state.isolate ? 'is-isolated' : ''}`}
+          showCloseButton={true}
+        >
+          {/* CASE 1: 3D LANDMARK / RECESS / FORAMEN / BONY MARKING */}
+          {chosenLandmark && (
+            <>
+              <div className="detail-header">
+                <div className="detail-accent" style={{background: LANDMARK_CATEGORY_META[chosenLandmark.category].color}} />
+                <div className="eyebrow">
+                  {LANDMARK_CATEGORY_META[chosenLandmark.category].label} · 3D 空间地标
+                </div>
+                <SheetTitle ref={detailTitle} tabIndex={-1} className="structure-title">
+                  {chosenLandmark.zh}
+                </SheetTitle>
+                {chosenLandmark.en && chosenLandmark.en !== chosenLandmark.zh && (
+                  <div className="trilingual-en">{chosenLandmark.en}</div>
+                )}
+                {chosenLandmark.la && <div className="trilingual-la">{chosenLandmark.la}</div>}
+                <div className="id-badges">
+                  {chosenLandmark.ta2 && <Badge variant="secondary">{chosenLandmark.ta2}</Badge>}
+                  <Badge variant="outline">
+                    ({chosenLandmark.pos[0].toFixed(3)}, {chosenLandmark.pos[1].toFixed(3)}, {chosenLandmark.pos[2].toFixed(3)})
+                  </Badge>
+                </div>
+              </div>
+
+              <div className="detail-scroll" key={chosenLandmark.id}>
+                {autoClippedNotice && (
+                  <div className="autoclip-notice">
+                    <span>已自动开启剖切视图以暴露该深部隐窝/腔隙，并高亮毗邻实体结构。</span>
+                    <Button
+                      variant="ghost"
+                      className="peel-btn"
+                      onClick={() => {
+                        setAutoClippedNotice(false);
+                        setState(s => ({...s, clipping: {...DEFAULT_CLIPPING, origin: s.clipping?.origin ?? null, originLabel: s.clipping?.originLabel ?? '', spanMm: s.clipping?.spanMm ?? 120}}));
+                      }}
+                    >
+                      还原剖切
+                    </Button>
+                  </div>
+                )}
+
+                {chosenLandmark.med ? (
+                  <div className="clinical-card">
+                    <div className="clinical-row">
+                      <span className="clinical-label">解剖位置</span>
+                      <p>{chosenLandmark.med.location}</p>
+                    </div>
+                    <div className="clinical-row">
+                      <span className="clinical-label">边界构成</span>
+                      <p>{chosenLandmark.med.boundaries}</p>
+                    </div>
+                    <div className="clinical-row">
+                      <span className="clinical-label">重要毗邻</span>
+                      <p>{chosenLandmark.med.relations}</p>
+                    </div>
+                    <div className="clinical-row clinical-highlight">
+                      <span className="clinical-label">临床意义</span>
+                      <p>{chosenLandmark.med.clinical}</p>
+                    </div>
+                  </div>
+                ) : (
+                  <SheetDescription className="structure-description">
+                    源自 Z-Anatomy 解剖学 3D 标注点库（已配准至 BodyParts3D 空间坐标）。可配合剖切平面（快捷键 C）与幽灵透视（快捷键 X）观察周围骨面或软组织关系。
+                  </SheetDescription>
+                )}
+              </div>
+
+              <div className="detail-actions">
+                <div className="detail-action-row">
+                  <Button
+                    className="primary-action"
+                    onClick={() => setState(s => ({...s, focusRequest: (s.focusRequest ?? 0) + 1}))}
+                  >
+                    <Crosshair size={15} /> 重新聚焦地标
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className={`secondary-action ${state.xrayOthers ? 'active-chip' : ''}`}
+                    onClick={() => setState(s => ({...s, xrayOthers: !s.xrayOthers}))}
+                  >
+                    <Eye size={14} /> {state.xrayOthers ? '取消幽灵' : '幽灵周围'}
+                  </Button>
+                </div>
+                <div className="detail-action-row">
+                  {chosenLandmark.category === 'custom' && (
+                    <Button
+                      variant="ghost"
+                      className="secondary-action"
+                      onClick={() => deleteCustomPin(chosenLandmark.id)}
+                    >
+                      <Trash2 size={14} /> 删除此自定义标点
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    className="secondary-action"
+                    onClick={() => {
+                      setChosenLandmark(null);
+                      setAutoClippedNotice(false);
+                      setDetails(false);
+                      setState(s => ({...s, selectedLandmarkId: null, relatedBones: []}));
+                    }}
+                  >
+                    关闭地标
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* CASE 2: Z-ANATOMY SUPPLEMENTAL ENTITY MESH */}
+          {chosenSupplement && !chosenLandmark && (
+            <>
+              <div className="detail-header">
+                <div className="detail-accent" style={{background: chosenSupplement.color}} />
+                <div className="eyebrow">
+                  {SUPPLEMENT_GROUP_META[chosenSupplement.group].label} · Z-Anatomy 补充实体
+                </div>
+                <SheetTitle ref={detailTitle} tabIndex={-1} className="structure-title">
+                  {chosenSupplement.zh}
+                </SheetTitle>
+                <div className="trilingual-en">{chosenSupplement.en}</div>
+                {chosenSupplement.la && <div className="trilingual-la">{chosenSupplement.la}</div>}
+                <div className="id-badges">
+                  {chosenSupplement.ta2 && <Badge variant="secondary">{chosenSupplement.ta2}</Badge>}
+                  <Badge variant="outline">Z-Anatomy 补充网格</Badge>
+                </div>
+              </div>
+
+              <div className="detail-scroll" key={chosenSupplement.id}>
+                <SheetDescription className="structure-description">{chosenSupplement.description}</SheetDescription>
+                <span className="context-note">
+                  该结构在 BodyParts3D 4.0 中缺失，已通过 Z-Anatomy Blender 工程坐标配准并无缝补齐至当前 3D 场景。
+                </span>
+              </div>
+
+              <div className="detail-actions">
+                <div className="detail-action-row">
+                  <Button
+                    className="primary-action"
+                    onClick={() => setState(s => ({...s, focusRequest: (s.focusRequest ?? 0) + 1}))}
+                  >
+                    <Crosshair size={15} /> 聚焦视角
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className={`secondary-action ${state.xrayOthers ? 'active-chip' : ''}`}
+                    onClick={() => setState(s => ({...s, xrayOthers: !s.xrayOthers}))}
+                  >
+                    <Eye size={14} /> {state.xrayOthers ? '取消幽灵' : '幽灵周围'}
+                  </Button>
+                </div>
+                <div className="detail-action-row">
+                  <Button
+                    variant="ghost"
+                    className="secondary-action"
+                    onClick={() => {
+                      handlePeelPart(chosenSupplement.id);
+                      setChosenSupplement(null);
+                      setDetails(false);
+                    }}
+                  >
+                    <EyeOff size={14} /> 剥离隐藏
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="secondary-action"
+                    onClick={() => {
+                      setChosenSupplement(null);
+                      setDetails(false);
+                      setState(s => ({...s, selectedSupplementId: null}));
+                    }}
+                  >
+                    清除选择
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* CASE 3: STANDARD BODYPARTS3D ENTITY CONCEPT */}
+          {chosen && !chosenLandmark && !chosenSupplement && (
+            <>
+              <div className="detail-header">
+                <div className="detail-accent" style={{background: system?.color}} />
+                <div className="eyebrow">{system?.name ?? '解剖结构'}</div>
+                <SheetTitle ref={detailTitle} tabIndex={-1} className="structure-title">
+                  {chosenDisplayZh}
+                </SheetTitle>
+                {chosenMeta?.en && <div className="trilingual-en">{chosenMeta.en}</div>}
+                {chosenMeta?.la && <div className="trilingual-la">{chosenMeta.la}</div>}
+                <div className="id-badges">
+                  {chosenMeta?.ta2 && <Badge variant="secondary">{chosenMeta.ta2}</Badge>}
+                  {chosen?.id && <Badge variant="outline">{chosen.id}</Badge>}
+                </div>
+              </div>
+
+              <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`}>
+                {chosenMeta?.links && Object.keys(chosenMeta.links).length > 0 && (
+                  <div className="relation-card">
+                    <div className="relation-head">
+                      <Network size={14} />
+                      <strong>3D 解剖关系联动</strong>
+                    </div>
+                    <div className="relation-buttons">
+                      <Button
+                        variant="ghost"
+                        className={`rel-btn rel-all ${activeRelMode === 'all' ? 'active' : ''}`}
+                        onClick={() => applyRelationHighlight('all')}
+                      >
+                        <Sparkles size={13} /> 一键全关联 + 幽灵透视
+                      </Button>
+                      {chosenMeta.links.bones && chosenMeta.links.bones.length > 0 && (
+                        <Button
+                          variant="ghost"
+                          className={`rel-btn rel-bone ${activeRelMode === 'bones' ? 'active' : ''}`}
+                          onClick={() => applyRelationHighlight('bones')}
+                        >
+                          <span className="legend-dot bone" /> 附着骨骼
+                        </Button>
+                      )}
+                      {chosenMeta.links.arteries && chosenMeta.links.arteries.length > 0 && (
+                        <Button
+                          variant="ghost"
+                          className={`rel-btn rel-art ${activeRelMode === 'arteries' ? 'active' : ''}`}
+                          onClick={() => applyRelationHighlight('arteries')}
+                        >
+                          <span className="legend-dot artery" /> 供血动脉
+                        </Button>
+                      )}
+                      {(chosenMeta.links.nerves?.length ?? 0) +
+                        (chosenMeta.links.muscles?.length ?? 0) +
+                        (chosenMeta.links.organs?.length ?? 0) >
+                        0 && (
+                        <Button
+                          variant="ghost"
+                          className={`rel-btn rel-nerve ${activeRelMode === 'nerves' ? 'active' : ''}`}
+                          onClick={() => applyRelationHighlight('nerves')}
+                        >
+                          <span className="legend-dot nerve" /> 关联神经 / 肌群
+                        </Button>
+                      )}
+                    </div>
+                    {activeRelMode !== 'none' && (
+                      <div className="relation-legend">
+                        <span>
+                          <i className="legend-dot primary" />
+                          当前主体
+                        </span>
+                        <span>
+                          <i className="legend-dot bone" />
+                          骨骼
+                        </span>
+                        <span>
+                          <i className="legend-dot artery" />
+                          供血动脉
+                        </span>
+                        <span>
+                          <i className="legend-dot nerve" />
+                          神经/协同肌
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {chosenMeta?.med ? (
+                  <div className="clinical-card">
+                    <div className="clinical-row">
+                      <span className="clinical-label">起点 / 位置</span>
+                      <p>{chosenMeta.med.origin}</p>
+                    </div>
+                    <div className="clinical-row">
+                      <span className="clinical-label">止点 / 结构</span>
+                      <p>{chosenMeta.med.insertion}</p>
+                    </div>
+                    <div className="clinical-row">
+                      <span className="clinical-label">神经支配</span>
+                      <p>{chosenMeta.med.innervation}</p>
+                    </div>
+                    <div className="clinical-row">
+                      <span className="clinical-label">动脉血供</span>
+                      <p>{chosenMeta.med.bloodSupply}</p>
+                    </div>
+                    <div className="clinical-row">
+                      <span className="clinical-label">主要功能</span>
+                      <p>{chosenMeta.med.action}</p>
+                    </div>
+                    <div className="clinical-row">
+                      <span className="clinical-label">骨性标志 / 毗邻</span>
+                      <p>{chosenMeta.med.landmarks}</p>
+                    </div>
+                    <div className="clinical-row clinical-highlight">
+                      <span className="clinical-label">临床要点</span>
+                      <p>{chosenMeta.med.clinical}</p>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <SheetDescription className="structure-description">
+                      {chosen && selected ? explanation(chosenDisplayZh, selected.system) : ''}
+                    </SheetDescription>
+                    {chosen && !EXPLANATIONS[chosen.name.toLowerCase()] && (
+                      <span className="context-note">系统概览 · 术语映射来自 BodyParts3D FMA 与 TA2 标准库</span>
+                    )}
+                  </>
+                )}
+
+                <div className="structure-meta">
+                  <span>
+                    图谱编号<strong>{chosen?.id}</strong>
+                  </span>
+                  <span>
+                    选中网格数<strong>{state.selected.length.toLocaleString()}</strong>
+                  </span>
+                </div>
+
+                {selectedParts.length > 1 && (
+                  <div className="member-list">
+                    <h3>包含的子结构</h3>
+                    {selectedParts.slice(0, 50).map(p => {
+                      const pm = getPartMeta(p, kb);
+                      return (
+                        <Button variant="ghost" key={p.id} onClick={() => choosePart(p.id, true)}>
+                          <span>{pm.zh}</span>
+                          <ChevronRight size={14} />
+                        </Button>
+                      );
+                    })}
+                    {selectedParts.length > 50 && <p>另有 {selectedParts.length - 50} 个三维结构。</p>}
+                  </div>
+                )}
+
+                <a className="source-link" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">
+                  查看 BodyParts3D 原始解剖来源 <ArrowUpRight size={14} />
+                </a>
+              </div>
+
+              <div className="detail-actions">
+                <div className="detail-action-row">
+                  <Button
+                    className="secondary-solid"
+                    onClick={() => setState(s => ({...s, focusRequest: (s.focusRequest ?? 0) + 1, isolate: false}))}
+                  >
+                    <Crosshair size={15} /> 聚焦视角
+                  </Button>
+                  <Button
+                    className={`primary-action ${state.isolate ? 'active' : ''}`}
+                    onClick={() => setState(s => ({...s, isolate: !s.isolate, explode: 0}))}
+                  >
+                    <Focus size={16} />
+                    {state.isolate ? '显示周围' : '孤立显示'}
+                  </Button>
+                </div>
+                <div className="detail-action-row">
+                  <Button
+                    variant="ghost"
+                    className={`secondary-action ${state.xrayOthers ? 'active-chip' : ''}`}
+                    onClick={() => setState(s => ({...s, xrayOthers: !s.xrayOthers, isolate: false}))}
+                  >
+                    <Eye size={14} /> {state.xrayOthers ? '取消幽灵' : '幽灵周围'}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="secondary-action"
+                    onClick={() => {
+                      const toHide = state.selected;
+                      setState(s => ({
+                        ...s,
+                        hiddenParts: [...(s.hiddenParts ?? []), ...toHide.filter(id => !(s.hiddenParts ?? []).includes(id))],
+                        selected: [],
+                        relatedBones: [],
+                        relatedArteries: [],
+                        relatedNerves: [],
+                        isolate: false,
+                      }));
+                      setDetails(false);
+                    }}
+                  >
+                    <EyeOff size={14} /> 剥离隐藏
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="secondary-action"
+                    onClick={() => {
+                      setActiveRelMode('none');
+                      setState(s => ({
+                        ...s,
+                        selected: [],
+                        relatedBones: [],
+                        relatedArteries: [],
+                        relatedNerves: [],
+                        isolate: false,
+                      }));
+                      setDetails(false);
+                    }}
+                  >
+                    清除选择
+                  </Button>
+                </div>
+              </div>
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
+
+      {/* About / Attribution Sheet */}
+      <Sheet open={about} onOpenChange={setAbout}>
+        <SheetContent className="about-sheet glass">
+          <div className="eyebrow">来源与许可归属</div>
+          <SheetTitle className="structure-title">精密人体三维图谱 Pro</SheetTitle>
+          <SheetDescription>BodyParts3D 4.0 + Z-Anatomy 缺失实体融合 + TA2 三语地标体系。</SheetDescription>
+          <div className="about-copy">
+            <p>
+              <strong>多层解剖架构</strong>
+              <br />• 2,234 个 BodyParts3D 主网格 + 31 个 Z-Anatomy 补充实体（鼻咽/咽鼓管/扁桃体/四肢周围神经/膝关节韧带与半月板）
+              <br />• {allLandmarks.length} 个 3D 解剖地标与隐窝（含咽隐窝、梨状隐窝、肝肾隐窝、破裂孔等带自动剖切引导）
+              <br />• 内置 3D 标点校准模式，可随时补充与导出自定义解剖结构
+            </p>
+            <h3>问题反馈与建议</h3>
+            <p>
+              如发现解剖标注偏差、缺失结构或有改进建议，欢迎发邮件联系：
+              <a className="published-site-link" href="mailto:senki.z1p@foxmail.com">
+                senki.z1p@foxmail.com
+              </a>
+            </p>
+            <h3>开源数据与署名致谢</h3>
+            <p>
+              • <strong>BodyParts3D 4.0（男性）</strong>，© DBCLS，CC BY-SA 2.1 JP / CC BY 4.0。<br />• <strong>Human Reference Atlas (HuBMAP) Adult Female v1.10（女性）</strong> + Visible Human Female，CC BY 4.0（参考 <strong>slorksmo/Human-Atlas</strong>，MIT）。
+              <br />• <strong>Z-Anatomy (Startup.blend & TA2.csv)</strong>，CC BY-SA 4.0。
+              <br />• 基础 Web 框架源自 <strong>ashemag/human-atlas</strong> 与 <strong>lll888666/human-atlas-chinese</strong>（MIT）。
+            </p>
+          </div>
+        </SheetContent>
+      </Sheet>
+    </main>
+  );
+}

@@ -1147,7 +1147,7 @@ export default function Home() {
                 selectedSupplementId: null,
                 isolate: false,
                 regionFocus: null,
-                ghostSystems: ['muscular'],
+                ghostSystems: [],
                 visible: ['skeletal', 'muscular', 'fascia'],
                 supplementGroups: [...new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), 'fascia' as SupplementGroup])],
               }))

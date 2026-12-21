@@ -1052,6 +1052,10 @@ export default function AnatomyScene({
 
       lastState = null;
       loaded++;
+      // Kick off lightweight eye & core organs packs (thyroid, lungs, liver, spinal cord, superior thyroid art.) right after first 2 chunks!
+      if (loaded === 2 && !disposed) {
+        void loadSupGlb('/models/supplemental-eye.glb').then(() => loadSupGlb('/models/supplemental-organs.glb'));
+      }
       statusRef.current?.('');
       onProgress(Math.round((loaded / atlas.chunks.length) * 100));
       dirty = true;
@@ -1073,11 +1077,10 @@ export default function AnatomyScene({
           ready = true;
           statusRef.current?.('');
           dirty = true;
-          // Load supplemental packs sequentially in background (small -> large) without blocking initial render
+          // Load remaining supplemental packs sequentially in background (small -> large)
           const supPacks = [
-            '/models/supplemental-eye.glb',
-            '/models/supplemental-organs.glb',
             '/models/supplemental-fascia.glb',
+            '/models/supplemental-neurovasc.glb',
             '/models/supplemental-zanatomy.glb',
             '/models/supplemental-extra.glb',
           ];
@@ -1520,16 +1523,17 @@ export default function AnatomyScene({
         const hasOtherSelection = s.selected.length > 0 || !!s.selectedLandmarkId || !!s.selectedSupplementId;
 
         const metaSystemVisible = (meta: {group?: string; system?: SystemId} | undefined) => {
-          if (meta?.group === 'pharynx') return visSet.has('digestive') || visSet.has('respiratory');
-          if (meta?.system) return visSet.has(meta.system);
-          const g = meta?.group;
+          if (!meta) return false;
+          if (meta.group === 'pharynx') return visSet.has('digestive') || visSet.has('respiratory');
+          if (meta.system) return visSet.has(meta.system);
+          const g = meta.group;
           if (g === 'fascia') return visSet.has('fascia');
           if (g === 'peripheral_nerve') return visSet.has('nervous');
           if (g === 'ligament') return visSet.has('connective');
           if (g === 'head_muscle') return visSet.has('muscular');
           if (g === 'head_artery') return visSet.has('arterial');
           if (g === 'head_vein') return visSet.has('venous');
-          return visSet.size > 0;
+          return false;
         };
         const metaSystemGhosted = (meta: {group?: string; system?: SystemId} | undefined) => {
           if (meta?.group === 'pharynx') return ghostSet.has('digestive') || ghostSet.has('respiratory');
@@ -1544,13 +1548,14 @@ export default function AnatomyScene({
           return false;
         };
 
-        const fasciaFocusMode = visSet.has('fascia') && (!visSet.has('muscular') || ghostSet.has('muscular'));
+        const fasciaFocusMode = visSet.has('fascia') && (!visSet.has('muscular') || ghostSet.has('muscular') || visSet.size <= 3);
         supMeshes.forEach((entry, supId) => {
           const {mesh, baseColor, mat} = entry;
           const meta = byId.get(supId);
           if (meta?.color) baseColor.set(meta.color);
           const isSel = s.selectedSupplementId === supId;
           const isFascia = meta?.system === 'fascia' || meta?.group === 'fascia';
+          const isTendonSheath = isFascia && /(腱鞘|滑膜)/.test(meta?.zh ?? '');
           const isOuterSheath =
             isFascia &&
             /(颈筋膜|胸筋膜|腹壁被覆|三角肌筋膜|臂筋膜|前臂筋膜|手背筋膜|阔筋膜|腘筋膜|小腿深筋膜|帽状腱膜|锁胸筋膜)/.test(meta?.zh ?? '');
@@ -1564,20 +1569,21 @@ export default function AnatomyScene({
             (s.regionFocus === 'pharynx_larynx' &&
               !!meta &&
               (meta.group === 'pharynx' ||
-                /(咽|喉|甲状旁腺|甲状腺|舌咽|迷走|舌下|腭|蝶腭|气管旁|颈前静脉|颈筋膜)/.test(meta.zh))) ||
+                /(咽|喉|甲状旁腺|甲状腺|喉返|舌咽|迷走|舌下|腭|蝶腭|气管旁|颈前静脉|颈筋膜)/.test(meta.zh))) ||
             (s.regionFocus === 'eye_orbit' &&
               !!meta &&
               !isPalpebralLid &&
               (meta.group === 'eye_orbit' ||
-                /(视神经|视交叉|视束|动眼|滑车|眼神经|展神经|眼上静脉|眼下静脉|泪腺动脉|眶上动脉|眶下动脉|滑车上动脉|视网膜中央动脉|总腱环|眼球悬韧带|上睑提肌|泪小管)/.test(meta.zh)));
+                /(视神经|视交叉|视束|动眼|滑车|眼神经|展神经|眼上静脉|眼下静脉|泪腺动脉|眶上动脉|眶下动脉|滑车上动脉|视网膜中央动脉|睫状后|总腱环|眼球悬韧带|上睑提肌|泪小管)/.test(meta.zh)));
           const allowed =
             !motionActive &&
             !hiddenSet.has(supId) &&
             amount <= 0.05 &&
-            (isSel || (!s.isolate && inRegionSup && sysOn && (!meta || groupSet.has(meta.group))));
+            (isSel || (!s.isolate && inRegionSup && sysOn && !!meta && groupSet.has(meta.group)));
           mesh.visible = allowed;
           const isGhosted = !isSel && (metaSystemGhosted(meta) || (!!s.xrayOthers && hasOtherSelection));
           if (isSel) {
+            mat.side = T.DoubleSide;
             mat.transparent = false;
             mat.opacity = 1.0;
             mat.depthWrite = true;
@@ -1586,15 +1592,16 @@ export default function AnatomyScene({
             mat.emissive.set('#146c66');
             mat.emissiveIntensity = 0.45;
           } else if (isGhosted) {
+            mat.side = isOuterSheath ? T.FrontSide : T.DoubleSide;
             mat.transparent = true;
-            mat.opacity = isFascia ? 0.12 : 0.18;
+            mat.opacity = isFascia ? 0.10 : 0.18;
             mat.depthWrite = false;
             mesh.renderOrder = isFascia ? 6 : 2;
             mat.color.copy(baseColor);
             mat.emissive.set('#000000');
             mat.emissiveIntensity = 0;
           } else if (isPalpebralLid) {
-            // Translucent eyelid muscle so the realistic cornea/iris/sclera remain clearly visible from the front
+            mat.side = T.FrontSide;
             mat.transparent = true;
             mat.opacity = 0.24;
             mat.depthWrite = false;
@@ -1603,7 +1610,7 @@ export default function AnatomyScene({
             mat.emissive.set('#000000');
             mat.emissiveIntensity = 0;
           } else if (isLungLobe || isLiverSegment || isSpinalDura) {
-            // Translucent parenchyma / dural sheath so internal bronchial tree, biliary tree/portal veins & spinal cord remain clearly visible!
+            mat.side = T.FrontSide;
             mat.transparent = true;
             mat.opacity = isSpinalDura ? 0.30 : isLungLobe ? 0.44 : 0.54;
             mat.depthWrite = false;
@@ -1614,17 +1621,23 @@ export default function AnatomyScene({
             mat.emissive.set('#000000');
             mat.emissiveIntensity = 0;
           } else if (isFascia) {
-            // Default translucent silky fibrous membrane shading for fascia system
+            // Crisp warm-champagne / teal-sheath contrast shading (FrontSide on outer sheaths avoids milky white fog!)
+            mat.side = isOuterSheath ? T.FrontSide : T.DoubleSide;
             mat.transparent = true;
-            mat.opacity = fasciaFocusMode ? (isOuterSheath ? 0.54 : 0.78) : (isOuterSheath ? 0.28 : 0.46);
-            mat.depthWrite = false;
-            mat.roughness = 0.28;
-            mat.clearcoat = 0.46;
-            mesh.renderOrder = 6;
-            mat.color.copy(baseColor);
+            mat.opacity = fasciaFocusMode
+              ? (isOuterSheath ? 0.44 : isTendonSheath ? 0.78 : 0.72)
+              : (isOuterSheath ? 0.14 : isTendonSheath ? 0.42 : 0.34);
+            mat.depthWrite = fasciaFocusMode && !isOuterSheath;
+            mat.roughness = 0.42;
+            mat.clearcoat = 0.24;
+            mesh.renderOrder = isOuterSheath ? 7 : 5;
+            if (isTendonSheath) mat.color.set('#6fa39c');
+            else if (isOuterSheath) mat.color.set('#d5bc90');
+            else mat.color.set('#bfa374');
             mat.emissive.set('#000000');
             mat.emissiveIntensity = 0;
           } else {
+            mat.side = T.DoubleSide;
             mat.transparent = false;
             mat.opacity = 1.0;
             mat.depthWrite = true;

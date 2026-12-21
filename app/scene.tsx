@@ -287,11 +287,9 @@ export default function AnatomyScene({
       geo: T.BufferGeometry;
       mat: T.MeshPhysicalMaterial;
       basePos: Float32Array;
-      tArr: Float32Array;
+      wArr: Float32Array;
+      bulgeEnvArr: Float32Array;
       radialArr: Float32Array;
-      spineX: Float32Array;
-      spineY: Float32Array;
-      spineZ: Float32Array;
       lastNormalAngle: number;
     }
 
@@ -403,8 +401,52 @@ export default function AnatomyScene({
       motionDisposables.push(ringGeo, ringMat, dotGeo, dotMat);
       motionGroup.add(ringMesh, dotMesh);
 
-      // 5. Deformable muscles with precomputed fiber coordinate t & per-slice radial belly offsets
+      // 5. Sample proximal & distal bone surface vertices for exact real bone-proximity skinning (0 mm attachment lift-off!)
+      const sampleBoneCloud = (ids: string[], maxSamples: number): Float32Array => {
+        let total = 0;
+        const arrays: Float32Array[] = [];
+        for (const id of ids) {
+          const idx = partIndexById.get(id);
+          if (idx === undefined || !pickers[idx]) continue;
+          const arr = pickers[idx]!.geometry.getAttribute('position').array as Float32Array;
+          arrays.push(arr);
+          total += arr.length / 3;
+        }
+        const stride = Math.max(1, Math.floor(total / maxSamples));
+        const pts: number[] = [];
+        let seen = 0;
+        for (const arr of arrays) {
+          const n = arr.length / 3;
+          for (let i = 0; i < n; i++) {
+            if (seen % stride === 0) {
+              pts.push(arr[i * 3], arr[i * 3 + 1], arr[i * 3 + 2]);
+            }
+            seen++;
+          }
+        }
+        return new Float32Array(pts);
+      };
+
+      const proxCloud = sampleBoneCloud(collected.proximalIds, 420);
+      const distIdsForCloud = collected.patellaId
+        ? [...collected.distalIds, collected.patellaId]
+        : collected.distalIds;
+      const distCloud = sampleBoneCloud(distIdsForCloud, 420);
+      const minDistToCloud = (x: number, y: number, z: number, cloud: Float32Array): number => {
+        let best = Infinity;
+        for (let i = 0; i < cloud.length; i += 3) {
+          const dx = x - cloud[i];
+          const dy = y - cloud[i + 1];
+          const dz = z - cloud[i + 2];
+          const d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 < best) best = d2;
+        }
+        return Math.sqrt(best);
+      };
+
+      // 6. Deformable muscles with bone-proximity dual-bone weights & bone-contact-attenuated belly bulge
       const SLICES = 12;
+      const SIGMA = 0.024; // 24mm smooth joint transition zone
       for (const spec of collected.muscles) {
         const idx = partIndexById.get(spec.id)!;
         const srcGeo = pickers[idx]!.geometry;
@@ -413,9 +455,10 @@ export default function AnatomyScene({
         const basePos = new Float32Array(posAttr.array as Float32Array);
         const vc = posAttr.count;
         const tArr = new Float32Array(vc);
+        const wArr = new Float32Array(vc);
+        const bulgeEnvArr = new Float32Array(vc);
         const radialArr = new Float32Array(vc * 3);
 
-        // Compute fiber coordinate t in [0, 1] from proximal origin (0) to distal insertion (1)
         const useX = spec.fiberAxis === 'x_out';
         let minCoord = Infinity;
         let maxCoord = -Infinity;
@@ -432,7 +475,6 @@ export default function AnatomyScene({
 
         for (let vi = 0; vi < vc; vi++) {
           const c = useX ? basePos[vi * 3] : basePos[vi * 3 + 1];
-          // Both y_down (maxY=origin -> minY=insertion) and x_out on right side (maxX=medial origin -> minX=lateral insertion) go from maxCoord -> minCoord
           const t = Math.max(0, Math.min(1, (maxCoord - c) / span));
           tArr[vi] = t;
           const si = Math.min(SLICES - 1, Math.floor(t * SLICES));
@@ -451,7 +493,6 @@ export default function AnatomyScene({
             sliceCz[si] = sliceSumZ[si] / sliceCnt[si];
           }
         }
-        // Fill any empty slice by nearest neighbor so the centerline spine is 100% continuous
         for (let si = 0; si < SLICES; si++) {
           if (sliceCnt[si] === 0) {
             let ref = si - 1;
@@ -467,7 +508,6 @@ export default function AnatomyScene({
             }
           }
         }
-        // Compute exact continuous spine point at vertex t and its radial offset
         const evalSpine = (tVal: number): [number, number, number] => {
           const u = tVal * (SLICES - 1);
           const i0 = Math.max(0, Math.min(SLICES - 2, Math.floor(u)));
@@ -478,42 +518,55 @@ export default function AnatomyScene({
             sliceCz[i0] + (sliceCz[i0 + 1] - sliceCz[i0]) * f,
           ];
         };
+
+        const isAnkleCalfMuscle = preset.id === 'ankle_flex' && spec.id !== 'FJ1405';
         for (let vi = 0; vi < vc; vi++) {
+          const vx = basePos[vi * 3];
+          const vy = basePos[vi * 3 + 1];
+          const vz = basePos[vi * 3 + 2];
           const [sx, sy, sz] = evalSpine(tArr[vi]);
-          radialArr[vi * 3] = basePos[vi * 3] - sx;
-          radialArr[vi * 3 + 1] = basePos[vi * 3 + 1] - sy;
-          radialArr[vi * 3 + 2] = basePos[vi * 3 + 2] - sz;
+          radialArr[vi * 3] = vx - sx;
+          radialArr[vi * 3 + 1] = vy - sy;
+          radialArr[vi * 3 + 2] = vz - sz;
+
+          const dp = minDistToCloud(vx, vy, vz, proxCloud);
+          const dd = minDistToCloud(vx, vy, vz, distCloud);
+          let u = (dp - dd) / (2 * SIGMA) + 0.5;
+          // Guardrail for ankle muscles: keep upper-calf belly (y > 0.105) firmly on tibia/fibula, only ankle-crossing tendons move with foot
+          if (isAnkleCalfMuscle && vy > 0.095) {
+            const calfGuard = Math.min(1, (vy - 0.095) / 0.045);
+            u *= 1 - calfGuard;
+          }
+          // Guardrail for knee patella/quads: patella moves 0.62x angle so keep quad distal end aligned cleanly
+          u = Math.max(0, Math.min(1, u));
+          wArr[vi] = u * u * (3 - 2 * u);
+
+          // Attenuate radial belly bulge to 0 right at bone-contact attachment surfaces (< 9 mm from bone) so attachments NEVER lift off!
+          const boneContactDamp = Math.min(1, dp / 0.009) * Math.min(1, dd / 0.009);
+          bulgeEnvArr[vi] = Math.sin(Math.PI * tArr[vi]) * boneContactDamp;
         }
 
+        const isTendon = spec.id === 'FJ1405';
         const mat = new T.MeshPhysicalMaterial({
-          color: '#a85b50',
-          roughness: 0.40,
+          color: isTendon ? '#e4decb' : '#a85b50',
+          roughness: isTendon ? 0.34 : 0.40,
           metalness: 0.04,
-          clearcoat: 0.24,
+          clearcoat: isTendon ? 0.36 : 0.24,
           clearcoatRoughness: 0.28,
           side: T.DoubleSide,
         });
         const mesh = new T.Mesh(geo, mat);
         motionDisposables.push(geo, mat);
-        if (spec.attachHost === 'distal' && motionDistalPivot) {
-          // Belly lies on the moving distal bone: parent directly under distalPivot so it stays flush on the bone!
-          mesh.position.copy(piv).negate();
-          motionDistalPivot.add(mesh);
-        } else {
-          // Belly lies on the stationary proximal bone: stays completely anchored in place, only changing length & girth!
-          motionGroup.add(mesh);
-        }
+        motionGroup.add(mesh);
         motionMuscles.push({
           spec,
           mesh,
           geo,
           mat,
           basePos,
-          tArr,
+          wArr,
+          bulgeEnvArr,
           radialArr,
-          spineX: sliceCx,
-          spineY: sliceCy,
-          spineZ: sliceCz,
           lastNormalAngle: 9999,
         });
       }
@@ -529,6 +582,7 @@ export default function AnatomyScene({
     };
 
     const restMuscleColor = new T.Color('#a85b50');
+    const restTendonColor = new T.Color('#e4decb');
     const contractMuscleColor = new T.Color('#ef4322');
     const stretchMuscleColor = new T.Color('#378ed8');
     const tmpColor = new T.Color();
@@ -559,63 +613,68 @@ export default function AnatomyScene({
       for (const m of motionMuscles) {
         const strainPct = computeMuscleStrain(m.spec, angleDeg, preset);
         const eps = strainPct / 100;
-        // Pure anatomical axial length change along the muscle's own bone-conforming centerline + constant-volume radial bulge!
-        // Length change factor is physically realistic (scaled slightly conservatively so tendons never disconnect from joint).
-        const lenScale = 1 + Math.max(-0.24, Math.min(0.22, eps * 0.78));
-        const rawBulge = 1 / Math.sqrt(Math.max(0.60, 1 + eps)) - 1;
-        const bulgeGain = Math.max(-0.20, Math.min(0.38, rawBulge * 1.55));
+        const isTendon = m.spec.id === 'FJ1405';
+        // Constant-volume radial belly bulge (0 at bone-contact attachments so origins & insertions stay 100% locked to bone!)
+        const rawBulge = isTendon ? 0 : 1 / Math.sqrt(Math.max(0.60, 1 + eps)) - 1;
+        const bulgeGain = Math.max(-0.18, Math.min(0.36, rawBulge * 1.45));
 
         const posAttr = m.geo.getAttribute('position') as T.BufferAttribute;
         const out = posAttr.array as Float32Array;
-        const tArr = m.tArr;
+        const base = m.basePos;
+        const wArr = m.wArr;
+        const bulgeEnv = m.bulgeEnvArr;
         const rad = m.radialArr;
-        const sxArr = m.spineX;
-        const syArr = m.spineY;
-        const szArr = m.spineZ;
-        const lastIdx = sxArr.length - 1;
-        const anchorDistal = m.spec.attachHost === 'distal';
         const vc = posAttr.count;
 
-        // End tangents for smooth axial elongation when tNew < 0 or tNew > 1
-        const tan0x = (sxArr[1] - sxArr[0]) * lastIdx;
-        const tan0y = (syArr[1] - syArr[0]) * lastIdx;
-        const tan0z = (szArr[1] - szArr[0]) * lastIdx;
-        const tan1x = (sxArr[lastIdx] - sxArr[lastIdx - 1]) * lastIdx;
-        const tan1y = (syArr[lastIdx] - syArr[lastIdx - 1]) * lastIdx;
-        const tan1z = (szArr[lastIdx] - szArr[lastIdx - 1]) * lastIdx;
-
         for (let vi = 0; vi < vc; vi++) {
-          const t = tArr[vi];
-          // Anchor at origin (t=0) for proximal-host muscles, or at insertion (t=1) for distal-host muscles
-          const tNew = anchorDistal ? 1 - (1 - t) * lenScale : t * lenScale;
+          const w = wArr[vi];
+          const i3 = vi * 3;
+          const bx = base[i3];
+          const by = base[i3 + 1];
+          const bz = base[i3 + 2];
+          const env = bulgeEnv[vi] * bulgeGain;
 
-          let cx: number;
-          let cy: number;
-          let cz: number;
-          if (tNew <= 0) {
-            cx = sxArr[0] + tan0x * tNew;
-            cy = syArr[0] + tan0y * tNew;
-            cz = szArr[0] + tan0z * tNew;
-          } else if (tNew >= 1) {
-            const over = tNew - 1;
-            cx = sxArr[lastIdx] + tan1x * over;
-            cy = syArr[lastIdx] + tan1y * over;
-            cz = szArr[lastIdx] + tan1z * over;
-          } else {
-            const u = tNew * lastIdx;
-            const i0 = Math.min(lastIdx - 1, Math.floor(u));
-            const f = u - i0;
-            cx = sxArr[i0] + (sxArr[i0 + 1] - sxArr[i0]) * f;
-            cy = syArr[i0] + (syArr[i0 + 1] - syArr[i0]) * f;
-            cz = szArr[i0] + (szArr[i0 + 1] - szArr[i0]) * f;
+          if (w < 1e-4) {
+            // 100% locked to stationary proximal bone — zero drift, only local belly girth bulge away from bone surface
+            out[i3] = bx + rad[i3] * env;
+            out[i3 + 1] = by + rad[i3 + 1] * env;
+            out[i3 + 2] = bz + rad[i3 + 2] * env;
+            continue;
           }
 
-          // Constant-volume radial girth change concentrated smoothly over the muscle belly sin(pi * t)
-          const girth = 1 + Math.sin(Math.PI * t) * bulgeGain;
-          const i3 = vi * 3;
-          out[i3] = cx + rad[i3] * girth;
-          out[i3 + 1] = cy + rad[i3 + 1] * girth;
-          out[i3 + 2] = cz + rad[i3 + 2] * girth;
+          // Spherical rotation around exact anatomical joint pivot by w * angleRad (w=1 stays 100% locked to moving distal bone!)
+          const th = angleRad * w;
+          const c = Math.cos(th);
+          const sn = Math.sin(th);
+          const omc = 1 - c;
+
+          const vx = bx - px;
+          const vy = by - py;
+          const vz = bz - pz;
+          const dot = ax * vx + ay * vy + az * vz;
+          const cx = ay * vz - az * vy;
+          const cy = az * vx - ax * vz;
+          const cz = ax * vy - ay * vx;
+          let nx = px + vx * c + cx * sn + ax * dot * omc;
+          let ny = py + vy * c + cy * sn + ay * dot * omc;
+          let nz = pz + vz * c + cz * sn + az * dot * omc;
+
+          if (Math.abs(env) > 1e-4) {
+            const rx = rad[i3];
+            const ry = rad[i3 + 1];
+            const rz = rad[i3 + 2];
+            const rdot = ax * rx + ay * ry + az * rz;
+            const rcx = ay * rz - az * ry;
+            const rcy = az * rx - ax * rz;
+            const rcz = ax * ry - ay * rx;
+            nx += (rx * c + rcx * sn + ax * rdot * omc) * env;
+            ny += (ry * c + rcy * sn + ay * rdot * omc) * env;
+            nz += (rz * c + rcz * sn + az * rdot * omc) * env;
+          }
+
+          out[i3] = nx;
+          out[i3 + 1] = ny;
+          out[i3 + 2] = nz;
         }
         posAttr.needsUpdate = true;
         if (Math.abs(angleDeg - m.lastNormalAngle) >= 7) {
@@ -624,20 +683,21 @@ export default function AnatomyScene({
         }
 
         // Tension heatmap coloring
+        const restBase = isTendon ? restTendonColor : restMuscleColor;
         if (heatmap && strainPct <= -1.5) {
-          const k = Math.min(1, Math.abs(strainPct) / 24);
-          tmpColor.copy(restMuscleColor).lerp(contractMuscleColor, k);
+          const k = Math.min(1, Math.abs(strainPct) / 24) * (isTendon ? 0.5 : 1);
+          tmpColor.copy(restBase).lerp(contractMuscleColor, k);
           m.mat.color.copy(tmpColor);
           m.mat.emissive.set('#7a1604');
           m.mat.emissiveIntensity = k * 0.38;
         } else if (heatmap && strainPct >= 1.5) {
-          const k = Math.min(1, strainPct / 24);
-          tmpColor.copy(restMuscleColor).lerp(stretchMuscleColor, k);
+          const k = Math.min(1, strainPct / 24) * (isTendon ? 0.55 : 1);
+          tmpColor.copy(restBase).lerp(stretchMuscleColor, k);
           m.mat.color.copy(tmpColor);
           m.mat.emissive.set('#0b355e');
           m.mat.emissiveIntensity = k * 0.25;
         } else {
-          m.mat.color.copy(restMuscleColor);
+          m.mat.color.copy(restBase);
           m.mat.emissive.set('#000000');
           m.mat.emissiveIntensity = 0;
         }

@@ -128,7 +128,7 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
     focusCenter: [-0.19, 1.32, -0.02],
     focusRadius: 0.30,
     cameraDir: [-0.25, 0.14, 0.96],
-    proximalBoneIds: ['FJ3384', 'FJ3362', 'FJ3290', 'FJ3178'],
+    proximalBoneIds: ['FJ3384', 'FJ3362', 'FJ3290', 'FJ3178', 'FJ3336', 'FJ3340', 'FJ3346', 'FJ3347'],
     distalBoneIds: ['FJ3368', 'FJ3391', 'FJ3349'],
     extraDistalBoneFilter: p =>
       p.system === 'skeletal' &&
@@ -161,7 +161,7 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
     focusCenter: [-0.19, 1.32, 0.02],
     focusRadius: 0.30,
     cameraDir: [-0.88, 0.14, 0.45],
-    proximalBoneIds: ['FJ3384', 'FJ3362', 'FJ3290', 'FJ3178'],
+    proximalBoneIds: ['FJ3384', 'FJ3362', 'FJ3290', 'FJ3178', 'FJ3336', 'FJ3340', 'FJ3346', 'FJ3347'],
     distalBoneIds: ['FJ3368', 'FJ3391', 'FJ3349'],
     extraDistalBoneFilter: p =>
       p.system === 'skeletal' &&
@@ -229,7 +229,7 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
     focusCenter: [-0.08, 0.78, 0.02],
     focusRadius: 0.36,
     cameraDir: [-0.88, 0.14, 0.45],
-    proximalBoneIds: ['FJ3152'],
+    proximalBoneIds: ['FJ3152', 'FJ3157', 'FJ3159', 'FJ3162', 'FJ3165', 'FJ3168'],
     distalBoneIds: ['FJ3365', 'FJ3381', 'FJ3387', 'FJ3366'],
     extraDistalBoneFilter: p =>
       p.system === 'skeletal' &&
@@ -281,6 +281,7 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
       {id: 'FJ1440', name: '右胫骨后肌', role: 'antagonist', strainAtMax: 13, strainAtMin: -14, attachHost: 'proximal', note: '深层贴合胫腓骨间，跖屈时原地缩短'},
       {id: 'FJ1414', name: '右趾长屈肌', role: 'antagonist', strainAtMax: 12, strainAtMin: -13, attachHost: 'proximal', note: '小腿后深层原地纯轴向舒缩'},
       {id: 'FJ1410', name: '右腓骨长肌', role: 'antagonist', strainAtMax: 11, strainAtMin: -12, attachHost: 'proximal', note: '紧贴腓骨外侧原地纯轴向舒缩'},
+      {id: 'FJ1405', name: '右跟腱', role: 'antagonist', strainAtMax: 16, strainAtMin: -16, attachHost: 'proximal', note: '连接小腿三头肌与跟骨结节，传导跖屈蹬地拉力'},
     ],
   },
 ];

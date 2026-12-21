@@ -1,0 +1,55 @@
+.top-actions button.support-trigger {
+  color:#22675e; background:#ebf5f2; border:1px solid #bcd8d2;
+  display:inline-flex; justify-content:center; align-items:center;
+}
+@media(max-width:1150px){
+  .top-actions:has(.support-trigger) button span,.top-actions:has(.support-trigger) kbd {display:none}
+  .top-actions:has(.support-trigger) button {padding:0; width:40px; min-width:40px; justify-content:center}
+}
+@media(max-width:359px){
+  .top-actions:has(.support-trigger) button {width:36px; min-width:36px}
+}
+.author-support {
+  margin:auto; padding:0; width:min(400px,94vw); max-height:94dvh; border:none;
+  border-radius:20px; color:#203642; background:white; font-size:14px;
+  box-shadow:0 24px 80px #0f273538; overscroll-behavior:contain;
+}
+.author-support::backdrop {background:#152b3c66; backdrop-filter:blur(4px)}
+.author-support section {padding:clamp(15px,5vw,24px); position:relative}
+.author-support h2 {display:flex; align-items:center; gap:10px; font-size:21px; font-weight:600; margin:0}
+.author-support h2 svg {color:#24776d}
+.author-support p {margin:10px 0 16px; font-size:13px; color:#566875; line-height:1.7}
+.author-support button.dismiss {position:absolute; top:12px; right:12px; width:36px; height:36px; display:grid; place-items:center; border-radius:50%}
+.author-support .amounts,.author-support .methods {display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.author-support .amounts button,.author-support .custom-amount,.author-support .methods button {
+  min-height:44px; border:1px solid #d1dce0; border-radius:10px;
+}
+.author-support .amounts button {font-weight:600; font-size:18px}
+.author-support button[aria-pressed=true],.author-support .custom-amount:focus-within {
+  color:#14675e; background:#edf8f5; border-color:#368a7e;
+}
+.author-support .custom-amount {display:flex; align-items:center; gap:8px; margin:10px 0 16px; padding:0 12px}
+.author-support input {text-align:right; min-width:0; flex:1; font-size:16px; outline:none; background:transparent}
+.author-support .methods {grid-template-columns:1fr 1fr; border-top:1px solid #e7eded; padding-top:16px}
+.author-support .methods button {min-height:38px}
+.author-support .code-frame {width: min(184px,55vw); aspect-ratio:1; overflow:hidden; margin:10px auto; position:relative}
+.author-support img {position:absolute; max-width:none; height:auto; left:50%; transform:translateX(-50%)}
+.author-support .wechat {width:200%; top:-63.5%}
+.author-support .alipay {width:142%; top:-73%}
+.author-support .support-actions {display:flex; align-items:center; justify-content:space-evenly; gap:6px; flex-wrap:wrap}
+.author-support .support-actions > * {display:flex; align-items:center; justify-content:center; gap:6px; padding:10px; text-decoration:none; color:#19665e}
+.author-support .support-actions button {background:#216b62; color:white; border-radius:10px; flex:1}
+.author-support .support-actions button:hover {background:#16564e}
+.author-support #amount-hint {text-align:center; font-size:12px; margin:10px 0 0}
+@media(max-width:767px){
+  .studio:has(.support-trigger) .identity {top:max(12px,env(safe-area-inset-top)); right:14px}
+  .studio:has(.support-trigger) .eyebrow {display:none}
+  .studio:has(.support-trigger) .identity-title-row {justify-content:space-between; flex-wrap:nowrap}
+  .studio:has(.support-trigger) .identity h1 {margin:0; font-size:22px}
+  .studio:has(.support-trigger) .identity-meta {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .top-actions:has(.support-trigger) {
+    top:max(64px,calc(env(safe-area-inset-top) + 52px)); left:12px; right:12px;
+    justify-content:center; flex-wrap:nowrap; gap:4px;
+  }
+  .top-actions:has(.support-trigger) button {height:38px; min-height:38px}
+}

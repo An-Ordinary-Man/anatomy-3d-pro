@@ -18,8 +18,10 @@ export interface MotionMuscleSpec {
   strainAtMax: number;
   /** Optional strain (%) at minAngleDeg (for bidirectional joints like ankle plantarflexion) */
   strainAtMin?: number;
-  /** How strongly the distal end of this muscle follows the moving bone (0..1) */
-  distalFollow: number;
+  /** Which bone segment this muscle belly lies along:
+   *  - 'proximal': belly stays firmly anchored on the stationary proximal bone (pure axial length change + bulge, zero swinging!)
+   *  - 'distal': belly lies along the moving distal bone and rotates rigidly with that bone while undergoing pure axial length change */
+  attachHost: 'proximal' | 'distal';
   /** Axis used to compute 0(origin)->1(insertion) parameter along mesh: 'y_down' | 'x_out' */
   fiberAxis?: 'y_down' | 'x_out';
   /** Short clinical note shown in the live list */
@@ -102,14 +104,14 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
       p.bounds[1][1] < 0.90 &&
       p.bounds[0][0] < -0.18,
     muscles: [
-      {id: 'FJ1478', name: '右肱二头肌长头', role: 'agonist', strainAtMax: -24, distalFollow: 0.85, note: '屈肘 + 前臂旋后主要原动肌'},
-      {id: 'FJ1512', name: '右肱二头肌短头', role: 'agonist', strainAtMax: -22, distalFollow: 0.82, note: '起自喙突，协同屈肘隆起'},
-      {id: 'FJ1486', name: '右肱肌', role: 'agonist', strainAtMax: -26, distalFollow: 0.92, note: '最纯粹的屈肘原动肌（止于尺骨粗隆）'},
-      {id: 'FJ1487', name: '右肱桡肌', role: 'synergist', strainAtMax: -28, distalFollow: 0.95, note: '前臂中立位强力屈肘协同肌'},
-      {id: 'FJ1479', name: '右肱三头肌长头', role: 'antagonist', strainAtMax: 21, distalFollow: 0.72, note: '跨肩肘双关节伸肘拮抗肌'},
-      {id: 'FJ1477', name: '右肱三头肌外侧头', role: 'antagonist', strainAtMax: 19, distalFollow: 0.74, note: '屈肘时随尺骨鹰嘴被拉长'},
-      {id: 'FJ1480', name: '右肱三头肌内侧头', role: 'antagonist', strainAtMax: 17, distalFollow: 0.78, note: '深层伸肘肌，屈肘时持续拉伸'},
-      {id: 'FJ1485', name: '右肘肌', role: 'antagonist', strainAtMax: 15, distalFollow: 0.88, note: '稳定肘后关节囊，协助伸肘'},
+      {id: 'FJ1478', name: '右肱二头肌长头', role: 'agonist', strainAtMax: -24, attachHost: 'proximal', note: '贴合肱骨前侧，屈肘时肌腹原地缩短隆起'},
+      {id: 'FJ1512', name: '右肱二头肌短头', role: 'agonist', strainAtMax: -22, attachHost: 'proximal', note: '起自喙突，屈肘时原地缩短鼓起'},
+      {id: 'FJ1486', name: '右肱肌', role: 'agonist', strainAtMax: -26, attachHost: 'proximal', note: '紧贴肱骨下段前侧，纯粹屈肘原动肌'},
+      {id: 'FJ1487', name: '右肱桡肌', role: 'synergist', strainAtMax: -22, attachHost: 'distal', note: '附着于前臂桡侧，随前臂屈曲并缩短隆起'},
+      {id: 'FJ1479', name: '右肱三头肌长头', role: 'antagonist', strainAtMax: 21, attachHost: 'proximal', note: '贴合肱骨后侧，屈肘时向鹰嘴方向拉长变细'},
+      {id: 'FJ1477', name: '右肱三头肌外侧头', role: 'antagonist', strainAtMax: 19, attachHost: 'proximal', note: '紧贴肱骨后外侧，屈肘时纯轴向舒张拉伸'},
+      {id: 'FJ1480', name: '右肱三头肌内侧头', role: 'antagonist', strainAtMax: 17, attachHost: 'proximal', note: '深层伸肘肌，屈肘时原地持续拉长'},
+      {id: 'FJ1485', name: '右肘肌', role: 'antagonist', strainAtMax: 15, attachHost: 'proximal', note: '稳定肘后关节囊，随屈肘舒张伸展'},
     ],
   },
   {
@@ -134,15 +136,15 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
       p.bounds[1][1] < 0.90 &&
       p.bounds[0][0] < -0.18,
     muscles: [
-      {id: 'FJ1467', name: '右三角肌肩峰部', role: 'agonist', strainAtMax: -30, distalFollow: 0.92, note: '15°–90° 外展最核心原动肌'},
-      {id: 'FJ1506', name: '右冈上肌', role: 'agonist', strainAtMax: -24, distalFollow: 0.78, fiberAxis: 'x_out', note: '启动外展 0°–15° 并下压稳定肱骨头'},
-      {id: 'FJ1468', name: '右三角肌锁骨部', role: 'synergist', strainAtMax: -16, distalFollow: 0.88, note: '协同外展与前屈'},
-      {id: 'FJ1513', name: '右三角肌斜方体部', role: 'synergist', strainAtMax: -14, distalFollow: 0.88, note: '后束协同稳定盂肱关节'},
-      {id: 'FJ1464', name: '右胸大肌胸肋部', role: 'antagonist', strainAtMax: 24, distalFollow: 0.72, fiberAxis: 'x_out', note: '强力内收拮抗肌，外展时明显拉长'},
-      {id: 'FJ1446', name: '右胸大肌腹部', role: 'antagonist', strainAtMax: 28, distalFollow: 0.72, fiberAxis: 'x_out', note: '下束随上臂抬举大幅舒张伸展'},
-      {id: 'FJ1507', name: '右大圆肌', role: 'antagonist', strainAtMax: 26, distalFollow: 0.76, fiberAxis: 'x_out', note: '内收后伸拮抗肌，外展时被拉紧'},
-      {id: 'FJ1504', name: '右肩胛下肌', role: 'antagonist', strainAtMax: 16, distalFollow: 0.68, fiberAxis: 'x_out', note: '肩袖前壁稳定肌，随外展轻度拉伸'},
-      {id: 'FJ1508', name: '右小圆肌', role: 'antagonist', strainAtMax: 14, distalFollow: 0.70, fiberAxis: 'x_out', note: '外旋稳定肱骨头'},
+      {id: 'FJ1467', name: '右三角肌肩峰部', role: 'agonist', strainAtMax: -26, attachHost: 'distal', note: '15°–90° 外展最核心原动肌，贴合肱骨缩短隆起'},
+      {id: 'FJ1506', name: '右冈上肌', role: 'agonist', strainAtMax: -22, attachHost: 'proximal', fiberAxis: 'x_out', note: '贴合冈上窝原地缩短，启动外展并稳定肱骨头'},
+      {id: 'FJ1468', name: '右三角肌锁骨部', role: 'synergist', strainAtMax: -16, attachHost: 'distal', note: '协同外展与前屈'},
+      {id: 'FJ1513', name: '右三角肌斜方体部', role: 'synergist', strainAtMax: -14, attachHost: 'distal', note: '后束协同稳定盂肱关节'},
+      {id: 'FJ1464', name: '右胸大肌胸肋部', role: 'antagonist', strainAtMax: 22, attachHost: 'proximal', fiberAxis: 'x_out', note: '贴合胸壁原地向外侧拉长伸展'},
+      {id: 'FJ1446', name: '右胸大肌腹部', role: 'antagonist', strainAtMax: 24, attachHost: 'proximal', fiberAxis: 'x_out', note: '下束随上臂抬举大幅舒张拉长'},
+      {id: 'FJ1507', name: '右大圆肌', role: 'antagonist', strainAtMax: 22, attachHost: 'proximal', fiberAxis: 'x_out', note: '内收后伸拮抗肌，外展时沿肌轴被拉紧'},
+      {id: 'FJ1504', name: '右肩胛下肌', role: 'antagonist', strainAtMax: 16, attachHost: 'proximal', fiberAxis: 'x_out', note: '肩袖前壁稳定肌，贴合肩胛下窝轻度拉伸'},
+      {id: 'FJ1508', name: '右小圆肌', role: 'antagonist', strainAtMax: 14, attachHost: 'proximal', fiberAxis: 'x_out', note: '外旋稳定肱骨头'},
     ],
   },
   {
@@ -167,15 +169,15 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
       p.bounds[1][1] < 0.90 &&
       p.bounds[0][0] < -0.18,
     muscles: [
-      {id: 'FJ1468', name: '右三角肌锁骨部', role: 'agonist', strainAtMax: -28, distalFollow: 0.90, note: '肩关节前屈主原动肌'},
-      {id: 'FJ1447', name: '右胸大肌锁骨部', role: 'agonist', strainAtMax: -20, distalFollow: 0.72, fiberAxis: 'x_out', note: '前屈 0°–60° 强力原动肌'},
-      {id: 'FJ1488', name: '右喙肱肌', role: 'synergist', strainAtMax: -22, distalFollow: 0.85, note: '协助屈肩并内收肱骨'},
-      {id: 'FJ1478', name: '右肱二头肌长头', role: 'synergist', strainAtMax: -14, distalFollow: 0.92, note: '跨肩关节协助前屈并压低肱骨头'},
-      {id: 'FJ1512', name: '右肱二头肌短头', role: 'synergist', strainAtMax: -16, distalFollow: 0.90, note: '起自喙突，协同屈肩'},
-      {id: 'FJ1513', name: '右三角肌斜方体部', role: 'antagonist', strainAtMax: 22, distalFollow: 0.85, note: '后束伸肩拮抗肌，前屈时拉长'},
-      {id: 'FJ1507', name: '右大圆肌', role: 'antagonist', strainAtMax: 26, distalFollow: 0.74, fiberAxis: 'x_out', note: '后伸拮抗肌，前举时强烈拉伸'},
-      {id: 'FJ1500', name: '右冈下肌', role: 'antagonist', strainAtMax: 16, distalFollow: 0.68, fiberAxis: 'x_out', note: '肩袖后壁随前屈舒张拉伸'},
-      {id: 'FJ1479', name: '右肱三头肌长头', role: 'antagonist', strainAtMax: 19, distalFollow: 0.88, note: '起自盂下结节，屈肩时被拉长'},
+      {id: 'FJ1468', name: '右三角肌锁骨部', role: 'agonist', strainAtMax: -26, attachHost: 'distal', note: '肩关节前屈主原动肌，贴合肱骨缩短隆起'},
+      {id: 'FJ1447', name: '右胸大肌锁骨部', role: 'agonist', strainAtMax: -20, attachHost: 'proximal', fiberAxis: 'x_out', note: '贴合锁骨前侧原地缩短发力'},
+      {id: 'FJ1488', name: '右喙肱肌', role: 'synergist', strainAtMax: -22, attachHost: 'distal', note: '协助屈肩并内收肱骨'},
+      {id: 'FJ1478', name: '右肱二头肌长头', role: 'synergist', strainAtMax: -14, attachHost: 'distal', note: '贴合上臂随肱骨前举并协同缩短'},
+      {id: 'FJ1512', name: '右肱二头肌短头', role: 'synergist', strainAtMax: -16, attachHost: 'distal', note: '起自喙突，随上臂前屈协同缩短'},
+      {id: 'FJ1513', name: '右三角肌斜方体部', role: 'antagonist', strainAtMax: 20, attachHost: 'distal', note: '后束伸肩拮抗肌，前屈时被拉长'},
+      {id: 'FJ1507', name: '右大圆肌', role: 'antagonist', strainAtMax: 24, attachHost: 'proximal', fiberAxis: 'x_out', note: '贴合肩胛骨下角，前举时沿肌轴强烈拉伸'},
+      {id: 'FJ1500', name: '右冈下肌', role: 'antagonist', strainAtMax: 16, attachHost: 'proximal', fiberAxis: 'x_out', note: '贴合冈下窝随前屈舒张拉伸'},
+      {id: 'FJ1479', name: '右肱三头肌长头', role: 'antagonist', strainAtMax: 19, attachHost: 'distal', note: '起自盂下结节，随上臂前举被拉长'},
     ],
   },
   {
@@ -200,17 +202,17 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
       p.name.includes('右') &&
       p.bounds[1][1] < 0.10,
     muscles: [
-      {id: 'FJ1395', name: '右股二头肌长头', role: 'agonist', strainAtMax: -24, distalFollow: 0.86, note: '腘绳肌外侧主屈膝原动肌'},
-      {id: 'FJ1444', name: '右股二头肌短头', role: 'agonist', strainAtMax: -22, distalFollow: 0.88, note: '单关节屈膝原动肌'},
-      {id: 'FJ1436', name: '右半腱肌', role: 'agonist', strainAtMax: -26, distalFollow: 0.88, note: '鹅足内侧屈膝并内旋小腿'},
-      {id: 'FJ1435', name: '右半膜肌', role: 'agonist', strainAtMax: -22, distalFollow: 0.86, note: '深层内侧腘绳肌主屈膝肌'},
-      {id: 'FJ1430', name: '右腘肌', role: 'synergist', strainAtMax: -18, distalFollow: 0.90, note: '“解锁”完全伸直的膝关节启动屈膝'},
-      {id: 'FJ1434', name: '右缝匠肌', role: 'synergist', strainAtMax: -14, distalFollow: 0.82, note: '鹅足浅层协助屈膝'},
-      {id: 'FJ1421', name: '右股薄肌', role: 'synergist', strainAtMax: -16, distalFollow: 0.84, note: '内侧协同屈膝与内旋'},
-      {id: 'FJ1433', name: '右股直肌', role: 'antagonist', strainAtMax: 22, distalFollow: 0.62, note: '股四头肌前表层，绕髌骨大幅拉长'},
-      {id: 'FJ1442', name: '右股外侧肌', role: 'antagonist', strainAtMax: 21, distalFollow: 0.65, note: '屈膝时经髌腱强力拉伸（伸膝原动肌）'},
-      {id: 'FJ1443', name: '右股内侧肌', role: 'antagonist', strainAtMax: 20, distalFollow: 0.68, note: 'VMO 稳定髌骨轨迹，屈膝时拉长'},
-      {id: 'FJ1441', name: '右股中间肌', role: 'antagonist', strainAtMax: 19, distalFollow: 0.64, note: '深层伸膝拮抗肌，随屈膝舒张拉伸'},
+      {id: 'FJ1395', name: '右股二头肌长头', role: 'agonist', strainAtMax: -24, attachHost: 'proximal', note: '紧贴大腿后外侧，屈膝时原地缩短隆起'},
+      {id: 'FJ1444', name: '右股二头肌短头', role: 'agonist', strainAtMax: -22, attachHost: 'proximal', note: '紧贴股骨后侧，单关节屈膝原动肌'},
+      {id: 'FJ1436', name: '右半腱肌', role: 'agonist', strainAtMax: -25, attachHost: 'proximal', note: '大腿后内侧屈膝原地缩短鼓起'},
+      {id: 'FJ1435', name: '右半膜肌', role: 'agonist', strainAtMax: -22, attachHost: 'proximal', note: '深层内侧腘绳肌，屈膝时原地缩短'},
+      {id: 'FJ1430', name: '右腘肌', role: 'synergist', strainAtMax: -18, attachHost: 'distal', note: '紧贴胫骨上端后面，“解锁”启动屈膝'},
+      {id: 'FJ1434', name: '右缝匠肌', role: 'synergist', strainAtMax: -14, attachHost: 'proximal', note: '大腿前内侧斜行协同屈膝'},
+      {id: 'FJ1421', name: '右股薄肌', role: 'synergist', strainAtMax: -16, attachHost: 'proximal', note: '大腿内侧协同屈膝与内旋'},
+      {id: 'FJ1433', name: '右股直肌', role: 'antagonist', strainAtMax: 22, attachHost: 'proximal', note: '贴合股骨前侧，屈膝时沿长轴向髌骨拉长'},
+      {id: 'FJ1442', name: '右股外侧肌', role: 'antagonist', strainAtMax: 21, attachHost: 'proximal', note: '贴合股骨外侧，屈膝时强力拉长变细'},
+      {id: 'FJ1443', name: '右股内侧肌', role: 'antagonist', strainAtMax: 20, attachHost: 'proximal', note: '贴合股骨内侧，VMO 稳定髌骨并拉长'},
+      {id: 'FJ1441', name: '右股中间肌', role: 'antagonist', strainAtMax: 19, attachHost: 'proximal', note: '深层贴骨伸膝拮抗肌，随屈膝原地拉长'},
     ],
   },
   {
@@ -234,17 +236,17 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
       p.name.includes('右') &&
       p.bounds[1][1] < 0.10,
     muscles: [
-      {id: 'FJ1431', name: '右腰大肌', role: 'agonist', strainAtMax: -24, distalFollow: 0.78, note: '最深层强力屈髋原动肌（止于小转子）'},
-      {id: 'FJ1422', name: '右髂肌', role: 'agonist', strainAtMax: -26, distalFollow: 0.82, note: '与腰大肌合称髂腰肌，主导抬腿'},
-      {id: 'FJ1433', name: '右股直肌', role: 'agonist', strainAtMax: -20, distalFollow: 0.90, note: '起自髂前下棘，双关节强力屈髋'},
-      {id: 'FJ1434', name: '右缝匠肌', role: 'synergist', strainAtMax: -19, distalFollow: 0.90, note: '协助屈髋、外展与外旋'},
-      {id: 'FJ1438', name: '右阔筋膜张肌', role: 'synergist', strainAtMax: -22, distalFollow: 0.86, note: '协助屈髋并紧张髂胫束'},
-      {id: 'FJ1427', name: '右耻骨肌', role: 'synergist', strainAtMax: -20, distalFollow: 0.82, note: '前内侧屈髋兼内收协同肌'},
-      {id: 'FJ1418', name: '右臀大肌', role: 'antagonist', strainAtMax: 24, distalFollow: 0.72, note: '最强伸髋拮抗肌，屈髋时显著拉伸'},
-      {id: 'FJ1395', name: '右股二头肌长头', role: 'antagonist', strainAtMax: 20, distalFollow: 0.88, note: '起自坐骨结节，屈髋时大幅拉长'},
-      {id: 'FJ1436', name: '右半腱肌', role: 'antagonist', strainAtMax: 18, distalFollow: 0.88, note: '后群伸髋拮抗肌，直腿抬高时绷紧'},
-      {id: 'FJ1435', name: '右半膜肌', role: 'antagonist', strainAtMax: 19, distalFollow: 0.88, note: '后群伸髋拮抗肌，随屈髋舒张拉长'},
-      {id: 'FJ1403', name: '右大收肌', role: 'antagonist', strainAtMax: 14, distalFollow: 0.82, note: '后部纤维协助伸髋，屈髋时拉伸'},
+      {id: 'FJ1431', name: '右腰大肌', role: 'agonist', strainAtMax: -24, attachHost: 'proximal', note: '紧贴腰椎侧方原地缩短，强力屈髋原动肌'},
+      {id: 'FJ1422', name: '右髂肌', role: 'agonist', strainAtMax: -26, attachHost: 'proximal', note: '紧贴髂窝原地缩短隆起，主导抬腿'},
+      {id: 'FJ1433', name: '右股直肌', role: 'agonist', strainAtMax: -20, attachHost: 'distal', note: '紧贴抬起的股骨前侧，双关节屈髋缩短'},
+      {id: 'FJ1434', name: '右缝匠肌', role: 'synergist', strainAtMax: -19, attachHost: 'distal', note: '随大腿前屈并沿长轴缩短'},
+      {id: 'FJ1438', name: '右阔筋膜张肌', role: 'synergist', strainAtMax: -22, attachHost: 'proximal', note: '紧贴髋外侧原地缩短协助屈髋'},
+      {id: 'FJ1427', name: '右耻骨肌', role: 'synergist', strainAtMax: -20, attachHost: 'proximal', note: '耻骨梳前内侧原地缩短兼内收'},
+      {id: 'FJ1418', name: '右臀大肌', role: 'antagonist', strainAtMax: 24, attachHost: 'proximal', note: '紧贴骨盆后外侧原地显著拉长伸展'},
+      {id: 'FJ1395', name: '右股二头肌长头', role: 'antagonist', strainAtMax: 20, attachHost: 'distal', note: '随股骨抬高被大幅拉长绷紧'},
+      {id: 'FJ1436', name: '右半腱肌', role: 'antagonist', strainAtMax: 18, attachHost: 'distal', note: '后群伸髋拮抗肌，直腿抬高时绷紧拉长'},
+      {id: 'FJ1435', name: '右半膜肌', role: 'antagonist', strainAtMax: 19, attachHost: 'distal', note: '后群伸髋拮抗肌，随屈髋舒张拉长'},
+      {id: 'FJ1403', name: '右大收肌', role: 'antagonist', strainAtMax: 14, attachHost: 'distal', note: '后部纤维协助伸髋，屈髋时拉伸'},
     ],
   },
   {
@@ -271,14 +273,14 @@ export const JOINT_MOTIONS: JointMotionPreset[] = [
       p.id !== 'FJ3387' &&
       p.id !== 'FJ3366',
     muscles: [
-      {id: 'FJ1439', name: '右胫骨前肌', role: 'agonist', strainAtMax: -18, strainAtMin: 19, distalFollow: 0.88, note: '勾脚背屈主原动肌；踩脚跖屈时被拉长'},
-      {id: 'FJ1406', name: '右趾长伸肌', role: 'synergist', strainAtMax: -16, strainAtMin: 17, distalFollow: 0.90, note: '协同背屈踝关节并伸展足趾'},
-      {id: 'FJ1394', name: '右腓肠肌外侧头', role: 'antagonist', strainAtMax: 20, strainAtMin: -22, distalFollow: 0.80, note: '跖屈蹬地主原动肌；勾脚背屈时强烈拉伸'},
-      {id: 'FJ1397', name: '右腓肠肌内侧头', role: 'antagonist', strainAtMax: 20, strainAtMin: -22, distalFollow: 0.80, note: '与外侧头汇合跟腱，跖屈时显著隆起'},
-      {id: 'FJ1437', name: '右比目鱼肌', role: 'antagonist', strainAtMax: 18, strainAtMin: -20, distalFollow: 0.84, note: '深层耐力型跖屈主肌（抗重力姿势肌）'},
-      {id: 'FJ1440', name: '右胫骨后肌', role: 'antagonist', strainAtMax: 13, strainAtMin: -14, distalFollow: 0.86, note: '跖屈兼维持足弓内翻'},
-      {id: 'FJ1414', name: '右趾长屈肌', role: 'antagonist', strainAtMax: 12, strainAtMin: -13, distalFollow: 0.88, note: '协同跖屈并屈足趾'},
-      {id: 'FJ1410', name: '右腓骨长肌', role: 'antagonist', strainAtMax: 11, strainAtMin: -12, distalFollow: 0.88, note: '外侧群辅助跖屈与足外翻'},
+      {id: 'FJ1439', name: '右胫骨前肌', role: 'agonist', strainAtMax: -18, strainAtMin: 19, attachHost: 'proximal', note: '紧贴胫骨外侧原地纯伸缩：勾脚缩短、踩脚拉长'},
+      {id: 'FJ1406', name: '右趾长伸肌', role: 'synergist', strainAtMax: -16, strainAtMin: 17, attachHost: 'proximal', note: '紧贴小腿前外侧，协同背屈缩短'},
+      {id: 'FJ1394', name: '右腓肠肌外侧头', role: 'antagonist', strainAtMax: 20, strainAtMin: -22, attachHost: 'proximal', note: '紧贴小腿后侧：踩脚原地缩短鼓起、勾脚拉长'},
+      {id: 'FJ1397', name: '右腓肠肌内侧头', role: 'antagonist', strainAtMax: 20, strainAtMin: -22, attachHost: 'proximal', note: '小腿肚内侧：跖屈时原地缩短隆起、背屈拉长'},
+      {id: 'FJ1437', name: '右比目鱼肌', role: 'antagonist', strainAtMax: 18, strainAtMin: -20, attachHost: 'proximal', note: '深层贴骨跖屈主肌，原地纯轴向舒缩'},
+      {id: 'FJ1440', name: '右胫骨后肌', role: 'antagonist', strainAtMax: 13, strainAtMin: -14, attachHost: 'proximal', note: '深层贴合胫腓骨间，跖屈时原地缩短'},
+      {id: 'FJ1414', name: '右趾长屈肌', role: 'antagonist', strainAtMax: 12, strainAtMin: -13, attachHost: 'proximal', note: '小腿后深层原地纯轴向舒缩'},
+      {id: 'FJ1410', name: '右腓骨长肌', role: 'antagonist', strainAtMax: 11, strainAtMin: -12, attachHost: 'proximal', note: '紧贴腓骨外侧原地纯轴向舒缩'},
     ],
   },
 ];

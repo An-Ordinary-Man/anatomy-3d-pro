@@ -289,6 +289,9 @@ export default function AnatomyScene({
       basePos: Float32Array;
       tArr: Float32Array;
       radialArr: Float32Array;
+      spineX: Float32Array;
+      spineY: Float32Array;
+      spineZ: Float32Array;
       lastNormalAngle: number;
     }
 
@@ -448,11 +451,38 @@ export default function AnatomyScene({
             sliceCz[si] = sliceSumZ[si] / sliceCnt[si];
           }
         }
+        // Fill any empty slice by nearest neighbor so the centerline spine is 100% continuous
+        for (let si = 0; si < SLICES; si++) {
+          if (sliceCnt[si] === 0) {
+            let ref = si - 1;
+            while (ref >= 0 && sliceCnt[ref] === 0) ref--;
+            if (ref < 0) {
+              ref = si + 1;
+              while (ref < SLICES && sliceCnt[ref] === 0) ref++;
+            }
+            if (ref >= 0 && ref < SLICES) {
+              sliceCx[si] = sliceCx[ref];
+              sliceCy[si] = sliceCy[ref];
+              sliceCz[si] = sliceCz[ref];
+            }
+          }
+        }
+        // Compute exact continuous spine point at vertex t and its radial offset
+        const evalSpine = (tVal: number): [number, number, number] => {
+          const u = tVal * (SLICES - 1);
+          const i0 = Math.max(0, Math.min(SLICES - 2, Math.floor(u)));
+          const f = u - i0;
+          return [
+            sliceCx[i0] + (sliceCx[i0 + 1] - sliceCx[i0]) * f,
+            sliceCy[i0] + (sliceCy[i0 + 1] - sliceCy[i0]) * f,
+            sliceCz[i0] + (sliceCz[i0 + 1] - sliceCz[i0]) * f,
+          ];
+        };
         for (let vi = 0; vi < vc; vi++) {
-          const si = Math.min(SLICES - 1, Math.floor(tArr[vi] * SLICES));
-          radialArr[vi * 3] = basePos[vi * 3] - sliceCx[si];
-          radialArr[vi * 3 + 1] = basePos[vi * 3 + 1] - sliceCy[si];
-          radialArr[vi * 3 + 2] = basePos[vi * 3 + 2] - sliceCz[si];
+          const [sx, sy, sz] = evalSpine(tArr[vi]);
+          radialArr[vi * 3] = basePos[vi * 3] - sx;
+          radialArr[vi * 3 + 1] = basePos[vi * 3 + 1] - sy;
+          radialArr[vi * 3 + 2] = basePos[vi * 3 + 2] - sz;
         }
 
         const mat = new T.MeshPhysicalMaterial({
@@ -465,7 +495,14 @@ export default function AnatomyScene({
         });
         const mesh = new T.Mesh(geo, mat);
         motionDisposables.push(geo, mat);
-        motionGroup.add(mesh);
+        if (spec.attachHost === 'distal' && motionDistalPivot) {
+          // Belly lies on the moving distal bone: parent directly under distalPivot so it stays flush on the bone!
+          mesh.position.copy(piv).negate();
+          motionDistalPivot.add(mesh);
+        } else {
+          // Belly lies on the stationary proximal bone: stays completely anchored in place, only changing length & girth!
+          motionGroup.add(mesh);
+        }
         motionMuscles.push({
           spec,
           mesh,
@@ -474,6 +511,9 @@ export default function AnatomyScene({
           basePos,
           tArr,
           radialArr,
+          spineX: sliceCx,
+          spineY: sliceCy,
+          spineZ: sliceCz,
           lastNormalAngle: 9999,
         });
       }
@@ -519,57 +559,63 @@ export default function AnatomyScene({
       for (const m of motionMuscles) {
         const strainPct = computeMuscleStrain(m.spec, angleDeg, preset);
         const eps = strainPct / 100;
-        // Constant-volume radial belly bulge (>0 when contracting/shortening, <0 when stretching/thinning)
-        const rawBulge = 1 / Math.sqrt(Math.max(0.55, 1 + eps)) - 1;
-        const bulgeGain = Math.max(-0.22, Math.min(0.42, rawBulge * 1.55));
+        // Pure anatomical axial length change along the muscle's own bone-conforming centerline + constant-volume radial bulge!
+        // Length change factor is physically realistic (scaled slightly conservatively so tendons never disconnect from joint).
+        const lenScale = 1 + Math.max(-0.24, Math.min(0.22, eps * 0.78));
+        const rawBulge = 1 / Math.sqrt(Math.max(0.60, 1 + eps)) - 1;
+        const bulgeGain = Math.max(-0.20, Math.min(0.38, rawBulge * 1.55));
 
         const posAttr = m.geo.getAttribute('position') as T.BufferAttribute;
         const out = posAttr.array as Float32Array;
-        const base = m.basePos;
         const tArr = m.tArr;
         const rad = m.radialArr;
-        const follow = m.spec.distalFollow;
+        const sxArr = m.spineX;
+        const syArr = m.spineY;
+        const szArr = m.spineZ;
+        const lastIdx = sxArr.length - 1;
+        const anchorDistal = m.spec.attachHost === 'distal';
         const vc = posAttr.count;
+
+        // End tangents for smooth axial elongation when tNew < 0 or tNew > 1
+        const tan0x = (sxArr[1] - sxArr[0]) * lastIdx;
+        const tan0y = (syArr[1] - syArr[0]) * lastIdx;
+        const tan0z = (szArr[1] - szArr[0]) * lastIdx;
+        const tan1x = (sxArr[lastIdx] - sxArr[lastIdx - 1]) * lastIdx;
+        const tan1y = (syArr[lastIdx] - syArr[lastIdx - 1]) * lastIdx;
+        const tan1z = (szArr[lastIdx] - szArr[lastIdx - 1]) * lastIdx;
 
         for (let vi = 0; vi < vc; vi++) {
           const t = tArr[vi];
-          const w = t * t * (3 - 2 * t) * follow;
-          const th = angleRad * w;
-          const c = Math.cos(th);
-          const sn = Math.sin(th);
-          const omc = 1 - c;
+          // Anchor at origin (t=0) for proximal-host muscles, or at insertion (t=1) for distal-host muscles
+          const tNew = anchorDistal ? 1 - (1 - t) * lenScale : t * lenScale;
 
-          const i3 = vi * 3;
-          const vx = base[i3] - px;
-          const vy = base[i3 + 1] - py;
-          const vz = base[i3 + 2] - pz;
-          // Rodrigues rotation of (v - pivot) around axis
-          const dot = ax * vx + ay * vy + az * vz;
-          const cx = ay * vz - az * vy;
-          const cy = az * vx - ax * vz;
-          const cz = ax * vy - ay * vx;
-          let nx = px + vx * c + cx * sn + ax * dot * omc;
-          let ny = py + vy * c + cy * sn + ay * dot * omc;
-          let nz = pz + vz * c + cz * sn + az * dot * omc;
-
-          // Apply constant-volume belly bulge / thinning rotated with fiber
-          const env = Math.sin(Math.PI * t) * bulgeGain;
-          if (Math.abs(env) > 1e-4) {
-            const rx = rad[i3];
-            const ry = rad[i3 + 1];
-            const rz = rad[i3 + 2];
-            const rdot = ax * rx + ay * ry + az * rz;
-            const rcx = ay * rz - az * ry;
-            const rcy = az * rx - ax * rz;
-            const rcz = ax * ry - ay * rx;
-            nx += (rx * c + rcx * sn + ax * rdot * omc) * env;
-            ny += (ry * c + rcy * sn + ay * rdot * omc) * env;
-            nz += (rz * c + rcz * sn + az * rdot * omc) * env;
+          let cx: number;
+          let cy: number;
+          let cz: number;
+          if (tNew <= 0) {
+            cx = sxArr[0] + tan0x * tNew;
+            cy = syArr[0] + tan0y * tNew;
+            cz = szArr[0] + tan0z * tNew;
+          } else if (tNew >= 1) {
+            const over = tNew - 1;
+            cx = sxArr[lastIdx] + tan1x * over;
+            cy = syArr[lastIdx] + tan1y * over;
+            cz = szArr[lastIdx] + tan1z * over;
+          } else {
+            const u = tNew * lastIdx;
+            const i0 = Math.min(lastIdx - 1, Math.floor(u));
+            const f = u - i0;
+            cx = sxArr[i0] + (sxArr[i0 + 1] - sxArr[i0]) * f;
+            cy = syArr[i0] + (syArr[i0 + 1] - syArr[i0]) * f;
+            cz = szArr[i0] + (szArr[i0 + 1] - szArr[i0]) * f;
           }
 
-          out[i3] = nx;
-          out[i3 + 1] = ny;
-          out[i3 + 2] = nz;
+          // Constant-volume radial girth change concentrated smoothly over the muscle belly sin(pi * t)
+          const girth = 1 + Math.sin(Math.PI * t) * bulgeGain;
+          const i3 = vi * 3;
+          out[i3] = cx + rad[i3] * girth;
+          out[i3 + 1] = cy + rad[i3 + 1] * girth;
+          out[i3 + 2] = cz + rad[i3 + 2] * girth;
         }
         posAttr.needsUpdate = true;
         if (Math.abs(angleDeg - m.lastNormalAngle) >= 7) {

@@ -850,7 +850,7 @@ export default function AnatomyScene({
           '#include <clipping_planes_fragment>',
           `#include <clipping_planes_fragment>
           if (partVisible < 0.5) discard;
-          if (partVisible > 1.5 && bayer4(gl_FragCoord.xy) > 0.19) discard;`,
+          if (partVisible > 1.5 && bayer4(gl_FragCoord.xy) > 0.085) discard;`,
         );
         shader.fragmentShader = shader.fragmentShader.replace(
           '#include <color_fragment>',
@@ -876,19 +876,33 @@ export default function AnatomyScene({
             }
           }
           if (partVisible > 1.5) {
-            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.68, 0.78, 0.86), 0.52);
+            float gLuma = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+            diffuseColor.rgb = mix(vec3(gLuma), vec3(0.84, 0.88, 0.92), 0.78);
           }
           if (partHighlight.g > 0.01) {
-            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.78, 0.52), partHighlight.g * 0.82);
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.06, 0.72, 0.46), partHighlight.g * 0.88);
           }
           if (partHighlight.b > 0.01) {
-            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.95, 0.22, 0.28), partHighlight.b * 0.85);
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.94, 0.14, 0.22), partHighlight.b * 0.90);
           }
           if (partHighlight.a > 0.01) {
-            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.96, 0.72, 0.16), partHighlight.a * 0.85);
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.98, 0.68, 0.04), partHighlight.a * 0.90);
           }
           if (partHighlight.r > 0.01) {
-            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.18, 0.82, 0.78), partHighlight.r * 0.82);
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.04, 0.64, 0.60), partHighlight.r * 0.86);
+          }`,
+        );
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <emissivemap_fragment>',
+          `#include <emissivemap_fragment>
+          if (partHighlight.r > 0.01) {
+            totalEmissiveRadiance += vec3(0.02, 0.24, 0.23) * partHighlight.r;
+          } else if (partHighlight.b > 0.01) {
+            totalEmissiveRadiance += vec3(0.28, 0.03, 0.05) * partHighlight.b;
+          } else if (partHighlight.a > 0.01) {
+            totalEmissiveRadiance += vec3(0.26, 0.17, 0.01) * partHighlight.a;
+          } else if (partHighlight.g > 0.01) {
+            totalEmissiveRadiance += vec3(0.02, 0.22, 0.12) * partHighlight.g;
           }`,
         );
       };
@@ -961,10 +975,17 @@ export default function AnatomyScene({
             }
             const supList = lmDataRef.current?.supplements ?? [];
             const byId = new Map(supList.map(s => [s.id, s]));
+            const dupMeshes: T.Mesh[] = [];
             gltf.scene.traverse(obj => {
               if (!(obj instanceof T.Mesh)) return;
               const cleanName = obj.name.replace(/\.00\d+$/, '');
               const meta = byId.get(obj.name) ?? byId.get(cleanName);
+              const supId = meta?.id ?? cleanName;
+              // Never leave orphaned duplicate meshes permanently visible in supGroup!
+              if (supMeshes.has(supId)) {
+                dupMeshes.push(obj);
+                return;
+              }
               const hex = meta?.color ?? '#d88a8f';
               const baseColor = new T.Color(hex);
               const mat = new T.MeshPhysicalMaterial({
@@ -977,10 +998,14 @@ export default function AnatomyScene({
                 clippingPlanes: activeClipPlanes,
               });
               obj.material = mat;
-              obj.userData.supId = meta?.id ?? cleanName;
+              obj.userData.supId = supId;
               materials.push(mat);
-              supMeshes.set(obj.userData.supId, {mesh: obj, baseColor, mat});
+              supMeshes.set(supId, {mesh: obj, baseColor, mat});
             });
+            for (const dup of dupMeshes) {
+              dup.removeFromParent();
+              dup.geometry?.dispose();
+            }
             supGroup.add(gltf.scene);
             lastSupKey = '';
             dirty = true;
@@ -1511,16 +1536,25 @@ export default function AnatomyScene({
         dirty = true;
       }
 
-      // Sync supplemental Z-Anatomy meshes with BOTH supplementGroups AND left-panel system visibility / ghost state!
+      // Sync supplemental Z-Anatomy meshes with BOTH supplementGroups, left-panel system visibility, AND 3D relation highlights!
       const supGroups = s.supplementGroups ?? ['fascia', 'eye_orbit', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
-      const supKey = `${motionActive}|${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
+      const supKey = `${motionActive}|${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.relatedBones ?? []).join(',')}|${(s.relatedArteries ?? []).join(',')}|${(s.relatedNerves ?? []).join(',')}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
       if (supKey !== lastSupKey && lmDataRef.current) {
         const hiddenSet = new Set(s.hiddenParts ?? []);
         const visSet = new Set(s.visible);
         const ghostSet = new Set(s.ghostSystems ?? []);
         const groupSet = new Set(supGroups);
+        const relBoneSet = new Set(s.relatedBones ?? []);
+        const relArtSet = new Set(s.relatedArteries ?? []);
+        const relNerveSet = new Set(s.relatedNerves ?? []);
         const byId = new Map(lmDataRef.current.supplements.map(x => [x.id, x]));
-        const hasOtherSelection = s.selected.length > 0 || !!s.selectedLandmarkId || !!s.selectedSupplementId;
+        const hasOtherSelection =
+          s.selected.length > 0 ||
+          !!s.selectedLandmarkId ||
+          !!s.selectedSupplementId ||
+          relBoneSet.size > 0 ||
+          relArtSet.size > 0 ||
+          relNerveSet.size > 0;
 
         const metaSystemVisible = (meta: {group?: string; system?: SystemId} | undefined) => {
           if (!meta) return false;
@@ -1554,6 +1588,10 @@ export default function AnatomyScene({
           const meta = byId.get(supId);
           if (meta?.color) baseColor.set(meta.color);
           const isSel = s.selectedSupplementId === supId;
+          const isRelBone = relBoneSet.has(supId);
+          const isRelArt = relArtSet.has(supId);
+          const isRelNerve = relNerveSet.has(supId);
+          const isSupRel = isRelBone || isRelArt || isRelNerve;
           const isFascia = meta?.system === 'fascia' || meta?.group === 'fascia';
           const isTendonSheath = isFascia && /(腱鞘|滑膜)/.test(meta?.zh ?? '');
           const isOuterSheath =
@@ -1579,25 +1617,52 @@ export default function AnatomyScene({
             !motionActive &&
             !hiddenSet.has(supId) &&
             amount <= 0.05 &&
-            (isSel || (!s.isolate && inRegionSup && sysOn && !!meta && groupSet.has(meta.group)));
+            (isSel || isSupRel || (!s.isolate && inRegionSup && sysOn && !!meta && groupSet.has(meta.group)));
           mesh.visible = allowed;
-          const isGhosted = !isSel && (metaSystemGhosted(meta) || (!!s.xrayOthers && hasOtherSelection));
+          const isGhosted = !isSel && !isSupRel && (metaSystemGhosted(meta) || (!!s.xrayOthers && hasOtherSelection));
           if (isSel) {
             mat.side = T.DoubleSide;
             mat.transparent = false;
             mat.opacity = 1.0;
             mat.depthWrite = true;
-            mesh.renderOrder = 8;
-            mat.color.set('#2ec4bc');
-            mat.emissive.set('#146c66');
+            mesh.renderOrder = 12;
+            mat.color.set('#0fb5ab');
+            mat.emissive.set('#0a5f5a');
+            mat.emissiveIntensity = 0.62;
+          } else if (isRelArt) {
+            mat.side = T.DoubleSide;
+            mat.transparent = false;
+            mat.opacity = 1.0;
+            mat.depthWrite = true;
+            mesh.renderOrder = 11;
+            mat.color.set('#f4253a');
+            mat.emissive.set('#8f0d1b');
+            mat.emissiveIntensity = 0.56;
+          } else if (isRelNerve) {
+            mat.side = T.DoubleSide;
+            mat.transparent = false;
+            mat.opacity = 1.0;
+            mat.depthWrite = true;
+            mesh.renderOrder = 11;
+            mat.color.set('#ffb703');
+            mat.emissive.set('#8a5a00');
+            mat.emissiveIntensity = 0.54;
+          } else if (isRelBone) {
+            mat.side = T.DoubleSide;
+            mat.transparent = false;
+            mat.opacity = 1.0;
+            mat.depthWrite = true;
+            mesh.renderOrder = 10;
+            mat.color.set('#14b87a');
+            mat.emissive.set('#085c3c');
             mat.emissiveIntensity = 0.45;
           } else if (isGhosted) {
             mat.side = isOuterSheath ? T.FrontSide : T.DoubleSide;
             mat.transparent = true;
-            mat.opacity = isFascia ? 0.10 : 0.18;
+            mat.opacity = isFascia ? 0.05 : 0.07;
             mat.depthWrite = false;
             mesh.renderOrder = isFascia ? 6 : 2;
-            mat.color.copy(baseColor);
+            mat.color.set('#cad3db');
             mat.emissive.set('#000000');
             mat.emissiveIntensity = 0;
           } else if (isPalpebralLid) {

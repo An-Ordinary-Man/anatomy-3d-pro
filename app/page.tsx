@@ -49,6 +49,7 @@ import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene from './scene';
 import {fetchJsonWithRetry} from './model-download';
+import {getSupplementTarget, resolveOrganRelations} from './organ-relations';
 import {
   DEFAULT_VISIBLE,
   DEFAULT_VISIBLE_FEMALE,
@@ -748,19 +749,51 @@ export default function Home() {
     return getConceptZh(chosen, kb);
   }, [chosen, selected, state.selected.length, kb]);
 
+  const activeRelations = useMemo(() => {
+    if (!atlas) return null;
+    if (chosenSupplement && !chosenLandmark) {
+      return resolveOrganRelations(getSupplementTarget(chosenSupplement), atlas, kb, landmarksData);
+    }
+    if (chosen && !chosenLandmark && !chosenSupplement) {
+      const selParts = state.selected.map(id => parts.get(id)).filter((p): p is NonNullable<typeof p> => !!p);
+      let bounds: [number[], number[]] | undefined;
+      if (selParts.length > 0) {
+        const b0 = [Infinity, Infinity, Infinity];
+        const b1 = [-Infinity, -Infinity, -Infinity];
+        for (const p of selParts) {
+          for (let i = 0; i < 3; i++) {
+            if (p.bounds[0][i] < b0[i]) b0[i] = p.bounds[0][i];
+            if (p.bounds[1][i] > b1[i]) b1[i] = p.bounds[1][i];
+          }
+        }
+        bounds = [b0, b1];
+      }
+      return resolveOrganRelations(
+        {
+          id: selParts[0]?.id ?? chosen.id,
+          zh: chosenDisplayZh || chosen.name,
+          en: chosenMeta?.en,
+          system: selected?.system,
+          bounds,
+        },
+        atlas,
+        kb,
+        landmarksData,
+        chosenMeta?.links,
+      );
+    }
+    return null;
+  }, [atlas, kb, landmarksData, chosenSupplement, chosenLandmark, chosen, chosenDisplayZh, chosenMeta, selected, state.selected, parts]);
+
   const applyRelationHighlight = (mode: 'all' | 'bones' | 'arteries' | 'nerves') => {
-    if (!atlas || !chosenMeta?.links) return;
+    if (!atlas || !activeRelations) return;
     if (activeRelMode === mode) {
       clearRelations();
       return;
     }
-    const links = chosenMeta.links;
-    const boneEls = mode === 'all' || mode === 'bones' ? resolveConceptElements(atlas, links.bones) : [];
-    const artEls = mode === 'all' || mode === 'arteries' ? resolveConceptElements(atlas, links.arteries) : [];
-    const nerveEls =
-      mode === 'all' || mode === 'nerves'
-        ? resolveConceptElements(atlas, [...(links.nerves ?? []), ...(links.muscles ?? []), ...(links.organs ?? [])])
-        : [];
+    const boneEls = mode === 'all' || mode === 'bones' ? activeRelations.bones : [];
+    const artEls = mode === 'all' || mode === 'arteries' ? activeRelations.arteries : [];
+    const nerveEls = mode === 'all' || mode === 'nerves' ? activeRelations.nerves : [];
 
     setActiveRelMode(mode);
     setState(s => ({
@@ -2290,9 +2323,85 @@ export default function Home() {
               </div>
 
               <div className="detail-scroll" key={chosenSupplement.id}>
+                {activeRelations && (
+                  <div className="relation-card">
+                    <div className="relation-head">
+                      <Network size={14} />
+                      <strong>3D 血供 / 神经关系联动</strong>
+                    </div>
+                    <div className="relation-buttons">
+                      <Button
+                        variant="ghost"
+                        className={`rel-btn rel-all ${activeRelMode === 'all' ? 'active' : ''}`}
+                        onClick={() => applyRelationHighlight('all')}
+                      >
+                        <Sparkles size={13} /> 一键全关联 + 幽灵透视
+                      </Button>
+                      {activeRelations.bones.length > 0 && (
+                        <Button
+                          variant="ghost"
+                          className={`rel-btn rel-bone ${activeRelMode === 'bones' ? 'active' : ''}`}
+                          onClick={() => applyRelationHighlight('bones')}
+                        >
+                          <span className="legend-dot bone" /> 附着骨骼 ({activeRelations.bones.length})
+                        </Button>
+                      )}
+                      {activeRelations.arteries.length > 0 && (
+                        <Button
+                          variant="ghost"
+                          className={`rel-btn rel-art ${activeRelMode === 'arteries' ? 'active' : ''}`}
+                          onClick={() => applyRelationHighlight('arteries')}
+                        >
+                          <span className="legend-dot artery" /> 供血动脉 ({activeRelations.arteries.length})
+                        </Button>
+                      )}
+                      {activeRelations.nerves.length > 0 && (
+                        <Button
+                          variant="ghost"
+                          className={`rel-btn rel-nerve ${activeRelMode === 'nerves' ? 'active' : ''}`}
+                          onClick={() => applyRelationHighlight('nerves')}
+                        >
+                          <span className="legend-dot nerve" /> 支配神经 ({activeRelations.nerves.length})
+                        </Button>
+                      )}
+                    </div>
+                    {(activeRelations.arterySummary || activeRelations.nerveSummary) && (
+                      <div className="clinical-card" style={{marginBottom: 0, marginTop: 4}}>
+                        {activeRelations.arterySummary && (
+                          <div className="clinical-row">
+                            <span className="clinical-label">主要血供</span>
+                            <p>{activeRelations.arterySummary}</p>
+                          </div>
+                        )}
+                        {activeRelations.nerveSummary && (
+                          <div className="clinical-row">
+                            <span className="clinical-label">神经支配</span>
+                            <p>{activeRelations.nerveSummary}</p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    {activeRelMode !== 'none' && (
+                      <div className="relation-legend">
+                        <span>
+                          <i className="legend-dot primary" />
+                          当前主体
+                        </span>
+                        <span>
+                          <i className="legend-dot artery" />
+                          供血动脉
+                        </span>
+                        <span>
+                          <i className="legend-dot nerve" />
+                          支配神经
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                )}
                 <SheetDescription className="structure-description">{chosenSupplement.description}</SheetDescription>
                 <span className="context-note">
-                  该结构在 BodyParts3D 4.0 中缺失，已通过 Z-Anatomy Blender 工程坐标配准并无缝补齐至当前 3D 场景。
+                  该结构在 BodyParts3D 4.0 中缺失，已通过 Z-Anatomy / 临床解剖坐标配准并无缝补齐至当前 3D 场景。
                 </span>
               </div>
 
@@ -2328,9 +2437,16 @@ export default function Home() {
                     variant="ghost"
                     className="secondary-action"
                     onClick={() => {
+                      setActiveRelMode('none');
                       setChosenSupplement(null);
                       setDetails(false);
-                      setState(s => ({...s, selectedSupplementId: null}));
+                      setState(s => ({
+                        ...s,
+                        selectedSupplementId: null,
+                        relatedBones: [],
+                        relatedArteries: [],
+                        relatedNerves: [],
+                      }));
                     }}
                   >
                     清除选择
@@ -2358,7 +2474,7 @@ export default function Home() {
               </div>
 
               <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`}>
-                {chosenMeta?.links && Object.keys(chosenMeta.links).length > 0 && (
+                {activeRelations && (
                   <div className="relation-card">
                     <div className="relation-head">
                       <Network size={14} />
@@ -2372,37 +2488,50 @@ export default function Home() {
                       >
                         <Sparkles size={13} /> 一键全关联 + 幽灵透视
                       </Button>
-                      {chosenMeta.links.bones && chosenMeta.links.bones.length > 0 && (
+                      {activeRelations.bones.length > 0 && (
                         <Button
                           variant="ghost"
                           className={`rel-btn rel-bone ${activeRelMode === 'bones' ? 'active' : ''}`}
                           onClick={() => applyRelationHighlight('bones')}
                         >
-                          <span className="legend-dot bone" /> 附着骨骼
+                          <span className="legend-dot bone" /> 附着骨骼 ({activeRelations.bones.length})
                         </Button>
                       )}
-                      {chosenMeta.links.arteries && chosenMeta.links.arteries.length > 0 && (
+                      {activeRelations.arteries.length > 0 && (
                         <Button
                           variant="ghost"
                           className={`rel-btn rel-art ${activeRelMode === 'arteries' ? 'active' : ''}`}
                           onClick={() => applyRelationHighlight('arteries')}
                         >
-                          <span className="legend-dot artery" /> 供血动脉
+                          <span className="legend-dot artery" /> 供血动脉 ({activeRelations.arteries.length})
                         </Button>
                       )}
-                      {(chosenMeta.links.nerves?.length ?? 0) +
-                        (chosenMeta.links.muscles?.length ?? 0) +
-                        (chosenMeta.links.organs?.length ?? 0) >
-                        0 && (
+                      {activeRelations.nerves.length > 0 && (
                         <Button
                           variant="ghost"
                           className={`rel-btn rel-nerve ${activeRelMode === 'nerves' ? 'active' : ''}`}
                           onClick={() => applyRelationHighlight('nerves')}
                         >
-                          <span className="legend-dot nerve" /> 关联神经 / 肌群
+                          <span className="legend-dot nerve" /> 支配神经 / 肌群 ({activeRelations.nerves.length})
                         </Button>
                       )}
                     </div>
+                    {!chosenMeta?.med && (activeRelations.arterySummary || activeRelations.nerveSummary) && (
+                      <div className="clinical-card" style={{marginBottom: 0, marginTop: 4}}>
+                        {activeRelations.arterySummary && (
+                          <div className="clinical-row">
+                            <span className="clinical-label">主要血供</span>
+                            <p>{activeRelations.arterySummary}</p>
+                          </div>
+                        )}
+                        {activeRelations.nerveSummary && (
+                          <div className="clinical-row">
+                            <span className="clinical-label">神经支配</span>
+                            <p>{activeRelations.nerveSummary}</p>
+                          </div>
+                        )}
+                      </div>
+                    )}
                     {activeRelMode !== 'none' && (
                       <div className="relation-legend">
                         <span>

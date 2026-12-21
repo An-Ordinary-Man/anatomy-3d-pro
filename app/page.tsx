@@ -1,3 +1,4 @@
+import {AuthorAnnouncements} from './announcements';
 import {AuthorSupport} from './support';
 import {FundingTracker} from './funding';
 import {flushSync} from 'react-dom';
@@ -866,6 +867,7 @@ export default function Home() {
           <Eye size={17} />
           <span>幽灵</span>
         </Button>
+        <AuthorAnnouncements/>
         <FundingTracker/>
         <AuthorSupport/>
         <Button

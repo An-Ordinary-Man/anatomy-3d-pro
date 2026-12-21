@@ -26,6 +26,22 @@ self.addEventListener('fetch', event => {
   // Dynamic funding data: never cache
   if (url.pathname.endsWith('/funding.json')) return;
 
+  // Author announcements: Network-First so new updates appear immediately while still readable offline
+  if (url.pathname.endsWith('/announcements.json')) {
+    event.respondWith(
+      fetch(req)
+        .then(resp => {
+          if (resp && resp.ok) {
+            const copy = resp.clone();
+            caches.open(CACHE_SHELL).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return resp;
+        })
+        .catch(() => caches.match(req)),
+    );
+    return;
+  }
+
   // Metadata JSON under /models/: Network-First so newly added structures appear immediately while still working offline
   if (url.pathname.includes('/models/') && url.pathname.endsWith('.json')) {
     event.respondWith(

@@ -3,7 +3,7 @@ import type {ClippingState, MedicalKB} from './medical-kb';
 import {searchTrilingualConcepts} from './medical-kb';
 
 export type LandmarkCategory = 'recess' | 'foramen' | 'triangle' | 'bony' | 'custom';
-export type SupplementGroup = 'fascia' | 'pharynx' | 'head_muscle' | 'head_artery' | 'head_vein' | 'inguinal_abdomen' | 'cranial_nerve' | 'lymph_nodes' | 'joint_ligament' | 'viscera_gland' | 'fascia_bursa' | 'peripheral_nerve' | 'ligament';
+export type SupplementGroup = 'fascia' | 'eye_orbit' | 'pharynx' | 'head_muscle' | 'head_artery' | 'head_vein' | 'inguinal_abdomen' | 'cranial_nerve' | 'lymph_nodes' | 'joint_ligament' | 'viscera_gland' | 'fascia_bursa' | 'peripheral_nerve' | 'ligament';
 
 export interface LandmarkMedicalInfo {
   location: string;
@@ -70,6 +70,7 @@ export const LANDMARK_CATEGORY_META: Record<LandmarkCategory, {label: string; co
 
 export const SUPPLEMENT_GROUP_META: Record<SupplementGroup, {label: string; color: string}> = {
   fascia:           {label: '全身深浅筋膜、肌间隔与腱鞘', color: '#e6dfd3'},
+  eye_orbit:        {label: '视交叉/视束、眼球悬韧带与泪道', color: '#8ab8c9'},
   pharynx:          {label: '鼻咽与咽喉黏膜', color: '#d88a8f'},
   head_muscle:      {label: '头面部表情肌与咀嚼肌', color: '#c26c64'},
   head_artery:      {label: '头面部颅外与脑膜动脉', color: '#cf484c'},

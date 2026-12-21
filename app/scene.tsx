@@ -1,4 +1,4 @@
-import {isPharynxLarynxPart} from './anatomy';
+import {isEyeOrbitPart, isPharynxLarynxPart} from './anatomy';
 import {useEffect, useRef} from 'react';
 import * as T from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
@@ -454,15 +454,43 @@ export default function AnatomyScene({
     mats.set('mammary:cooper',  materialFor('mammary', {color: '#ded8c8', roughness: 0.44, clearcoat: 0.14}));
     mats.set('mammary:areola',  materialFor('mammary', {color: '#b8786e', roughness: 0.42, clearcoat: 0.22}));
 
+    // 11-layer optical & tissue differentiation for eyeball & lacrimal system (crystal-clear cornea & anterior chamber reveal iris, pupil & lens!)
+    mats.set('eye:cornea',   materialFor('sensory', {color: '#dff4ff', transparent: true, opacity: 0.20, depthWrite: false, roughness: 0.06, clearcoat: 1.0}));
+    mats.set('eye:chamber',  materialFor('sensory', {color: '#d4effa', transparent: true, opacity: 0.10, depthWrite: false, roughness: 0.05, clearcoat: 0.90}));
+    mats.set('eye:sclera',   materialFor('sensory', {color: '#f4f1ea', roughness: 0.26, clearcoat: 0.56}));
+    mats.set('eye:iris',     materialFor('sensory', {color: '#6b4222', roughness: 0.34, clearcoat: 0.38}));
+    mats.set('eye:lens',     materialFor('sensory', {color: '#f3e7ca', transparent: true, opacity: 0.62, depthWrite: false, roughness: 0.08, clearcoat: 0.96}));
+    mats.set('eye:zonule',   materialFor('sensory', {color: '#e8e0cc', roughness: 0.42, clearcoat: 0.18}));
+    mats.set('eye:uvea',     materialFor('sensory', {color: '#7d2a3a', roughness: 0.32, clearcoat: 0.46}));
+    mats.set('eye:retina',   materialFor('sensory', {color: '#e5a248', roughness: 0.34, clearcoat: 0.36}));
+    mats.set('eye:vitreous', materialFor('sensory', {color: '#e0f1f7', transparent: true, opacity: 0.22, depthWrite: false, roughness: 0.08, clearcoat: 0.80}));
+    mats.set('eye:lacrimal', materialFor('sensory', {color: '#d8978f', roughness: 0.36, clearcoat: 0.38}));
+    mats.set('eye:tarsus',   materialFor('sensory', {color: '#e6d6c5', transparent: true, opacity: 0.32, depthWrite: false, roughness: 0.46, clearcoat: 0.16}));
+
     const materialKeyForPart = (p: {system: SystemId; name: string}): string => {
-      if (p.system !== 'mammary') return p.system;
-      if (p.name.includes('脂肪')) return 'mammary:fat';
-      if (p.name.includes('乳腺叶')) return 'mammary:lobes';
-      if (p.name.includes('输乳管')) return 'mammary:ducts';
-      if (p.name.includes('输乳窦')) return 'mammary:sinuses';
-      if (p.name.includes('悬韧带') || p.name.includes('Cooper')) return 'mammary:cooper';
-      if (p.name.includes('乳晕') || p.name.includes('乳头')) return 'mammary:areola';
-      return 'mammary';
+      if (p.system === 'mammary') {
+        if (p.name.includes('脂肪')) return 'mammary:fat';
+        if (p.name.includes('乳腺叶')) return 'mammary:lobes';
+        if (p.name.includes('输乳管')) return 'mammary:ducts';
+        if (p.name.includes('输乳窦')) return 'mammary:sinuses';
+        if (p.name.includes('悬韧带') || p.name.includes('Cooper')) return 'mammary:cooper';
+        if (p.name.includes('乳晕') || p.name.includes('乳头')) return 'mammary:areola';
+        return 'mammary';
+      }
+      if (p.system === 'sensory') {
+        if (p.name.includes('角膜')) return 'eye:cornea';
+        if (p.name.includes('眼前房')) return 'eye:chamber';
+        if (p.name.includes('巩膜')) return 'eye:sclera';
+        if (p.name.includes('虹膜')) return 'eye:iris';
+        if (p.name.includes('晶状体悬韧带')) return 'eye:zonule';
+        if (p.name.includes('晶状体')) return 'eye:lens';
+        if ((p.name.includes('脉络膜') && !p.name.includes('脉络膜丛')) || p.name.includes('睫状冠')) return 'eye:uvea';
+        if (p.name.includes('视网膜')) return 'eye:retina';
+        if (p.name.includes('玻璃体')) return 'eye:vitreous';
+        if (p.name.includes('泪腺') || p.name.includes('泪囊') || p.name.includes('泪小管') || p.name.includes('泪湖') || p.name.includes('鼻泪管')) return 'eye:lacrimal';
+        if (p.name.includes('睑板')) return 'eye:tarsus';
+      }
+      return p.system;
     };
 
     // Load supplemental Z-Anatomy GLB asynchronously (shared calibrated BodyParts3D coordinate space for both Male & Female!)
@@ -507,6 +535,7 @@ export default function AnatomyScene({
     loadSupGlb('/models/supplemental-zanatomy.glb');
     loadSupGlb('/models/supplemental-extra.glb');
     loadSupGlb('/models/supplemental-fascia.glb');
+    loadSupGlb('/models/supplemental-eye.glb');
 
     let loaded = 0;
     const loadChunk = async (ci: number) => {
@@ -541,7 +570,10 @@ export default function AnatomyScene({
         if (!geometry) throw new Error('无法组装解剖结构几何体。');
         geometries.push(geometry);
         const mesh = new T.Mesh(geometry, mats.get(matKey));
-        if (matKey === 'mammary:fat') mesh.renderOrder = 4;
+        if (matKey === 'mammary:fat' || matKey === 'eye:vitreous') mesh.renderOrder = 4;
+        else if (matKey === 'eye:lens' || matKey === 'eye:tarsus') mesh.renderOrder = 5;
+        else if (matKey === 'eye:chamber') mesh.renderOrder = 6;
+        else if (matKey === 'eye:cornea') mesh.renderOrder = 7;
         mesh.frustumCulled = false;
         scene.add(mesh);
       });
@@ -962,7 +994,7 @@ export default function AnatomyScene({
       }
 
       // Sync supplemental Z-Anatomy meshes with BOTH supplementGroups AND left-panel system visibility / ghost state!
-      const supGroups = s.supplementGroups ?? ['fascia', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
+      const supGroups = s.supplementGroups ?? ['fascia', 'eye_orbit', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
       const supKey = `${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
       if (supKey !== lastSupKey && lmDataRef.current) {
         const hiddenSet = new Set(s.hiddenParts ?? []);
@@ -1007,13 +1039,19 @@ export default function AnatomyScene({
           const isOuterSheath =
             isFascia &&
             /(颈筋膜|胸筋膜|腹壁被覆|三角肌筋膜|臂筋膜|前臂筋膜|手背筋膜|阔筋膜|腘筋膜|小腿深筋膜|帽状腱膜|锁胸筋膜)/.test(meta?.zh ?? '');
+          const isPalpebralLid = supId.startsWith('SUP_Palpebral_part_of_orbicularis_oculi');
           const sysOn = metaSystemVisible(meta);
           const inRegionSup =
             !s.regionFocus ||
             (s.regionFocus === 'pharynx_larynx' &&
               !!meta &&
               (meta.group === 'pharynx' ||
-                /(咽|喉|甲状旁腺|甲状腺|舌咽|迷走|舌下|腭|蝶腭|气管旁|颈前静脉|颈筋膜)/.test(meta.zh)));
+                /(咽|喉|甲状旁腺|甲状腺|舌咽|迷走|舌下|腭|蝶腭|气管旁|颈前静脉|颈筋膜)/.test(meta.zh))) ||
+            (s.regionFocus === 'eye_orbit' &&
+              !!meta &&
+              !isPalpebralLid &&
+              (meta.group === 'eye_orbit' ||
+                /(视神经|视交叉|视束|动眼|滑车|眼神经|展神经|眼上静脉|眼下静脉|泪腺动脉|眶上动脉|眶下动脉|滑车上动脉|总腱环|眼球悬韧带|上睑提肌|泪小管)/.test(meta.zh)));
           const allowed =
             !hiddenSet.has(supId) &&
             amount <= 0.05 &&
@@ -1033,6 +1071,15 @@ export default function AnatomyScene({
             mat.opacity = isFascia ? 0.12 : 0.18;
             mat.depthWrite = false;
             mesh.renderOrder = isFascia ? 6 : 2;
+            mat.color.copy(baseColor);
+            mat.emissive.set('#000000');
+            mat.emissiveIntensity = 0;
+          } else if (isPalpebralLid) {
+            // Translucent eyelid muscle so the realistic cornea/iris/sclera remain clearly visible from the front
+            mat.transparent = true;
+            mat.opacity = 0.24;
+            mat.depthWrite = false;
+            mesh.renderOrder = 7;
             mat.color.copy(baseColor);
             mat.emissive.set('#000000');
             mat.emissiveIntensity = 0;
@@ -1165,7 +1212,10 @@ export default function AnatomyScene({
 
           let visMode = 0;
           if (!isPeeled) {
-            const inRegion = !s.regionFocus || (s.regionFocus === 'pharynx_larynx' && isPharynxLarynxPart(p));
+            const inRegion =
+              !s.regionFocus ||
+              (s.regionFocus === 'pharynx_larynx' && isPharynxLarynxPart(p)) ||
+              (s.regionFocus === 'eye_orbit' && isEyeOrbitPart(p));
             const baseVisible = s.isolate ? isHighlighted : (inRegion && visible.has(p.system)) || isHighlighted;
             if (baseVisible) {
               const ghosted = !isHighlighted && (ghostSys.has(p.system) || (!!s.xrayOthers && hasAnyHighlight));
@@ -1226,6 +1276,8 @@ export default function AnatomyScene({
             focusBox(targetsToFrame);
           } else if (s.regionFocus === 'pharynx_larynx' && !s.isolate) {
             focusPoint([0, 1.516, 0.006], 0.058, s.clipping);
+          } else if (s.regionFocus === 'eye_orbit' && !s.isolate) {
+            focusPoint([0, 1.596, 0.045], 0.042, s.clipping);
           }
         }
       }

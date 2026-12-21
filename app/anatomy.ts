@@ -53,7 +53,7 @@ export interface SceneState {
   selectedSupplementId?: string | null;
   supplementGroups?: SupplementGroup[];
   pinMode?: boolean;
-  regionFocus?: 'pharynx_larynx' | null;
+  regionFocus?: 'pharynx_larynx' | 'eye_orbit' | null;
 }
 export const DEFAULT_VISIBLE:SystemId[] = ['cardiac','sensory','skeletal','muscular','fascia','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','connective'];
 export const DEFAULT_VISIBLE_FEMALE:SystemId[] = ['cardiac','sensory','skeletal','muscular','fascia','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','mammary','connective'];
@@ -66,7 +66,7 @@ export const SEARCH_ALIASES:Record<string,string> = {
  tendon:'肌腱', fascia:'筋膜', fasciae:'筋膜', aponeurosis:'腱膜', retinaculum:'支持带', septum:'肌间隔', sheath:'腱鞘', skull:'颅骨', rib:'肋骨', vertebra:'椎骨', vertebrae:'椎骨',
  lung:'肺', lungs:'肺', kidney:'肾', kidneys:'肾', esophagus:'食管', oesophagus:'食管',
  intestine:'肠', colon:'结肠', bladder:'膀胱', uterus:'子宫', ovary:'卵巢',
- testis:'睾丸', prostate:'前列腺', eye:'眼', ear:'耳', tongue:'舌', skin:'皮肤'
+ testis:'睾丸', prostate:'前列腺', eye:'眼', eyeball:'眼球', cornea:'角膜', sclera:'巩膜', iris:'虹膜', retina:'视网膜', lens:'晶状体', vitreous:'玻璃体', pupil:'瞳孔', macula:'黄斑', lacrimal:'泪腺', chiasm:'视交叉', ear:'耳', tongue:'舌', skin:'皮肤'
 };
 export const EXPLANATIONS:Record<string,string> = {
  '心脏':'位于胸腔内的肌性泵。右心将血液泵往肺部，左心则将血液泵入体循环。',
@@ -91,4 +91,11 @@ export function isPharynxLarynxPart(p: Part): boolean {
   if (p.bounds[1][1] < 1.35 || p.bounds[0][1] > 1.60) return false;
   if (p.name === '食管' || p.name.includes('胸骨') || p.name.includes('肩胛') || p.name.includes('斜角肌') || p.name.includes('胸锁乳突')) return false;
   return PHARYNX_LARYNX_PAT.test(p.name);
+}
+
+const EYE_ORBIT_PAT = /(角膜|巩膜|虹膜|脉络膜|睫状冠|晶状体|玻璃体|视网膜|眼前房|泪腺|泪囊|泪小管|泪湖|鼻泪管|上直肌|下直肌|内侧直肌|外侧直肌|上斜肌|下斜肌|上睑提肌|节制韧带|滑车|视神经|动眼神经|眼神经|睫状神经|眶上神经|滑车上神经|滑车下神经|泪神经|鼻睫神经|眼动脉)/;
+export function isEyeOrbitPart(p: Part): boolean {
+  if (p.bounds[1][1] < 1.54 || p.bounds[0][1] > 1.66) return false;
+  if (p.name.includes('睑板') || p.name.includes('脉络膜丛') || p.name.includes('脉络膜前动脉') || p.name.includes('后内侧脉络膜动脉') || p.name.includes('杓斜肌') || p.name.includes('头侧直肌')) return false;
+  return EYE_ORBIT_PAT.test(p.name);
 }

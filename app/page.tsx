@@ -75,8 +75,8 @@ import {
   type UnifiedSearchItem,
 } from './landmarks';
 
-const ALL_SUP_GROUPS: SupplementGroup[] = ['fascia', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament', 'fascia_bursa'];
-const DEFAULT_SUP_GROUPS: SupplementGroup[] = ['fascia', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
+const ALL_SUP_GROUPS: SupplementGroup[] = ['fascia', 'eye_orbit', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament', 'fascia_bursa'];
+const DEFAULT_SUP_GROUPS: SupplementGroup[] = ['fascia', 'eye_orbit', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
 
 const initial: SceneState = {
   explode: 0,
@@ -1078,6 +1078,28 @@ export default function Home() {
           >
             咽喉
           </Button>
+          <Button
+            variant="ghost"
+            className={state.regionFocus === 'eye_orbit' ? 'preset-active' : ''}
+            onClick={() =>
+              setState(s => ({
+                ...s,
+                explode: 0,
+                selected: [],
+                selectedLandmarkId: null,
+                selectedSupplementId: null,
+                isolate: false,
+                regionFocus: 'eye_orbit',
+                ghostSystems: [],
+                visible: ['sensory', 'muscular', 'connective', 'fascia', 'nervous', 'arterial', 'venous'],
+                supplementGroups: [...new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), 'eye_orbit' as SupplementGroup, 'cranial_nerve' as SupplementGroup, 'head_artery' as SupplementGroup, 'head_vein' as SupplementGroup, 'fascia' as SupplementGroup])],
+                clipping: anchorClipping(s.clipping, [0, 1.596, 0.045], '眼眶与眼球中心', 90),
+                focusRequest: (s.focusRequest ?? 0) + 1,
+              }))
+            }
+          >
+            眼部
+          </Button>
         </div>
 
         <div className="system-list">
@@ -1664,7 +1686,7 @@ export default function Home() {
                     ? '解剖结构总览'
                     : state.explode > 0.05
                       ? '分离显示的结构'
-                      : state.regionFocus === 'pharynx_larynx' ? '咽喉精细专题 · 软骨 / 喉内肌 / 声带 / 咽缩肌 / 方形膜' : sex === 'female' ? '成年女性 · 精密三维解剖' : '成年男性 · 精密三维解剖'}
+                      : state.regionFocus === 'pharynx_larynx' ? '咽喉精细专题 · 软骨 / 喉内肌 / 声带 / 咽缩肌 / 方形膜' : state.regionFocus === 'eye_orbit' ? '眼部精细专题 · 眼球 10 层 / 眼外肌 / 视交叉视束 / 泪器 / 眶尖神经血管' : sex === 'female' ? '成年女性 · 精密三维解剖' : '成年男性 · 精密三维解剖'}
         </span>
         <span className="caption-line" />
       </div>

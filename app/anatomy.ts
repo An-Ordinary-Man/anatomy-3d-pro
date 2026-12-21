@@ -52,6 +52,7 @@ export interface SceneState {
   selectedSupplementId?: string | null;
   supplementGroups?: SupplementGroup[];
   pinMode?: boolean;
+  regionFocus?: 'pharynx_larynx' | null;
 }
 export const DEFAULT_VISIBLE:SystemId[] = ['cardiac','sensory','skeletal','muscular','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','connective'];
 export const DEFAULT_VISIBLE_FEMALE:SystemId[] = ['cardiac','sensory','skeletal','muscular','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','mammary','connective'];
@@ -82,3 +83,11 @@ export const EXPLANATIONS:Record<string,string> = {
  '膈肌':'分隔胸腔与腹腔的穹隆形宽阔肌肉。收缩时扩大胸腔容积，帮助空气吸入肺内。',
 };
 export function explanation(name:string,system:SystemId){const key=SEARCH_ALIASES[name.toLowerCase()]??name.toLowerCase();return EXPLANATIONS[key] ?? SYSTEMS.find(s=>s.id===system)?.description ?? '';}
+
+
+const PHARYNX_LARYNX_PAT = /(咽|喉|声带|声韧带|会厌|杓状|杓横|杓斜|杓会厌|环状软骨|甲状软骨|甲状舌骨|甲状会厌|环甲|环杓|甲杓|弹性圆锥|小角软骨|楔状软骨|舌骨|腭帆|腭咽|腭垂|颊咽缝|茎突咽|气管|甲状腺|颏舌|舌骨舌)/;
+export function isPharynxLarynxPart(p: Part): boolean {
+  if (p.bounds[1][1] < 1.35 || p.bounds[0][1] > 1.60) return false;
+  if (p.name === '食管' || p.name.includes('胸骨') || p.name.includes('肩胛') || p.name.includes('斜角肌') || p.name.includes('胸锁乳突')) return false;
+  return PHARYNX_LARYNX_PAT.test(p.name);
+}

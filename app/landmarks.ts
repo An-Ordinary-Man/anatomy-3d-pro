@@ -3,7 +3,7 @@ import type {ClippingState, MedicalKB} from './medical-kb';
 import {searchTrilingualConcepts} from './medical-kb';
 
 export type LandmarkCategory = 'recess' | 'foramen' | 'triangle' | 'bony' | 'custom';
-export type SupplementGroup = 'pharynx' | 'peripheral_nerve' | 'ligament';
+export type SupplementGroup = 'pharynx' | 'head_muscle' | 'head_artery' | 'head_vein' | 'inguinal_abdomen' | 'cranial_nerve' | 'lymph_nodes' | 'joint_ligament' | 'viscera_gland' | 'fascia_bursa' | 'peripheral_nerve' | 'ligament';
 
 export interface LandmarkMedicalInfo {
   location: string;
@@ -36,6 +36,7 @@ export interface SupplementalItem {
   la: string;
   ta2: string;
   group: SupplementGroup;
+  system?: SystemId;
   color: string;
   description: string;
   bounds: [number[], number[]];
@@ -69,8 +70,17 @@ export const LANDMARK_CATEGORY_META: Record<LandmarkCategory, {label: string; co
 
 export const SUPPLEMENT_GROUP_META: Record<SupplementGroup, {label: string; color: string}> = {
   pharynx:          {label: '鼻咽与咽喉黏膜', color: '#d88a8f'},
+  head_muscle:      {label: '头面部表情肌与咀嚼肌', color: '#c26c64'},
+  head_artery:      {label: '头面部颅外与脑膜动脉', color: '#cf484c'},
+  head_vein:        {label: '头部静脉与硬脑膜静脉窦', color: '#4a76b0'},
+  inguinal_abdomen: {label: '腹股沟区与前外侧腹壁', color: '#d4ccb6'},
+  cranial_nerve:    {label: '12 对脑神经与神经丛', color: '#ebd057'},
+  lymph_nodes:      {label: '全身淋巴结体系', color: '#79b87a'},
+  joint_ligament:   {label: '大关节与脊柱核心韧带', color: '#9dc7bd'},
+  viscera_gland:    {label: '涎腺、甲状旁腺与中/内耳', color: '#cfa678'},
   peripheral_nerve: {label: '四肢周围神经', color: '#e6c24a'},
-  ligament:         {label: '膝关节韧带与半月板', color: '#9dc7bd'},
+  ligament:         {label: '膝关节交叉韧带与半月板', color: '#9dc7bd'},
+  fascia_bursa:     {label: '网膜、胸膜、筋膜与滑囊', color: '#d0cab8'},
 };
 
 const CUSTOM_STORAGE_KEY = 'anatomy-pro-custom-landmarks-v1';
@@ -108,7 +118,7 @@ export function searchUnified(
   if (!raw) {
     const featured: UnifiedSearchItem[] = [];
     if (atlas.sex === 'female') {
-      for (const lid of ['FLM_DOUGLAS_POUCH', 'FLM_UTEROVESICAL_POUCH', 'FLM_WATER_UNDER_BRIDGE', 'FLM_OVARIAN_FOSSA', 'LM_PHARYNGEAL_RECESS_R']) {
+      for (const lid of ['LM_PHARYNGEAL_RECESS_R', 'LM_INGUINAL_CANAL', 'LM_HESSELBACH_TRIANGLE', 'FLM_DOUGLAS_POUCH', 'LM_HEPATORENAL_RECESS']) {
         const lm = allLandmarks.find(x => x.id === lid);
         if (lm) featured.push({kind: 'landmark', id: lm.id, landmark: lm});
       }
@@ -118,11 +128,11 @@ export function searchUnified(
       }
       return featured;
     }
-    for (const lid of ['LM_PHARYNGEAL_RECESS_R', 'LM_PIRIFORM_RECESS_R', 'LM_HEPATORENAL_RECESS', 'LM_FORAMEN_LACERUM']) {
+    for (const lid of ['LM_PHARYNGEAL_RECESS_R', 'LM_INGUINAL_CANAL', 'LM_HESSELBACH_TRIANGLE', 'LM_PIRIFORM_RECESS_R', 'LM_HEPATORENAL_RECESS']) {
       const lm = allLandmarks.find(x => x.id === lid);
       if (lm) featured.push({kind: 'landmark', id: lm.id, landmark: lm});
     }
-    for (const sid of ['SUP_Nasopharynx', 'SUP_Median_nerve_r', 'SUP_Anterior_cruciate_ligament_r']) {
+    for (const sid of ['SUP_Inguinal_ligament_r', 'SUP_Temporalis_muscle_r', 'SUP_Superior_sagittal_sinus', 'SUP_Nasopharynx']) {
       const sp = allSupplements.find(x => x.id === sid);
       if (sp) featured.push({kind: 'supplement', id: sp.id, supplement: sp});
     }

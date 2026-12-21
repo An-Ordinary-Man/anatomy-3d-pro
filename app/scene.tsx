@@ -1,3 +1,4 @@
+import {isPharynxLarynxPart} from './anatomy';
 import {useEffect, useRef} from 'react';
 import * as T from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
@@ -344,20 +345,24 @@ export default function AnatomyScene({
       return best;
     };
 
-    const materialFor = (system: SystemId) => {
+    const materialFor = (
+      system: SystemId,
+      opts?: {color?: string; transparent?: boolean; opacity?: number; depthWrite?: boolean; roughness?: number; clearcoat?: number},
+    ) => {
       const profile = PBR_PROFILES[system] ?? PBR_PROFILES.connective;
       const sysOrder = Math.max(0, SYSTEMS.findIndex(s => s.id === system));
+      const isTrans = opts?.transparent ?? (system === 'integumentary');
       const m = new T.MeshPhysicalMaterial({
-        color: SYSTEMS.find(s => s.id === system)?.color ?? '#aebbb8',
+        color: opts?.color ?? (SYSTEMS.find(s => s.id === system)?.color ?? '#aebbb8'),
         metalness: profile.metalness,
-        roughness: profile.roughness,
-        clearcoat: profile.clearcoat,
+        roughness: opts?.roughness ?? profile.roughness,
+        clearcoat: opts?.clearcoat ?? profile.clearcoat,
         clearcoatRoughness: profile.clearcoatRoughness,
         side: T.DoubleSide,
-        transparent: system === 'integumentary',
-        opacity: system === 'integumentary' ? 0.11 : 1,
-        depthWrite: system !== 'integumentary',
-        polygonOffset: system !== 'integumentary',
+        transparent: isTrans,
+        opacity: opts?.opacity ?? (system === 'integumentary' ? 0.11 : 1),
+        depthWrite: opts?.depthWrite ?? !isTrans,
+        polygonOffset: !isTrans,
         polygonOffsetFactor: sysOrder * 0.06,
         polygonOffsetUnits: sysOrder * 0.35,
       });
@@ -439,45 +444,67 @@ export default function AnatomyScene({
       return m;
     };
 
-    const mats = new Map(SYSTEMS.map(s => [s.id, materialFor(s.id)]));
+    const mats = new Map<string, T.MeshPhysicalMaterial>(SYSTEMS.map(s => [s.id, materialFor(s.id)]));
+    // Fine anatomical tissue differentiation for female mammary system (translucent adipose reveals internal lobes, ducts, sinuses & Cooper ligaments!)
+    mats.set('mammary:fat',     materialFor('mammary', {color: '#f2d6a6', transparent: true, opacity: 0.28, depthWrite: false, roughness: 0.46, clearcoat: 0.15}));
+    mats.set('mammary:lobes',   materialFor('mammary', {color: '#d4738a', roughness: 0.34, clearcoat: 0.36}));
+    mats.set('mammary:ducts',   materialFor('mammary', {color: '#f5ede0', roughness: 0.28, clearcoat: 0.46}));
+    mats.set('mammary:sinuses', materialFor('mammary', {color: '#c4536e', roughness: 0.30, clearcoat: 0.42}));
+    mats.set('mammary:cooper',  materialFor('mammary', {color: '#ded8c8', roughness: 0.44, clearcoat: 0.14}));
+    mats.set('mammary:areola',  materialFor('mammary', {color: '#b8786e', roughness: 0.42, clearcoat: 0.22}));
+
+    const materialKeyForPart = (p: {system: SystemId; name: string}): string => {
+      if (p.system !== 'mammary') return p.system;
+      if (p.name.includes('脂肪')) return 'mammary:fat';
+      if (p.name.includes('乳腺叶')) return 'mammary:lobes';
+      if (p.name.includes('输乳管')) return 'mammary:ducts';
+      if (p.name.includes('输乳窦')) return 'mammary:sinuses';
+      if (p.name.includes('悬韧带') || p.name.includes('Cooper')) return 'mammary:cooper';
+      if (p.name.includes('乳晕') || p.name.includes('乳头')) return 'mammary:areola';
+      return 'mammary';
+    };
 
     // Load supplemental Z-Anatomy GLB asynchronously (shared calibrated BodyParts3D coordinate space for both Male & Female!)
     const gltfLoader = new GLTFLoader();
-    gltfLoader.load(
-      resolveModelAssetUrl('/models/supplemental-zanatomy.glb'),
-      gltf => {
-        if (disposed) return;
-        const supList = lmDataRef.current?.supplements ?? [];
-        const byId = new Map(supList.map(s => [s.id, s]));
-        gltf.scene.traverse(obj => {
-          if (!(obj instanceof T.Mesh)) return;
-          const cleanName = obj.name.replace(/\.00\d+$/, '');
-          const meta = byId.get(obj.name) ?? byId.get(cleanName);
-          const hex = meta?.color ?? '#d88a8f';
-          const baseColor = new T.Color(hex);
-          const mat = new T.MeshPhysicalMaterial({
-            color: baseColor.clone(),
-            roughness: 0.34,
-            metalness: 0.04,
-            clearcoat: 0.38,
-            clearcoatRoughness: 0.22,
-            side: T.DoubleSide,
-            clippingPlanes: activeClipPlanes,
+    const loadSupGlb = (relPath: string) => {
+      gltfLoader.load(
+        resolveModelAssetUrl(relPath),
+        gltf => {
+          if (disposed) return;
+          const supList = lmDataRef.current?.supplements ?? [];
+          const byId = new Map(supList.map(s => [s.id, s]));
+          gltf.scene.traverse(obj => {
+            if (!(obj instanceof T.Mesh)) return;
+            const cleanName = obj.name.replace(/\.00\d+$/, '');
+            const meta = byId.get(obj.name) ?? byId.get(cleanName);
+            const hex = meta?.color ?? '#d88a8f';
+            const baseColor = new T.Color(hex);
+            const mat = new T.MeshPhysicalMaterial({
+              color: baseColor.clone(),
+              roughness: 0.34,
+              metalness: 0.04,
+              clearcoat: 0.38,
+              clearcoatRoughness: 0.22,
+              side: T.DoubleSide,
+              clippingPlanes: activeClipPlanes,
+            });
+            obj.material = mat;
+            obj.userData.supId = meta?.id ?? cleanName;
+            materials.push(mat);
+            supMeshes.set(obj.userData.supId, {mesh: obj, baseColor, mat});
           });
-          obj.material = mat;
-          obj.userData.supId = meta?.id ?? cleanName;
-          materials.push(mat);
-          supMeshes.set(obj.userData.supId, {mesh: obj, baseColor, mat});
-        });
-        supGroup.add(gltf.scene);
-        lastSupKey = '';
-        dirty = true;
-      },
-      undefined,
-      () => {
-        // Supplemental GLB optional
-      },
-    );
+          supGroup.add(gltf.scene);
+          lastSupKey = '';
+          dirty = true;
+        },
+        undefined,
+        () => {
+          // Supplemental GLB optional
+        },
+      );
+    };
+    loadSupGlb('/models/supplemental-zanatomy.glb');
+    loadSupGlb('/models/supplemental-extra.glb');
 
     let loaded = 0;
     const loadChunk = async (ci: number) => {
@@ -501,16 +528,18 @@ export default function AnatomyScene({
         pickers[i] = pick;
         geometries.push(g);
         g.setAttribute('partIndex', new T.BufferAttribute(new Float32Array(p.vertexCount).fill(i), 1));
-        const list = groups.get(p.system) ?? [];
+        const matKey = materialKeyForPart(p);
+        const list = groups.get(matKey) ?? [];
         list.push(g);
-        groups.set(p.system, list);
+        groups.set(matKey, list);
       });
 
-      groups.forEach((gs, system) => {
+      groups.forEach((gs, matKey) => {
         const geometry = mergeGeometries(gs, false);
         if (!geometry) throw new Error('无法组装解剖结构几何体。');
         geometries.push(geometry);
-        const mesh = new T.Mesh(geometry, mats.get(system as SystemId));
+        const mesh = new T.Mesh(geometry, mats.get(matKey));
+        if (matKey === 'mammary:fat') mesh.renderOrder = 4;
         mesh.frustumCulled = false;
         scene.add(mesh);
       });
@@ -931,8 +960,8 @@ export default function AnatomyScene({
       }
 
       // Sync supplemental Z-Anatomy meshes with BOTH supplementGroups AND left-panel system visibility / ghost state!
-      const supGroups = s.supplementGroups ?? ['pharynx', 'peripheral_nerve', 'ligament'];
-      const supKey = `${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${amount > 0.05}|${supMeshes.size}`;
+      const supGroups = s.supplementGroups ?? ['pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
+      const supKey = `${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
       if (supKey !== lastSupKey && lmDataRef.current) {
         const hiddenSet = new Set(s.hiddenParts ?? []);
         const visSet = new Set(s.visible);
@@ -941,29 +970,47 @@ export default function AnatomyScene({
         const byId = new Map(lmDataRef.current.supplements.map(x => [x.id, x]));
         const hasOtherSelection = s.selected.length > 0 || !!s.selectedLandmarkId || !!s.selectedSupplementId;
 
-        const groupSystemVisible = (g: string | undefined) => {
+        const metaSystemVisible = (meta: {group?: string; system?: SystemId} | undefined) => {
+          if (meta?.group === 'pharynx') return visSet.has('digestive') || visSet.has('respiratory');
+          if (meta?.system) return visSet.has(meta.system);
+          const g = meta?.group;
           if (g === 'peripheral_nerve') return visSet.has('nervous');
           if (g === 'ligament') return visSet.has('connective');
-          if (g === 'pharynx') return visSet.has('digestive') || visSet.has('respiratory');
+          if (g === 'head_muscle') return visSet.has('muscular');
+          if (g === 'head_artery') return visSet.has('arterial');
+          if (g === 'head_vein') return visSet.has('venous');
           return visSet.size > 0;
         };
-        const groupSystemGhosted = (g: string | undefined) => {
+        const metaSystemGhosted = (meta: {group?: string; system?: SystemId} | undefined) => {
+          if (meta?.group === 'pharynx') return ghostSet.has('digestive') || ghostSet.has('respiratory');
+          if (meta?.system) return ghostSet.has(meta.system);
+          const g = meta?.group;
           if (g === 'peripheral_nerve') return ghostSet.has('nervous');
           if (g === 'ligament') return ghostSet.has('connective');
-          if (g === 'pharynx') return ghostSet.has('digestive') || ghostSet.has('respiratory');
+          if (g === 'head_muscle') return ghostSet.has('muscular');
+          if (g === 'head_artery') return ghostSet.has('arterial');
+          if (g === 'head_vein') return ghostSet.has('venous');
           return false;
         };
 
-        supMeshes.forEach(({mesh, baseColor, mat}, supId) => {
+        supMeshes.forEach((entry, supId) => {
+          const {mesh, baseColor, mat} = entry;
           const meta = byId.get(supId);
+          if (meta?.color) baseColor.set(meta.color);
           const isSel = s.selectedSupplementId === supId;
-          const sysOn = groupSystemVisible(meta?.group);
+          const sysOn = metaSystemVisible(meta);
+          const inRegionSup =
+            !s.regionFocus ||
+            (s.regionFocus === 'pharynx_larynx' &&
+              !!meta &&
+              (meta.group === 'pharynx' ||
+                /(咽|喉|甲状旁腺|甲状腺|舌咽|迷走|舌下|腭|蝶腭|气管旁|颈前静脉)/.test(meta.zh)));
           const allowed =
             !hiddenSet.has(supId) &&
             amount <= 0.05 &&
-            (isSel || (!s.isolate && sysOn && (!meta || groupSet.has(meta.group))));
+            (isSel || (!s.isolate && inRegionSup && sysOn && (!meta || groupSet.has(meta.group))));
           mesh.visible = allowed;
-          const isGhosted = !isSel && (groupSystemGhosted(meta?.group) || (!!s.xrayOthers && hasOtherSelection));
+          const isGhosted = !isSel && (metaSystemGhosted(meta) || (!!s.xrayOthers && hasOtherSelection));
           mat.transparent = isGhosted;
           mat.opacity = isGhosted ? 0.18 : 1.0;
           mat.depthWrite = !isGhosted;
@@ -1016,7 +1063,8 @@ export default function AnatomyScene({
         lastState?.xrayOthers !== s.xrayOthers ||
         lastState?.relatedBones !== s.relatedBones ||
         lastState?.relatedArteries !== s.relatedArteries ||
-        lastState?.relatedNerves !== s.relatedNerves;
+        lastState?.relatedNerves !== s.relatedNerves ||
+        lastState?.regionFocus !== s.regionFocus;
 
       const moving = Math.abs(amount - s.explode) > 0.0001;
       if (moving) {
@@ -1084,7 +1132,8 @@ export default function AnatomyScene({
 
           let visMode = 0;
           if (!isPeeled) {
-            const baseVisible = s.isolate ? isHighlighted : visible.has(p.system) || isHighlighted;
+            const inRegion = !s.regionFocus || (s.regionFocus === 'pharynx_larynx' && isPharynxLarynxPart(p));
+            const baseVisible = s.isolate ? isHighlighted : (inRegion && visible.has(p.system)) || isHighlighted;
             if (baseVisible) {
               const ghosted = !isHighlighted && (ghostSys.has(p.system) || (!!s.xrayOthers && hasAnyHighlight));
               visMode = ghosted ? 2 : 1;
@@ -1142,6 +1191,8 @@ export default function AnatomyScene({
           ];
           if (targetsToFrame.length > 0 && !s.isolate) {
             focusBox(targetsToFrame);
+          } else if (s.regionFocus === 'pharynx_larynx' && !s.isolate) {
+            focusPoint([0, 1.516, 0.006], 0.058, s.clipping);
           }
         }
       }

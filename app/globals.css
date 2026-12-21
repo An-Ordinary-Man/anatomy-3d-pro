@@ -243,3 +243,111 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 .footer-links{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
 .feedback-link{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:#51606e;text-decoration:none;padding:2px 6px;border-radius:4px;transition:background .15s,color .15s}
 .feedback-link:hover{background:#1825360c;color:#1b4e4a;text-decoration:underline}
+
+/* === Clean Mobile / Vertical 9:16 Header Layout (Zero Overlap) === */
+@media (max-width: 767px) {
+  .identity {
+    top: max(12px, env(safe-area-inset-top));
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+  }
+  .eyebrow {
+    display: none;
+  }
+  .identity-title-row {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .identity h1 {
+    font-size: 22px;
+    margin: 0;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .identity h1 .edition {
+    font-size: 9px;
+    padding: 1px 6px;
+  }
+  .identity-meta {
+    margin-top: 3px;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sex-switch {
+    flex-shrink: 0;
+    padding: 2px;
+  }
+  .sex-switch button {
+    font-size: 11.5px;
+    padding: 4px 11px;
+  }
+
+  .top-actions {
+    top: max(64px, calc(env(safe-area-inset-top) + 52px));
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .top-actions button,
+  .top-actions .icon-button {
+    width: auto;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 9px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .top-actions button span {
+    display: inline;
+  }
+  .top-actions button kbd {
+    display: none;
+  }
+
+  .view-controls {
+    top: max(110px, calc(env(safe-area-inset-top) + 98px));
+    padding: 3px;
+  }
+  .view-controls button {
+    width: 38px;
+    height: 36px;
+    font-size: 11.5px;
+  }
+  .view-controls i {
+    height: 22px;
+    margin: 7px 3px;
+  }
+
+  .search-panel,
+  .clip-panel,
+  .landmarks-panel {
+    top: max(110px, calc(env(safe-area-inset-top) + 98px));
+  }
+}
+
+@media (max-width: 459px) {
+  .top-actions {
+    gap: 4px;
+  }
+  .top-actions button span {
+    display: none;
+  }
+  .top-actions button,
+  .top-actions .icon-button {
+    width: 40px;
+    min-width: 40px;
+    padding: 0;
+  }
+}
+
+.layer-presets button.preset-active{background:#263b48;color:#fff;border-color:#263b48}

@@ -73,7 +73,8 @@ import {
   type UnifiedSearchItem,
 } from './landmarks';
 
-const ALL_SUP_GROUPS: SupplementGroup[] = ['pharynx', 'peripheral_nerve', 'ligament'];
+const ALL_SUP_GROUPS: SupplementGroup[] = ['pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament', 'fascia_bursa'];
+const DEFAULT_SUP_GROUPS: SupplementGroup[] = ['pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
 
 const initial: SceneState = {
   explode: 0,
@@ -96,7 +97,7 @@ const initial: SceneState = {
   landmarkFilter: 'curated',
   selectedLandmarkId: null,
   selectedSupplementId: null,
-  supplementGroups: ALL_SUP_GROUPS,
+  supplementGroups: DEFAULT_SUP_GROUPS,
   pinMode: false,
 };
 
@@ -123,6 +124,30 @@ export default function Home() {
   const [lmSearch, setLmSearch] = useState('');
   const [details, setDetails] = useState(false);
   const [about, setAbout] = useState(false);
+  const [installTip, setInstallTip] = useState(false);
+  const [deferredInstall, setDeferredInstall] = useState<any>(null);
+  const [isStandalone, setIsStandalone] = useState(false);
+
+  useEffect(() => {
+    const standalone = window.matchMedia?.('(display-mode: standalone)').matches || (navigator as any).standalone === true || location.hostname === '127.0.0.1';
+    setIsStandalone(!!standalone);
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setDeferredInstall(e);
+    };
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (deferredInstall) {
+      deferredInstall.prompt();
+      try { await deferredInstall.userChoice; } catch {}
+      setDeferredInstall(null);
+    } else {
+      setInstallTip(true);
+    }
+  };
   const [query, setQuery] = useState('');
   const [chosen, setChosen] = useState<Concept | null>(null);
   const [chosenLandmark, setChosenLandmark] = useState<LandmarkItem | null>(null);
@@ -458,9 +483,16 @@ export default function Home() {
               transverse: makeAxis(lm.recommendedClip.transverse, 1),
             }
           : anchorClipping(s.clipping, lm.pos, lm.zh, 120);
-        const nextSupGroups = s.supplementGroups?.includes('pharynx')
-          ? s.supplementGroups
-          : [...(s.supplementGroups ?? ALL_SUP_GROUPS), 'pharynx' as SupplementGroup];
+        const isInguinalLm = lm.id.includes('INGUINAL') || lm.id.includes('HESSELBACH') || lm.id.includes('FEMORAL_RING');
+        const neededGroups: SupplementGroup[] = isInguinalLm || lm.id.includes('FEMORAL')
+          ? ['inguinal_abdomen']
+          : ['pharynx'];
+        const curSups = s.supplementGroups ?? DEFAULT_SUP_GROUPS;
+        const nextSupGroups = [...new Set([...curSups, ...neededGroups])];
+        const nextVisible = isInguinalLm && lm.recommendedSystems
+          ? lm.recommendedSystems
+          : (lm.recommendedSystems ? Array.from(new Set([...s.visible, ...lm.recommendedSystems])) : s.visible);
+        const nextGhost = isInguinalLm ? ['muscular' as SystemId] : (s.ghostSystems ?? []);
 
         return {
           ...s,
@@ -473,7 +505,8 @@ export default function Home() {
           relatedBones: neighborEls,
           relatedArteries: [],
           relatedNerves: [],
-          visible: lm.recommendedSystems ? Array.from(new Set([...s.visible, ...lm.recommendedSystems])) : s.visible,
+          visible: nextVisible,
+          ghostSystems: nextGhost,
           supplementGroups: nextSupGroups,
           clipping: nextClip,
           focusRequest: (s.focusRequest ?? 0) + 1,
@@ -507,10 +540,11 @@ export default function Home() {
         relatedBones: [],
         relatedArteries: [],
         relatedNerves: [],
+        visible: sp.system && !s.visible.includes(sp.system) ? [...s.visible, sp.system] : s.visible,
         hiddenParts: (s.hiddenParts ?? []).filter(id => id !== sp.id),
-        supplementGroups: (s.supplementGroups ?? ALL_SUP_GROUPS).includes(sp.group)
+        supplementGroups: (s.supplementGroups ?? DEFAULT_SUP_GROUPS).includes(sp.group)
           ? s.supplementGroups
-          : [...(s.supplementGroups ?? ALL_SUP_GROUPS), sp.group],
+          : [...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), sp.group],
         clipping: anchorClipping(s.clipping, sp.center, sp.zh, spanMm),
         focusRequest: (s.focusRequest ?? 0) + 1,
       }));
@@ -616,7 +650,7 @@ export default function Home() {
 
   const toggleSupGroup = (g: SupplementGroup) => {
     setState(s => {
-      const prev = s.supplementGroups ?? ALL_SUP_GROUPS;
+      const prev = s.supplementGroups ?? DEFAULT_SUP_GROUPS;
       const next = prev.includes(g) ? prev.filter(x => x !== g) : [...prev, g];
       return {...s, supplementGroups: next};
     });
@@ -913,13 +947,13 @@ export default function Home() {
         <div className="layer-presets">
           <Button
             variant="ghost"
-            onClick={() => setState(s => ({...s, selected: [], isolate: false, ghostSystems: [], visible: sex === 'female' ? DEFAULT_VISIBLE_FEMALE : DEFAULT_VISIBLE}))}
+            onClick={() => setState(s => ({...s, selected: [], isolate: false, regionFocus: null, ghostSystems: [], visible: sex === 'female' ? DEFAULT_VISIBLE_FEMALE : DEFAULT_VISIBLE, reset: s.reset + 1}))}
           >
             全身
           </Button>
           <Button
             variant="ghost"
-            onClick={() => setState(s => ({...s, selected: [], isolate: false, ghostSystems: [], visible: ['skeletal']}))}
+            onClick={() => setState(s => ({...s, selected: [], isolate: false, regionFocus: null, ghostSystems: [], visible: ['skeletal']}))}
           >
             骨骼
           </Button>
@@ -931,6 +965,7 @@ export default function Home() {
                 selected: [],
                 isolate: false,
                 ghostSystems: [],
+                regionFocus: null,
                 visible: ['skeletal', 'muscular', 'connective'],
               }))
             }
@@ -945,43 +980,50 @@ export default function Home() {
                 selected: [],
                 isolate: false,
                 ghostSystems: [],
+                regionFocus: null,
                 visible: ['cardiac', 'arterial', 'venous', 'nervous'],
               }))
             }
           >
             脉管神经
           </Button>
-          {sex === 'female' ? (
-            <Button
-              variant="ghost"
-              onClick={() =>
-                setState(s => ({
-                  ...s,
-                  selected: [],
-                  isolate: false,
-                  ghostSystems: [],
-                  visible: ['reproductive', 'mammary', 'urinary', 'skeletal'],
-                }))
-              }
-            >
-              盆腔生殖
-            </Button>
-          ) : (
-            <Button
-              variant="ghost"
-              onClick={() =>
-                setState(s => ({
-                  ...s,
-                  selected: [],
-                  isolate: false,
-                  ghostSystems: [],
-                  visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive'],
-                }))
-              }
-            >
-              内脏
-            </Button>
-          )}
+          <Button
+            variant="ghost"
+            onClick={() =>
+              setState(s => ({
+                ...s,
+                selected: [],
+                isolate: false,
+                regionFocus: null,
+                ghostSystems: [],
+                visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine'],
+              }))
+            }
+          >
+            内脏
+          </Button>
+          <Button
+            variant="ghost"
+            className={state.regionFocus === 'pharynx_larynx' ? 'preset-active' : ''}
+            onClick={() =>
+              setState(s => ({
+                ...s,
+                explode: 0,
+                selected: [],
+                selectedLandmarkId: null,
+                selectedSupplementId: null,
+                isolate: false,
+                regionFocus: 'pharynx_larynx',
+                ghostSystems: [],
+                visible: ['skeletal', 'muscular', 'connective', 'respiratory', 'digestive', 'endocrine', 'arterial', 'venous', 'nervous', 'lymphatic'],
+                supplementGroups: [...new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), 'pharynx' as SupplementGroup, 'cranial_nerve' as SupplementGroup, 'viscera_gland' as SupplementGroup])],
+                clipping: anchorClipping(s.clipping, [0, 1.516, 0.006], '咽喉专题中心', 90),
+                focusRequest: (s.focusRequest ?? 0) + 1,
+              }))
+            }
+          >
+            咽喉
+          </Button>
         </div>
 
         <div className="system-list">
@@ -1081,10 +1123,10 @@ export default function Home() {
 
           {/* Supplemental Z-Anatomy Entity Packs */}
           <div className="sup-section">
-            <div className="sup-section-title">Z-Anatomy 缺失实体补充包（31 个 3D 实体）</div>
+            <div className="sup-section-title">Z-Anatomy 缺失实体补充包（{landmarksData?.supplements.length ?? 231} 个 3D 实体）</div>
             <div className="sup-toggles">
               {ALL_SUP_GROUPS.map(g => {
-                const on = (state.supplementGroups ?? ALL_SUP_GROUPS).includes(g);
+                const on = (state.supplementGroups ?? DEFAULT_SUP_GROUPS).includes(g);
                 const meta = SUPPLEMENT_GROUP_META[g];
                 const cnt = landmarksData?.supplements.filter(s => s.group === g).length ?? 0;
                 return (
@@ -1427,7 +1469,7 @@ export default function Home() {
           >
             <ComboboxInput
               autoFocus
-              placeholder={sex === 'female' ? "搜 直肠子宫陷凹、子宫、卵巢、乳腺叶、咽隐窝、正中神经、胎盘…" : "搜 咽隐窝、梨状隐窝、鼻咽、正中神经、前交叉韧带、femur、TA2:2873…"}
+              placeholder="搜 声带、会厌、环甲膜、方形膜、咽隐窝、梨状隐窝、海氏三角、面神经…"
               aria-label="三语搜索解剖结构与地标"
               showTrigger={false}
             />
@@ -1553,7 +1595,7 @@ export default function Home() {
                     ? '解剖结构总览'
                     : state.explode > 0.05
                       ? '分离显示的结构'
-                      : sex === 'female' ? '成年女性 · 精密三维解剖' : '成年男性 · 精密三维解剖'}
+                      : state.regionFocus === 'pharynx_larynx' ? '咽喉精细专题 · 软骨 / 喉内肌 / 声带 / 咽缩肌 / 方形膜' : sex === 'female' ? '成年女性 · 精密三维解剖' : '成年男性 · 精密三维解剖'}
         </span>
         <span className="caption-line" />
       </div>
@@ -2064,7 +2106,7 @@ export default function Home() {
           <div className="about-copy">
             <p>
               <strong>多层解剖架构</strong>
-              <br />• 2,234 个 BodyParts3D 主网格 + 31 个 Z-Anatomy 补充实体（鼻咽/咽鼓管/扁桃体/四肢周围神经/膝关节韧带与半月板）
+              <br />• 2,234+ 主网格 + {landmarksData?.supplements.length ?? 652} 个 Z-Anatomy 全身补充实体（头面部肌血管/12对脑神经/全身淋巴结/大关节韧带/咽喉精细结构/腹股沟区）
               <br />• {allLandmarks.length} 个 3D 解剖地标与隐窝（含咽隐窝、梨状隐窝、肝肾隐窝、破裂孔等带自动剖切引导）
               <br />• 内置 3D 标点校准模式，可随时补充与导出自定义解剖结构
             </p>
@@ -2080,6 +2122,29 @@ export default function Home() {
               • <strong>BodyParts3D 4.0（男性）</strong>，© DBCLS，CC BY-SA 2.1 JP / CC BY 4.0。<br />• <strong>Human Reference Atlas (HuBMAP) Adult Female v1.10（女性）</strong> + Visible Human Female，CC BY 4.0（参考 <strong>slorksmo/Human-Atlas</strong>，MIT）。
               <br />• <strong>Z-Anatomy (Startup.blend & TA2.csv)</strong>，CC BY-SA 4.0。
               <br />• 基础 Web 框架源自 <strong>ashemag/human-atlas</strong> 与 <strong>lll888666/human-atlas-chinese</strong>（MIT）。
+            </p>
+          </div>
+        </SheetContent>
+      </Sheet>
+
+      <Sheet open={installTip} onOpenChange={setInstallTip}>
+        <SheetContent className="about-sheet glass">
+          <div className="eyebrow">离线桌面 / 手机应用</div>
+          <SheetTitle className="structure-title">添加到主屏幕（免下载秒开）</SheetTitle>
+          <SheetDescription>支持离线缓存 3D 模型，下次打开无需重复下载、全屏无地址栏。</SheetDescription>
+          <div className="about-copy">
+            <p>
+              <strong>iPhone / iPad（Safari 浏览器）</strong>
+              <br />1. 点击底部工具栏中间的 <strong>「分享」图标（方框带向上箭头）</strong>
+              <br />2. 向下滑点击 <strong>「添加到主屏幕」</strong> → 点右上角「添加」即可。
+            </p>
+            <p>
+              <strong>安卓手机（Chrome / Edge / 夸克等）</strong>
+              <br />点击浏览器菜单 <strong>「添加到主屏幕」</strong> 或 <strong>「安装应用」</strong>。
+            </p>
+            <p>
+              <strong>Windows / Mac 电脑（Chrome / Edge）</strong>
+              <br />点击地址栏最右侧的 <strong>「安装图标」</strong> 即可作为独立桌面软件启动。
             </p>
           </div>
         </SheetContent>

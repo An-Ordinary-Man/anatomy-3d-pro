@@ -280,3 +280,20 @@
   font-weight: 600;
 }
 .ann-aside footer { text-align: right; color: #496574; }
+
+.ann-version,.update-choices {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:5px;
+}
+.ann-version {margin:12px 0; font-size:13px; background:#f2f7f8; padding:10px 14px; border-radius:12px}
+.ann-version small {width:100%; color:#536973}
+.ann-version button,.update-choices button {color:#12625c; font-size:13px; padding:9px 5px}
+.ann-version button {font-weight:600}
+.app-update {line-height:1.65;width:min(430px,94vw)}
+.app-update h3 {font-weight:600;margin:16px 0 6px}
+.app-update ul {list-style:disc;padding-left:20px;margin:12px 0;color:#516675}
+.app-update a.update-cta,.app-update button.update-cta {
+  display:block; width:100%; text-align:center; color:white; background:#14665f;
+  padding:12px; margin:18px 0 8px; border-radius:10px; text-decoration:none; font-weight:600;
+}
+.app-update .update-fallback {display:block;text-align:center;color:#12625c;font-size:12px;padding:6px}
+.update-choices {margin-top:10px;border-top:1px solid #dde8eb}

@@ -3,140 +3,90 @@ import {createPortal} from 'react-dom';
 import {ExternalLink, Mail, Megaphone, Pin, Sparkles, X} from 'lucide-react';
 import './announcements.css';
 
-export interface AnnouncementHighlight {
-  label: string;
-  detail: string;
+import {canNotify, compare, download, feed, fetchNews, releases, type Platform, type News} from './feed';
+
+declare const __BUNDLED_NEWS__: unknown;
+declare const __ATLAS_VERSION__: string;
+declare global {
+  interface Window {
+    atlasDesktop?: {platform:string;read:(key:string)=>string|null;save:(key:string,value:string)=>void};
+    Capacitor?: {getPlatform?:()=>string};
+  }
 }
-
-export interface AnnouncementLink {
-  label: string;
-  url: string;
+const version=__ATLAS_VERSION__;
+const local=feed.parse(__BUNDLED_NEWS__);
+const desktop=window.atlasDesktop;
+const platform:Platform=desktop?.platform==='darwin'||desktop?.platform==='win32' ? desktop.platform :
+  window.Capacitor?.getPlatform?.()==='android' ? 'android' : 'web';
+const installed=platform!=='web';
+const keyName=(key:string)=>key==='read'?'anatomy-pro-read-announcement-id':'atlas-update-'+key;
+function read(key:string){
+  try{return desktop?desktop.read(key):localStorage.getItem(keyName(key))}catch{return null}
 }
-
-export interface AnnouncementItem {
-  id: string;
-  date: string;
-  version?: string;
-  tag?: string;
-  pinned?: boolean;
-  title: string;
-  summary: string;
-  highlights?: AnnouncementHighlight[];
-  links?: AnnouncementLink[];
-  closing?: string;
-  aside?: {
-    title: string;
-    intro: string;
-    jokes: string[];
-    finding: string;
-    quote: string;
-    closing: string[];
-    signature: string;
-  };
+function save(key:string,value:string){
+  try{if(desktop)desktop.save(key,value);else localStorage.setItem(keyName(key),value)}catch{/* Storage disabled. */}
 }
-
-export interface AnnouncementsData {
-  latestId: string;
-  updatedAt: string;
-  authorNote?: string;
-  contact?: string;
-  items: AnnouncementItem[];
+function initial():News{
+  try{
+    const cached=feed.parse(JSON.parse(read('news')||'null'));
+    if(compare(cached.release,version)>=0 && cached.updatedAt>=local.updatedAt) return cached;
+  }catch{/* Missing or incomplete cache. */}
+  return local;
 }
-
-const READ_KEY = 'anatomy-pro-read-announcement-id';
-
-const FALLBACK_DATA: AnnouncementsData = {
-  latestId: '2026-12-21-v1.1.0',
-  updatedAt: '2026-12-21',
-  authorNote:
-    '感谢每一位同学、医学生和同行的支持、转发与宝贵反馈！正是大家的建议让这个免费开源图谱不断变精细。祝大家学业顺利、逢考必过、科研与临床一路顺风！',
-  contact: 'senki@dotmail.com',
-  items: [
-    {
-      id: '2026-12-21-v1.1.0',
-      date: '2026-12-21',
-      version: 'v1.1.0',
-      tag: '重磅更新',
-      pinned: true,
-      title: '全身 111 个半透明筋膜系统上线、女性乳腺贴合重建 & 全平台安装包更新',
-      summary:
-        '针对大家集中反馈的「筋膜结构缺失」与「女性乳腺贴合度」问题完成了全面升级，并同步重新打包了 Android / Windows / macOS 离线安装包（v1.1.0）。',
-      highlights: [
-        {
-          label: '全身筋膜系统（111 个 3D 实体，默认半透明开启）',
-          detail:
-            '补齐颈/胸/腹/背（胸腰筋膜完整三层）及上下肢深筋膜、全部肌间隔、支持带与滑膜腱鞘，默认半透明丝膜呈现，左侧新增独立「筋膜」系统树与一键视图。',
-        },
-        {
-          label: '女性乳腺精细贴合重建 & 6 层组织着色',
-          detail:
-            '基于真实胸壁曲面贴合重建双侧乳腺，彻底修复悬浮问题，细腻呈现脂肪、乳腺叶、主输乳管、输乳窦、Cooper 悬韧带及乳晕乳头 6 层解剖结构。',
-        },
-        {
-          label: 'v1.1.0 全平台离线安装包重新打包',
-          detail:
-            'Android (.apk)、Windows (.exe)、macOS (.dmg) 离线安装包同步升级至 v1.1.0，完整内置全部最新男女模型与筋膜系统，免网可用。',
-        },
-      ],
-      links: [
-        {
-          label: '下载 v1.1.0 三端离线安装包 (GitHub Release)',
-          url: 'https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.1.0',
-        },
-      ],
-      closing:
-        '再次感谢大家一直以来的鼓励与包容！后续所有更新都会第一时间在这里推送。祝大家学业顺利、一切顺心！',
-    },
-  ],
-};
 
 export function AuthorAnnouncements() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [data, setData] = useState<AnnouncementsData>(FALLBACK_DATA);
-  const [unread, setUnread] = useState(false);
-
-  const checkUnread = useCallback((latestId: string) => {
-    try {
-      const seen = localStorage.getItem(READ_KEY);
-      setUnread(!!latestId && seen !== latestId);
-    } catch {
-      setUnread(false);
-    }
-  }, []);
-
-  const fetchAnnouncements = useCallback(() => {
-    const base = import.meta.env.BASE_URL || '/';
-    fetch(`${base}announcements.json?t=${Date.now()}`, {cache: 'no-store'})
-      .then(r => (r.ok ? (r.json() as Promise<AnnouncementsData>) : null))
-      .then(json => {
-        if (json && Array.isArray(json.items) && json.items.length > 0) {
-          setData(json);
-          checkUnread(json.latestId || json.items[0].id);
-        }
-      })
-      .catch(() => {
-        checkUnread(FALLBACK_DATA.latestId);
-      });
-  }, [checkUnread]);
-
-  useEffect(() => {
-    fetchAnnouncements();
-  }, [fetchAnnouncements]);
-
-  const markRead = useCallback((latestId: string) => {
-    setUnread(false);
-    try {
-      if (latestId) localStorage.setItem(READ_KEY, latestId);
-    } catch {}
-  }, []);
-
-  const open = () => {
-    fetchAnnouncements();
-    markRead(data.latestId || data.items[0]?.id || '');
+  const update = useRef<HTMLDialogElement>(null);
+  const [data,setData]=useState(initial);
+  const latest=useRef(data);
+  const [seen,setSeen]=useState(()=>read('read'));
+  const [status,setStatus]=useState('');
+  const [busy,setBusy]=useState(false);
+  const [available,setAvailable]=useState<News|null>(null);
+  const pending=useRef<Promise<News>|null>(null);
+  const run=useRef(0);
+  const unread=seen!==data.latestId;
+  const check=useCallback(async(reason:'start'|'manual'|'open'|'online')=>{
+    const id=++run.current;
+    setBusy(true);
+    setStatus('正在检查更新…');
+    try{
+      const news=await (pending.current??=fetchNews(latest.current.release).finally(()=>{pending.current=null}));
+      if(id!==run.current)return;
+      latest.current=news;
+      setData(news);
+      save('news',JSON.stringify(news));
+      if(dialog.current?.open){setSeen(news.latestId);save('read',news.latestId)}
+      const newer=compare(news.release,version)>0;
+      setStatus(newer?'有新版本 v'+news.release:'已是最新版本');
+      if(newer && (reason==='manual' || (installed && reason!=='open' && canNotify(news.release,read('skip'),read('later'))))){
+        setAvailable(news);
+        if(!update.current?.open)update.current?.showModal();
+      }
+    }catch{
+      if(id===run.current)setStatus('暂时无法联网检查，正在显示本地公告。');
+    }finally{if(id===run.current)setBusy(false)}
+  },[]);
+  useEffect(()=>{
+    void check('start');
+    const online=()=>void check('online');
+    window.addEventListener('online',online);
+    return ()=>{run.current++;window.removeEventListener('online',online)};
+  },[check]);
+  const open=()=>{
+    setSeen(data.latestId);save('read',data.latestId);
     dialog.current?.showModal();
+    void check('open');
   };
-
-  const close = () => dialog.current?.close();
+  const close=()=>dialog.current?.close();
+  function dismiss(skip=false){
+    if(available){
+      if(skip) save('skip',available.release);
+      else save('later',available.release+'|'+(Date.now()+86400000));
+    }
+    update.current?.close();
+  }
+  const details=available?.items.find(i=>i.version==='v'+available.release);
 
   return (
     <>
@@ -174,6 +124,11 @@ export function AuthorAnnouncements() {
               版本更新、模型补全与离线包发布都将第一时间在这里同步 · 最近更新 {data.updatedAt}
             </p>
 
+            <div className="ann-version">
+              <span>当前版本 v{version} · {{web:'网页',android:'Android',darwin:'macOS',win32:'Windows'}[platform]}</span>
+              <button type="button" disabled={busy} onClick={()=>void check('manual')}>检查更新</button>
+              <small role="status">{status}</small>
+            </div>
             {data.authorNote && (
               <div className="ann-note">
                 <Sparkles size={15} className="ann-note-icon" />
@@ -257,6 +212,27 @@ export function AuthorAnnouncements() {
           </section>
         </dialog>,
         document.body,
+      )}
+      {createPortal(
+        <dialog ref={update} className="ann-dialog app-update" aria-labelledby="update-title"
+          onCancel={e=>{e.preventDefault();dismiss()}} onKeyDown={e=>e.stopPropagation()}>
+          {available && <section>
+            <h2 id="update-title"><Sparkles size={20}/>发现新版本 v{available.release}</h2>
+            <p className="ann-sub">当前版本 v{version}</p>
+            <h3>{details?.title}</h3>
+            <p>{details?.summary}</p>
+            <ul>{details?.highlights?.slice(0,4).map(h=><li key={h.label}>{h.detail}</li>)}</ul>
+            {installed ? <>
+              <p>将通过浏览器下载{{android:' Android APK',darwin:' macOS Apple Silicon DMG',win32:' Windows x64 EXE',web:''}[platform]}，请在下载后手动安装。</p>
+              <a className="update-cta" href={download(available.release,platform)} target="_blank" rel="noopener noreferrer" onClick={()=>update.current?.close()}>立即更新</a>
+              <a className="update-fallback" target="_blank" rel="noopener noreferrer" href={releases+'/tag/v'+available.release}>查看发布页及校验文件 ↗</a>
+            </> : <button className="update-cta" onClick={()=>window.location.reload()}>刷新网页获取新版</button>}
+            <div className="update-choices">
+              <button onClick={()=>dismiss()}>稍后提醒（24 小时）</button>
+              <button onClick={()=>dismiss(true)}>跳过此版本</button>
+            </div>
+          </section>}
+        </dialog>,document.body,
       )}
     </>
   );

@@ -1,0 +1,8 @@
+{
+  "appId":"com.senkizip.anatomy3dpro","productName":"人体图谱 PRO","electronVersion":"35.7.5","asar":false,
+  "files":["main.cjs","preload.cjs","package.json","web-dist/**/*"],
+  "directories":{"output":"../desktop-out","buildResources":"../icons"},
+  "mac":{"category":"public.app-category.medical","identity":null,"hardenedRuntime":false,"target":["dmg"],"artifactName":"Anatomy3D-Pro-v${version}-macOS-arm64.dmg"},
+  "win":{"signAndEditExecutable":false,"target":["nsis"],"artifactName":"Anatomy3D-Pro-v${version}-Windows-x64-Setup.exe"},
+  "nsis":{"oneClick":false,"allowToChangeInstallationDirectory":true,"createDesktopShortcut":true,"createStartMenuShortcut":true,"language":"2052"}
+}

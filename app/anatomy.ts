@@ -14,7 +14,7 @@ export const SYSTEMS: {id:SystemId;name:string;color:string;description:string}[
  {id:'urinary',name:'泌尿系统',color:'#b47961',description:'肾脏滤过血液并调节体液、电解质及酸碱平衡。尿液经输尿管进入膀胱，随后通过尿道排出。'},
  {id:'lymphatic',name:'淋巴系统',color:'#879f7c',description:'淋巴管将多余的组织液回流至血液循环；淋巴结及其他淋巴器官参与免疫监视和免疫应答。'},
  {id:'endocrine',name:'内分泌系统',color:'#c5a09a',description:'内分泌器官将激素释放入血，协调代谢、生长、应激反应和生殖等生理过程。'},
- {id:'reproductive',name:'生殖系统',color:'#bda098',description:'此处展示的男性生殖结构参与精子的生成、成熟与输送，并参与性激素的产生。'},
+ {id:'reproductive',name:'生殖系统',color:'#bda098',description:'生殖系统由内、外生殖器官组成，负责生殖细胞的生成、成熟与输送，并参与性激素的分泌与调节。'},
  {id:'integumentary',name:'体表',color:'#ba9b7d',description:'体表为外部解剖结构提供参照。皮肤及其附属器构成保护屏障，并参与感觉和体温调节。'},
  {id:'connective',name:'结缔组织',color:'#aec3bb',description:'软骨、韧带及其他结缔组织负责支撑、连接和分隔各结构，并参与关节稳定和机械负荷分配。'},
  {id:'mammary',name:'乳腺系统',color:'#d99ca6',description:'包含双侧乳腺叶、主输乳管、输乳窦、Cooper 悬韧带、乳晕与乳头等精细解剖结构。'},

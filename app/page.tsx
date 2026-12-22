@@ -1212,7 +1212,7 @@ export default function Home() {
                 isolate: false,
                 regionFocus: null,
                 ghostSystems: [],
-                visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine'],
+                visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine'],
               }))
             }
           >

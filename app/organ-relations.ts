@@ -14,6 +14,8 @@ export interface ResolvedRelations {
 interface OrganRelationRule {
   /** Match against target zh / en / id */
   match: RegExp;
+  /** Use only named matches, preferring native meshes over duplicate supplements. */
+  exactOnly?: boolean;
   /** Keywords matched against arterial parts + arterial supplements */
   arteryPatterns: RegExp[];
   /** Keywords matched against nervous parts + nervous supplements */
@@ -198,7 +200,18 @@ const ORGAN_RELATION_RULES: OrganRelationRule[] = [
     nerveSummary: '舌咽神经经耳神经节（腮腺分泌）；面神经鼓索经舌神经（下颌下/舌下腺分泌）',
   },
   {
-    match: /角膜|巩膜|虹膜|晶状体|视网膜|玻璃体|脉络膜|泪腺|泪囊|眼球|直肌|斜肌|上睑提肌|cornea|sclera|iris|lens|retina|vitreous|lacrimal|eyeball|rectus.*eye|oblique.*eye/i,
+    // https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle
+    // https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-abdomen/external-abdominal-oblique-muscle/21869
+    match: /^(?:左|右)?腹外斜肌(?:\s|$)|\bexternal (?:abdominal )?oblique(?: muscle)?\b/i,
+    exactOnly: true,
+    // Avoid whole intercostal bundles and duplicate superior epigastric meshes.
+    arteryPatterns: [/^[左右]?(?:肋下动脉|旋髂深动脉|腹壁[上下]动脉)(?:\s|$)/],
+    nervePatterns: [/^[左右]?(?:肋下神经|第(?:[7-9]|10|11)肋间神经)(?:\s|$)/],
+    arterySummary: '上部主要由下位肋间后动脉和肋下动脉的分支供血，下部主要由旋髂深动脉供血。腹壁上、下动脉的分支也参与供血。当前模型仅高亮肋下动脉和腹壁上、下动脉。',
+    nerveSummary: '第 7–11 胸神经前支（胸腹神经，T7–T11）及肋下神经（T12）。模型未单独分出这些节段，暂不高亮。',
+  },
+  {
+    match: /角膜|巩膜|虹膜|晶状体|视网膜|玻璃体|脉络膜|泪腺|泪囊|眼球|^(?:左|右)?(?:眼|眼球)?(?:[上下]斜肌|(?:上|下|内侧?|外侧?)直肌)(?:\s|$)|上睑提肌|cornea|sclera|iris|lens|retina|vitreous|lacrimal|eyeball|rectus.*eye|oblique.*eye/i,
     arteryPatterns: [/眼动脉|视网膜中央动脉|睫状后|泪腺动脉|眶上动脉|ophthalmic artery|central retinal|posterior ciliary|lacrimal artery/i],
     nervePatterns: [/视神经|动眼神经|滑车神经|展神经|眼神经|睫状神经|optic nerve|oculomotor|trochlear|abducens|ophthalmic nerve/i],
     arterySummary: '眼动脉及其视网膜中央动脉、睫状后长/短动脉与泪腺动脉',
@@ -295,6 +308,7 @@ export function resolveOrganRelations(
 
     const collect = (patterns: RegExp[], sysId: 'arterial' | 'nervous' | 'skeletal', bucket: Set<string>, cap: number) => {
       let count = 0;
+      const nativeNames = new Set<string>();
       for (const p of atlas.parts) {
         if (p.system !== sysId || p.id === target.id) continue;
         const en = kb?.parts[p.id]?.en ?? '';
@@ -302,11 +316,13 @@ export function resolveOrganRelations(
         if (!matchesSide(text, p.id, side)) continue;
         if (patterns.some(rx => rx.test(text))) {
           bucket.add(p.id);
+          if (rule.exactOnly) nativeNames.add(p.name);
           if (++count >= cap) break;
         }
       }
       for (const sp of landmarksData?.supplements ?? []) {
         if (sp.system !== sysId || sp.id === target.id) continue;
+        if (nativeNames.has(sp.zh)) continue;
         const text = `${sp.zh} ${sp.en}`;
         if (!matchesSide(text, sp.id, side)) continue;
         if (patterns.some(rx => rx.test(text))) {
@@ -327,7 +343,7 @@ export function resolveOrganRelations(
     ['muscular', 'digestive', 'respiratory', 'urinary', 'endocrine', 'reproductive', 'lymphatic', 'cardiac', 'sensory', 'mammary', 'brain'].includes(
       target.system ?? '',
     );
-  if (isConnectable && target.bounds && (arteries.size === 0 || nerves.size === 0)) {
+  if (!rule?.exactOnly && isConnectable && target.bounds && (arteries.size === 0 || nerves.size === 0)) {
     const [b0, b1] = target.bounds;
     const distToBox = (o0: number[], o1: number[]) => {
       let s = 0;

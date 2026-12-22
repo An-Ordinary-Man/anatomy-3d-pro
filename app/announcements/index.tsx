@@ -41,7 +41,7 @@ const FALLBACK_DATA: AnnouncementsData = {
   updatedAt: '2026-12-21',
   authorNote:
     '感谢每一位同学、医学生和同行的支持、转发与宝贵反馈！正是大家的建议让这个免费开源图谱不断变精细。祝大家学业顺利、逢考必过、科研与临床一路顺风！',
-  contact: 'senki.z1p@foxmail.com',
+  contact: 'senki@dotmail.com',
   items: [
     {
       id: '2026-12-21-v1.1.0',

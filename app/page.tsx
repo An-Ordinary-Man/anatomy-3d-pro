@@ -2127,8 +2127,8 @@ export default function Home() {
           快捷键：`/` 检索 · `L` 地标 · `C` 剖切 · `P` 剥离 · `X` 幽灵
         </span>
         <div className="footer-links">
-          <a className="feedback-link" href="mailto:senki.z1p@foxmail.com" title="发送问题反馈或结构补充建议">
-            <Mail size={12} /> 反馈：senki.z1p@foxmail.com
+          <a className="feedback-link" href="mailto:senki@dotmail.com" title="发送问题反馈或结构补充建议">
+            <Mail size={12} /> 反馈：senki@dotmail.com
           </a>
           <Button
             variant="ghost"
@@ -2722,8 +2722,8 @@ export default function Home() {
             <h3>问题反馈与建议</h3>
             <p>
               如发现解剖标注偏差、缺失结构或有改进建议，欢迎发邮件联系：
-              <a className="published-site-link" href="mailto:senki.z1p@foxmail.com">
-                senki.z1p@foxmail.com
+              <a className="published-site-link" href="mailto:senki@dotmail.com">
+                senki@dotmail.com
               </a>
             </p>
             <h3>开源数据与署名致谢</h3>

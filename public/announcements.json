@@ -2,7 +2,7 @@
   "latestId": "2026-12-22-v1.2.2",
   "updatedAt": "2026-12-22",
   "authorNote": "感谢每一位同学、医学生和同行的支持、转发与宝贵反馈！正是大家的建议让这个免费开源图谱不断变精细。祝大家学业顺利、逢考必过、科研与临床一路顺风！",
-  "contact": "senki.z1p@foxmail.com",
+  "contact": "senki@dotmail.com",
   "items": [
     {
       "id": "2026-12-22-v1.2.2",
@@ -36,7 +36,7 @@
           "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases"
         }
       ],
-      "closing": "欢迎耳鼻咽喉头颈外科、胸外科、消化科及各位同学体验！有任何建议请随时发邮件到 senki.z1p@foxmail.com。"
+      "closing": "欢迎耳鼻咽喉头颈外科、胸外科、消化科及各位同学体验！有任何建议请随时发邮件到 senki@dotmail.com。"
     },
     {
       "id": "2026-12-21-v1.2.1",
@@ -70,7 +70,7 @@
           "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases"
         }
       ],
-      "closing": "非常感谢反馈甲状腺缺失与手机加载问题的同学们！如还发现任何遗漏或标注偏差，欢迎继续发邮件到 senki.z1p@foxmail.com 告诉我！"
+      "closing": "非常感谢反馈甲状腺缺失与手机加载问题的同学们！如还发现任何遗漏或标注偏差，欢迎继续发邮件到 senki@dotmail.com 告诉我！"
     },
     {
       "id": "2026-12-21-v1.2.0",
@@ -130,7 +130,7 @@
           "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.1.1"
         }
       ],
-      "closing": "欢迎大家体验全新的眼部精细视图，祝学业顺利！有任何缺失部位继续随时反馈至 senki.z1p@foxmail.com。"
+      "closing": "欢迎大家体验全新的眼部精细视图，祝学业顺利！有任何缺失部位继续随时反馈至 senki@dotmail.com。"
     },
     {
       "id": "2026-12-21-v1.1.0",
@@ -160,7 +160,7 @@
           "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.1.0"
         }
       ],
-      "closing": "再次感谢大家一直以来的鼓励与包容！如果在使用中发现任何解剖缺漏、位置偏差或功能建议，欢迎发邮件至 senki.z1p@foxmail.com，后续所有更新都会第一时间在这里同步推送。祝大家学业顺利、一切顺心！"
+      "closing": "再次感谢大家一直以来的鼓励与包容！如果在使用中发现任何解剖缺漏、位置偏差或功能建议，欢迎发邮件至 senki@dotmail.com，后续所有更新都会第一时间在这里同步推送。祝大家学业顺利、一切顺心！"
     },
     {
       "id": "2026-12-20-v1.0.0",

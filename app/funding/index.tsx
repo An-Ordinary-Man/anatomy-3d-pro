@@ -290,7 +290,7 @@ export function FundingTracker() {
                 <Clock size={12} />
                 <span>
                   人工核对更新于 {data.updatedAt} · 未备注昵称默认记为「匿名支持者」，如需补登或修改可联系{' '}
-                  <a href="mailto:senki.z1p@foxmail.com?subject=人体图谱PRO鸣谢榜登记">senki.z1p@foxmail.com</a>
+                  <a href="mailto:senki@dotmail.com?subject=人体图谱PRO鸣谢榜登记">senki@dotmail.com</a>
                 </span>
               </div>
             </div>

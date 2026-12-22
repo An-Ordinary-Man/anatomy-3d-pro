@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Extract ALL remaining high-value missing Z-Anatomy 3D structures into a dedicated
-lightweight GLB pack (`web/public/models/supplemental-extra.glb`) with sub-millimeter
+lightweight GLB pack (`public/models/supplemental-extra.glb`) with sub-millimeter
 regional skeletal affine calibration (head, pelvis, left/right upper limb, left/right
 lower limb, global trunk) and merge metadata into landmarks.json + landmarks-female.json.
 
@@ -14,19 +14,25 @@ Groups added:
 """
 import json
 import re
+import sys
 from pathlib import Path
 import numpy as np
 import bpy
 from mathutils import Vector
 
-BASE = Path("/home/huangtao/Desktop/huangchengqi/Anatomy")
-BLEND = BASE / "assets/raw/z-anatomy/extracted/Z-Anatomy/Startup.blend"
-ZH_ATLAS = BASE / "web/public/models/atlas.json"
-EN_ATLAS = BASE / "assets/raw/human-atlas-en-atlas.json"
-TA2_CSV = BASE / "assets/raw/z-anatomy/TA2.csv"
-LM_MALE = BASE / "web/public/models/landmarks.json"
-LM_FEMALE = BASE / "web/public/models/landmarks-female.json"
-OUT_EXTRA_GLB = BASE / "web/public/models/supplemental-extra.glb"
+_PIPELINE_DIR = str(Path(__file__).resolve().parent)
+if _PIPELINE_DIR not in sys.path:
+    sys.path.insert(0, _PIPELINE_DIR)
+
+from paths import PATHS
+
+BLEND = PATHS.blend
+ZH_ATLAS = PATHS.male_atlas
+EN_ATLAS = PATHS.en_atlas
+TA2_CSV = PATHS.ta2_csv
+LM_MALE = PATHS.male_landmarks
+LM_FEMALE = PATHS.female_landmarks
+OUT_EXTRA_GLB = PATHS.supplemental_extra_glb
 
 
 def norm(s: str) -> str:

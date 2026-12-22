@@ -13,16 +13,20 @@ import numpy as np
 import bpy
 from mathutils import Vector, Matrix
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extra_supplements_data import EXTRA_SUPPLEMENTAL_SPECS, build_extra_curated_landmarks
 
-BASE = Path("/home/huangtao/Desktop/huangchengqi/Anatomy")
-BLEND = BASE / "assets/raw/z-anatomy/extracted/Z-Anatomy/Startup.blend"
-ZH_ATLAS = BASE / "web/public/models/atlas.json"
-EN_ATLAS = BASE / "assets/raw/human-atlas-en-atlas.json"
-TA2_CSV = BASE / "assets/raw/z-anatomy/TA2.csv"
-OUT_LANDMARKS = BASE / "web/public/models/landmarks.json"
-OUT_GLB = BASE / "web/public/models/supplemental-zanatomy.glb"
+_PIPELINE_DIR = str(Path(__file__).resolve().parent)
+if _PIPELINE_DIR not in sys.path:
+    sys.path.insert(0, _PIPELINE_DIR)
+
+from extra_supplements_data import EXTRA_SUPPLEMENTAL_SPECS, build_extra_curated_landmarks
+from paths import PATHS
+
+BLEND = PATHS.blend
+ZH_ATLAS = PATHS.male_atlas
+EN_ATLAS = PATHS.en_atlas
+TA2_CSV = PATHS.ta2_csv
+OUT_LANDMARKS = PATHS.male_landmarks
+OUT_GLB = PATHS.supplemental_zanatomy_glb
 
 
 def norm(s: str) -> str:

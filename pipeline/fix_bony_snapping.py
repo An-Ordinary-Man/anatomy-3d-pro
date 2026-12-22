@@ -7,18 +7,24 @@ Upgrade build_landmarks_and_supplements.py's landmark calibration with:
 """
 import json
 import re
+import sys
 from pathlib import Path
 import numpy as np
 import bpy
 from mathutils import Vector
 
-BASE = Path("/home/huangtao/Desktop/huangchengqi/Anatomy")
-BLEND = BASE / "assets/raw/z-anatomy/extracted/Z-Anatomy/Startup.blend"
-ZH_ATLAS = BASE / "web/public/models/atlas.json"
-EN_ATLAS = BASE / "assets/raw/human-atlas-en-atlas.json"
-TA2_CSV = BASE / "assets/raw/z-anatomy/TA2.csv"
-OUT_LANDMARKS = BASE / "web/public/models/landmarks.json"
-MODELS_DIR = BASE / "web/public/models"
+_PIPELINE_DIR = str(Path(__file__).resolve().parent)
+if _PIPELINE_DIR not in sys.path:
+    sys.path.insert(0, _PIPELINE_DIR)
+
+from paths import PATHS
+
+BLEND = PATHS.blend
+ZH_ATLAS = PATHS.male_atlas
+EN_ATLAS = PATHS.en_atlas
+TA2_CSV = PATHS.ta2_csv
+OUT_LANDMARKS = PATHS.male_landmarks
+MODELS_DIR = PATHS.models_dir
 
 
 def norm_bone(s: str) -> str:

@@ -12,23 +12,30 @@ Build the COMPLETE Zero-Overlap Full-Body Female Reference Atlas:
 import gzip
 import json
 import re
+import sys
 from pathlib import Path
 import numpy as np
 
-BASE = Path("/home/huangtao/Desktop/huangchengqi/Anatomy")
-MODELS = BASE / "web/public/models"
-RAW_FE = BASE / "assets/raw/female/atlas-female-en.json"
-MA_ATLAS = MODELS / "atlas.json"
-MA_EN = BASE / "assets/raw/human-atlas-en-atlas.json"
-MA_KB = MODELS / "medical-kb.json"
-MA_LM = MODELS / "landmarks.json"
-TA2_CSV = BASE / "assets/raw/z-anatomy/TA2.csv"
+_PIPELINE_DIR = str(Path(__file__).resolve().parent)
+if _PIPELINE_DIR not in sys.path:
+    sys.path.insert(0, _PIPELINE_DIR)
 
-OUT_FE_ATLAS = MODELS / "atlas-female.json"
-OUT_FE_KB = MODELS / "medical-kb-female.json"
-OUT_FE_LM = MODELS / "landmarks-female.json"
-OUT_FE_BIN = MODELS / "female-native.bin"
-OUT_FE_GZ = MODELS / "female-native.bin.gz"
+from paths import PATHS
+
+MODELS = PATHS.models_dir
+RAW_FE = PATHS.raw_female_atlas
+RAW_FEMALE_CHUNKS_DIR = PATHS.raw_female_chunks_dir
+MA_ATLAS = PATHS.male_atlas
+MA_EN = PATHS.en_atlas
+MA_KB = PATHS.male_kb
+MA_LM = PATHS.male_landmarks
+TA2_CSV = PATHS.ta2_csv
+
+OUT_FE_ATLAS = PATHS.female_atlas
+OUT_FE_KB = PATHS.female_kb
+OUT_FE_LM = PATHS.female_landmarks
+OUT_FE_BIN = PATHS.female_native_bin
+OUT_FE_GZ = PATHS.female_native_gz
 
 from build_female_kb import FEMALE_ZH_EXACT, FEMALE_CLINICAL_RECORDS, norm
 
@@ -110,7 +117,7 @@ def translate_native(en_name: str, is_mammary: bool) -> str:
 def load_chunk_bytes_from_raw(fe_chunks):
     """Load HuBMAP raw female chunks from temp/remote or existing models if needed."""
     # Note: we cleaned up female-0..14.bin earlier; let's check if raw chunks exist in assets/raw/female/chunks
-    raw_dir = BASE / "assets/raw/female/chunks"
+    raw_dir = RAW_FEMALE_CHUNKS_DIR
     raw_dir.mkdir(parents=True, exist_ok=True)
     out = {}
     for ci, ch in enumerate(fe_chunks):
@@ -203,8 +210,8 @@ def main():
             if any(k in mp["name"] for k in ("胸大肌", "胸小肌", "前锯肌", "胸骨", "肋", "腹外斜")):
                 ci = mp["chunk"]
                 if ci not in ma_chunks_cache:
-                    ch_url = ma["chunks"][ci]["url"].lstrip("/")
-                    ma_chunks_cache[ci] = (BASE / "web/public" / ch_url).read_bytes()
+                    ch_name = Path(ma["chunks"][ci]["url"]).name
+                    ma_chunks_cache[ci] = (MODELS / ch_name).read_bytes()
                 buf = ma_chunks_cache[ci]
                 vv = np.frombuffer(buf, dtype=np.float32, count=mp["vertexCount"] * 3, offset=mp["positions"]).reshape(-1, 3)
                 m = (vv[:, 1] >= 1.15) & (vv[:, 1] <= 1.42) & (vv[:, 2] >= 0.005) & (np.abs(vv[:, 0]) <= 0.19)

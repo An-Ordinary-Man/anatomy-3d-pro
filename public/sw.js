@@ -1,6 +1,6 @@
-const CACHE_SHELL = 'anatomy-pro-shell-v10';
-const CACHE_MODELS = 'anatomy-pro-models-v3';
-const CACHE_SUP = 'anatomy-pro-sup-v8';
+const CACHE_SHELL = 'anatomy-pro-shell-v11';
+const CACHE_MODELS = 'anatomy-pro-models-v4';
+const CACHE_SUP = 'anatomy-pro-sup-v9';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -52,7 +52,7 @@ self.addEventListener('fetch', event => {
       caches.open(CACHE_SUP).then(async cache => {
         const cached = await cache.match(req);
         if (cached) return cached;
-        const resp = await fetch(req);
+        const resp = await fetch(req, {cache: 'no-cache'});
         if (resp && resp.status === 200) {
           cache.put(req, resp.clone()).catch(() => {});
         }
@@ -69,7 +69,7 @@ self.addEventListener('fetch', event => {
       caches.open(cacheName).then(async cache => {
         const cached = await cache.match(req);
         if (cached) return cached;
-        const resp = await fetch(req);
+        const resp = await fetch(req, {cache: 'no-cache'});
         if (resp && resp.status === 200) {
           cache.put(req, resp.clone()).catch(() => {});
         }

@@ -110,6 +110,21 @@ export const isPharynxLarynxPart = isEntAerodigestivePart;
 const EYE_ORBIT_PAT = /(角膜|巩膜|虹膜|脉络膜|睫状冠|晶状体|玻璃体|视网膜|眼前房|泪腺|泪囊|泪小管|泪湖|鼻泪管|上直肌|下直肌|内侧直肌|外侧直肌|上斜肌|下斜肌|上睑提肌|节制韧带|滑车|视神经|动眼神经|眼神经|睫状神经|眶上神经|滑车上神经|滑车下神经|泪神经|鼻睫神经|眼动脉)/;
 export function isEyeOrbitPart(p: Part): boolean {
   if (p.bounds[1][1] < 1.54 || p.bounds[0][1] > 1.66) return false;
-  if (p.name.includes('睑板') || p.name.includes('脉络膜丛') || p.name.includes('脉络膜前动脉') || p.name.includes('后内侧脉络膜动脉') || p.name.includes('杓斜肌') || p.name.includes('头侧直肌')) return false;
+  if (p.bounds[1][2] < 0.0) return false;
+  if (
+    p.name.includes('睑板') ||
+    p.name.includes('脉络膜丛') ||
+    p.name.includes('脉络膜前动脉') ||
+    p.name.includes('后内侧脉络膜动脉') ||
+    p.name.includes('杓斜肌') ||
+    p.name.includes('头侧直肌') ||
+    p.name.includes('头上斜肌') ||
+    p.name.includes('头下斜肌') ||
+    p.name.includes('头后大直肌') ||
+    p.name.includes('头后小直肌') ||
+    p.name.includes('头前直肌')
+  ) {
+    return false;
+  }
   return EYE_ORBIT_PAT.test(p.name);
 }

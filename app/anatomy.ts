@@ -54,7 +54,7 @@ export interface SceneState {
   selectedSupplementId?: string | null;
   supplementGroups?: SupplementGroup[];
   pinMode?: boolean;
-  regionFocus?: 'pharynx_larynx' | 'eye_orbit' | null;
+  regionFocus?: 'ent_aerodigestive' | 'pharynx_larynx' | 'eye_orbit' | null;
   motion?: MotionState;
 }
 export const DEFAULT_VISIBLE:SystemId[] = ['cardiac','sensory','skeletal','muscular','fascia','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','connective'];
@@ -68,7 +68,8 @@ export const SEARCH_ALIASES:Record<string,string> = {
  tendon:'肌腱', fascia:'筋膜', fasciae:'筋膜', aponeurosis:'腱膜', retinaculum:'支持带', septum:'肌间隔', sheath:'腱鞘', skull:'颅骨', rib:'肋骨', vertebra:'椎骨', vertebrae:'椎骨',
  lung:'肺', lungs:'肺', kidney:'肾', kidneys:'肾', esophagus:'食管', oesophagus:'食管',
  intestine:'肠', colon:'结肠', bladder:'膀胱', uterus:'子宫', ovary:'卵巢',
- testis:'睾丸', prostate:'前列腺', thyroid:'甲状腺', parathyroid:'甲状旁腺', 'spinal cord':'脊髓', coccyx:'尾骨', azygos:'奇静脉', cerebellum:'小脑', hypothalamus:'下丘脑', pineal:'松果体', eye:'眼', eyeball:'眼球', cornea:'角膜', sclera:'巩膜', iris:'虹膜', retina:'视网膜', lens:'晶状体', vitreous:'玻璃体', pupil:'瞳孔', macula:'黄斑', lacrimal:'泪腺', chiasm:'视交叉', ear:'耳', tongue:'舌', skin:'皮肤'
+ testis:'睾丸', prostate:'前列腺', thyroid:'甲状腺', parathyroid:'甲状旁腺', 'spinal cord':'脊髓', coccyx:'尾骨', azygos:'奇静脉', cerebellum:'小脑', hypothalamus:'下丘脑', pineal:'松果体', eye:'眼', eyeball:'眼球', cornea:'角膜', sclera:'巩膜', iris:'虹膜', retina:'视网膜', lens:'晶状体', vitreous:'玻璃体', pupil:'瞳孔', macula:'黄斑', lacrimal:'泪腺', chiasm:'视交叉', ear:'耳', tongue:'舌', skin:'皮肤',
+ larynx:'喉', pharynx:'咽', sinus:'窦', 'maxillary sinus':'上颌窦', 'ethmoid sinus':'筛窦', 'frontal sinus':'额窦', 'sphenoid sinus':'蝶窦', cochlea:'耳蜗', tympanic:'鼓膜', bronchus:'支气管', carina:'隆突', tonsil:'扁桃体', epiglottis:'会厌', 'vocal cord':'声带', 'olfactory nerve':'嗅神经'
 };
 export const EXPLANATIONS:Record<string,string> = {
  '心脏':'位于胸腔内的肌性泵。右心将血液泵往肺部，左心则将血液泵入体循环。',
@@ -88,12 +89,23 @@ export const EXPLANATIONS:Record<string,string> = {
 export function explanation(name:string,system:SystemId){const key=SEARCH_ALIASES[name.toLowerCase()]??name.toLowerCase();return EXPLANATIONS[key] ?? SYSTEMS.find(s=>s.id===system)?.description ?? '';}
 
 
-const PHARYNX_LARYNX_PAT = /(咽|喉|声带|声韧带|会厌|杓状|杓横|杓斜|杓会厌|环状软骨|甲状软骨|甲状舌骨|甲状会厌|环甲|环杓|甲杓|弹性圆锥|小角软骨|楔状软骨|舌骨|腭帆|腭咽|腭垂|颊咽缝|茎突咽|气管|甲状腺|颏舌|舌骨舌)/;
-export function isPharynxLarynxPart(p: Part): boolean {
-  if (p.bounds[1][1] < 1.35 || p.bounds[0][1] > 1.60) return false;
-  if (p.name === '食管' || p.name.includes('胸骨') || p.name.includes('肩胛') || p.name.includes('斜角肌') || p.name.includes('胸锁乳突')) return false;
-  return PHARYNX_LARYNX_PAT.test(p.name);
+const ENT_AERODIGESTIVE_PAT = /(外耳|耳廓|鼓膜|锤骨|砧骨|镫骨|耳蜗|内耳|鼻骨|鼻中隔|鼻侧软骨|鼻翼大软骨|下鼻甲|犁骨|腭骨|鼻泪管|筛前神经|筛后神经|鼻睫神经|咽|喉|声带|声韧带|会厌|杓状|杓横|杓斜|杓会厌|环状软骨|甲状软骨|甲状舌骨|甲状会厌|环甲|环杓|甲杓|弹性圆锥|小角软骨|楔状软骨|舌骨|腭帆|腭咽|腭垂|颊咽缝|茎突咽|气管|主支气管|支气管动脉|主动脉弓支气管支|食管|甲状腺|颏舌|舌骨舌|下颌下腺|舌下腺)/;
+export function isEntAerodigestivePart(p: Part): boolean {
+  if (p.bounds[1][1] < 1.18 || p.bounds[0][1] > 1.66) return false;
+  if (
+    p.name.includes('支气管树') ||
+    p.name.includes('胸骨') ||
+    p.name.includes('肩胛') ||
+    p.name.includes('斜角肌') ||
+    p.name.includes('胸锁乳突') ||
+    p.name.includes('梨状肌') ||
+    p.name.includes('冠状窦')
+  ) {
+    return false;
+  }
+  return ENT_AERODIGESTIVE_PAT.test(p.name);
 }
+export const isPharynxLarynxPart = isEntAerodigestivePart;
 
 const EYE_ORBIT_PAT = /(角膜|巩膜|虹膜|脉络膜|睫状冠|晶状体|玻璃体|视网膜|眼前房|泪腺|泪囊|泪小管|泪湖|鼻泪管|上直肌|下直肌|内侧直肌|外侧直肌|上斜肌|下斜肌|上睑提肌|节制韧带|滑车|视神经|动眼神经|眼神经|睫状神经|眶上神经|滑车上神经|滑车下神经|泪神经|鼻睫神经|眼动脉)/;
 export function isEyeOrbitPart(p: Part): boolean {

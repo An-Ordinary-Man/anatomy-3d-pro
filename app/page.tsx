@@ -1220,7 +1220,7 @@ export default function Home() {
           </Button>
           <Button
             variant="ghost"
-            className={state.regionFocus === 'pharynx_larynx' ? 'preset-active' : ''}
+            className={state.regionFocus === 'ent_aerodigestive' || state.regionFocus === 'pharynx_larynx' ? 'preset-active' : ''}
             onClick={() =>
               setState(s => ({
                 ...s,
@@ -1229,16 +1229,27 @@ export default function Home() {
                 selectedLandmarkId: null,
                 selectedSupplementId: null,
                 isolate: false,
-                regionFocus: 'pharynx_larynx',
+                regionFocus: 'ent_aerodigestive',
                 ghostSystems: [],
-                visible: ['skeletal', 'muscular', 'connective', 'respiratory', 'digestive', 'endocrine', 'arterial', 'venous', 'nervous', 'lymphatic'],
-                supplementGroups: [...new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), 'pharynx' as SupplementGroup, 'cranial_nerve' as SupplementGroup, 'viscera_gland' as SupplementGroup])],
-                clipping: anchorClipping(s.clipping, [0, 1.516, 0.006], '咽喉专题中心', 90),
+                visible: ['sensory', 'skeletal', 'muscular', 'connective', 'respiratory', 'digestive', 'endocrine', 'arterial', 'venous', 'nervous', 'lymphatic'],
+                supplementGroups: [
+                  ...new Set([
+                    ...(s.supplementGroups ?? DEFAULT_SUP_GROUPS),
+                    'pharynx' as SupplementGroup,
+                    'viscera_gland' as SupplementGroup,
+                    'cranial_nerve' as SupplementGroup,
+                    'head_artery' as SupplementGroup,
+                    'head_vein' as SupplementGroup,
+                    'head_muscle' as SupplementGroup,
+                    'lymph_nodes' as SupplementGroup,
+                  ]),
+                ],
+                clipping: anchorClipping(s.clipping, [0, 1.445, 0.012], '耳鼻咽喉·气管食管中心', 90),
                 focusRequest: (s.focusRequest ?? 0) + 1,
               }))
             }
           >
-            咽喉
+            耳鼻咽喉·气管食管
           </Button>
           <Button
             variant="ghost"
@@ -2066,7 +2077,7 @@ export default function Home() {
                     ? '解剖结构总览'
                     : state.explode > 0.05
                       ? '分离显示的结构'
-                      : state.regionFocus === 'pharynx_larynx' ? '咽喉精细专题 · 软骨 / 喉内肌 / 声带 / 咽缩肌 / 方形膜' : state.regionFocus === 'eye_orbit' ? '眼部精细专题 · 眼球 10 层 / 眼外肌 / 视交叉视束 / 泪器 / 眶尖神经血管' : sex === 'female' ? '成年女性 · 精密三维解剖' : '成年男性 · 精密三维解剖'}
+                      : (state.regionFocus === 'ent_aerodigestive' || state.regionFocus === 'pharynx_larynx') ? '耳鼻咽喉 · 气管食管专题 · 外中内耳 / 鼻腔鼻窦 / 咽喉声带 / 气管主支气管 / 食管全段' : state.regionFocus === 'eye_orbit' ? '眼部精细专题 · 眼球 10 层 / 眼外肌 / 视交叉视束 / 泪器 / 眶尖神经血管' : sex === 'female' ? '成年女性 · 精密三维解剖' : '成年男性 · 精密三维解剖'}
         </span>
         <span className="caption-line" />
       </div>

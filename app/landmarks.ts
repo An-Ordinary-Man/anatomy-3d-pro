@@ -71,7 +71,7 @@ export const LANDMARK_CATEGORY_META: Record<LandmarkCategory, {label: string; co
 export const SUPPLEMENT_GROUP_META: Record<SupplementGroup, {label: string; color: string}> = {
   fascia:           {label: '全身深浅筋膜、肌间隔与腱鞘', color: '#e6dfd3'},
   eye_orbit:        {label: '视交叉/视束、眼球悬韧带与泪道', color: '#8ab8c9'},
-  pharynx:          {label: '鼻咽与咽喉黏膜', color: '#d88a8f'},
+  pharynx:          {label: '耳鼻咽喉黏膜、鼻旁窦与咽喉韧带', color: '#d88a8f'},
   head_muscle:      {label: '头面部表情肌与咀嚼肌', color: '#c26c64'},
   head_artery:      {label: '头面部颅外与脑膜动脉', color: '#cf484c'},
   head_vein:        {label: '头部静脉与硬脑膜静脉窦', color: '#4a76b0'},

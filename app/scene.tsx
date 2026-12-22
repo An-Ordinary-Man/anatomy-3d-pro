@@ -1,4 +1,4 @@
-import {isEyeOrbitPart, isPharynxLarynxPart} from './anatomy';
+import {isEntAerodigestivePart, isEyeOrbitPart} from './anatomy';
 import {
   collectMotionParts,
   computeMuscleStrain,
@@ -1601,13 +1601,16 @@ export default function AnatomyScene({
           const isLungLobe = supId.includes('_lobe_of_') && supId.endsWith('_lung');
           const isLiverSegment = supId.includes('_segment_of_liver_');
           const isSpinalDura = supId === 'SUP_Spinal_dura';
+          const isParanasalSinus = /_(Sinus_of_|Maxillary_sinus|Anterior_cells_of_ethmoid|Middle_cells_of_ethmoid|Posterior_cells_of_ethmoid)/.test(supId);
+          const isEarCanal = supId.startsWith('SUP_External_acoustic_meatus_');
           const sysOn = metaSystemVisible(meta);
+          const isEntFocus = s.regionFocus === 'ent_aerodigestive' || s.regionFocus === 'pharynx_larynx';
           const inRegionSup =
             !s.regionFocus ||
-            (s.regionFocus === 'pharynx_larynx' &&
+            (isEntFocus &&
               !!meta &&
               (meta.group === 'pharynx' ||
-                /(咽|喉|甲状旁腺|甲状腺|喉返|舌咽|迷走|舌下|腭|蝶腭|气管旁|颈前静脉|颈筋膜)/.test(meta.zh))) ||
+                /(鼓膜|锤骨|砧骨|镫骨|耳蜗|前庭|外耳道|耳后|耳前|耳下|乳突|嗅神经|鼻肌|降鼻中隔|提上唇鼻翼|筛前|筛后|蝶腭|腭降|腭大|咽|喉|甲状腺|甲状旁腺|喉上|喉返|舌咽|迷走|舌下|面神经|鼓索|前庭蜗|蜗神经|前庭神经|腮腺|下颌下腺|气管|食管|扁桃体|颈前静脉)/.test(meta.zh))) ||
             (s.regionFocus === 'eye_orbit' &&
               !!meta &&
               !isPalpebralLid &&
@@ -1671,6 +1674,17 @@ export default function AnatomyScene({
             mat.opacity = 0.24;
             mat.depthWrite = false;
             mesh.renderOrder = 7;
+            mat.color.copy(baseColor);
+            mat.emissive.set('#000000');
+            mat.emissiveIntensity = 0;
+          } else if (isParanasalSinus || isEarCanal) {
+            mat.side = T.FrontSide;
+            mat.transparent = true;
+            mat.opacity = isParanasalSinus ? 0.50 : 0.46;
+            mat.depthWrite = false;
+            mat.roughness = 0.28;
+            mat.clearcoat = 0.40;
+            mesh.renderOrder = 5;
             mat.color.copy(baseColor);
             mat.emissive.set('#000000');
             mat.emissiveIntensity = 0;
@@ -1830,7 +1844,7 @@ export default function AnatomyScene({
           } else if (!isPeeled) {
             const inRegion =
               !s.regionFocus ||
-              (s.regionFocus === 'pharynx_larynx' && isPharynxLarynxPart(p)) ||
+              ((s.regionFocus === 'ent_aerodigestive' || s.regionFocus === 'pharynx_larynx') && isEntAerodigestivePart(p)) ||
               (s.regionFocus === 'eye_orbit' && isEyeOrbitPart(p));
             const baseVisible = s.isolate ? isHighlighted : (inRegion && visible.has(p.system)) || isHighlighted;
             if (baseVisible) {
@@ -1890,8 +1904,8 @@ export default function AnatomyScene({
           ];
           if (targetsToFrame.length > 0 && !s.isolate) {
             focusBox(targetsToFrame);
-          } else if (s.regionFocus === 'pharynx_larynx' && !s.isolate) {
-            focusPoint([0, 1.516, 0.006], 0.058, s.clipping);
+          } else if ((s.regionFocus === 'ent_aerodigestive' || s.regionFocus === 'pharynx_larynx') && !s.isolate) {
+            focusPoint([0, 1.430, 0.010], 0.044, s.clipping);
           } else if (s.regionFocus === 'eye_orbit' && !s.isolate) {
             focusPoint([0, 1.596, 0.045], 0.042, s.clipping);
           }

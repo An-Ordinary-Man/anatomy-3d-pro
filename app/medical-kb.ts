@@ -4,19 +4,9 @@ import {SEARCH_ALIASES} from './anatomy';
 export interface ClinicalInfo {
   origin: string;
   insertion: string;
-  innervation: string;
-  bloodSupply: string;
   action: string;
   landmarks: string;
   clinical: string;
-}
-
-export interface RelationLinks {
-  bones?: string[];
-  arteries?: string[];
-  nerves?: string[];
-  muscles?: string[];
-  organs?: string[];
 }
 
 export interface ConceptKB {
@@ -25,7 +15,6 @@ export interface ConceptKB {
   ta2?: string;
   la?: string;
   med?: ClinicalInfo;
-  links?: RelationLinks;
 }
 
 export interface PartKB {
@@ -158,15 +147,4 @@ export function searchTrilingualConcepts(atlas: Atlas, kb: MedicalKB | null, que
 
   scored.sort((a, b) => a.score - b.score || a.concept.name.length - b.concept.name.length);
   return scored.slice(0, 80).map(s => s.concept);
-}
-
-export function resolveConceptElements(atlas: Atlas, conceptIds: string[] | undefined): string[] {
-  if (!conceptIds || conceptIds.length === 0) return [];
-  const map = new Map(atlas.concepts.map(c => [c.id, c.elements]));
-  const out = new Set<string>();
-  for (const cid of conceptIds) {
-    const els = map.get(cid);
-    if (els) for (const el of els) out.add(el);
-  }
-  return Array.from(out);
 }

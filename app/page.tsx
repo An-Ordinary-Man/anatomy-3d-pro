@@ -28,7 +28,6 @@ import {
   Layers3,
   Mail,
   MapPin,
-  Network,
   Pause,
   Play,
   Plus,
@@ -36,7 +35,6 @@ import {
   RotateCw,
   Scissors,
   Search,
-  Sparkles,
   Trash2,
   Undo2,
   X,
@@ -49,7 +47,8 @@ import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene from './scene';
 import {fetchJsonWithRetry} from './model-download';
-import {getSupplementTarget, resolveOrganRelations} from './organ-relations';
+import {relationGraph, highlight, type Mode} from './organ-relations';
+import {RelationCard} from './relation-card';
 import {
   DEFAULT_VISIBLE,
   DEFAULT_VISIBLE_FEMALE,
@@ -69,7 +68,6 @@ import {
   getConceptZh,
   getPartMeta,
   getPartZh,
-  resolveConceptElements,
   type ClippingState,
   type MedicalKB,
 } from './medical-kb';
@@ -103,7 +101,7 @@ const initial: SceneState = {
   xrayOthers: false,
   peelMode: false,
   focusRequest: 0,
-  relatedBones: [],
+  relatedContext: [],
   relatedArteries: [],
   relatedNerves: [],
   clipping: DEFAULT_CLIPPING,
@@ -175,7 +173,7 @@ export default function Home() {
   const [chosenLandmark, setChosenLandmark] = useState<LandmarkItem | null>(null);
   const [chosenSupplement, setChosenSupplement] = useState<SupplementalItem | null>(null);
   const [autoClippedNotice, setAutoClippedNotice] = useState(false);
-  const [activeRelMode, setActiveRelMode] = useState<'none' | 'all' | 'bones' | 'arteries' | 'nerves'>('none');
+  const [activeRelMode, setActiveRelMode] = useState<Mode>('none');
 
   // 3D Pin Calibrator draft state
   const [pendingPinPos, setPendingPinPos] = useState<[number, number, number] | null>(null);
@@ -343,6 +341,7 @@ export default function Home() {
     [],
   );
   const conceptsById = useMemo(() => new Map(atlas?.concepts.map(c => [c.id, c])), [atlas]);
+  const graph = useMemo(() => atlas ? relationGraph(atlas, landmarksData) : null, [atlas, landmarksData]);
   const counts = useMemo(
     () =>
       Object.fromEntries(
@@ -367,7 +366,7 @@ export default function Home() {
 
   const visibleCount = useMemo(() => {
     if (!atlas) return 0;
-    const relSet = new Set([...(state.relatedBones ?? []), ...(state.relatedArteries ?? []), ...(state.relatedNerves ?? [])]);
+    const relSet = new Set([...(state.relatedContext ?? []), ...(state.relatedArteries ?? []), ...(state.relatedNerves ?? [])]);
     const baseVis = atlas.parts.filter(p => {
       if (hiddenSet.has(p.id)) return false;
       const hi = state.selected.includes(p.id) || relSet.has(p.id);
@@ -376,7 +375,7 @@ export default function Home() {
     const supGroupSet = new Set(state.supplementGroups ?? DEFAULT_SUP_GROUPS);
     const supVis = (landmarksData?.supplements ?? []).filter(sp => {
       if (hiddenSet.has(sp.id)) return false;
-      if (state.selectedSupplementId === sp.id) return true;
+      if (state.selectedSupplementId === sp.id || relSet.has(sp.id)) return true;
       if (state.isolate) return false;
       return supGroupSet.has(sp.group) && (!sp.system || state.visible.includes(sp.system));
     }).length;
@@ -446,7 +445,7 @@ export default function Home() {
 
   const clearRelations = () => {
     setActiveRelMode('none');
-    setState(s => ({...s, relatedBones: [], relatedArteries: [], relatedNerves: []}));
+    setState(s => ({...s, relatedContext: [], relatedArteries: [], relatedNerves: []}));
   };
 
   const choose = useCallback(
@@ -464,7 +463,7 @@ export default function Home() {
         selectedLandmarkId: null,
         selectedSupplementId: null,
         hiddenParts: (s.hiddenParts ?? []).filter(id => !c.elements.includes(id)),
-        relatedBones: [],
+        relatedContext: [],
         relatedArteries: [],
         relatedNerves: [],
         isolate: false,
@@ -501,7 +500,7 @@ export default function Home() {
         selectedLandmarkId: null,
         selectedSupplementId: null,
         hiddenParts: (s.hiddenParts ?? []).filter(hid => hid !== id),
-        relatedBones: [],
+        relatedContext: [],
         relatedArteries: [],
         relatedNerves: [],
         isolate: false,
@@ -522,7 +521,7 @@ export default function Home() {
       setChosenLandmark(lm);
       setActiveRelMode('none');
 
-      const neighborEls = atlas && lm.neighbors ? resolveConceptElements(atlas, lm.neighbors) : [];
+      const neighborEls = (lm.neighbors ?? []).filter(id => graph?.mesh.has(id));
       const hasAutoClip = !!lm.recommendedClip && [lm.recommendedClip.sagittal, lm.recommendedClip.coronal, lm.recommendedClip.transverse].some(a => a?.enabled);
       setAutoClippedNotice(hasAutoClip);
 
@@ -570,7 +569,7 @@ export default function Home() {
           selected: [],
           selectedSupplementId: null,
           selectedLandmarkId: lm.id,
-          relatedBones: neighborEls,
+          relatedContext: neighborEls,
           relatedArteries: [],
           relatedNerves: [],
           visible: nextVisible,
@@ -583,7 +582,7 @@ export default function Home() {
       setDetails(true);
       setPanel(null);
     },
-    [atlas, bodyBounds, anchorClipping],
+    [atlas, graph, bodyBounds, anchorClipping],
   );
 
   const chooseSupplement = useCallback(
@@ -605,7 +604,7 @@ export default function Home() {
         selected: [],
         selectedLandmarkId: null,
         selectedSupplementId: sp.id,
-        relatedBones: [],
+        relatedContext: [],
         relatedArteries: [],
         relatedNerves: [],
         visible: sp.system && !s.visible.includes(sp.system) ? [...s.visible, sp.system] : s.visible,
@@ -699,7 +698,7 @@ export default function Home() {
     setState(s => ({
       ...s,
       selected: [],
-      relatedBones: [],
+      relatedContext: [],
       relatedArteries: [],
       relatedNerves: [],
       isolate: false,
@@ -750,62 +749,25 @@ export default function Home() {
   }, [chosen, selected, state.selected.length, kb]);
 
   const activeRelations = useMemo(() => {
-    if (!atlas) return null;
-    if (chosenSupplement && !chosenLandmark) {
-      return resolveOrganRelations(getSupplementTarget(chosenSupplement), atlas, kb, landmarksData);
-    }
-    if (chosen && !chosenLandmark && !chosenSupplement) {
-      const selParts = state.selected.map(id => parts.get(id)).filter((p): p is NonNullable<typeof p> => !!p);
-      let bounds: [number[], number[]] | undefined;
-      if (selParts.length > 0) {
-        const b0 = [Infinity, Infinity, Infinity];
-        const b1 = [-Infinity, -Infinity, -Infinity];
-        for (const p of selParts) {
-          for (let i = 0; i < 3; i++) {
-            if (p.bounds[0][i] < b0[i]) b0[i] = p.bounds[0][i];
-            if (p.bounds[1][i] > b1[i]) b1[i] = p.bounds[1][i];
-          }
-        }
-        bounds = [b0, b1];
-      }
-      return resolveOrganRelations(
-        {
-          id: selParts[0]?.id ?? chosen.id,
-          zh: chosenDisplayZh || chosen.name,
-          en: chosenMeta?.en,
-          system: selected?.system,
-          bounds,
-        },
-        atlas,
-        kb,
-        landmarksData,
-        chosenMeta?.links,
-      );
-    }
-    return null;
-  }, [atlas, kb, landmarksData, chosenSupplement, chosenLandmark, chosen, chosenDisplayZh, chosenMeta, selected, state.selected, parts]);
+    if (!graph || chosenLandmark) return [];
+    if (chosenSupplement) return graph.select([chosenSupplement.id]);
+    return chosen ? graph.select(chosen.elements, chosen.id) : [];
+  }, [graph, chosenLandmark, chosenSupplement, chosen]);
 
-  const applyRelationHighlight = (mode: 'all' | 'bones' | 'arteries' | 'nerves') => {
-    if (!atlas || !activeRelations) return;
-    if (activeRelMode === mode) {
-      clearRelations();
-      return;
-    }
-    const boneEls = mode === 'all' || mode === 'bones' ? activeRelations.bones : [];
-    const artEls = mode === 'all' || mode === 'arteries' ? activeRelations.arteries : [];
-    const nerveEls = mode === 'all' || mode === 'nerves' ? activeRelations.nerves : [];
-
+  const applyRelationHighlight = (mode: Mode) => {
+    if (activeRelMode === mode) return clearRelations();
+    const selectedRelations = highlight(activeRelations, mode);
+    const reveal = new Set(Object.values(selectedRelations).flat());
     setActiveRelMode(mode);
     setState(s => ({
-      ...s,
-      relatedBones: boneEls,
-      relatedArteries: artEls,
-      relatedNerves: nerveEls,
-      xrayOthers: true,
-      isolate: false,
+      ...s, ...selectedRelations, explode: 0, xrayOthers: true, isolate: false,
+      hiddenParts: (s.hiddenParts ?? []).filter(id => !reveal.has(id)),
       focusRequest: (s.focusRequest ?? 0) + 1,
     }));
   };
+  const relationCard = <RelationCard sections={activeRelations} mode={activeRelMode}
+    onPick={applyRelationHighlight} region={selected && graph?.region(selected.id)}
+    combined={!chosenSupplement && state.selected.length > 1}/>;
 
   const reset = () => {
     setState(s => ({...initial, visible: sex === 'female' ? DEFAULT_VISIBLE_FEMALE : DEFAULT_VISIBLE, reset: s.reset + 1}));
@@ -2006,7 +1968,7 @@ export default function Home() {
                       <div className="search-result-main">
                         <span className="search-result-name">
                           {zh}
-                          {meta?.med && <span className="clinical-dot" title="含起止点/支配/血供详解与3D联动" />}
+                          {meta?.med && <span className="clinical-dot" title="含临床资料" />}
                         </span>
                         {(meta?.en || meta?.la) && (
                           <span className="search-result-sub">
@@ -2304,7 +2266,7 @@ export default function Home() {
                       setChosenLandmark(null);
                       setAutoClippedNotice(false);
                       setDetails(false);
-                      setState(s => ({...s, selectedLandmarkId: null, relatedBones: []}));
+                      setState(s => ({...s, selectedLandmarkId: null, relatedContext: []}));
                     }}
                   >
                     关闭地标
@@ -2334,82 +2296,7 @@ export default function Home() {
               </div>
 
               <div className="detail-scroll" key={chosenSupplement.id}>
-                {activeRelations && (
-                  <div className="relation-card">
-                    <div className="relation-head">
-                      <Network size={14} />
-                      <strong>3D 血供 / 神经关系联动</strong>
-                    </div>
-                    <div className="relation-buttons">
-                      <Button
-                        variant="ghost"
-                        className={`rel-btn rel-all ${activeRelMode === 'all' ? 'active' : ''}`}
-                        onClick={() => applyRelationHighlight('all')}
-                      >
-                        <Sparkles size={13} /> 一键全关联 + 幽灵透视
-                      </Button>
-                      {activeRelations.bones.length > 0 && (
-                        <Button
-                          variant="ghost"
-                          className={`rel-btn rel-bone ${activeRelMode === 'bones' ? 'active' : ''}`}
-                          onClick={() => applyRelationHighlight('bones')}
-                        >
-                          <span className="legend-dot bone" /> 附着骨骼 ({activeRelations.bones.length})
-                        </Button>
-                      )}
-                      {activeRelations.arteries.length > 0 && (
-                        <Button
-                          variant="ghost"
-                          className={`rel-btn rel-art ${activeRelMode === 'arteries' ? 'active' : ''}`}
-                          onClick={() => applyRelationHighlight('arteries')}
-                        >
-                          <span className="legend-dot artery" /> 供血动脉 ({activeRelations.arteries.length})
-                        </Button>
-                      )}
-                      {activeRelations.nerves.length > 0 && (
-                        <Button
-                          variant="ghost"
-                          className={`rel-btn rel-nerve ${activeRelMode === 'nerves' ? 'active' : ''}`}
-                          onClick={() => applyRelationHighlight('nerves')}
-                        >
-                          <span className="legend-dot nerve" /> 支配神经 ({activeRelations.nerves.length})
-                        </Button>
-                      )}
-                    </div>
-                    {(activeRelations.arterySummary || activeRelations.nerveSummary) && (
-                      <div className="clinical-card" style={{marginBottom: 0, marginTop: 4}}>
-                        {activeRelations.arterySummary && (
-                          <div className="clinical-row">
-                            <span className="clinical-label">主要血供</span>
-                            <p>{activeRelations.arterySummary}</p>
-                          </div>
-                        )}
-                        {activeRelations.nerveSummary && (
-                          <div className="clinical-row">
-                            <span className="clinical-label">神经支配</span>
-                            <p>{activeRelations.nerveSummary}</p>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                    {activeRelMode !== 'none' && (
-                      <div className="relation-legend">
-                        <span>
-                          <i className="legend-dot primary" />
-                          当前主体
-                        </span>
-                        <span>
-                          <i className="legend-dot artery" />
-                          供血动脉
-                        </span>
-                        <span>
-                          <i className="legend-dot nerve" />
-                          支配神经
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                )}
+                {relationCard}
                 <SheetDescription className="structure-description">{chosenSupplement.description}</SheetDescription>
                 <span className="context-note">
                   该结构在 BodyParts3D 4.0 中缺失，已通过 Z-Anatomy / 临床解剖坐标配准并无缝补齐至当前 3D 场景。
@@ -2454,7 +2341,7 @@ export default function Home() {
                       setState(s => ({
                         ...s,
                         selectedSupplementId: null,
-                        relatedBones: [],
+                        relatedContext: [],
                         relatedArteries: [],
                         relatedNerves: [],
                       }));
@@ -2485,86 +2372,7 @@ export default function Home() {
               </div>
 
               <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`}>
-                {activeRelations && (
-                  <div className="relation-card">
-                    <div className="relation-head">
-                      <Network size={14} />
-                      <strong>3D 解剖关系联动</strong>
-                    </div>
-                    <div className="relation-buttons">
-                      <Button
-                        variant="ghost"
-                        className={`rel-btn rel-all ${activeRelMode === 'all' ? 'active' : ''}`}
-                        onClick={() => applyRelationHighlight('all')}
-                      >
-                        <Sparkles size={13} /> 一键全关联 + 幽灵透视
-                      </Button>
-                      {activeRelations.bones.length > 0 && (
-                        <Button
-                          variant="ghost"
-                          className={`rel-btn rel-bone ${activeRelMode === 'bones' ? 'active' : ''}`}
-                          onClick={() => applyRelationHighlight('bones')}
-                        >
-                          <span className="legend-dot bone" /> 附着骨骼 ({activeRelations.bones.length})
-                        </Button>
-                      )}
-                      {activeRelations.arteries.length > 0 && (
-                        <Button
-                          variant="ghost"
-                          className={`rel-btn rel-art ${activeRelMode === 'arteries' ? 'active' : ''}`}
-                          onClick={() => applyRelationHighlight('arteries')}
-                        >
-                          <span className="legend-dot artery" /> 供血动脉 ({activeRelations.arteries.length})
-                        </Button>
-                      )}
-                      {activeRelations.nerves.length > 0 && (
-                        <Button
-                          variant="ghost"
-                          className={`rel-btn rel-nerve ${activeRelMode === 'nerves' ? 'active' : ''}`}
-                          onClick={() => applyRelationHighlight('nerves')}
-                        >
-                          <span className="legend-dot nerve" /> 支配神经 / 肌群 ({activeRelations.nerves.length})
-                        </Button>
-                      )}
-                    </div>
-                    {!chosenMeta?.med && (activeRelations.arterySummary || activeRelations.nerveSummary) && (
-                      <div className="clinical-card" style={{marginBottom: 0, marginTop: 4}}>
-                        {activeRelations.arterySummary && (
-                          <div className="clinical-row">
-                            <span className="clinical-label">主要血供</span>
-                            <p>{activeRelations.arterySummary}</p>
-                          </div>
-                        )}
-                        {activeRelations.nerveSummary && (
-                          <div className="clinical-row">
-                            <span className="clinical-label">神经支配</span>
-                            <p>{activeRelations.nerveSummary}</p>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                    {activeRelMode !== 'none' && (
-                      <div className="relation-legend">
-                        <span>
-                          <i className="legend-dot primary" />
-                          当前主体
-                        </span>
-                        <span>
-                          <i className="legend-dot bone" />
-                          骨骼
-                        </span>
-                        <span>
-                          <i className="legend-dot artery" />
-                          供血动脉
-                        </span>
-                        <span>
-                          <i className="legend-dot nerve" />
-                          神经/协同肌
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                )}
+                {relationCard}
 
                 {chosenMeta?.med ? (
                   <div className="clinical-card">
@@ -2575,14 +2383,6 @@ export default function Home() {
                     <div className="clinical-row">
                       <span className="clinical-label">止点 / 结构</span>
                       <p>{chosenMeta.med.insertion}</p>
-                    </div>
-                    <div className="clinical-row">
-                      <span className="clinical-label">神经支配</span>
-                      <p>{chosenMeta.med.innervation}</p>
-                    </div>
-                    <div className="clinical-row">
-                      <span className="clinical-label">动脉血供</span>
-                      <p>{chosenMeta.med.bloodSupply}</p>
                     </div>
                     <div className="clinical-row">
                       <span className="clinical-label">主要功能</span>
@@ -2671,7 +2471,7 @@ export default function Home() {
                         ...s,
                         hiddenParts: [...(s.hiddenParts ?? []), ...toHide.filter(id => !(s.hiddenParts ?? []).includes(id))],
                         selected: [],
-                        relatedBones: [],
+                        relatedContext: [],
                         relatedArteries: [],
                         relatedNerves: [],
                         isolate: false,
@@ -2689,7 +2489,7 @@ export default function Home() {
                       setState(s => ({
                         ...s,
                         selected: [],
-                        relatedBones: [],
+                        relatedContext: [],
                         relatedArteries: [],
                         relatedNerves: [],
                         isolate: false,

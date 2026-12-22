@@ -44,7 +44,7 @@ export interface SceneState {
   xrayOthers?: boolean;
   peelMode?: boolean;
   focusRequest?: number;
-  relatedBones?: string[];
+  relatedContext?: string[];
   relatedArteries?: string[];
   relatedNerves?: string[];
   clipping?: ClippingState;

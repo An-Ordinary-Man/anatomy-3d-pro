@@ -31,3 +31,11 @@ BodyParts3D 以 TARO MRI 和解剖学插图修订为基础，呈现成年男性�
 ## Terminology & Trilingual Enrichment
 - **Terminologia Anatomica 2 (TA2.csv)** via **Z-Anatomy** (`Z-Anatomy/Models-of-human-anatomy`), licensed under CC BY-SA 4.0.
 - **English FMA names** from `ashemag/human-atlas` (MIT) & Chinese localization baseline from `lll888666/human-atlas-chinese` (MIT).
+
+## Anatomical relationships (v1.3.0)
+Foundational Model of Anatomy (FMA) 5.1.0, Structural Informatics Group,
+University of Washington. Source https://github.com/uw-sig/FMA/tree/c6f70808ba2859b88cb0b8362c34fa9017c6f96a
+under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ .
+Modified by senki: selected OWL restrictions, normalized identifiers, filtered
+unsupported links and mapped relation types to Chinese and local meshes.
+No endorsement implied. See relations.html for educational references and limitations.

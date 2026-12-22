@@ -1538,13 +1538,13 @@ export default function AnatomyScene({
 
       // Sync supplemental Z-Anatomy meshes with BOTH supplementGroups, left-panel system visibility, AND 3D relation highlights!
       const supGroups = s.supplementGroups ?? ['fascia', 'eye_orbit', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
-      const supKey = `${motionActive}|${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.relatedBones ?? []).join(',')}|${(s.relatedArteries ?? []).join(',')}|${(s.relatedNerves ?? []).join(',')}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
+      const supKey = `${motionActive}|${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.relatedContext ?? []).join(',')}|${(s.relatedArteries ?? []).join(',')}|${(s.relatedNerves ?? []).join(',')}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
       if (supKey !== lastSupKey && lmDataRef.current) {
         const hiddenSet = new Set(s.hiddenParts ?? []);
         const visSet = new Set(s.visible);
         const ghostSet = new Set(s.ghostSystems ?? []);
         const groupSet = new Set(supGroups);
-        const relBoneSet = new Set(s.relatedBones ?? []);
+        const relContextSet = new Set(s.relatedContext ?? []);
         const relArtSet = new Set(s.relatedArteries ?? []);
         const relNerveSet = new Set(s.relatedNerves ?? []);
         const byId = new Map(lmDataRef.current.supplements.map(x => [x.id, x]));
@@ -1552,7 +1552,7 @@ export default function AnatomyScene({
           s.selected.length > 0 ||
           !!s.selectedLandmarkId ||
           !!s.selectedSupplementId ||
-          relBoneSet.size > 0 ||
+          relContextSet.size > 0 ||
           relArtSet.size > 0 ||
           relNerveSet.size > 0;
 
@@ -1588,10 +1588,10 @@ export default function AnatomyScene({
           const meta = byId.get(supId);
           if (meta?.color) baseColor.set(meta.color);
           const isSel = s.selectedSupplementId === supId;
-          const isRelBone = relBoneSet.has(supId);
+          const isRelContext = relContextSet.has(supId);
           const isRelArt = relArtSet.has(supId);
           const isRelNerve = relNerveSet.has(supId);
-          const isSupRel = isRelBone || isRelArt || isRelNerve;
+          const isSupRel = isRelContext || isRelArt || isRelNerve;
           const isFascia = meta?.system === 'fascia' || meta?.group === 'fascia';
           const isTendonSheath = isFascia && /(腱鞘|滑膜)/.test(meta?.zh ?? '');
           const isOuterSheath =
@@ -1650,7 +1650,7 @@ export default function AnatomyScene({
             mat.color.set('#ffb703');
             mat.emissive.set('#8a5a00');
             mat.emissiveIntensity = 0.54;
-          } else if (isRelBone) {
+          } else if (isRelContext) {
             mat.side = T.DoubleSide;
             mat.transparent = false;
             mat.opacity = 1.0;
@@ -1763,7 +1763,7 @@ export default function AnatomyScene({
         lastState?.hiddenParts !== s.hiddenParts ||
         lastState?.ghostSystems !== s.ghostSystems ||
         lastState?.xrayOthers !== s.xrayOthers ||
-        lastState?.relatedBones !== s.relatedBones ||
+        lastState?.relatedContext !== s.relatedContext ||
         lastState?.relatedArteries !== s.relatedArteries ||
         lastState?.relatedNerves !== s.relatedNerves ||
         lastState?.regionFocus !== s.regionFocus ||
@@ -1782,15 +1782,15 @@ export default function AnatomyScene({
         const selection = new Set(s.selected);
         const hidden = new Set(s.hiddenParts ?? []);
         const ghostSys = new Set(s.ghostSystems ?? []);
-        const relBones = new Set(s.relatedBones ?? []);
+        const relContext = new Set(s.relatedContext ?? []);
         const relArteries = new Set(s.relatedArteries ?? []);
         const relNerves = new Set(s.relatedNerves ?? []);
         const hasAnyHighlight =
-          selection.size > 0 || relBones.size > 0 || relArteries.size > 0 || relNerves.size > 0 || !!s.selectedLandmarkId || !!s.selectedSupplementId;
+          selection.size > 0 || relContext.size > 0 || relArteries.size > 0 || relNerves.size > 0 || !!s.selectedLandmarkId || !!s.selectedSupplementId;
 
         const visibleParts = atlas.parts.filter(p => {
           if (hidden.has(p.id)) return false;
-          const isHighlighted = selection.has(p.id) || relBones.has(p.id) || relArteries.has(p.id) || relNerves.has(p.id);
+          const isHighlighted = selection.has(p.id) || relContext.has(p.id) || relArteries.has(p.id) || relNerves.has(p.id);
           return s.isolate ? isHighlighted : visible.has(p.system) || isHighlighted;
         });
 
@@ -1829,10 +1829,10 @@ export default function AnatomyScene({
           }
 
           const isSel = selection.has(p.id);
-          const isBone = relBones.has(p.id);
+          const isContext = relContext.has(p.id);
           const isArt = relArteries.has(p.id);
           const isNerve = relNerves.has(p.id);
-          const isHighlighted = isSel || isBone || isArt || isNerve;
+          const isHighlighted = isSel || isContext || isArt || isNerve;
           const isPeeled = hidden.has(p.id);
 
           let visMode = 0;
@@ -1855,7 +1855,7 @@ export default function AnatomyScene({
 
           data.set([dx, dy, dz, visMode], i * 4);
           selectedData[i * 4] = isSel ? 255 : 0;
-          selectedData[i * 4 + 1] = isBone ? 255 : 0;
+          selectedData[i * 4 + 1] = isContext ? 255 : 0;
           selectedData[i * 4 + 2] = isArt ? 255 : 0;
           selectedData[i * 4 + 3] = isNerve ? 255 : 0;
 
@@ -1898,7 +1898,7 @@ export default function AnatomyScene({
         } else {
           const targetsToFrame = [
             ...s.selected,
-            ...(s.relatedBones ?? []),
+            ...(s.relatedContext ?? []),
             ...(s.relatedArteries ?? []),
             ...(s.relatedNerves ?? []),
           ];
@@ -1918,7 +1918,7 @@ export default function AnatomyScene({
           const box = new T.Box3();
           const selSet = new Set([
             ...s.selected,
-            ...(s.relatedBones ?? []),
+            ...(s.relatedContext ?? []),
             ...(s.relatedArteries ?? []),
             ...(s.relatedNerves ?? []),
           ]);

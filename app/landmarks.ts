@@ -182,7 +182,9 @@ export function searchUnified(
 
   const conceptHits = searchTrilingualConcepts(atlas, kb, raw).slice(0, 50);
   conceptHits.forEach((c, idx) => {
-    scored.push({item: {kind: 'concept', id: c.id, concept: c}, score: 30 + idx});
+    const meta = kb?.concepts[c.id];
+    const exact = [c.id, c.name, meta?.zh, meta?.en, meta?.la].some(value => value?.toLowerCase() === raw);
+    scored.push({item: {kind: 'concept', id: c.id, concept: c}, score: exact ? -15 : 30 + idx});
   });
 
   scored.sort((a, b) => a.score - b.score);

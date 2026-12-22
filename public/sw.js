@@ -1,4 +1,4 @@
-const CACHE_SHELL = 'anatomy-pro-shell-v12';
+const CACHE_SHELL = 'anatomy-pro-shell-v13';
 const CACHE_MODELS = 'anatomy-pro-models-v4';
 const CACHE_SUP = 'anatomy-pro-sup-v9';
 
@@ -13,7 +13,7 @@ self.addEventListener('activate', event => {
       .then(keys =>
         Promise.all(
           keys
-            .filter(k => k !== CACHE_SHELL && k !== CACHE_MODELS && k !== CACHE_SUP)
+            .filter(k => k.startsWith('anatomy-pro-') && k !== CACHE_SHELL && k !== CACHE_MODELS && k !== CACHE_SUP)
             .map(k => caches.delete(k)),
         ),
       )

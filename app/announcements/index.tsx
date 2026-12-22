@@ -24,6 +24,15 @@ export interface AnnouncementItem {
   highlights?: AnnouncementHighlight[];
   links?: AnnouncementLink[];
   closing?: string;
+  aside?: {
+    title: string;
+    intro: string;
+    jokes: string[];
+    finding: string;
+    quote: string;
+    closing: string[];
+    signature: string;
+  };
 }
 
 export interface AnnouncementsData {
@@ -148,6 +157,7 @@ export function AuthorAnnouncements() {
           ref={dialog}
           className="ann-dialog"
           aria-labelledby="ann-title"
+          onClose={e => e.currentTarget.querySelectorAll('details[open]').forEach(el => el.removeAttribute('open'))}
           onClick={e => {
             if (e.target === dialog.current) close();
           }}
@@ -219,6 +229,18 @@ export function AuthorAnnouncements() {
                   )}
 
                   {item.closing && <p className="ann-closing">{item.closing}</p>}
+                  {item.aside && (
+                    <details className="ann-aside">
+                      <summary>开发者彩蛋 · 致 Gemini Neon（含粗口）</summary>
+                      <h4>{item.aside.title}</h4>
+                      <p>{item.aside.intro}</p>
+                      <ul>{item.aside.jokes.map(line => <li key={line}>{line}</li>)}</ul>
+                      <p>{item.aside.finding}</p>
+                      <blockquote>{item.aside.quote}</blockquote>
+                      {item.aside.closing.map(line => <p key={line}>{line}</p>)}
+                      <footer>{item.aside.signature}</footer>
+                    </details>
+                  )}
                 </article>
               ))}
             </div>

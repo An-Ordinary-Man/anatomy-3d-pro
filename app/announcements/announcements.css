@@ -255,3 +255,28 @@
     border-radius: 16px;
   }
 }
+
+.ann-aside {
+  margin-top: 14px;
+  border-top: 1px dashed #97c3c0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #344955;
+}
+.ann-aside summary {
+  padding: 12px 0 4px;
+  color: #106c6b;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ann-aside h4, .ann-aside p { margin: 10px 0; }
+.ann-aside ul { list-style: disc; padding-left: 1.4em; }
+.ann-aside li { margin-bottom: 6px; }
+.ann-aside blockquote {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 3px solid #228980;
+  background: #fff;
+  font-weight: 600;
+}
+.ann-aside footer { text-align: right; color: #496574; }

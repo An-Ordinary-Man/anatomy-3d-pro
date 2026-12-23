@@ -74,9 +74,26 @@ $env:ANATOMY_RAW_DIR = "D:\data\anatomy-raw"
 python pipeline\build_trilingual_kb.py
 ```
 
-## 路径自检测试
+## 兼容 v1.3.1 的构建顺序
 
-不依赖 Blender、NumPy 或原始素材文件，直接在仓库根目录运行：
+构建脚本会写入模型目录。建议先把现有的 `public/models` 复制到临时目录，将 `ANATOMY_MODELS_DIR` 指向副本，保留原有补充包和几何分片。只检查路径或关联时无需重新导出几何。
+
+1. 用 `build_trilingual_kb.py` 更新男性三语知识库。
+2. 如需重导 Z-Anatomy，依次运行 `build_landmarks_and_supplements.py`、`fix_bony_snapping.py` 和 `build_extra_zanatomy_pack.py`。这些脚本需要 Blender 的 Python 环境。基础导出会保留其他包的记录，不能凭空生成缺失的扩展包。
+3. 用 `build_complete_female_atlas.py` 生成完整女性模型。它直接复用共享地标和补充网格，并替换盆腔专属地标。**不要在这一步之后运行 `build_female_kb.py`**，后者只生成独立的 HuBMAP 参考模型，会覆盖同名的完整女性文件。需要单独参考版时请使用另一份目录副本。
+4. 最后运行 `upgrade_pharynx_larynx.py` 更新男女耳鼻咽喉卡片和地标。发布前用下方测试及仓库根目录的 `npm run test:relations` 核对待发布数据。
+
+两个女性脚本优先读取 `ANATOMY_RAW_FEMALE_CHUNKS` 下的原始分片，同一目录优先使用未压缩的 `.bin`，其次是 `.bin.gz`，找不到再检查旧版模型输出目录。完整模型脚本仍保留自动下载缺失分片的行为。若原始清单声明了字节数，读取后会核对解压长度。
+
+### 维护独立记录
+
+- 运行时供血和支配关系由 [app/relations](../app/relations/) 管理，详见 [RELATIONS.md](../RELATIONS.md)。本目录不再用名称推断关联或生成旧的 `links`。
+- `clinical_cards.json` 按性别和概念 ID 绑定临床文字。只在概念确实共享说明时共用一条卡片。术语和补充模型的本地校正分别保存在 `term_overrides.json` 与 `supplement_overrides.json`。
+- `landmark_neighbors.json` 按性别和地标 ID 记录精确网格 ID。只输出当前模型实际存在的目标，缺少某个包时不会改用同名结构。`female_pelvic_landmarks.json` 保存完整女性模型的专属地标描述，位置由构建脚本计算。
+
+## 路径和关联测试
+
+在仓库根目录运行以下命令。测试使用仓库自带的模型元数据，无需 Blender 或外部原始素材。未安装 NumPy 时，真实顶点读取测试会跳过。
 
 ```sh
 python -B -m unittest discover -s pipeline -p "test_*.py" -v

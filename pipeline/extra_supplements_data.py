@@ -358,7 +358,7 @@ EXTRA_SUPPLEMENTAL_SPECS = [
 ]
 
 
-def build_extra_curated_landmarks(bp_part_box, find_concept):
+def build_extra_curated_landmarks(bp_part_box):
     """
     Precision-calibrated curated clinical landmarks for the Inguinal region
     derived directly from BodyParts3D skeletal & vascular coordinates:
@@ -381,7 +381,6 @@ def build_extra_curated_landmarks(bp_part_box, find_concept):
             "radius": 0.012,
             "recommendedClip": None,
             "recommendedSystems": ["muscular", "connective", "arterial", "venous", "nervous", "skeletal"],
-            "neighbors": [c for c in [find_concept("right external oblique"), find_concept("right inferior epigastric artery"), find_concept("right hip bone")] if c],
             "med": {
                 "location": "位于腹股沟韧带内侧半上方约 1.5 cm 处的斜行肌腱膜裂隙，自外上深面（深环）斜向内下浅面（浅环），全长约 4–5 cm。",
                 "boundaries": "四壁两口：前壁为腹外斜肌腱膜（外 1/3 含腹内斜肌）；后壁为腹横筋膜（内 1/3 含腹股沟镰/联合腱）；上壁为腹内斜肌与腹横肌弓状下缘；下壁为腹股沟韧带与陷窝韧带；内口为深环，外口为浅环。",
@@ -402,7 +401,6 @@ def build_extra_curated_landmarks(bp_part_box, find_concept):
             "radius": 0.012,
             "recommendedClip": None,
             "recommendedSystems": ["muscular", "connective", "arterial", "venous", "skeletal"],
-            "neighbors": [c for c in [find_concept("right inferior epigastric artery"), find_concept("right external oblique"), find_concept("right hip bone")] if c],
             "med": {
                 "location": "位于腹前壁下部的腹股沟内侧窝深面，为腹壁最薄弱的三角形解剖区域（直疝三角）。",
                 "boundaries": "三边边界（必考）：外侧界为腹壁下动脉；内侧界为腹直肌外侧缘；下界为腹股沟韧带内侧半。",
@@ -423,7 +421,6 @@ def build_extra_curated_landmarks(bp_part_box, find_concept):
             "radius": 0.0085,
             "recommendedClip": None,
             "recommendedSystems": ["muscular", "connective", "arterial", "nervous", "skeletal"],
-            "neighbors": [c for c in [find_concept("right inferior epigastric artery"), find_concept("right hip bone")] if c],
             "med": {
                 "location": "体表投影位于腹股沟韧带中点上方约 1.5 cm（一横指）处，为腹横筋膜向外突出的卵圆形裂隙。",
                 "boundaries": "内侧紧贴腹壁下动静脉（绝佳解剖分界标志），下方紧邻腹股沟韧带，上方为腹横肌弓状下缘。",
@@ -444,7 +441,6 @@ def build_extra_curated_landmarks(bp_part_box, find_concept):
             "radius": 0.0085,
             "recommendedClip": None,
             "recommendedSystems": ["muscular", "connective", "nervous", "skeletal"],
-            "neighbors": [c for c in [find_concept("right external oblique"), find_concept("right hip bone")] if c],
             "med": {
                 "location": "位于耻骨结节外上方，为腹外斜肌腱膜纤维裂开形成的三角形裂隙。",
                 "boundaries": "内侧脚附于耻骨联合，外侧脚附于耻骨结节，上方由脚间纤维加强，后方由反转韧带与联合腱加强。",
@@ -465,7 +461,6 @@ def build_extra_curated_landmarks(bp_part_box, find_concept):
             "radius": 0.008,
             "recommendedClip": None,
             "recommendedSystems": ["connective", "arterial", "venous", "lymphatic", "skeletal"],
-            "neighbors": [c for c in [find_concept("right femoral vein"), find_concept("right femoral artery"), find_concept("right hip bone")] if c],
             "med": {
                 "location": "位于腹股沟韧带下方血管腔隙的最内侧，是长约 1.3 cm 锥形盲管（股管）的上口。",
                 "boundaries": "前界为腹股沟韧带；后界为耻骨梳韧带（Cooper 韧带）；内侧界为陷窝韧带（Gimbernat 韧带）；外侧界为股静脉！",

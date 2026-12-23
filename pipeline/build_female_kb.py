@@ -15,6 +15,7 @@ if _PIPELINE_DIR not in sys.path:
     sys.path.insert(0, _PIPELINE_DIR)
 
 from paths import PATHS
+from model_metadata import apply_cards, apply_neighbors, read_female_chunk
 
 RAW_FE = PATHS.raw_female_atlas
 MA_ZH = PATHS.male_atlas
@@ -120,99 +121,10 @@ FEMALE_ZH_EXACT = {
     "breast": "乳房",
 }
 
-FEMALE_CLINICAL_RECORDS = [
-    {
-        "match": ["body of uterus", "fundus of uterus", "uterus", "anterior wall of uterus", "posterior wall of uterus", "lower uterine segment", "cornua"],
-        "origin": "位于骨盆腔中央，膀胱与直肠之间，正常呈前倾前屈位",
-        "insertion": "由子宫底、子宫体、子宫峡（妊娠晚期延展为子宫下段）与子宫颈组成；壁分内膜、肌层与浆膜三层",
-        "innervation": "子宫阴道丛（交感 T11–L2 促缩与痛觉传入；副交感 S2–S4 盆内脏神经）",
-        "bloodSupply": "子宫动脉（发自髂内动脉前干，在距宫颈外侧约 2 cm 处跨越输尿管前方——“桥下流水”）及卵巢动脉吻合支",
-        "action": "孕育胚胎与胎儿、周期性形成月经并在分娩期强力宫缩娩出胎儿",
-        "landmarks": "子宫峡（组织学内口与解剖学内口之间）、前后分别形成膀胱子宫陷凹与直肠子宫陷凹（Douglas 陷凹）",
-        "clinical": "子宫全切术结扎子宫动脉时必须识别其下方紧贴走行的输尿管（“桥下流水”），防止误扎输尿管！",
-        "link_bones": ["sacrum", "hip bone"],
-        "link_arteries": ["uterine artery", "internal iliac artery", "aorta"],
-        "link_muscles": ["broad ligament", "round ligament of uterus", "cardinal ligament of uterus", "uterosacral ligament"],
-        "link_organs": ["cervix", "ovary", "ampulla of uterine tube", "urinary bladder", "rectum"],
-    },
-    {
-        "match": ["cervix", "internal cervical os", "external cervical os", "cervicovaginal junction"],
-        "origin": "子宫下端圆柱状狭长部分，下端突入阴道形成宫颈阴道部与阴道穹窿",
-        "insertion": "上经宫颈内口通宫腔，下经宫颈外口通阴道；外口处为鳞状上皮与柱状上皮交界区（移行带）",
-        "innervation": "盆内脏神经（S2–S4 传入宫颈扩张牵拉痛）及下腹下丛交感支",
-        "bloodSupply": "子宫动脉宫颈阴道支",
-        "action": "维持妊娠期宫口闭合（宫颈机能）、分泌黏液栓阻挡病原体上行并在分娩时扩张",
-        "landmarks": "宫颈鳞柱交界带（移行带）、阴道后穹窿（上方紧贴直肠子宫陷凹）",
-        "clinical": "宫颈鳞柱移行带是宫颈癌及 HPV 持续感染最高发部位；后穹窿穿刺是诊断宫外孕破裂腹腔内出血的重要手段。",
-        "link_bones": ["sacrum"],
-        "link_arteries": ["uterine artery", "internal iliac artery"],
-        "link_muscles": ["cardinal ligament of uterus", "uterosacral ligament"],
-        "link_organs": ["body of uterus", "vagina", "urinary bladder", "rectum"],
-    },
-    {
-        "match": ["ovary"],
-        "origin": "位于盆腔侧壁卵巢窝内（髂内、外动脉分叉处夹角），为女性性腺",
-        "insertion": "内侧端借卵巢固有韧带连于子宫角，外侧端借卵巢悬韧带连于盆壁，前缘借卵巢系膜附于阔韧带后叶",
-        "innervation": "卵巢丛（交感 T10–T11 随卵巢血管下行，故卵巢痛常放射至脐周/下腹）",
-        "bloodSupply": "卵巢动脉（直接发自腹主动脉肾动脉下方，经卵巢悬韧带入卵巢）与子宫动脉卵巢支吻合",
-        "action": "周期性排卵及分泌雌激素、孕激素等性激素",
-        "landmarks": "卵巢窝（深面紧邻闭孔神经与血管）、卵巢悬韧带（内含卵巢动静脉）",
-        "clinical": "卵巢囊肿蒂扭转为妇科常见急腹症；卵巢悬韧带是妇科手术高位结扎卵巢血管的标志。",
-        "link_bones": ["hip bone", "sacrum"],
-        "link_arteries": ["ovarian artery", "aorta"],
-        "link_muscles": ["suspensory ligament of ovary", "ovarian ligament", "broad ligament"],
-        "link_organs": ["ampulla of uterine tube", "fimbriae of uterine tube", "body of uterus"],
-    },
-    {
-        "match": ["ampulla of uterine tube", "isthmus of fallopian tube", "fimbriae of uterine tube", "uterine tube infundibulum"],
-        "origin": "自子宫角向外侧伸展至卵巢的肌性黏膜管道，长约 8–14 cm",
-        "insertion": "由内向外依次分为：间质部 → 峡部（最狭窄）→ 壶腹部（最长最宽、正常受精部位）→ 漏斗部与输卵管伞（拾卵）",
-        "innervation": "来自卵巢丛与子宫阴道丛（T11–L2 交感及 S2–S4 副交感）",
-        "bloodSupply": "子宫动脉输卵管支与卵巢动脉输卵管支吻合弓",
-        "action": "输卵管伞拾取卵母细胞，壶腹部完成受精并借纤毛摆动与蠕动将受精卵运送至宫腔",
-        "landmarks": "位于子宫阔韧带上缘的输卵管系膜内",
-        "clinical": "异位妊娠（宫外孕）95% 以上发生于输卵管，其中**壶腹部最常见**，峡部破裂出血最快最凶险。",
-        "link_bones": ["hip bone"],
-        "link_arteries": ["uterine artery", "ovarian artery"],
-        "link_muscles": ["mesosalpinx", "broad ligament"],
-        "link_organs": ["ovary", "body of uterus"],
-    },
-    {
-        "match": ["cardinal ligament of uterus", "uterosacral ligament", "round ligament of uterus", "broad ligament"],
-        "origin": "维持子宫正常前倾前屈位与防止子宫脱垂的四大核心韧带系统",
-        "insertion": "主韧带（横行固定宫颈于盆壁防脱垂）、宫骶韧带（向后上牵拉宫颈维持前屈）、圆韧带（向前经腹股沟管止于大阴唇维持前倾）、阔韧带（双层腹膜限制侧移）",
-        "innervation": "下腹下丛自主神经穿行于主韧带与宫骶韧带深层",
-        "bloodSupply": "子宫血管穿行于主韧带上方，输尿管穿行于主韧带隧道内",
-        "action": "协同盆底肛提肌群共同悬吊固定子宫与阴道上段",
-        "landmarks": "子宫主韧带（Mackenrodt 韧带）是防止子宫脱垂的最重要力量",
-        "clinical": "产伤或绝经后盆底与主韧带/宫骶韧带松弛可引起子宫脱垂；广泛性子宫切除术需解剖主韧带输尿管隧道。",
-        "link_bones": ["sacrum", "hip bone"],
-        "link_arteries": ["uterine artery", "internal iliac artery"],
-        "link_muscles": ["cardinal ligament of uterus", "uterosacral ligament", "round ligament of uterus", "broad ligament"],
-        "link_organs": ["body of uterus", "cervix", "vagina"],
-    },
-    {
-        "match": ["umbilical cord", "basal plate", "chorionic plate", "placenta vessels", "amnion"],
-        "origin": "妊娠期母儿间物质交换的临时重要器官（胎盘 + 胎膜 + 脐带，默认隐藏可随时切换显示）",
-        "insertion": "胎盘含母体面（底蜕膜板）与胎儿面（绒毛膜板与羊膜）；脐带内含 2 条脐动脉与 1 条脐静脉",
-        "innervation": "胎盘与脐带无神经纤维分布，血管张力受局部体液因子调节",
-        "bloodSupply": "母体子宫螺旋动脉灌注绒毛间隙；胎儿血经 2 条脐动脉流出、经 1 条脐静脉回流富氧血",
-        "action": "完成母儿气体交换、营养输送、代谢排泄、免疫屏障及分泌 hCG/孕酮等激素",
-        "landmarks": "脐带内呈“两动一静”三血管螺旋排列，外包 Wharton 胶质防止受压",
-        "clinical": "前置胎盘（胎盘覆盖宫颈内口）与胎盘早剥为产科危重出血急症；单脐动脉常需排查胎儿结构畸形。",
-        "link_bones": [],
-        "link_arteries": ["umbilical artery 1", "umbilical artery 2"],
-        "link_muscles": [],
-        "link_organs": ["body of uterus", "umbilical cord", "amnion"],
-    },
-]
-
-
 def load_female_skeletal_verts(fe_atlas):
     chunk_bufs = {}
     for ci, ch in enumerate(fe_atlas["chunks"]):
-        bin_path = MODELS_DIR / Path(ch["url"]).name
-        chunk_bufs[ci] = bin_path.read_bytes()
+        chunk_bufs[ci] = read_female_chunk(ch, PATHS)
     skel = []
     for p in fe_atlas["parts"]:
         if p["system"] in ("skeletal", "borrowed"):
@@ -361,51 +273,7 @@ def main():
             rec["zh"] = zh_n
         parts_kb[p["id"]] = rec
 
-    # Attach female clinical cards + bidirectional 3D relation links!
-    en_by_cid = {c["id"]: concepts_kb[c["id"]]["en"] for c in fe_atlas["concepts"]}
-
-    def find_fe_cids(kw: str):
-        kl = kw.lower().strip()
-        hits = [cid for cid, en_n in en_by_cid.items() if en_n.lower() == kl or kl in en_n.lower()]
-        hits.sort(key=lambda cid: len(en_by_cid[cid]))
-        return hits[:4]
-
-    clinical_count = 0
-    for rec in FEMALE_CLINICAL_RECORDS:
-        targets = []
-        for mkw in rec["match"]:
-            targets.extend(find_fe_cids(mkw))
-        targets = list(dict.fromkeys(targets))
-
-        links = {}
-        for rk, sf in [("bones", "link_bones"), ("arteries", "link_arteries"), ("muscles", "link_muscles"), ("organs", "link_organs")]:
-            res = []
-            for kw in rec.get(sf, []):
-                res.extend(find_fe_cids(kw))
-            res = [x for x in dict.fromkeys(res) if x not in targets]
-            if res:
-                links[rk] = res[:8]
-
-        med_payload = {k: rec[k] for k in ("origin", "insertion", "innervation", "bloodSupply", "action", "landmarks", "clinical")}
-        for cid in targets:
-            concepts_kb[cid]["med"] = med_payload
-            if links:
-                ex = concepts_kb[cid].setdefault("links", {})
-                for rk, rl in links.items():
-                    ex[rk] = list(dict.fromkeys(ex.get(rk, []) + rl))[:10]
-            clinical_count += 1
-
-    # Also copy matching clinical cards from male KB (heart, liver, stomach, kidney, humerus, femur, diaphragm, etc.)
-    male_med_by_en = {}
-    for cid, entry in ma_kb["concepts"].items():
-        if "med" in entry and entry.get("en"):
-            male_med_by_en[norm(entry["en"])] = entry["med"]
-    for cid, entry in concepts_kb.items():
-        if "med" not in entry:
-            nk = norm(entry["en"])
-            if nk in male_med_by_en:
-                entry["med"] = male_med_by_en[nk]
-                clinical_count += 1
+    clinical_count = apply_cards(concepts_kb, "female")
 
     # Helper for female part bounding boxes
     def fe_box(kw: str):
@@ -468,7 +336,6 @@ def main():
             "radius": 0.012,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "offsetMm": 0, "flip": False}},
             "recommendedSystems": ["reproductive", "digestive", "urinary", "skeletal", "borrowed"],
-            "neighbors": find_fe_cids("cervix") + find_fe_cids("rectum") + find_fe_cids("vagina"),
             "med": {
                 "location": "位于女性盆腔内子宫与直肠之间，由腹膜自子宫后面向下覆盖阴道后穹窿后返折至直肠前面形成。",
                 "boundaries": "前界：子宫后面、宫颈及阴道后穹窿；后界：直肠前面；两侧界：左右宫骶韧带形成的直肠子宫襞。",
@@ -489,7 +356,6 @@ def main():
             "radius": 0.010,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "offsetMm": 0, "flip": False}},
             "recommendedSystems": ["reproductive", "urinary", "skeletal", "borrowed"],
-            "neighbors": find_fe_cids("body of uterus") + find_fe_cids("urinary bladder"),
             "med": {
                 "location": "位于女性膀胱上面与子宫前壁（峡部）之间的浅腹膜陷凹。",
                 "boundaries": "前下界：膀胱顶与体部；后上界：子宫前壁；深度明显浅于直肠子宫陷凹。",
@@ -510,7 +376,6 @@ def main():
             "radius": 0.010,
             "recommendedClip": {"coronal": {"enabled": True, "pos": 0.50, "offsetMm": 18, "flip": False}},
             "recommendedSystems": ["reproductive", "urinary", "arterial"],
-            "neighbors": find_fe_cids("cervix") + find_fe_cids("cardinal ligament"),
             "med": {
                 "location": "位于子宫颈外侧约 2 cm、子宫主韧带深处的输尿管隧道内。",
                 "boundaries": "子宫动脉自上方横跨（“桥”），输尿管自后下方斜行穿向膀胱（“流水”）。",
@@ -531,7 +396,6 @@ def main():
             "radius": 0.012,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "offsetMm": 45, "flip": False}},
             "recommendedSystems": ["reproductive", "arterial", "venous", "skeletal", "borrowed"],
-            "neighbors": find_fe_cids("right ovary") + find_fe_cids("hip bone"),
             "med": {
                 "location": "位于小骨盆侧壁髂总动脉分叉处（髂外动脉与髂内动脉夹角）内的浅凹，容纳未产妇卵巢。",
                 "boundaries": "前上界：髂外血管与闭锁脐动脉；后界：输尿管与髂内动脉。",
@@ -552,7 +416,6 @@ def main():
             "radius": 0.009,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "offsetMm": 14, "flip": False}},
             "recommendedSystems": ["skeletal", "borrowed", "respiratory", "digestive", "arterial", "nervous"],
-            "neighbors": find_fe_cids("sphenoid bone"),
             "med": {
                 "location": "位于鼻咽部后外侧壁、咽鼓管圆枕后上方与咽后壁之间的黏膜深隐窝。",
                 "boundaries": "上方临蝶骨体与颞骨岩部（破裂孔），后界为咽后壁。",
@@ -577,7 +440,6 @@ def main():
             "radius": 0.016,
             "recommendedClip": {"coronal": {"enabled": True, "pos": 0.50, "offsetMm": 20, "flip": False}},
             "recommendedSystems": ["digestive", "urinary", "skeletal", "borrowed"],
-            "neighbors": find_fe_cids("liver") + find_fe_cids("kidney"),
             "med": {
                 "location": "位于肝右叶脏面与右肾前面之间的腹膜腔间隙。",
                 "boundaries": "前上为肝右叶，后下为右肾及十二指肠降部。",
@@ -598,7 +460,6 @@ def main():
             "radius": 0.012,
             "recommendedClip": None,
             "recommendedSystems": ["skeletal", "borrowed", "cardiac", "arterial", "respiratory"],
-            "neighbors": find_fe_cids("sternum"),
             "med": {
                 "location": "胸骨柄与胸骨体交界处微向前凸的骨性横嵴。",
                 "boundaries": "两侧平对第 2 肋软骨，向后平对 T4–T5 椎间盘平面。",
@@ -610,10 +471,11 @@ def main():
 
     # Map male snapped bony landmarks to female skeleton using global affine fit (sphenoid/sternum/sacrum/femur/humerus)
     # and strictly snap within <= 12 mm to female skeletal vertices (0.05 mm flush!)
+    en_p = {p["id"]: p["name"] for p in ma_en["parts"]}
+
     def ma_box(kw: str):
         kl = kw.lower()
-        en_p = {p["id"]: p["name"] for p in ma_en["parts"]}
-        hits = [p for p in ma_zh["parts"] if en_p[p["id"]].lower() == kl]
+        hits = [p for p in ma_zh["parts"] if en_p.get(p["id"], "").lower() == kl]
         if not hits:
             return None
         b0, b1 = np.array(hits[0]["bounds"][0]), np.array(hits[0]["bounds"][1])
@@ -680,6 +542,7 @@ def main():
         "supplements": [],
     }
 
+    apply_neighbors(fe_lm_payload, fe_atlas, "female")
     OUT_FE_ATLAS.write_text(json.dumps(fe_atlas, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OUT_FE_KB.write_text(json.dumps(fe_kb_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OUT_FE_LM.write_text(json.dumps(fe_lm_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

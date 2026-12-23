@@ -1,0 +1,970 @@
+{
+  "male": {
+    "LM_PHARYNGEAL_RECESS_R": [
+      "FJ2747",
+      "FJ2759",
+      "FJ3394",
+      "FJ1682",
+      "FJ1682M",
+      "FJ1654M",
+      "FJ1655",
+      "FJ1658M",
+      "FJ1695M",
+      "FJ1713",
+      "FJ1713M",
+      "FJ1723",
+      "FJ1723M"
+    ],
+    "LM_PHARYNGEAL_RECESS_L": [
+      "FJ2747",
+      "FJ2759",
+      "FJ3394",
+      "FJ1682",
+      "FJ1682M",
+      "FJ1654M",
+      "FJ1655",
+      "FJ1658M",
+      "FJ1695M",
+      "FJ1713",
+      "FJ1713M",
+      "FJ1723",
+      "FJ1723M"
+    ],
+    "LM_TORUS_TUBARIUS_R": [
+      "FJ2747",
+      "FJ2759",
+      "FJ3394"
+    ],
+    "LM_PIRIFORM_RECESS_R": [
+      "FJ2808",
+      "FJ2770",
+      "FJ2740",
+      "FJ2752"
+    ],
+    "LM_PIRIFORM_RECESS_L": [
+      "FJ2808",
+      "FJ2770",
+      "FJ2740",
+      "FJ2752"
+    ],
+    "LM_HEPATORENAL_RECESS": [
+      "FJ3147",
+      "FJ1883",
+      "FJ1893",
+      "FJ1913",
+      "FJ1914",
+      "FJ1916",
+      "FJ2386",
+      "FJ2404",
+      "FJ2405",
+      "FJ2409",
+      "FJ2415",
+      "FJ2416",
+      "FJ2816",
+      "FJ2818",
+      "FJ2819",
+      "FJ2820",
+      "FJ2821",
+      "FJ2822",
+      "FJ2823",
+      "FJ2824",
+      "FJ3071",
+      "FJ3072",
+      "FJ3073",
+      "FJ3074",
+      "FJ3075",
+      "FJ3076",
+      "FJ3077",
+      "FJ3081",
+      "FJ3083",
+      "FJ3086",
+      "FJ3088",
+      "FJ3089",
+      "FJ3090",
+      "FJ3091",
+      "FJ3092",
+      "FJ3093",
+      "FJ3095",
+      "FJ3096",
+      "FJ3102",
+      "FJ3103",
+      "FJ3104",
+      "FJ3105",
+      "FJ3106",
+      "FJ3107",
+      "FJ3108",
+      "FJ3109",
+      "FJ3110",
+      "FJ3111",
+      "FJ3112",
+      "FJ3113",
+      "FJ3114",
+      "FJ3115",
+      "FJ3116",
+      "FJ3117",
+      "FJ3122",
+      "FJ3123",
+      "FJ3124",
+      "FJ3125",
+      "FJ3126",
+      "FJ3127",
+      "FJ3128"
+    ],
+    "LM_RECTOVESICAL_POUCH": [
+      "FJ3149",
+      "FJ2571",
+      "FJ3393"
+    ],
+    "LM_FORAMEN_LACERUM": [
+      "FJ3394",
+      "FJ1682",
+      "FJ1682M",
+      "FJ1654M",
+      "FJ1655",
+      "FJ1658M",
+      "FJ1695M",
+      "FJ1713",
+      "FJ1713M",
+      "FJ1723",
+      "FJ1723M"
+    ],
+    "LM_SUPERIOR_ORBITAL_FISSURE": [
+      "FJ3394",
+      "FJ1293",
+      "FJ1321",
+      "FJ1344",
+      "FJ1372",
+      "FJ1312",
+      "FJ1363",
+      "FJ1330",
+      "FJ1381"
+    ],
+    "LM_FEMORAL_TRIANGLE": [
+      "FJ2074",
+      "FJ2143",
+      "FJ2069",
+      "FJ2078",
+      "FJ3529",
+      "FJ3259",
+      "FJ3365",
+      "FJ1434",
+      "FJ1434M"
+    ],
+    "LM_RADIAL_GROOVE": [
+      "FJ3262",
+      "FJ3368",
+      "FJ1479",
+      "FJ1479M",
+      "FJ1480",
+      "FJ1480M",
+      "FJ2219",
+      "FJ2271"
+    ],
+    "LM_CUBITAL_TUNNEL": [
+      "FJ3262",
+      "FJ3368",
+      "FJ3286",
+      "FJ3391"
+    ],
+    "LM_CAROTID_TRIANGLE": [
+      "FJ3483",
+      "FJ3564",
+      "FJ1654M",
+      "FJ1655",
+      "FJ1658M",
+      "FJ1682M",
+      "FJ1695M",
+      "FJ1713",
+      "FJ1713M",
+      "FJ1723",
+      "FJ1723M",
+      "FJ1682",
+      "FJ1573",
+      "FJ1595"
+    ],
+    "LM_ESOPHAGEAL_HIATUS": [
+      "FJ3131",
+      "FJ2564",
+      "FJ2563"
+    ],
+    "LM_PORTA_HEPATIS": [
+      "FJ1883",
+      "FJ1893",
+      "FJ1913",
+      "FJ1914",
+      "FJ1916",
+      "FJ2386",
+      "FJ2404",
+      "FJ2405",
+      "FJ2409",
+      "FJ2415",
+      "FJ2416",
+      "FJ2816",
+      "FJ2818",
+      "FJ2819",
+      "FJ2820",
+      "FJ2821",
+      "FJ2822",
+      "FJ2823",
+      "FJ2824",
+      "FJ3071",
+      "FJ3072",
+      "FJ3073",
+      "FJ3074",
+      "FJ3075",
+      "FJ3076",
+      "FJ3077",
+      "FJ3081",
+      "FJ3083",
+      "FJ3086",
+      "FJ3088",
+      "FJ3089",
+      "FJ3090",
+      "FJ3091",
+      "FJ3092",
+      "FJ3093",
+      "FJ3095",
+      "FJ3096",
+      "FJ3102",
+      "FJ3103",
+      "FJ3104",
+      "FJ3105",
+      "FJ3106",
+      "FJ3107",
+      "FJ3108",
+      "FJ3109",
+      "FJ3110",
+      "FJ3111",
+      "FJ3112",
+      "FJ3113",
+      "FJ3114",
+      "FJ3115",
+      "FJ3116",
+      "FJ3117",
+      "FJ3122",
+      "FJ3123",
+      "FJ3124",
+      "FJ3125",
+      "FJ3126",
+      "FJ3127",
+      "FJ3128",
+      "FJ1932"
+    ],
+    "LM_RENAL_HILUM_R": [
+      "FJ3147",
+      "FJ1932"
+    ],
+    "LM_MCBURNEY_POINT": [
+      "FJ2599",
+      "FJ2565",
+      "FJ3397",
+      "FJ3152",
+      "FJ3288"
+    ],
+    "LM_STERNAL_ANGLE": [
+      "FJ3153",
+      "FJ3178",
+      "FJ3290",
+      "FJ3411",
+      "FJ3418",
+      "FJ2541"
+    ],
+    "LM_INGUINAL_CANAL": [
+      "FJ1452",
+      "FJ3604",
+      "FJ3152"
+    ],
+    "LM_HESSELBACH_TRIANGLE": [
+      "FJ3604",
+      "FJ1452",
+      "FJ3152"
+    ],
+    "LM_DEEP_INGUINAL_RING": [
+      "FJ3604",
+      "FJ3152"
+    ],
+    "LM_SUPERFICIAL_INGUINAL_RING": [
+      "FJ1452",
+      "FJ3152"
+    ],
+    "LM_FEMORAL_RING": [
+      "FJ2144",
+      "FJ2137",
+      "FJ2143",
+      "FJ2158",
+      "FJ3614",
+      "FJ3152"
+    ],
+    "LM_VOCAL_FOLD_GLOTTIS": [
+      "FJ2805",
+      "FJ2787",
+      "FJ2806",
+      "FJ2808",
+      "FJ2792"
+    ],
+    "LM_VESTIBULAR_FOLD": [
+      "FJ2808",
+      "FJ2770",
+      "FJ2805"
+    ],
+    "LM_LARYNGEAL_VENTRICLE": [
+      "FJ2805",
+      "FJ2802",
+      "FJ2803",
+      "FJ2808"
+    ],
+    "LM_INFRAGLOTTIC_CAVITY": [
+      "FJ2440",
+      "FJ2769",
+      "FJ2794",
+      "FJ2541"
+    ],
+    "LM_CRICOTHYROID_MEMBRANE": [
+      "FJ2789",
+      "FJ2808",
+      "FJ2440",
+      "FJ2769"
+    ],
+    "LM_EPIGLOTTIC_VALLECULA": [
+      "FJ2770",
+      "FJ2772",
+      "FJ3201",
+      "FJ2771"
+    ],
+    "LM_LARYNGEAL_INLET": [
+      "FJ2770",
+      "FJ2791",
+      "FJ2792"
+    ],
+    "LM_PHARYNGEAL_TONSIL_ADENOID": [
+      "FJ3394",
+      "FJ2759"
+    ],
+    "LM_TORUS_TUBARIUS": [
+      "FJ2757",
+      "FJ2760"
+    ],
+    "LM_TONSILLAR_FOSSA": [
+      "FJ2755",
+      "FJ2759"
+    ],
+    "LM_KILLIAN_TRIANGLE": [
+      "FJ2752",
+      "FJ2740",
+      "FJ2440",
+      "FJ2769"
+    ],
+    "LM_RETROPHARYNGEAL_SPACE": [
+      "FJ2749",
+      "FJ2759",
+      "FJ2742"
+    ],
+    "LM_EYE_MACULA_FOVEA": [
+      "FJ1316",
+      "FJ1285",
+      "FJ1286",
+      "FJ1331"
+    ],
+    "LM_EYE_OPTIC_DISC": [
+      "FJ1316",
+      "FJ1313",
+      "FJ1772",
+      "FJ1317"
+    ],
+    "LM_EYE_IRIDOCORNEAL_ANGLE": [
+      "FJ1289",
+      "FJ1282",
+      "FJ1297",
+      "FJ1287"
+    ],
+    "LM_EYE_PUPIL": [
+      "FJ1297",
+      "FJ1289",
+      "FJ1305",
+      "FJ1282"
+    ],
+    "LM_EYE_POSTERIOR_CHAMBER": [
+      "FJ1297",
+      "FJ1305",
+      "FJ1320",
+      "FJ1287"
+    ],
+    "LM_EYE_OPTIC_CANAL": [
+      "FJ1313",
+      "FJ1772",
+      "FJ1695M",
+      "SUP_Common_tendinous_ring_l"
+    ],
+    "LM_EYE_INFERIOR_ORBITAL_FISSURE": [
+      "SUP_Inferior_ophthalmic_vein_l",
+      "SUP_Infra_orbital_artery_l",
+      "FJ1295"
+    ],
+    "LM_EYE_LACRIMAL_PUNCTUM": [
+      "FJ1301",
+      "FJ1298",
+      "SUP_Ampulla_of_lacrimal_canaliculus_l",
+      "FJ1309"
+    ],
+    "LM_EYE_TROCHLEA": [
+      "FJ1329",
+      "FJ1322",
+      "FJ1330"
+    ],
+    "LM_EYE_ORBITAL_APEX_ZINN": [
+      "SUP_Common_tendinous_ring_l",
+      "FJ1313",
+      "FJ1772",
+      "SUP_Oculomotor_nerve_III_l",
+      "SUP_Abducens_nerve_VI_l"
+    ],
+    "LM_TYMPANIC_UMBO": [
+      "SUP_External_acoustic_meatus_l",
+      "SUP_Tympanic_membrane_l",
+      "SUP_Malleus_l",
+      "SUP_Incus_l",
+      "SUP_Stapes_l"
+    ],
+    "LM_INNER_EAR_LABYRINTH": [
+      "SUP_Cochlea_l",
+      "SUP_Vestibule_l",
+      "SUP_Stapes_l",
+      "SUP_Vestibulocochlear_nerve_VIII_l"
+    ],
+    "LM_KIESSELBACH_PLEXUS": [
+      "FJ2557",
+      "SUP_Mucosa_of_nasal_cavity",
+      "SUP_Anterior_septal_branches_of_anterior_ethmoidal_artery_l",
+      "SUP_Posterior_septal_branches_of_sphenopalatine_artery_l"
+    ],
+    "LM_OSTEOMEATAL_COMPLEX": [
+      "SUP_Maxillary_sinus_l",
+      "SUP_Anterior_cells_of_ethmoid_bone_l",
+      "SUP_Middle_cells_of_ethmoid_bone_l",
+      "SUP_Sinus_of_frontal_bone",
+      "FJ3263"
+    ],
+    "LM_TRACHEOSTOMY_SITE": [
+      "FJ2541",
+      "FJ2440",
+      "FJ2769",
+      "SUP_Thyroid_gland",
+      "SUP_Recurrent_laryngeal_nerve_l",
+      "SUP_Recurrent_laryngeal_nerve_r"
+    ],
+    "LM_TRACHEAL_CARINA": [
+      "FJ2541",
+      "FJ2450",
+      "FJ2539",
+      "FJ2563",
+      "SUP_Inferior_tracheobronchial_nodes"
+    ],
+    "LM_ESOPHAGUS_CONSTRICTION_1": [
+      "FJ2563",
+      "FJ2440",
+      "FJ2769",
+      "SUP_Laryngopharynx",
+      "SUP_Cricopharyngeal_ligament_l",
+      "FJ2541"
+    ],
+    "LM_ESOPHAGUS_CONSTRICTION_2": [
+      "FJ2563",
+      "FJ2450",
+      "FJ3411",
+      "FJ2541",
+      "SUP_Juxta_oesophageal_nodes"
+    ]
+  },
+  "female": {
+    "FLM_DOUGLAS_POUCH": [
+      "HRAF0441",
+      "HRAF0524",
+      "HRAF0406",
+      "HRAF0407"
+    ],
+    "FLM_UTEROVESICAL_POUCH": [
+      "HRAF0435",
+      "HRAF0609",
+      "HRAF0611"
+    ],
+    "FLM_WATER_UNDER_BRIDGE": [
+      "HRAF0441",
+      "HRAF0422",
+      "HRAF0421"
+    ],
+    "FLM_OVARIAN_FOSSA": [
+      "HRAF0433",
+      "FJ3152",
+      "FJ3288"
+    ],
+    "LM_PHARYNGEAL_RECESS_R": [
+      "FJ2747",
+      "FJ2759",
+      "FJ3394",
+      "FJ1682",
+      "FJ1682M",
+      "FJ1654M",
+      "FJ1655",
+      "FJ1658M",
+      "FJ1695M",
+      "FJ1713",
+      "FJ1713M",
+      "FJ1723",
+      "FJ1723M"
+    ],
+    "LM_PHARYNGEAL_RECESS_L": [
+      "FJ2747",
+      "FJ2759",
+      "FJ3394",
+      "FJ1682",
+      "FJ1682M",
+      "FJ1654M",
+      "FJ1655",
+      "FJ1658M",
+      "FJ1695M",
+      "FJ1713",
+      "FJ1713M",
+      "FJ1723",
+      "FJ1723M"
+    ],
+    "LM_TORUS_TUBARIUS_R": [
+      "FJ2747",
+      "FJ2759",
+      "FJ3394"
+    ],
+    "LM_PIRIFORM_RECESS_R": [
+      "FJ2808",
+      "FJ2770",
+      "FJ2740",
+      "FJ2752"
+    ],
+    "LM_PIRIFORM_RECESS_L": [
+      "FJ2808",
+      "FJ2770",
+      "FJ2740",
+      "FJ2752"
+    ],
+    "LM_HEPATORENAL_RECESS": [
+      "FJ3147",
+      "FJ1883",
+      "FJ1893",
+      "FJ1913",
+      "FJ1914",
+      "FJ1916",
+      "FJ2386",
+      "FJ2404",
+      "FJ2405",
+      "FJ2409",
+      "FJ2415",
+      "FJ2416",
+      "FJ2816",
+      "FJ2818",
+      "FJ2819",
+      "FJ2820",
+      "FJ2821",
+      "FJ2822",
+      "FJ2823",
+      "FJ2824",
+      "FJ3071",
+      "FJ3072",
+      "FJ3073",
+      "FJ3074",
+      "FJ3075",
+      "FJ3076",
+      "FJ3077",
+      "FJ3081",
+      "FJ3083",
+      "FJ3086",
+      "FJ3088",
+      "FJ3089",
+      "FJ3090",
+      "FJ3091",
+      "FJ3092",
+      "FJ3093",
+      "FJ3095",
+      "FJ3096",
+      "FJ3102",
+      "FJ3103",
+      "FJ3104",
+      "FJ3105",
+      "FJ3106",
+      "FJ3107",
+      "FJ3108",
+      "FJ3109",
+      "FJ3110",
+      "FJ3111",
+      "FJ3112",
+      "FJ3113",
+      "FJ3114",
+      "FJ3115",
+      "FJ3116",
+      "FJ3117",
+      "FJ3122",
+      "FJ3123",
+      "FJ3124",
+      "FJ3125",
+      "FJ3126",
+      "FJ3127",
+      "FJ3128"
+    ],
+    "LM_FORAMEN_LACERUM": [
+      "FJ3394",
+      "FJ1682",
+      "FJ1682M",
+      "FJ1654M",
+      "FJ1655",
+      "FJ1658M",
+      "FJ1695M",
+      "FJ1713",
+      "FJ1713M",
+      "FJ1723",
+      "FJ1723M"
+    ],
+    "LM_SUPERIOR_ORBITAL_FISSURE": [
+      "FJ3394",
+      "FJ1293",
+      "FJ1321",
+      "FJ1344",
+      "FJ1372",
+      "FJ1312",
+      "FJ1363",
+      "FJ1330",
+      "FJ1381"
+    ],
+    "LM_FEMORAL_TRIANGLE": [
+      "FJ2074",
+      "FJ2143",
+      "FJ2069",
+      "FJ2078",
+      "FJ3529",
+      "FJ3259",
+      "FJ3365",
+      "FJ1434",
+      "FJ1434M"
+    ],
+    "LM_RADIAL_GROOVE": [
+      "FJ3262",
+      "FJ3368",
+      "FJ1479",
+      "FJ1479M",
+      "FJ1480",
+      "FJ1480M",
+      "FJ2219",
+      "FJ2271"
+    ],
+    "LM_CUBITAL_TUNNEL": [
+      "FJ3262",
+      "FJ3368",
+      "FJ3286",
+      "FJ3391"
+    ],
+    "LM_CAROTID_TRIANGLE": [
+      "FJ3483",
+      "FJ3564",
+      "FJ1654M",
+      "FJ1655",
+      "FJ1658M",
+      "FJ1682M",
+      "FJ1695M",
+      "FJ1713",
+      "FJ1713M",
+      "FJ1723",
+      "FJ1723M",
+      "FJ1682",
+      "FJ1573",
+      "FJ1595"
+    ],
+    "LM_ESOPHAGEAL_HIATUS": [
+      "FJ3131",
+      "FJ2564",
+      "FJ2563"
+    ],
+    "LM_PORTA_HEPATIS": [
+      "FJ1883",
+      "FJ1893",
+      "FJ1913",
+      "FJ1914",
+      "FJ1916",
+      "FJ2386",
+      "FJ2404",
+      "FJ2405",
+      "FJ2409",
+      "FJ2415",
+      "FJ2416",
+      "FJ2816",
+      "FJ2818",
+      "FJ2819",
+      "FJ2820",
+      "FJ2821",
+      "FJ2822",
+      "FJ2823",
+      "FJ2824",
+      "FJ3071",
+      "FJ3072",
+      "FJ3073",
+      "FJ3074",
+      "FJ3075",
+      "FJ3076",
+      "FJ3077",
+      "FJ3081",
+      "FJ3083",
+      "FJ3086",
+      "FJ3088",
+      "FJ3089",
+      "FJ3090",
+      "FJ3091",
+      "FJ3092",
+      "FJ3093",
+      "FJ3095",
+      "FJ3096",
+      "FJ3102",
+      "FJ3103",
+      "FJ3104",
+      "FJ3105",
+      "FJ3106",
+      "FJ3107",
+      "FJ3108",
+      "FJ3109",
+      "FJ3110",
+      "FJ3111",
+      "FJ3112",
+      "FJ3113",
+      "FJ3114",
+      "FJ3115",
+      "FJ3116",
+      "FJ3117",
+      "FJ3122",
+      "FJ3123",
+      "FJ3124",
+      "FJ3125",
+      "FJ3126",
+      "FJ3127",
+      "FJ3128",
+      "FJ1932"
+    ],
+    "LM_RENAL_HILUM_R": [
+      "FJ3147",
+      "FJ1932"
+    ],
+    "LM_MCBURNEY_POINT": [
+      "FJ2599",
+      "FJ2565",
+      "FJ3397",
+      "FJ3152",
+      "FJ3288"
+    ],
+    "LM_STERNAL_ANGLE": [
+      "FJ3153",
+      "FJ3178",
+      "FJ3290",
+      "FJ3411",
+      "FJ3418",
+      "FJ2541"
+    ],
+    "LM_INGUINAL_CANAL": [
+      "FJ1452",
+      "FJ3604",
+      "FJ3152"
+    ],
+    "LM_HESSELBACH_TRIANGLE": [
+      "FJ3604",
+      "FJ1452",
+      "FJ3152"
+    ],
+    "LM_DEEP_INGUINAL_RING": [
+      "FJ3604",
+      "FJ3152"
+    ],
+    "LM_SUPERFICIAL_INGUINAL_RING": [
+      "FJ1452",
+      "FJ3152"
+    ],
+    "LM_FEMORAL_RING": [
+      "FJ2144",
+      "FJ2137",
+      "FJ2143",
+      "FJ2158",
+      "FJ3614",
+      "FJ3152"
+    ],
+    "LM_VOCAL_FOLD_GLOTTIS": [
+      "FJ2805",
+      "FJ2787",
+      "FJ2806",
+      "FJ2808",
+      "FJ2792"
+    ],
+    "LM_VESTIBULAR_FOLD": [
+      "FJ2808",
+      "FJ2770",
+      "FJ2805"
+    ],
+    "LM_LARYNGEAL_VENTRICLE": [
+      "FJ2805",
+      "FJ2802",
+      "FJ2803",
+      "FJ2808"
+    ],
+    "LM_INFRAGLOTTIC_CAVITY": [
+      "FJ2440",
+      "FJ2769",
+      "FJ2794",
+      "FJ2541"
+    ],
+    "LM_CRICOTHYROID_MEMBRANE": [
+      "FJ2789",
+      "FJ2808",
+      "FJ2440",
+      "FJ2769"
+    ],
+    "LM_EPIGLOTTIC_VALLECULA": [
+      "FJ2770",
+      "FJ2772",
+      "FJ3201",
+      "FJ2771"
+    ],
+    "LM_LARYNGEAL_INLET": [
+      "FJ2770",
+      "FJ2791",
+      "FJ2792"
+    ],
+    "LM_PHARYNGEAL_TONSIL_ADENOID": [
+      "FJ3394",
+      "FJ2759"
+    ],
+    "LM_TORUS_TUBARIUS": [
+      "FJ2757",
+      "FJ2760"
+    ],
+    "LM_TONSILLAR_FOSSA": [
+      "FJ2755",
+      "FJ2759"
+    ],
+    "LM_KILLIAN_TRIANGLE": [
+      "FJ2752",
+      "FJ2740",
+      "FJ2440",
+      "FJ2769"
+    ],
+    "LM_RETROPHARYNGEAL_SPACE": [
+      "FJ2749",
+      "FJ2759",
+      "FJ2742"
+    ],
+    "LM_EYE_MACULA_FOVEA": [
+      "FJ1316",
+      "FJ1285",
+      "FJ1286",
+      "FJ1331"
+    ],
+    "LM_EYE_OPTIC_DISC": [
+      "FJ1316",
+      "FJ1313",
+      "FJ1772",
+      "FJ1317"
+    ],
+    "LM_EYE_IRIDOCORNEAL_ANGLE": [
+      "FJ1289",
+      "FJ1282",
+      "FJ1297",
+      "FJ1287"
+    ],
+    "LM_EYE_PUPIL": [
+      "FJ1297",
+      "FJ1289",
+      "FJ1305",
+      "FJ1282"
+    ],
+    "LM_EYE_POSTERIOR_CHAMBER": [
+      "FJ1297",
+      "FJ1305",
+      "FJ1320",
+      "FJ1287"
+    ],
+    "LM_EYE_OPTIC_CANAL": [
+      "FJ1313",
+      "FJ1772",
+      "FJ1695M",
+      "SUP_Common_tendinous_ring_l"
+    ],
+    "LM_EYE_INFERIOR_ORBITAL_FISSURE": [
+      "SUP_Inferior_ophthalmic_vein_l",
+      "SUP_Infra_orbital_artery_l",
+      "FJ1295"
+    ],
+    "LM_EYE_LACRIMAL_PUNCTUM": [
+      "FJ1301",
+      "FJ1298",
+      "SUP_Ampulla_of_lacrimal_canaliculus_l",
+      "FJ1309"
+    ],
+    "LM_EYE_TROCHLEA": [
+      "FJ1329",
+      "FJ1322",
+      "FJ1330"
+    ],
+    "LM_EYE_ORBITAL_APEX_ZINN": [
+      "SUP_Common_tendinous_ring_l",
+      "FJ1313",
+      "FJ1772",
+      "SUP_Oculomotor_nerve_III_l",
+      "SUP_Abducens_nerve_VI_l"
+    ],
+    "LM_TYMPANIC_UMBO": [
+      "SUP_External_acoustic_meatus_l",
+      "SUP_Tympanic_membrane_l",
+      "SUP_Malleus_l",
+      "SUP_Incus_l",
+      "SUP_Stapes_l"
+    ],
+    "LM_INNER_EAR_LABYRINTH": [
+      "SUP_Cochlea_l",
+      "SUP_Vestibule_l",
+      "SUP_Stapes_l",
+      "SUP_Vestibulocochlear_nerve_VIII_l"
+    ],
+    "LM_KIESSELBACH_PLEXUS": [
+      "FJ2557",
+      "SUP_Mucosa_of_nasal_cavity",
+      "SUP_Anterior_septal_branches_of_anterior_ethmoidal_artery_l",
+      "SUP_Posterior_septal_branches_of_sphenopalatine_artery_l"
+    ],
+    "LM_OSTEOMEATAL_COMPLEX": [
+      "SUP_Maxillary_sinus_l",
+      "SUP_Anterior_cells_of_ethmoid_bone_l",
+      "SUP_Middle_cells_of_ethmoid_bone_l",
+      "SUP_Sinus_of_frontal_bone",
+      "FJ3263"
+    ],
+    "LM_TRACHEOSTOMY_SITE": [
+      "FJ2541",
+      "FJ2440",
+      "FJ2769",
+      "SUP_Thyroid_gland",
+      "SUP_Recurrent_laryngeal_nerve_l",
+      "SUP_Recurrent_laryngeal_nerve_r"
+    ],
+    "LM_TRACHEAL_CARINA": [
+      "FJ2541",
+      "FJ2450",
+      "FJ2539",
+      "FJ2563",
+      "SUP_Inferior_tracheobronchial_nodes"
+    ],
+    "LM_ESOPHAGUS_CONSTRICTION_1": [
+      "FJ2563",
+      "FJ2440",
+      "FJ2769",
+      "SUP_Laryngopharynx",
+      "SUP_Cricopharyngeal_ligament_l",
+      "FJ2541"
+    ],
+    "LM_ESOPHAGUS_CONSTRICTION_2": [
+      "FJ2563",
+      "FJ2450",
+      "FJ3411",
+      "FJ2541",
+      "SUP_Juxta_oesophageal_nodes"
+    ]
+  }
+}

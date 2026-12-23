@@ -1,0 +1,130 @@
+{
+  "SUP_Epicranial_aponeurosis_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Epicranial_aponeurosis_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Superficial_layer_of_temporal_fascia_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Superficial_layer_of_temporal_fascia_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Masseteric_fascia_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Masseteric_fascia_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Transversalis_fascia": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Flexor_retinaculum_of_wrist_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Flexor_retinaculum_of_wrist_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Extensor_retinaculum_of_wrist_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Extensor_retinaculum_of_wrist_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Flexor_retinaculum_of_ankle_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Flexor_retinaculum_of_ankle_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Superior_extensor_retinaculum_of_ankle_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Superior_extensor_retinaculum_of_ankle_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Inferior_extensor_retinaculum_of_ankle_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Inferior_extensor_retinaculum_of_ankle_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Palmar_aponeurosis_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Palmar_aponeurosis_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Plantar_aponeurosis_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Plantar_aponeurosis_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Posterior_layer_of_thoracolumbar_fascia_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Posterior_layer_of_thoracolumbar_fascia_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Fascia_lata_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Fascia_lata_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Clavipectoral_fascia_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Clavipectoral_fascia_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Common_flexor_tendon_sheath_l": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Common_flexor_tendon_sheath_r": {
+    "system": "fascia",
+    "group": "fascia"
+  },
+  "SUP_Pretracheal_nodes_r": {
+    "zh": "右气管前淋巴结"
+  },
+  "SUP_Pretracheal_nodes_l": {
+    "zh": "左气管前淋巴结"
+  },
+  "SUP_Pre_auricular_nodes_r": {
+    "zh": "右耳前淋巴结"
+  },
+  "SUP_Pre_auricular_nodes_l": {
+    "zh": "左耳前淋巴结"
+  }
+}

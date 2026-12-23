@@ -21,6 +21,7 @@ if _PIPELINE_DIR not in sys.path:
     sys.path.insert(0, _PIPELINE_DIR)
 
 from paths import PATHS
+from model_metadata import apply_cards, apply_neighbors, full_female_landmarks, read_female_chunk
 
 MODELS = PATHS.models_dir
 RAW_FE = PATHS.raw_female_atlas
@@ -37,7 +38,7 @@ OUT_FE_LM = PATHS.female_landmarks
 OUT_FE_BIN = PATHS.female_native_bin
 OUT_FE_GZ = PATHS.female_native_gz
 
-from build_female_kb import FEMALE_ZH_EXACT, FEMALE_CLINICAL_RECORDS, norm
+from build_female_kb import FEMALE_ZH_EXACT, norm
 
 MALE_PAT = re.compile(
     r"(penis|penile|prostat|testic|scrot|epididym|spermatic|deferens|deferent|seminal|ejaculat|"
@@ -76,17 +77,6 @@ PELVIC_EXTRA_ZH = {
     "rectum": "直肠（女性盆腔）",
 }
 
-MAMMARY_CLINICAL = {
-    "origin": "位于胸大肌浅筋膜浅层与深层之间（第 2–6 肋软骨水平、胸骨旁线至腋中线之间）",
-    "insertion": "由 15–20 个放射状排列的乳腺叶组成，各叶经输乳管汇入乳晕下输乳窦后开口于乳头；Cooper 悬韧带连接皮肤与胸肌筋膜",
-    "innervation": "第 2–6 肋间神经外侧与前皮支（T4 节段支配乳头区感觉）",
-    "bloodSupply": "胸廓内动脉穿支（内侧半）、胸外侧动脉与胸肩峰动脉（外侧半）；淋巴约 75% 引流至腋窝淋巴结",
-    "action": "泌乳器官（哺乳期分泌与排出乳汁）；Cooper 韧带起悬吊支撑乳房外形作用",
-    "landmarks": "乳房外上象限（含腋尾部 Spence 尾，淋巴引流最密集）、乳晕蒙氏结节",
-    "clinical": "乳腺癌最好发于外上象限！肿瘤侵犯 Cooper 悬韧带牵拉皮肤出现典型“酒窝征”；淋巴管阻塞引起皮肤水肿呈“橘皮样变”。",
-}
-
-
 def translate_native(en_name: str, is_mammary: bool) -> str:
     low = en_name.lower().strip()
     prefix = ""
@@ -117,18 +107,7 @@ def translate_native(en_name: str, is_mammary: bool) -> str:
 def load_chunk_bytes_from_raw(fe_chunks):
     """Load HuBMAP raw female chunks from temp/remote or existing models if needed."""
     # Note: we cleaned up female-0..14.bin earlier; let's check if raw chunks exist in assets/raw/female/chunks
-    raw_dir = RAW_FEMALE_CHUNKS_DIR
-    raw_dir.mkdir(parents=True, exist_ok=True)
-    out = {}
-    for ci, ch in enumerate(fe_chunks):
-        fname = Path(ch["gzip"]).name
-        fp = raw_dir / fname
-        if not fp.exists():
-            import urllib.request
-            url = f"https://raw.githubusercontent.com/slorksmo/Human-Atlas/main/public/models/{fname}"
-            urllib.request.urlretrieve(url, fp)
-        out[ci] = gzip.decompress(fp.read_bytes())
-    return out
+    return {i: read_female_chunk(ch, PATHS, download=True) for i, ch in enumerate(fe_chunks)}
 
 
 def align_offset(buf_len: int, align: int = 4) -> int:
@@ -276,11 +255,11 @@ def main():
         return (v - fe_chest_pivot) * chest_scale + bp_chest_base
 
     # Precompute smooth back-surface z_fat_back(x, y) from HuBMAP Fat (left + right) after linear placement
-    fe_chunks_pre = load_chunk_bytes_from_raw([fe["chunks"][i] for i in range(len(fe["chunks"]))])
+    fe_chunks = load_chunk_bytes_from_raw(fe["chunks"])
     fat_pts_lin = []
     for fp_part in fe["parts"]:
         if fp_part["id"] in ("HRAF0004", "HRAF0012"):
-            sbuf = fe_chunks_pre[fp_part["chunk"]]
+            sbuf = fe_chunks[fp_part["chunk"]]
             fv = np.frombuffer(sbuf, dtype=np.float32, count=fp_part["vertexCount"] * 3, offset=fp_part["positions"]).reshape(-1, 3)
             fat_pts_lin.append(xform_chest_linear(fv.astype(np.float64)))
     fat_all = np.vstack(fat_pts_lin)
@@ -386,8 +365,7 @@ def main():
             selected_native.append((p, "mammary", xform_chest, True))
             needed_chunks.add(p["chunk"])
 
-    print(f"Loading {len(needed_chunks)} HuBMAP raw chunks for {len(selected_native)} native female parts...")
-    fe_chunks = load_chunk_bytes_from_raw([fe["chunks"][i] for i in range(len(fe["chunks"]))])
+    print(f"Using {len(needed_chunks)} HuBMAP chunks for {len(selected_native)} native female parts...")
 
     out_buf = bytearray()
     native_chunk_idx = len(ma["chunks"])  # 15
@@ -476,8 +454,6 @@ def main():
                 entry["ta2"] = tid
             if lat:
                 entry["la"] = lat
-            if is_mammary:
-                entry["med"] = MAMMARY_CLINICAL
             fe_kb_concepts[cid] = entry
 
     raw_bytes = bytes(out_buf)
@@ -495,11 +471,12 @@ def main():
     }]
     total_tris = sum(p["indexCount"] // 3 for p in all_parts)
 
+    supplement_count = len(ma_lm["supplements"])
     fe_atlas = {
         "version": "BodyParts3D 4.0 + HuBMAP Female v1.10",
         "sex": "female",
         "source": "BodyParts3D + HuBMAP Female + Z-Anatomy",
-        "scope": f"成年女性满配无重叠解剖 · {len(all_parts):,} 个主网格 + 31 补充实体",
+        "scope": f"成年女性满配无重叠解剖 · {len(all_parts):,} 个主网格 + {supplement_count} 补充实体",
         "parts": all_parts,
         "concepts": all_concepts,
         "chunks": all_chunks,
@@ -520,44 +497,7 @@ def main():
             b0, b1, c = aligned_centers[k]
             print(f"  Pelvic check [{k:32s}]: Y=[{b0[1]:.3f}..{b1[1]:.3f}] Z=[{b0[2]:.3f}..{b1[2]:.3f}]")
 
-    # Attach female clinical cards & links
-    en_by_cid = {cid: v.get("en", "") for cid, v in fe_kb_concepts.items()}
-    def find_cids(kw: str):
-        kl = kw.lower().strip()
-        hits = [cid for cid, en_n in en_by_cid.items() if en_n.lower() == kl or kl in en_n.lower()]
-        hits.sort(key=lambda cid: len(en_by_cid[cid]))
-        return hits[:4]
-
-    for rec in FEMALE_CLINICAL_RECORDS:
-        targets = []
-        for mkw in rec["match"]:
-            targets.extend(find_cids(mkw))
-        targets = list(dict.fromkeys(targets))
-        links = {}
-        for rk, sf in [("bones", "link_bones"), ("arteries", "link_arteries"), ("muscles", "link_muscles"), ("organs", "link_organs")]:
-            res = []
-            for kw in rec.get(sf, []):
-                res.extend(find_cids(kw))
-            res = [x for x in dict.fromkeys(res) if x not in targets]
-            if res:
-                links[rk] = res[:8]
-        med_payload = {k: rec[k] for k in ("origin", "insertion", "innervation", "bloodSupply", "action", "landmarks", "clinical")}
-        for cid in targets:
-            fe_kb_concepts[cid]["med"] = med_payload
-            if links:
-                ex = fe_kb_concepts[cid].setdefault("links", {})
-                for rk, rl in links.items():
-                    ex[rk] = list(dict.fromkeys(ex.get(rk, []) + rl))[:10]
-
-    mam_links = {
-        "muscles": find_cids("pectoralis major"),
-        "arteries": find_cids("internal thoracic artery") + find_cids("axillary artery"),
-        "bones": find_cids("sternum"),
-    }
-    for cid, entry in fe_kb_concepts.items():
-        if entry.get("med") is MAMMARY_CLINICAL:
-            entry["links"] = {k: v for k, v in mam_links.items() if v}
-
+    apply_cards(fe_kb_concepts, "female")
     fe_kb_out = {
         "version": "1.0",
         "stats": {
@@ -592,18 +532,12 @@ def main():
         round(float(cervix_b[2][2]) + 0.003, 4) if cervix_b else -0.032,
     ]
 
-    with open(OUT_FE_LM, encoding="utf-8") as f:
-        fe_lm = json.load(f)
     pos_updates = {
         "FLM_DOUGLAS_POUCH": douglas_pos,
         "FLM_UTEROVESICAL_POUCH": uv_pos,
         "FLM_WATER_UNDER_BRIDGE": wub_pos,
         "FLM_OVARIAN_FOSSA": ov_r_pos,
     }
-    for lm in fe_lm["landmarks"]:
-        if lm["id"] in pos_updates:
-            lm["pos"] = pos_updates[lm["id"]]
-
     # Add/update 2 precision female mammary clinical landmarks
     mam_l_b = aligned_centers.get("mammary lobes (left)")
     fat_l_b = aligned_centers.get("fat (left)")
@@ -659,10 +593,8 @@ def main():
             },
         },
     ]
-    mam_ids = {x["id"] for x in mam_lms}
-    fe_lm["landmarks"] = mam_lms + [x for x in fe_lm["landmarks"] if x["id"] not in mam_ids]
-    fe_lm["stats"]["curatedLandmarks"] = sum(1 for x in fe_lm["landmarks"] if x.get("curated"))
-    fe_lm["stats"]["totalLandmarks"] = len(fe_lm["landmarks"])
+    fe_lm = full_female_landmarks(ma_lm, mam_lms, pos_updates)
+    apply_neighbors(fe_lm, fe_atlas, "female")
     OUT_FE_LM.write_text(json.dumps(fe_lm, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Done! female-native.bin.gz = {len(gz_bytes)/1024/1024:.2f} MB, Douglas pouch = {douglas_pos}")
 

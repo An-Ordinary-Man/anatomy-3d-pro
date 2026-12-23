@@ -20,6 +20,7 @@ if _PIPELINE_DIR not in sys.path:
 
 from extra_supplements_data import EXTRA_SUPPLEMENTAL_SPECS, build_extra_curated_landmarks
 from paths import PATHS
+from model_metadata import apply_neighbors, apply_supplement_overrides, preserve_other_packs
 
 BLEND = PATHS.blend
 ZH_ATLAS = PATHS.male_atlas
@@ -213,11 +214,10 @@ def main():
     with open(EN_ATLAS, encoding="utf-8") as f:
         en = json.load(f)
     en_parts = {p["id"]: p["name"] for p in en["parts"]}
-    en_concepts = {c["id"]: c["name"] for c in en["concepts"]}
 
     def bp_part_box(en_exact: str):
         for p in zh["parts"]:
-            if en_parts[p["id"]].lower() == en_exact.lower():
+            if en_parts.get(p["id"], "").lower() == en_exact.lower():
                 b0 = np.array(p["bounds"][0], dtype=float)
                 b1 = np.array(p["bounds"][1], dtype=float)
                 return b0, b1, (b0 + b1) / 2.0
@@ -383,16 +383,6 @@ def main():
     pir_y = float(thyroid_cart[2][1] + 0.005) if thyroid_cart else 1.495
     pir_z = float(thyroid_cart[2][2] - 0.002) if thyroid_cart else 0.005
 
-    # Helper to find FMA concept IDs by English substring
-    def find_fma(kws):
-        out = []
-        for kw in kws:
-            kl = kw.lower()
-            hits = [c["id"] for c in zh["concepts"] if en_concepts[c["id"]].lower() == kl or kl in en_concepts[c["id"]].lower()]
-            hits.sort(key=lambda cid: len(en_concepts[cid]))
-            out.extend(hits[:2])
-        return list(dict.fromkeys(out))[:6]
-
     # Curated flagship clinical recesses, cavities, foramina, triangles, and landmarks!
     curated_landmarks = [
         {
@@ -408,7 +398,6 @@ def main():
             "radius": 0.009,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "flip": False}},
             "recommendedSystems": ["skeletal", "muscular", "arterial", "nervous", "respiratory", "digestive"],
-            "neighbors": find_fma(["superior pharyngeal constrictor", "sphenoid bone", "internal carotid artery"]),
             "med": {
                 "location": "位于鼻咽部后外侧壁，咽鼓管圆枕的后上方与咽后壁之间，呈纵行深陷的黏膜隐窝。",
                 "boundaries": "前下界：咽鼓管圆枕（咽鼓管软骨隆起）；后界：咽后壁及椎前筋膜；顶界：颅底蝶骨体与颞骨岩部（临近破裂孔）。",
@@ -429,7 +418,6 @@ def main():
             "radius": 0.009,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "flip": True}},
             "recommendedSystems": ["skeletal", "muscular", "arterial", "nervous", "respiratory", "digestive"],
-            "neighbors": find_fma(["superior pharyngeal constrictor", "sphenoid bone", "internal carotid artery"]),
             "med": {
                 "location": "位于左侧鼻咽后外侧壁、咽鼓管圆枕后上方的黏膜深隐窝。",
                 "boundaries": "前下界为左咽鼓管圆枕，后界为咽后壁，上方临颅底破裂孔。",
@@ -450,7 +438,6 @@ def main():
             "radius": 0.008,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "flip": False}},
             "recommendedSystems": ["skeletal", "muscular", "respiratory", "digestive"],
-            "neighbors": find_fma(["superior pharyngeal constrictor", "sphenoid bone"]),
             "med": {
                 "location": "位于鼻咽外侧壁、下鼻甲后端后方约 1–1.5 cm 处，其上、后、前方的弓形隆起即咽鼓管圆枕。",
                 "boundaries": "后上方紧接咽隐窝；向下延续为咽鼓管咽襞（内含咽鼓管咽肌）。",
@@ -471,7 +458,6 @@ def main():
             "radius": 0.009,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "flip": False}},
             "recommendedSystems": ["skeletal", "muscular", "respiratory", "digestive"],
-            "neighbors": find_fma(["thyroid cartilage", "epiglottis", "inferior pharyngeal constrictor"]),
             "med": {
                 "location": "位于喉咽部、喉口两侧的深凹陷，左右各一，形似梨状。",
                 "boundaries": "内侧界：杓状会厌襞与环状软骨板；外侧界：甲状软骨板内面与甲状舌骨膜。",
@@ -492,7 +478,6 @@ def main():
             "radius": 0.009,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "flip": True}},
             "recommendedSystems": ["skeletal", "muscular", "respiratory", "digestive"],
-            "neighbors": find_fma(["thyroid cartilage", "epiglottis", "inferior pharyngeal constrictor"]),
             "med": {
                 "location": "位于左侧喉口外侧与甲状软骨板之间的喉咽深凹。",
                 "boundaries": "内侧为杓会厌襞，外侧为甲状软骨板及甲状舌骨膜。",
@@ -515,7 +500,6 @@ def main():
             "radius": 0.018,
             "recommendedClip": {"coronal": {"enabled": True, "pos": 0.58, "flip": False}},
             "recommendedSystems": ["digestive", "urinary", "skeletal", "arterial"],
-            "neighbors": find_fma(["right kidney", "liver"]),
             "med": {
                 "location": "位于肝右叶脏面与右肾及右肾上腺前面之间的腹膜腔间隙。",
                 "boundaries": "前上界：肝右叶下面；后下界：右肾前面及十二指肠降部。",
@@ -538,7 +522,6 @@ def main():
             "radius": 0.016,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.50, "flip": False}},
             "recommendedSystems": ["urinary", "digestive", "reproductive", "skeletal"],
-            "neighbors": find_fma(["urinary bladder", "rectum", "sacrum"]),
             "med": {
                 "location": "男性盆腔内腹膜自膀胱上面返折至直肠前面所形成的深陷凹。",
                 "boundaries": "前界：膀胱底上部与精囊；后界：直肠中段前面。",
@@ -559,7 +542,6 @@ def main():
             "radius": 0.008,
             "recommendedClip": {"transverse": {"enabled": True, "pos": 0.92, "flip": False}},
             "recommendedSystems": ["skeletal", "arterial", "nervous"],
-            "neighbors": find_fma(["sphenoid bone", "internal carotid artery"]),
             "med": {
                 "location": "位于颅中窝底，颞骨岩尖、蝶骨体及枕骨基底部三骨交界处的不规则裂孔。",
                 "boundaries": "活体由纤维软骨封闭其下口，并非垂直贯穿的空洞。",
@@ -580,7 +562,6 @@ def main():
             "radius": 0.008,
             "recommendedClip": {"sagittal": {"enabled": True, "pos": 0.48, "flip": True}},
             "recommendedSystems": ["skeletal", "nervous", "arterial"],
-            "neighbors": find_fma(["sphenoid bone", "oculomotor nerve", "ophthalmic nerve", "trochlear nerve"]),
             "med": {
                 "location": "位于蝶骨大翼与小翼之间的斜行裂隙，沟通颅中窝与眼眶。",
                 "boundaries": "上界为蝶骨小翼，下界为蝶骨大翼，内侧紧邻视神经管。",
@@ -603,7 +584,6 @@ def main():
             "radius": 0.025,
             "recommendedClip": None,
             "recommendedSystems": ["skeletal", "muscular", "arterial", "venous", "nervous"],
-            "neighbors": find_fma(["femoral artery", "femur", "sartorius", "psoas major"]),
             "med": {
                 "location": "位于大腿前上部浅层的三角形凹陷区。",
                 "boundaries": "上界：腹股沟韧带；外侧界：缝匠肌内侧缘；内侧界：长收肌内侧缘。",
@@ -626,7 +606,6 @@ def main():
             "radius": 0.015,
             "recommendedClip": None,
             "recommendedSystems": ["skeletal", "muscular", "arterial", "nervous"],
-            "neighbors": find_fma(["humerus", "triceps brachii", "brachial artery"]),
             "med": {
                 "location": "位于肱骨干中段后外侧面、三角肌粗隆后下方的斜行浅沟。",
                 "boundaries": "分隔肱三头肌外侧头与内侧头起点。",
@@ -649,7 +628,6 @@ def main():
             "radius": 0.012,
             "recommendedClip": None,
             "recommendedSystems": ["skeletal", "muscular", "nervous"],
-            "neighbors": find_fma(["humerus", "ulna"]),
             "med": {
                 "location": "位于肱骨内上髁后下方与尺骨鹰嘴之间的浅沟，表面覆以弓状韧带构成肘管。",
                 "boundaries": "前内界：肱骨内上髁；后外界：尺骨鹰嘴；顶为尺侧腕屈肌两头间的 Osborne 韧带。",
@@ -670,7 +648,6 @@ def main():
             "radius": 0.018,
             "recommendedClip": None,
             "recommendedSystems": ["skeletal", "muscular", "arterial", "venous", "nervous"],
-            "neighbors": find_fma(["common carotid artery", "internal carotid artery", "sternocleidomastoid"]),
             "med": {
                 "location": "位于颈前外侧上部的重要外科解剖三角区。",
                 "boundaries": "后界：胸锁乳突肌前缘；前上界：二腹肌后腹；前下界：肩胛舌骨肌上腹。",
@@ -680,18 +657,17 @@ def main():
         },
         {
             "id": "LM_ESOPHAGEAL_HIATUS",
-            "zh": "膈食管裂孔 (T10)",
+            "zh": "膈食管裂孔 · 食管第三狭窄 (T10，距门齿 40 cm)",
             "en": "Esophageal hiatus (T10)",
             "la": "Hiatus oesophageus",
             "ta2": "TA2:2338",
-            "aliases": ["食管裂孔", "esophageal hiatus"],
+            "aliases": ["esophageal hiatus", "膈食管裂孔", "食管下括约肌", "食管第三狭窄", "食管裂孔"],
             "category": "foramen",
             "curated": True,
             "pos": [0.008, 1.245, -0.018],
             "radius": 0.014,
             "recommendedClip": {"transverse": {"enabled": True, "pos": 0.74, "flip": False}},
             "recommendedSystems": ["muscular", "digestive", "arterial", "skeletal"],
-            "neighbors": find_fma(["diaphragm", "stomach", "esophagus"]),
             "med": {
                 "location": "位于膈肌右膈脚肌纤维环绕形成的椭圆形裂孔，平第 10 胸椎（T10）水平、中线略偏左。",
                 "boundaries": "由膈肌右脚为主形成的肌性吊带环绕（具有类似括约肌的抗反流协同作用）。",
@@ -712,7 +688,6 @@ def main():
             "radius": 0.016,
             "recommendedClip": {"coronal": {"enabled": True, "pos": 0.62, "flip": False}},
             "recommendedSystems": ["digestive", "arterial", "venous"],
-            "neighbors": find_fma(["liver", "abdominal aorta"]),
             "med": {
                 "location": "位于肝脏脏面“H”形沟的横沟处，介于肝方叶与肝尾状叶之间。",
                 "boundaries": "肝十二指肠韧带游离缘内包含进出肝门的三联管道（Glisson 蒂）。",
@@ -735,7 +710,6 @@ def main():
             "radius": 0.014,
             "recommendedClip": {"coronal": {"enabled": True, "pos": 0.56, "flip": False}},
             "recommendedSystems": ["urinary", "arterial", "venous"],
-            "neighbors": find_fma(["right kidney", "abdominal aorta"]),
             "med": {
                 "location": "位于肾脏内侧缘中部的垂直凹陷，平第 1–2 腰椎（L1–L2）水平。",
                 "boundaries": "向肾实质内扩大为肾窦，容纳肾血管分支、肾盂与脂肪。",
@@ -756,7 +730,6 @@ def main():
             "radius": 0.015,
             "recommendedClip": None,
             "recommendedSystems": ["digestive", "skeletal", "muscular"],
-            "neighbors": find_fma(["cecum", "appendix", "hip bone"]),
             "med": {
                 "location": "脐与右髂前上棘连线的中、外 1/3 交界处，为阑尾根部的经典体表投影点。",
                 "boundaries": "深面对应盲肠后内侧壁三条结肠带汇合处（阑尾根部）。",
@@ -777,7 +750,6 @@ def main():
             "radius": 0.014,
             "recommendedClip": None,
             "recommendedSystems": ["skeletal", "cardiac", "arterial", "respiratory"],
-            "neighbors": find_fma(["sternum", "arch of aorta", "trachea"]),
             "med": {
                 "location": "胸骨柄与胸骨体连接处微向前突的横嵴，体表极易触及。",
                 "boundaries": "两侧平对第 2 肋软骨（临床计数肋骨与肋间隙的绝对起点）。",
@@ -787,7 +759,7 @@ def main():
         },
     ]
 
-    curated_landmarks.extend(build_extra_curated_landmarks(bp_part_box, lambda kw: (find_fma([kw]) or [None])[0]))
+    curated_landmarks.extend(build_extra_curated_landmarks(bp_part_box))
 
     # 1. Extract all 786 Z-Anatomy .t 3D landmarks into calibrated BodyParts3D space
     za_landmarks = []
@@ -937,6 +909,12 @@ def main():
             export_draco_mesh_compression_enable=False,
         )
 
+    apply_supplement_overrides(supplemental_meta)
+    base_count = len(supplemental_meta)
+    if OUT_LANDMARKS.is_file():
+        previous = json.loads(OUT_LANDMARKS.read_text(encoding="utf-8"))
+        preserve_other_packs(previous, curated_landmarks, supplemental_meta)
+
     out_payload = {
         "version": "1.0",
         "stats": {
@@ -948,13 +926,14 @@ def main():
         "landmarks": curated_landmarks + za_landmarks,
         "supplements": supplemental_meta,
     }
+    apply_neighbors(out_payload, zh, "male")
     OUT_LANDMARKS.write_text(json.dumps(out_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print("\n=== EXPORT SUMMARY ===")
     print("Stats:", json.dumps(out_payload["stats"], ensure_ascii=False))
     print(f"landmarks.json: {OUT_LANDMARKS.stat().st_size / 1024:.1f} KB")
     if OUT_GLB.exists():
-        print(f"supplemental-zanatomy.glb: {OUT_GLB.stat().st_size / 1024:.1f} KB ({len(supplemental_meta)} meshes)")
+        print(f"supplemental-zanatomy.glb: {OUT_GLB.stat().st_size / 1024:.1f} KB ({base_count} meshes)")
     print("Curated sample (咽隐窝):", json.dumps(curated_landmarks[0], ensure_ascii=False))
 
 

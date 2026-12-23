@@ -18,6 +18,7 @@ if _PIPELINE_DIR not in sys.path:
     sys.path.insert(0, _PIPELINE_DIR)
 
 from paths import PATHS
+from model_metadata import apply_neighbors
 
 BLEND = PATHS.blend
 ZH_ATLAS = PATHS.male_atlas
@@ -168,14 +169,16 @@ def main():
     bp_by_norm = {}
     bp_by_exact = {}
     for p in zh["parts"]:
-        en_n = en_parts[p["id"]]
+        en_n = en_parts.get(p["id"])
+        if not en_n:
+            continue
         bp_by_exact.setdefault(en_n.lower(), []).append(p)
         bp_by_norm.setdefault(norm_bone(en_n), []).append(p)
 
     # Also build per-concept vertices for multi-part bones (e.g. hip bone = ilium+ischium+pubis)
     en_concepts = {c["id"]: c["name"] for c in en["concepts"]}
-    concept_by_exact = {en_concepts[c["id"]].lower(): c for c in zh["concepts"]}
-    concept_by_norm = {norm_bone(en_concepts[c["id"]]): c for c in zh["concepts"]}
+    concept_by_exact = {en_concepts[c["id"]].lower(): c for c in zh["concepts"] if c["id"] in en_concepts}
+    concept_by_norm = {norm_bone(en_concepts[c["id"]]): c for c in zh["concepts"] if c["id"] in en_concepts}
 
     part_sys_by_id = {p["id"]: p["system"] for p in zh["parts"]}
 
@@ -257,24 +260,28 @@ def main():
 
     # Snap curated bony landmarks onto exact BodyParts3D skeletal vertices!
     curated = [lm for lm in prev_ds["landmarks"] if lm.get("curated")]
+    # The legacy display category "bony" also includes the optic disc.
+    # Only snap landmarks with an explicitly registered skeletal parent.
+    parents = {
+        "LM_RADIAL_GROOVE": "Humerus.r",
+        "LM_CUBITAL_TUNNEL": "Humerus.r",
+        "LM_STERNAL_ANGLE": "Body of sternum",
+    }
     for lm in curated:
-        if lm["category"] == "bony":
-            pt = np.array(lm["pos"], dtype=float)
-            target_verts = all_skel_verts
-            if "RADIAL" in lm["id"] or "CUBITAL" in lm["id"]:
-                vs, _ = get_bp_verts_for_parent("Humerus.r")
-                if vs is not None:
-                    target_verts = vs
-            elif "STERNAL_ANGLE" in lm["id"]:
-                vs, _ = get_bp_verts_for_parent("Body of sternum")
-                if vs is not None:
-                    target_verts = vs
-            snapped, dist_m = nearest_vertex(pt, target_verts)
-            print(f"  Curated bony snap [{lm['zh']}]: moved {dist_m*1000:.2f} mm -> {snapped.round(4).tolist()}")
-            lm["pos"] = [round(float(snapped[0]), 4), round(float(snapped[1]), 4), round(float(snapped[2]), 4)]
+        parent_name = parents.get(lm["id"])
+        if not parent_name:
+            continue
+        target_verts, _ = get_bp_verts_for_parent(parent_name)
+        if target_verts is None:
+            continue
+        snapped, dist_m = nearest_vertex(np.array(lm["pos"], dtype=float), target_verts)
+        print(f"  Curated bony snap [{lm['zh']}]: moved {dist_m*1000:.2f} mm -> {snapped.round(4).tolist()}")
+        lm["pos"] = [round(float(value), 4) for value in snapped]
 
     # Rebuild Z-Anatomy .t/.j landmarks with exact .j bone-contact endpoint + per-parent-bone bbox transfer + 0.00mm vertex snap!
-    seen_norm = {norm_ta2(lm["en"]) for lm in curated}
+    # Both the clinical orbital canal and ZA_LM_0463 exist in the published atlas.
+    # Suppressing the latter would renumber all subsequent ZA_LM IDs.
+    seen_norm = {norm_ta2(lm["en"]) for lm in curated if lm["id"] != "LM_EYE_OPTIC_CANAL"}
     za_landmarks = []
     stats = {"parent_matched": 0, "global_fallback": 0, "dropped_floating": 0, "j_used": 0}
     snap_dists_mm = []
@@ -409,6 +416,7 @@ def main():
     prev_ds["stats"]["curatedLandmarks"] = len(curated)
     prev_ds["stats"]["zaLandmarks"] = len(za_landmarks)
     prev_ds["stats"]["totalLandmarks"] = len(curated) + len(za_landmarks)
+    apply_neighbors(prev_ds, zh, "male")
     OUT_LANDMARKS.write_text(json.dumps(prev_ds, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print("\n=== ZERO-FLOAT BONY SNAPPING REPORT ===")

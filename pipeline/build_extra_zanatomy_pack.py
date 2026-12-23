@@ -25,6 +25,7 @@ if _PIPELINE_DIR not in sys.path:
     sys.path.insert(0, _PIPELINE_DIR)
 
 from paths import PATHS
+from model_metadata import apply_neighbors, apply_supplement_overrides
 
 BLEND = PATHS.blend
 ZH_ATLAS = PATHS.male_atlas
@@ -530,7 +531,7 @@ def main():
 
     def bp_part_box(en_exact: str):
         for p in zh["parts"]:
-            if en_parts[p["id"]].lower() == en_exact.lower():
+            if en_parts.get(p["id"], "").lower() == en_exact.lower():
                 b0 = np.array(p["bounds"][0], dtype=float)
                 b1 = np.array(p["bounds"][1], dtype=float)
                 return b0, b1, (b0 + b1) / 2.0
@@ -788,14 +789,17 @@ def main():
         )
 
     # Merge into landmarks.json and landmarks-female.json
+    apply_supplement_overrides(extra_meta)
     merged_sups = base_sups + extra_meta
     lm_male["supplements"] = merged_sups
     lm_male["stats"]["supplementalMeshes"] = len(merged_sups)
+    apply_neighbors(lm_male, json.loads(PATHS.male_atlas.read_text(encoding="utf-8")), "male")
     LM_MALE.write_text(json.dumps(lm_male, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     lm_female = json.loads(LM_FEMALE.read_text(encoding="utf-8"))
     lm_female["supplements"] = merged_sups
     lm_female["stats"]["supplementalMeshes"] = len(merged_sups)
+    apply_neighbors(lm_female, json.loads(PATHS.female_atlas.read_text(encoding="utf-8")), "female")
     LM_FEMALE.write_text(json.dumps(lm_female, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     by_grp = {}

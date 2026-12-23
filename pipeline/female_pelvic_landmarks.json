@@ -1,0 +1,142 @@
+[
+  {
+    "id": "FLM_DOUGLAS_POUCH",
+    "zh": "直肠子宫陷凹（Douglas 陷凹 / 道格拉斯窝）",
+    "en": "Rectouterine pouch (Pouch of Douglas)",
+    "la": "Excavatio rectouterina",
+    "ta2": "TA2:3737",
+    "aliases": [
+      "直肠子宫陷凹",
+      "道格拉斯窝",
+      "道格拉斯陷凹",
+      "douglas",
+      "pouch of douglas",
+      "后穹窿"
+    ],
+    "category": "recess",
+    "curated": true,
+    "radius": 0.012,
+    "recommendedClip": {
+      "sagittal": {
+        "enabled": true,
+        "pos": 0.5,
+        "offsetMm": 0,
+        "flip": false
+      }
+    },
+    "recommendedSystems": [
+      "reproductive",
+      "digestive",
+      "urinary",
+      "skeletal"
+    ],
+    "med": {
+      "location": "位于女性盆腔内子宫与直肠之间，由腹膜自子宫后面向下覆盖阴道后穹窿后返折至直肠前面形成。",
+      "boundaries": "前界：子宫后面、宫颈及阴道后穹窿；后界：直肠前面；两侧界：左右宫骶韧带形成的直肠子宫襞。",
+      "relations": "底部紧邻阴道后穹窿，两者之间仅隔极薄的阴道壁与腹膜。",
+      "clinical": "女性站立及半卧位时全腹膜腔最低点！宫外孕破裂出血、盆腔炎渗液或腹水最先积聚于此，临床可经阴道后穹窿穿刺（Culdocentesis）快速抽液确诊。"
+    }
+  },
+  {
+    "id": "FLM_UTEROVESICAL_POUCH",
+    "zh": "膀胱子宫陷凹",
+    "en": "Vesicouterine pouch (Uterovesical pouch)",
+    "la": "Excavatio vesicouterina",
+    "ta2": "TA2:3738",
+    "aliases": [
+      "膀胱子宫陷凹",
+      "uterovesical pouch",
+      "vesicouterine pouch"
+    ],
+    "category": "recess",
+    "curated": true,
+    "radius": 0.01,
+    "recommendedClip": {
+      "sagittal": {
+        "enabled": true,
+        "pos": 0.5,
+        "offsetMm": 0,
+        "flip": false
+      }
+    },
+    "recommendedSystems": [
+      "reproductive",
+      "urinary",
+      "skeletal"
+    ],
+    "med": {
+      "location": "位于女性膀胱上面与子宫前壁（峡部）之间的浅腹膜陷凹。",
+      "boundaries": "前下界：膀胱顶与体部；后上界：子宫前壁；深度明显浅于直肠子宫陷凹。",
+      "relations": "下方即膀胱宫颈间隙，剖宫产术中切开膀胱子宫腹膜反折即可下推膀胱暴露子宫下段。",
+      "clinical": "剖宫产手术（子宫下段横切口）及子宫切除术下推膀胱的核心解剖入路标志。"
+    }
+  },
+  {
+    "id": "FLM_WATER_UNDER_BRIDGE",
+    "zh": "子宫动脉跨输尿管点（“桥下流水”）",
+    "en": "Uterine artery crossing ureter (Water under the bridge)",
+    "la": "Decussatio arteriae uterinae et ureteris",
+    "ta2": "",
+    "aliases": [
+      "桥下流水",
+      "子宫动脉输尿管交叉",
+      "water under the bridge"
+    ],
+    "category": "triangle",
+    "curated": true,
+    "radius": 0.01,
+    "recommendedClip": {
+      "coronal": {
+        "enabled": true,
+        "pos": 0.5,
+        "offsetMm": 18,
+        "flip": false
+      }
+    },
+    "recommendedSystems": [
+      "reproductive",
+      "urinary",
+      "arterial"
+    ],
+    "med": {
+      "location": "位于子宫颈外侧约 2 cm、子宫主韧带深处的输尿管隧道内。",
+      "boundaries": "子宫动脉自上方横跨（“桥”），输尿管自后下方斜行穿向膀胱（“流水”）。",
+      "relations": "紧贴宫颈阴道部外侧与阴道穹窿外侧，是妇产科盆腔手术最著名的高危解剖交叉点。",
+      "clinical": "子宫全切术及产后大出血结扎子宫动脉时极易误伤或误扎输尿管，必须紧贴宫颈壁钳夹并辨明输尿管蠕动。"
+    }
+  },
+  {
+    "id": "FLM_OVARIAN_FOSSA",
+    "zh": "卵巢窝（右侧 · Waldeyer 窝）",
+    "en": "Right ovarian fossa",
+    "la": "Fossa ovarica dextra",
+    "ta2": "TA2:3509",
+    "aliases": [
+      "卵巢窝",
+      "ovarian fossa"
+    ],
+    "category": "recess",
+    "curated": true,
+    "radius": 0.012,
+    "recommendedClip": {
+      "sagittal": {
+        "enabled": true,
+        "pos": 0.5,
+        "offsetMm": 45,
+        "flip": false
+      }
+    },
+    "recommendedSystems": [
+      "reproductive",
+      "arterial",
+      "venous",
+      "skeletal"
+    ],
+    "med": {
+      "location": "位于小骨盆侧壁髂总动脉分叉处（髂外动脉与髂内动脉夹角）内的浅凹，容纳未产妇卵巢。",
+      "boundaries": "前上界：髂外血管与闭锁脐动脉；后界：输尿管与髂内动脉。",
+      "relations": "窝底腹膜外紧贴闭孔神经、闭孔动脉与静脉走行。",
+      "clinical": "卵巢肿瘤或盆腔炎症累及卵巢窝深面闭孔神经时，可引起大腿内侧放射性疼痛。"
+    }
+  }
+]

@@ -5,13 +5,19 @@ and bidirectional 3D anatomical relationship graph for Human Atlas Pro.
 """
 import json
 import re
+import sys
 from pathlib import Path
 
-BASE = Path("/home/huangtao/Desktop/huangchengqi/Anatomy")
-ZH_ATLAS = BASE / "web/public/models/atlas.json"
-EN_ATLAS = BASE / "assets/raw/human-atlas-en-atlas.json"
-TA2_CSV = BASE / "assets/raw/z-anatomy/TA2.csv"
-OUT_KB = BASE / "web/public/models/medical-kb.json"
+_PIPELINE_DIR = str(Path(__file__).resolve().parent)
+if _PIPELINE_DIR not in sys.path:
+    sys.path.insert(0, _PIPELINE_DIR)
+
+from paths import PATHS
+
+ZH_ATLAS = PATHS.male_atlas
+EN_ATLAS = PATHS.en_atlas
+TA2_CSV = PATHS.ta2_csv
+OUT_KB = PATHS.male_kb
 
 
 def norm(s: str) -> str:

@@ -14,12 +14,18 @@ ENT-grade Pharynx & Larynx Upgrade:
      into both landmarks.json and landmarks-female.json.
 """
 import json
+import sys
 from pathlib import Path
 import numpy as np
 
-BASE = Path("/home/huangtao/Desktop/huangchengqi/Anatomy")
-MODELS = BASE / "web/public/models"
-EN_ATLAS = BASE / "assets/raw/human-atlas-en-atlas.json"
+_PIPELINE_DIR = str(Path(__file__).resolve().parent)
+if _PIPELINE_DIR not in sys.path:
+    sys.path.insert(0, _PIPELINE_DIR)
+
+from paths import PATHS
+
+MODELS = PATHS.models_dir
+EN_ATLAS = PATHS.en_atlas
 
 ZH_FIXES_BY_CID = {
     "FMA55130": "会厌（会厌软骨）",

@@ -6,21 +6,27 @@ pharyngeal recess, etc. + snapped female bony landmarks) for Human Atlas Pro.
 """
 import json
 import re
+import sys
 from pathlib import Path
 import numpy as np
 
-BASE = Path("/home/huangtao/Desktop/huangchengqi/Anatomy")
-RAW_FE = BASE / "assets/raw/female/atlas-female-en.json"
-MA_ZH = BASE / "web/public/models/atlas.json"
-MA_EN = BASE / "assets/raw/human-atlas-en-atlas.json"
-MA_KB = BASE / "web/public/models/medical-kb.json"
-MA_LM = BASE / "web/public/models/landmarks.json"
-TA2_CSV = BASE / "assets/raw/z-anatomy/TA2.csv"
-MODELS_DIR = BASE / "web/public/models"
+_PIPELINE_DIR = str(Path(__file__).resolve().parent)
+if _PIPELINE_DIR not in sys.path:
+    sys.path.insert(0, _PIPELINE_DIR)
 
-OUT_FE_ATLAS = MODELS_DIR / "atlas-female.json"
-OUT_FE_KB = MODELS_DIR / "medical-kb-female.json"
-OUT_FE_LM = MODELS_DIR / "landmarks-female.json"
+from paths import PATHS
+
+RAW_FE = PATHS.raw_female_atlas
+MA_ZH = PATHS.male_atlas
+MA_EN = PATHS.en_atlas
+MA_KB = PATHS.male_kb
+MA_LM = PATHS.male_landmarks
+TA2_CSV = PATHS.ta2_csv
+MODELS_DIR = PATHS.models_dir
+
+OUT_FE_ATLAS = PATHS.female_atlas
+OUT_FE_KB = PATHS.female_kb
+OUT_FE_LM = PATHS.female_landmarks
 
 
 def norm(s: str) -> str:

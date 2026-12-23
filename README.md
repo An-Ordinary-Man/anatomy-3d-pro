@@ -133,10 +133,6 @@ npm run build                                   # 生产构建验证
 
 完整署名、修改记录与许可说明请参阅 [public/ATTRIBUTION.md](public/ATTRIBUTION.md)。
 
-## 贡献者致谢
-
-感谢 [@An-Ordinary-Man](https://github.com/An-Ordinary-Man) 在 [PR #1](https://github.com/Senki-zip/anatomy-3d-pro/pull/1) 中统一数据构建脚本的路径配置，并补充跨目录导入测试和[构建说明](pipeline/README.md)。这是本项目收到的第一份外部代码贡献。
-
 ---
 
 ## 许可证与联系

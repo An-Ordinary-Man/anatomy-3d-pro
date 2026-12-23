@@ -6,11 +6,11 @@
   .top-actions:has(.support-trigger) kbd {display:none}
 }
 .author-support {
-  margin:auto; padding:0; width:min(400px,94vw); max-height:94dvh; border:none;
+  margin:auto; padding:0; width:min(400px,94vw); max-height:94vh; max-height:94dvh; border:none;
   border-radius:20px; color:#203642; background:white; font-size:14px;
   box-shadow:0 24px 80px #0f273538; overscroll-behavior:contain;
 }
-.author-support::backdrop {background:#152b3c66; backdrop-filter:blur(4px)}
+.author-support::backdrop {background:#152b3c66; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
 .author-support section {padding:clamp(15px,5vw,24px); position:relative}
 .author-support h2 {display:flex; align-items:center; gap:10px; font-size:21px; font-weight:600; margin:0}
 .author-support h2 svg {color:#24776d}

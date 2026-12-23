@@ -1912,7 +1912,6 @@ export default function Home() {
             }}
           >
             <ComboboxInput
-              autoFocus
               placeholder="搜 声带、会厌、环甲膜、方形膜、咽隐窝、梨状隐窝、海氏三角、面神经…"
               aria-label="三语搜索解剖结构与地标"
               showTrigger={false}

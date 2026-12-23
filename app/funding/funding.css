@@ -15,6 +15,7 @@
   margin: auto;
   padding: 0;
   width: min(460px, 94vw);
+  max-height: 92vh;
   max-height: 92dvh;
   border: none;
   border-radius: 20px;
@@ -26,6 +27,7 @@
 }
 .funding-dialog::backdrop {
   background: #152b3c66;
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 .funding-dialog section {

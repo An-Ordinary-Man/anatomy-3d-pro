@@ -21,6 +21,7 @@
   top: 72px;
   right: 16px;
   width: min(352px, calc(100vw - 24px));
+  max-height: calc(100vh - 102px);
   max-height: calc(100dvh - 102px);
   display: flex;
   flex-direction: column;
@@ -299,6 +300,7 @@
     left: 10px;
     right: 10px;
     width: auto;
+    max-height: 48vh;
     max-height: 48dvh;
     z-index: 35;
   }

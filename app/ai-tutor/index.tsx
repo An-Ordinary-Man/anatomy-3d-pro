@@ -7,7 +7,9 @@ import {
   AiTutorError,
   CONTACT_EMAIL,
   askAiTutor,
-  fetchAiQuota,
+  beginSession,
+  challenge,
+  type Session,
   type AiAction,
   type AiContext,
   type AiPresetId,
@@ -89,20 +91,31 @@ export function AiTutor({
   const [serviceNote, setServiceNote] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
 
+  const host = useRef<HTMLDivElement>(null);
+  const [session,setSession] = useState<Session|null>(null);
+  const [retry,setRetry] = useState(0);
+  const current = useRef('');
+  current.current = open ? JSON.stringify([context.sex,context.selectedId]) : '';
+
   useEffect(() => {
     if (!open) return;
-    const ac = new AbortController();
-    fetchAiQuota(ac.signal)
-      .then(q => {
-        setQuota(q);
+    if (session) {
+      const timer=setTimeout(()=>setSession(null),Math.max(0,session.expires-Date.now()-5000));
+      return ()=>clearTimeout(timer);
+    }
+    const ac=new AbortController();
+    const fail=(message:string)=>{if(!ac.signal.aborted)setServiceNote(message)};
+    setServiceNote(null);
+    const stop=challenge(host.current!,proof=>{
+      beginSession(proof,ac.signal).then(next=>{
+        if(ac.signal.aborted)return;
         setServiceNote(null);
-      })
-      .catch(err => {
-        if (ac.signal.aborted) return;
-        setServiceNote(err instanceof Error ? err.message : '暂无法连接 AI 助教服务。');
-      });
-    return () => ac.abort();
-  }, [open]);
+        setSession(next);
+        setQuota(next.quota);
+      }).catch(err=>fail(err instanceof AiTutorError ? err.message : '联网验证失败，请重试。'));
+    },fail);
+    return ()=>{ac.abort();stop()};
+  },[open,session,retry]);
 
   useEffect(() => {
     const el = listRef.current;
@@ -111,6 +124,7 @@ export function AiTutor({
 
   function applyActions(actions: AiAction[]): Array<{label: string; rejected?: boolean}> {
     const badges: Array<{label: string; rejected?: boolean}> = [];
+    if (actions.length !== 1 || !actions[0]) return badges;
     for (const act of actions) {
       if (!act || typeof act !== 'object') continue;
       if (act.type === 'focus_structure' && typeof act.id === 'string') {
@@ -137,21 +151,23 @@ export function AiTutor({
   async function send(raw?: string) {
     const text = (raw ?? draft).trim();
     if (!text || loading) return;
-    if (quota && quota.remaining <= 0) return;
+    if (!session) return;
+    const source=current.current;
 
     setDraft('');
     setMessages(prev => [...prev, {id: `u_${Date.now()}`, role: 'user', text}]);
     setLoading(true);
     try {
-      const res = await askAiTutor(text, context);
+      const res = await askAiTutor(text, context, session.token);
       setQuota(res.quota);
       setServiceNote(null);
-      const badges = applyActions(res.actions);
+      const badges = source === current.current ? applyActions(res.actions) : [];
       setMessages(prev => [
         ...prev,
         {id: `a_${Date.now()}`, role: 'assistant', text: res.reply, badges},
       ]);
     } catch (err) {
+      if (err instanceof AiTutorError && err.status === 401) {setSession(null);setDraft(text)}
       if (err instanceof AiTutorError && err.quota) setQuota(err.quota);
       setMessages(prev => [
         ...prev,
@@ -205,7 +221,7 @@ export function AiTutor({
 
           <div className="ai-tutor-body" ref={listRef}>
             <div className="ai-welcome">
-              <strong>受 FMA 5.1.0 结构 ID 约束</strong>：所有高亮与血供/神经关联均严格来自本地权威记录，不会用关键词或距离瞎猜。
+              <strong>受 FMA 5.1.0 结构 ID 约束</strong>：查表与视图操作不扣 AI 次数。讲解、复习和出题由百炼基于图谱资料整理。问题发送到项目服务端，请勿填写个人病情或身份信息。
               {context.selectedName && (
                 <div style={{marginTop: 4}}>
                   当前选中：<strong>{context.selectedName}</strong>
@@ -214,7 +230,7 @@ export function AiTutor({
               )}
             </div>
 
-            {serviceNote && <div className="ai-msg error">{serviceNote}</div>}
+
 
             {messages.length === 0 && (
               <div className="ai-prompts">
@@ -223,7 +239,7 @@ export function AiTutor({
                     key={prompt}
                     type="button"
                     className="ai-prompt-btn"
-                    disabled={loading || exhausted}
+                    disabled={loading || !session}
                     onClick={() => void send(prompt)}
                   >
                     {prompt}
@@ -251,20 +267,26 @@ export function AiTutor({
 
             {exhausted && (
               <div className="ai-msg error">
-                今日免费体验额度已用完，明日 0 点恢复。如有教学、科研或更大调用需求，欢迎发邮件至{' '}
+                今日 AI 整理次数已用完，仍可查表，明日 0 点恢复。如有教学、科研或更大调用需求，欢迎发邮件至{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> 申请。
               </div>
             )}
           </div>
 
           <footer className="ai-tutor-foot">
+            {!session && <div className="ai-verification">
+              <div ref={host} />
+              <div role="status">{serviceNote || '正在验证，首次使用可能需要点击下方验证框…'}</div>
+              {serviceNote && <button type="button" onClick={()=>setRetry(n=>n+1)}>重新验证</button>}
+            </div>}
             <div className="ai-input-row">
               <textarea
                 className="ai-input"
                 rows={1}
                 value={draft}
-                disabled={loading || exhausted}
-                placeholder={exhausted ? '今日额度已用完' : '问血供、神经、毗邻或切换专题…'}
+                disabled={loading || !session}
+                maxLength={600}
+                placeholder={!session ? '请先完成验证' : '问血供、神经、毗邻或切换专题…'}
                 onChange={e => setDraft(e.target.value)}
                 onKeyDown={e => {
                   if (e.key === 'Enter' && !e.shiftKey) {
@@ -276,7 +298,7 @@ export function AiTutor({
               <button
                 type="button"
                 className="ai-send-btn"
-                disabled={loading || exhausted || !draft.trim()}
+                disabled={loading || !session || !draft.trim()}
                 onClick={() => void send()}
                 aria-label="发送问题"
               >

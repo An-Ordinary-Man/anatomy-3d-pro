@@ -284,3 +284,7 @@
     font-size: 16px;
   }
 }
+
+.ai-verification {font-size:12px;line-height:1.45;color:#455b67;margin-bottom:8px;overflow:auto;max-height:136px}
+.ai-verification button {color:#006969;text-decoration:underline;padding:6px}
+.ai-tutor-panel .ai-msg {white-space:pre-line;overflow-wrap:anywhere}

@@ -1,338 +1,176 @@
+import {lesson, type Lesson} from './lesson';
+declare const TUTOR_PROMPT:string;
 export interface Env {
-  QUOTA_KV: KVNamespace;
-  BAILIAN_API_KEY: string;
-  AI_BASE_URL: string;
-  AI_MODEL: string;
-  USER_DAILY_LIMIT: string;
-  SITE_DAILY_LIMIT: string;
-  CONTACT_EMAIL: string;
-  ALLOWED_ORIGINS: string;
+  ASSETS:Fetcher;
+  GUARD:D1Database;
+  QUOTA_KV:KVNamespace;
+  TURNSTILE_SECRET:string;
+  BAILIAN_API_KEY:string;
+  AI_MODEL:string;
+  ALLOWED_ORIGINS:string;
+  USER_DAILY_LIMIT:string;
+  SITE_DAILY_LIMIT:string;
+  AI_DISABLED?:string;
+  DAILY_TOKEN_LIMIT?:string;
+  DAILY_FEN_LIMIT?:string;
+  MAX_FEN_PER_CALL?:string;
+}
+const path='/api/ai-tutor';
+const main='https://anatomy-3d-pro.pages.dev';
+const apps=new Set([main,'https://senki-zip.github.io']);
+const idPattern=/^[A-Za-z0-9_-]{12,64}$/;
+const encoder=new TextEncoder();
+const bound=(v:string|undefined,def:number)=>v===undefined?def:/^\d{1,8}$/.test(v)?Math.min(Number(v),def):0;
+const digest=async(s:string)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(s))),v=>v.toString(16).padStart(2,'0')).join('');
+const valid=(v:unknown,fields:string[]):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).every(k=>fields.includes(k));
+class Block extends Error {constructor(public status:number,msg:string){super(msg)}}
+async function readJson(r:Request|Response,max:number){
+  if(Number(r.headers.get('content-length'))>max)throw new Block(413,'内容过长。');
+  const reader=r.body?.getReader();
+  if(!reader)throw new Block(400,'缺少内容。');
+  let bytes=0;const buf=new Uint8Array(max);
+  while(true){
+    const {done,value}=await reader.read();if(done)break;
+    if(bytes+value.length>max){void reader.cancel();throw new Block(413,'内容过长。')}
+    buf.set(value,bytes);bytes+=value.length;
+  }
+  try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buf.subarray(0,bytes)))}
+  catch{throw new Block(400,'数据格式无效。')}
 }
 
-type AiAction =
-  | {type: 'focus_structure'; id: string}
-  | {type: 'show_relations'; mode: string}
-  | {type: 'open_joint_motion'; motionId: string}
-  | {type: 'open_preset'; preset: string};
-
-interface QuotaStatus {
-  remaining: number;
-  limit: number;
-  siteRemaining: number;
-  siteLimit: number;
-  resetAt: string;
-}
-
-const VALID_MOTIONS = new Set([
-  'elbow_flex',
-  'shoulder_abd',
-  'shoulder_flex',
-  'knee_flex',
-  'hip_flex',
-  'ankle_flex',
-]);
-
-const VALID_PRESETS = new Set([
-  'full',
-  'skeleton',
-  'muscular',
-  'fascia',
-  'neurovasc',
-  'viscera',
-  'ent',
-  'eye',
-]);
-
-const TOOLS = [
-  {
-    type: 'function',
-    function: {
-      name: 'focus_structure',
-      description: '当用户明确提到某个已知精确结构 ID（如上下文中的 selectedId 或 FMA/FJ/SUP ID）时聚焦它。禁止编造不存在的 ID。',
-      parameters: {
-        type: 'object',
-        properties: {id: {type: 'string', description: '精确结构 ID'}},
-        required: ['id'],
-        additionalProperties: false,
-      },
-    },
-  },
-  {
-    type: 'function',
-    function: {
-      name: 'show_relations',
-      description: '切换当前选中结构的权威关联高亮通道（数据由前端 FMA/独立结构 ID 表提供）。',
-      parameters: {
-        type: 'object',
-        properties: {
-          mode: {
-            type: 'string',
-            enum: ['all', 'artery', 'vein', 'motor', 'sensory', 'autonomic', 'nerve', 'neighbor', 'attachment', 'none'],
-          },
-        },
-        required: ['mode'],
-        additionalProperties: false,
-      },
-    },
-  },
-  {
-    type: 'function',
-    function: {
-      name: 'open_joint_motion',
-      description: '打开实时关节运动与肌肉舒缩仿真演示。',
-      parameters: {
-        type: 'object',
-        properties: {
-          motionId: {
-            type: 'string',
-            enum: ['elbow_flex', 'shoulder_abd', 'shoulder_flex', 'knee_flex', 'hip_flex', 'ankle_flex'],
-          },
-        },
-        required: ['motionId'],
-        additionalProperties: false,
-      },
-    },
-  },
-  {
-    type: 'function',
-    function: {
-      name: 'open_preset',
-      description: '切换解剖系统或专科专题预设视图。',
-      parameters: {
-        type: 'object',
-        properties: {
-          preset: {
-            type: 'string',
-            enum: ['full', 'skeleton', 'muscular', 'fascia', 'neurovasc', 'viscera', 'ent', 'eye'],
-          },
-        },
-        required: ['preset'],
-        additionalProperties: false,
-      },
-    },
-  },
-];
-
-function bjtDayInfo(): {dayKey: string; resetAt: string} {
-  const nowMs = Date.now();
-  const bjtMs = nowMs + 8 * 3600 * 1000;
-  const bjtDate = new Date(bjtMs);
-  const y = bjtDate.getUTCFullYear();
-  const m = String(bjtDate.getUTCMonth() + 1).padStart(2, '0');
-  const d = String(bjtDate.getUTCDate()).padStart(2, '0');
-  const nextMidnightBjtMs = Date.UTC(y, bjtDate.getUTCMonth(), bjtDate.getUTCDate() + 1, 0, 0, 0);
-  const resetAt = new Date(nextMidnightBjtMs - 8 * 3600 * 1000).toISOString();
-  return {dayKey: `${y}-${m}-${d}`, resetAt};
-}
-
-async function sha256Hex(input: string): Promise<string> {
-  const data = new TextEncoder().encode(input);
-  const digest = await crypto.subtle.digest('SHA-256', data);
-  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
-}
-
-function getCorsHeaders(req: Request, env: Env): Record<string, string> {
-  const origin = req.headers.get('Origin') || '';
-  const allowed = env.ALLOWED_ORIGINS.split(',').map(s => s.trim()).filter(Boolean);
-  const match = allowed.includes(origin) ? origin : allowed[0] || '*';
-  return {
-    'Access-Control-Allow-Origin': match,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Max-Age': '86400',
-    Vary: 'Origin',
-  };
-}
-
-function json(data: unknown, status: number, cors: Record<string, string>): Response {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      ...cors,
-    },
+async function planLesson(plan:NonNullable<Lesson['plan']>,env:Env){
+  // No user strings or caller-selected roles, tools, models, destinations or URLs.
+  const system=TUTOR_PROMPT;
+  const facts=plan.facts.map(f=>f.slice(0,115));
+  const content=JSON.stringify({task:plan.task,facts});
+  if(encoder.encode(system+content).length>6800)throw Error('input budget');
+  const r=await fetch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',{
+    method:'POST',redirect:'error',signal:AbortSignal.timeout(14500),
+    headers:{Authorization:'Bearer '+env.BAILIAN_API_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({model:'qwen-plus',temperature:0,max_tokens:100,enable_thinking:false,
+      response_format:{type:'json_object'},messages:[{role:'system',content:system},{role:'user',content}]})
   });
-}
-
-async function readCount(kv: KVNamespace, key: string): Promise<number> {
-  const v = await kv.get(key);
-  const n = v ? Number.parseInt(v, 10) : 0;
-  return Number.isFinite(n) && n >= 0 ? n : 0;
-}
-
-function buildQuota(userUsed: number, userLimit: number, siteUsed: number, siteLimit: number, resetAt: string): QuotaStatus {
-  return {
-    remaining: Math.max(0, userLimit - userUsed),
-    limit: userLimit,
-    siteRemaining: Math.max(0, siteLimit - siteUsed),
-    siteLimit,
-    resetAt,
-  };
+  if(!r.ok)throw Error('model unavailable');
+  const msg=(await readJson(r,32768))?.choices?.[0]?.message;
+  if(msg?.tool_calls||msg?.function_call||typeof msg?.content!=='string')throw Error('invalid model reply');
+  const result=JSON.parse(msg.content);
+  if(!valid(result,['order'])||!Array.isArray(result.order)||!result.order.length||result.order.length>4||
+    result.order.some(n=>!Number.isInteger(n)||n<0||n>=facts.length)||new Set(result.order).size!==result.order.length)
+    throw Error('invalid evidence');
+  const lines=result.order.map(n=>plan.facts[n]);
+  if(plan.task==='出题')return '复习题：请回忆「'+plan.name+'」的一个结构特点或关联，再与图谱核对。\n参考答案：'+lines[0];
+  if(plan.task==='对比'&&!lines.some(line=>!line.startsWith(plan.name+' · '))){
+    const other=plan.facts.find(f=>!f.startsWith(plan.name+' · '));if(other)lines.push(other);
+  }
+  return plan.task+'要点\n'+lines.map((x,i)=>(i+1)+'. '+x).join('\n');
 }
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
-    const cors = getCorsHeaders(req, env);
-    if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: cors});
-
-    const url = new URL(req.url);
-    const userLimit = Math.max(1, Number.parseInt(env.USER_DAILY_LIMIT || '10', 10));
-    const siteLimit = Math.max(1, Number.parseInt(env.SITE_DAILY_LIMIT || '200', 10));
-    const contact = env.CONTACT_EMAIL || 'senki@dotmail.com';
-    const {dayKey, resetAt} = bjtDayInfo();
-
-    const ip = req.headers.get('CF-Connecting-IP') || 'local';
-
-    if (req.method === 'GET' && url.pathname.endsWith('/quota')) {
-      const deviceId = (url.searchParams.get('deviceId') || 'anonymous').slice(0, 64);
-      const userHash = await sha256Hex(`${ip}|${deviceId}`);
-      const [userUsed, siteUsed] = await Promise.all([
-        readCount(env.QUOTA_KV, `u:${dayKey}:${userHash}`),
-        readCount(env.QUOTA_KV, `s:${dayKey}`),
-      ]);
-      return json(buildQuota(userUsed, userLimit, siteUsed, siteLimit, resetAt), 200, cors);
-    }
-
-    if (req.method !== 'POST' || !url.pathname.endsWith('/ai-tutor')) {
-      return json({error: 'Not Found'}, 404, cors);
-    }
-
-    if (!env.BAILIAN_API_KEY) {
-      return json({error: `服务端尚未配置 API Key（管理员请联系 ${contact}）。`}, 503, cors);
-    }
-
-    let body: {message?: unknown; deviceId?: unknown; context?: Record<string, unknown>};
-    try {
-      body = (await req.json()) as typeof body;
-    } catch {
-      return json({error: '请求体必须是合法 JSON。'}, 400, cors);
-    }
-
-    const message = typeof body.message === 'string' ? body.message.trim() : '';
-    if (!message || message.length > 600) {
-      return json({error: '问题长度需在 1–600 字之间。'}, 400, cors);
-    }
-
-    const deviceId = typeof body.deviceId === 'string' ? body.deviceId.slice(0, 64) : 'anonymous';
-    const userHash = await sha256Hex(`${ip}|${deviceId}`);
-    const userKey = `u:${dayKey}:${userHash}`;
-    const siteKey = `s:${dayKey}`;
-
-    const [userUsed, siteUsed] = await Promise.all([
-      readCount(env.QUOTA_KV, userKey),
-      readCount(env.QUOTA_KV, siteKey),
-    ]);
-
-    if (userUsed >= userLimit || siteUsed >= siteLimit) {
-      const reason =
-        siteUsed >= siteLimit
-          ? `今日全站免费体验总额度已用完，明日 0 点恢复；如有教学或更多调用需求，请发邮件至 ${contact} 申请。`
-          : `今日个人免费次数（${userLimit} 次）已用完，明日 0 点恢复；如有教学或更多调用需求，请发邮件至 ${contact} 申请。`;
-      console.log(JSON.stringify({event: 'quota_blocked', dayKey, userLimitHit: userUsed >= userLimit, siteLimitHit: siteUsed >= siteLimit}));
-      return json({error: reason, quota: buildQuota(userUsed, userLimit, siteUsed, siteLimit, resetAt)}, 429, cors);
-    }
-
-    const ctx = body.context && typeof body.context === 'object' ? body.context : {};
-    const systemPrompt = [
-      '你是「人体图谱 PRO · 三维精密解剖」的 AI 3D 解剖学习助教。',
-      '必须遵守以下医学严谨性原则：',
-      '1. 只依据当前上下文提供的 FMA 5.1.0 / TA2 / 权威关联记录与标准解剖学教材知识作答，绝不猜测或编造不存在的血供/神经支配关系。',
-      '2. 若用户询问的细小分支不在当前模型或记录中，直接如实说明“当前图谱暂无该记录，请结合教材核对”。',
-      '3. 调用工具时，只允许传入上下文里已确认的精确结构 ID，绝不自行编造 ID。',
-      '4. 回答简洁清晰，末尾可简短提示“仅供学习参考，不作为临床诊断依据”。',
-      `当前图谱性别：${ctx.sex === 'female' ? '女性' : '男性'}`,
-      ctx.selectedId ? `当前选中结构 ID：${String(ctx.selectedId)}` : '当前未选中结构',
-      ctx.selectedName ? `当前选中结构名称：${String(ctx.selectedName)}` : '',
-      ctx.selectedTa2 ? `TA2：${String(ctx.selectedTa2)}` : '',
-      ctx.relationsSummary ? `当前选中结构已核对关系摘要：\n${String(ctx.relationsSummary).slice(0, 1200)}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    const upstreamUrl = `${env.AI_BASE_URL.replace(/\/+$/, '')}/chat/completions`;
-    let upstreamRes: Response;
-    try {
-      upstreamRes = await fetch(upstreamUrl, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${env.BAILIAN_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: env.AI_MODEL || 'qwen-plus',
-          temperature: 0.2,
-          max_tokens: 600,
-          tools: TOOLS,
-          tool_choice: 'auto',
-          messages: [
-            {role: 'system', content: systemPrompt},
-            {role: 'user', content: message},
-          ],
-        }),
-      });
-    } catch (err) {
-      console.error(JSON.stringify({event: 'upstream_network_error', msg: String(err)}));
-      return json({error: '模型服务连接失败，请稍后重试。'}, 502, cors);
-    }
-
-    if (!upstreamRes.ok) {
-      const errText = await upstreamRes.text().catch(() => '');
-      console.error(JSON.stringify({event: 'upstream_http_error', status: upstreamRes.status, body: errText.slice(0, 240)}));
-      return json({error: `模型服务暂不可用（HTTP ${upstreamRes.status}），请稍后重试。`}, 502, cors);
-    }
-
-    const data = (await upstreamRes.json()) as {
-      choices?: Array<{
-        message?: {
-          content?: string | null;
-          tool_calls?: Array<{function?: {name?: string; arguments?: string}}>;
-        };
-      }>;
-    };
-
-    const msg = data.choices?.[0]?.message;
-    const actions: AiAction[] = [];
-
-    for (const tc of msg?.tool_calls ?? []) {
-      const fn = tc.function?.name;
-      if (!fn || !tc.function?.arguments) continue;
-      try {
-        const args = JSON.parse(tc.function.arguments) as Record<string, unknown>;
-        if (fn === 'focus_structure' && typeof args.id === 'string' && args.id.trim()) {
-          actions.push({type: 'focus_structure', id: args.id.trim()});
-        } else if (fn === 'show_relations' && typeof args.mode === 'string') {
-          actions.push({type: 'show_relations', mode: args.mode});
-        } else if (fn === 'open_joint_motion' && typeof args.motionId === 'string' && VALID_MOTIONS.has(args.motionId)) {
-          actions.push({type: 'open_joint_motion', motionId: args.motionId});
-        } else if (fn === 'open_preset' && typeof args.preset === 'string' && VALID_PRESETS.has(args.preset)) {
-          actions.push({type: 'open_preset', preset: args.preset});
-        }
-      } catch {
-        // Ignore malformed tool args
+  async fetch(req:Request,env:Env):Promise<Response>{
+    const url=new URL(req.url);
+    if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
+    const origin=req.headers.get('Origin')||'';
+    const allowed=apps.has(origin)&&env.ALLOWED_ORIGINS?.split(',').map(v=>v.trim()).includes(origin);
+    const headers:Record<string,string>={'Cache-Control':'no-store','Vary':'Origin','X-Content-Type-Options':'nosniff'};
+    if(allowed)headers['Access-Control-Allow-Origin']=origin;
+    const send=(data:unknown,status=200)=>Response.json(data,{status,headers});
+    const error=(status:number,message:string)=>send({error:message},status);
+    try{
+      if(url.origin!==main||![path,path+'/session',path+'/quota'].includes(url.pathname)||url.search)return error(404,'接口不可用。');
+      if(req.method==='OPTIONS'&&allowed)return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Headers':'Content-Type, Authorization','Access-Control-Allow-Methods':'POST, GET, OPTIONS'}});
+      const quotaOnly=url.pathname===path+'/quota';
+      if((!allowed&&!(quotaOnly&&!origin))||!req.headers.get('CF-Connecting-IP'))return error(403,'请从官方站点打开助教。');
+      if(req.method!==(quotaOnly?'GET':'POST'))return error(405,'不支持该请求。');
+      if(!env.GUARD||!env.TURNSTILE_SECRET)return error(503,'验证服务暂不可用。');
+      const db=env.GUARD;
+      const now=Date.now(),day=new Date(now+28800000).toISOString().slice(0,10);
+      const resetAt=new Date(Date.parse(day+'T00:00:00Z')+57600000).toISOString();
+      const ipRaw=req.headers.get('CF-Connecting-IP')!;
+      const hash=(s:string)=>digest(env.TURNSTILE_SECRET+'|'+day+'|'+s);
+      const ip=await hash('ip:'+ipRaw);
+      const limit=bound(env.USER_DAILY_LIMIT,10);
+      const siteLimit=Math.min(bound(env.SITE_DAILY_LIMIT,200),Math.floor(bound(env.DAILY_TOKEN_LIMIT,1600000)/8000),
+        Math.floor(bound(env.DAILY_FEN_LIMIT,1000)/Math.max(1,bound(env.MAX_FEN_PER_CALL,5))));
+      const session=url.pathname===path+'/session';
+      let body:unknown={};
+      if(!quotaOnly){
+        if(req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json'||req.headers.has('content-encoding'))return error(415,'仅接受 JSON。');
+        body=await readJson(req,4096);
       }
+      if(!valid(body,session?['deviceId','proof']:['message','sex','selectedId','requestId','version']))return error(400,'不支持的请求字段。');
+      const auth=req.headers.get('Authorization')||'';
+      let token='',device='',legacy='';
+      if(session){
+        if(typeof body.deviceId!=='string'||!idPattern.test(body.deviceId)||typeof body.proof!=='string'||!body.proof||body.proof.length>2048)return error(400,'验证参数无效。');
+        const proof=body.proof;
+        const result=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
+          method:'POST',redirect:'error',signal:AbortSignal.timeout(6000),body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:proof,remoteip:ipRaw})
+        });
+        const check=result.ok?await readJson(result,8192):null;
+        if(!check?.success||check.hostname!==new URL(origin).hostname||check.action!=='atlas_tutor')return error(403,'人机验证未通过，请重试。');
+        token=crypto.randomUUID();
+        device=await hash('device:'+body.deviceId);
+        legacy=(await digest(ipRaw+'|'+body.deviceId)).slice(0,32);
+        const stored=await db.prepare(`INSERT INTO tutor_sessions(token,ip,device,origin,created,expires,legacy)
+          SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM tutor_sessions WHERE ip=? AND created>?) < 20`)
+          .bind(await digest(token),ip,device,origin,now,now+1200000,legacy,ip,now-60000).run();
+        if(!stored.meta.changes)return error(429,'验证频繁，请稍后再试。');
+        await db.batch([db.prepare('DELETE FROM tutor_sessions WHERE expires<=?').bind(now),
+          db.prepare('DELETE FROM tutor_requests WHERE stamp<?').bind(now-172800000)]);
+      }else{
+        if(!/^Bearer [a-f0-9-]{36}$/.test(auth))return error(401,'请先完成人机验证。');
+        const row=await db.prepare('SELECT device, legacy FROM tutor_sessions WHERE token=? AND ip=? AND origin=? AND expires>?')
+          .bind(await digest(auth.slice(7)),ip,origin||main,now).first<{device:string;legacy:string}>();
+        if(!row)return error(401,'验证已过期，请重新验证。');
+        device=row.device;legacy=row.legacy;
+      }
+      const [prevUser,prevSite]=await Promise.all([env.QUOTA_KV.get('u:'+day+':'+legacy),env.QUOTA_KV.get('s:'+day)]);
+      const usersLeft=limit-Number(prevUser??0),siteLeft=siteLimit-Number(prevSite??0);
+      if(!Number.isFinite(usersLeft+siteLeft))throw Error('bad quota');
+      const quota=async()=>{
+        const totals=await db.prepare('SELECT coalesce(sum(CASE WHEN device=? THEN paid ELSE 0 END),0) AS used,coalesce(sum(budget),0) AS spent FROM tutor_requests WHERE day=?')
+          .bind(device,day).first<{used:number;spent:number}>();
+        if(!totals)throw Error('quota unavailable');
+        return {remaining:Math.max(0,usersLeft-totals.used),siteRemaining:Math.max(0,siteLeft-totals.spent),limit,siteLimit,resetAt};
+      };
+      if(session)return send({token,expires:Math.min(now+1200000,Date.parse(resetAt)),quota:await quota()});
+      if(quotaOnly)return send(await quota());
+      const {message,sex,selectedId='',requestId,version}=body;
+      if(typeof message!=='string'||!message.trim()||message.length>600||typeof requestId!=='string'||!idPattern.test(requestId)||
+         typeof selectedId!=='string'||selectedId.length>180||(sex!=='male'&&sex!=='female'))return error(400,'问题或图谱参数不正确。');
+      if(version!=='atlas-tutor-v1')return error(409,'图谱已更新，请刷新页面。');
+      const id=await digest(device+'|'+requestId);
+      const inserted=await db.prepare(`INSERT OR IGNORE INTO tutor_requests(id,stamp,day,ip,device)
+        SELECT ?,?,?,?,? WHERE (SELECT count(*) FROM tutor_requests WHERE device=? AND stamp>?)<3
+        AND (SELECT count(*) FROM tutor_requests WHERE ip=? AND stamp>?)<20`)
+        .bind(id,now,day,ip,device,device,now-60000,ip,now-60000).run();
+      if(!inserted.meta.changes)return error(429,'请求重复或过于频繁，请稍后重试。');
+      const choice=await lesson(env.ASSETS,req.url,sex,selectedId,message.trim(),limit,siteLimit);
+      const direct=async(reply:string)=>send({reply,actions:choice.actions,quota:await quota()});
+      if(!choice.plan)return direct(choice.reply);
+      if(env.AI_DISABLED==='1'||!env.BAILIAN_API_KEY||env.AI_MODEL!=='qwen-plus')return direct('图谱查表（AI 整理暂不可用）\n'+choice.reply);
+      // One statement on D1 primary serializes admission and global/device reservations.
+      const charge=await db.prepare(`UPDATE tutor_requests SET paid=1,busy=1,budget=1
+        WHERE id=? AND budget=0
+        AND (SELECT count(*) FROM tutor_requests WHERE device=? AND day=? AND paid=1)<?
+        AND (SELECT count(*) FROM tutor_requests WHERE day=? AND budget=1)<?
+        AND (SELECT count(*) FROM tutor_requests WHERE day=? AND ip=? AND budget=1)<40
+        AND NOT EXISTS (SELECT 1 FROM tutor_requests WHERE device=? AND busy=1 AND stamp>?)`)
+        .bind(id,device,day,usersLeft,day,siteLeft,day,ip,device,now-30000).run();
+      if(!charge.meta.changes)return direct('AI 额度已满或仍有请求处理中，以下为图谱记录：\n'+choice.reply);
+      let reply:string;
+      try{reply=await planLesson(choice.plan,env)}
+      catch{
+        // Return the user credit; keep a conservative global cost reservation.
+        await db.prepare('UPDATE tutor_requests SET paid=0,busy=0 WHERE id=?').bind(id).run();
+        return direct('AI 整理暂不可用，未扣个人次数。图谱记录：\n'+choice.reply);
+      }
+      await db.prepare('UPDATE tutor_requests SET busy=0 WHERE id=?').bind(id).run();
+      return direct(reply);
+    }catch(e){
+      if(e instanceof Block&&e.status<500)return error(e.status,e.message);
+      console.log(JSON.stringify({event:'tutor_unavailable'}));
+      return error(503,'助教服务暂不可用，请稍后重试。');
     }
-
-    const reply =
-      (msg?.content && msg.content.trim()) ||
-      (actions.length > 0 ? '已为你执行对应三维操作，你可以在视图中继续查看。' : '暂未生成有效回复，请换个问法试试。');
-
-    // Charge quota only after a successful upstream response
-    const nextUser = userUsed + 1;
-    const nextSite = siteUsed + 1;
-    await Promise.all([
-      env.QUOTA_KV.put(userKey, String(nextUser), {expirationTtl: 172800}),
-      env.QUOTA_KV.put(siteKey, String(nextSite), {expirationTtl: 172800}),
-    ]);
-
-    console.log(JSON.stringify({event: 'chat_ok', dayKey, model: env.AI_MODEL, actionsCount: actions.length}));
-    return json(
-      {
-        reply,
-        actions,
-        quota: buildQuota(nextUser, userLimit, nextSite, siteLimit, resetAt),
-      },
-      200,
-      cors,
-    );
-  },
+  }
 };

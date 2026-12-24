@@ -1,4 +1,4 @@
-const CACHE_SHELL = 'anatomy-pro-shell-v16';
+const CACHE_SHELL = 'anatomy-pro-shell-v17';
 const CACHE_MODELS = 'anatomy-pro-models-v4';
 const CACHE_SUP = 'anatomy-pro-sup-v9';
 
@@ -25,7 +25,7 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
   // Dynamic funding data: never cache
   if (url.pathname.endsWith('/funding.json')) return;

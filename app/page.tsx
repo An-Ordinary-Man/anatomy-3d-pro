@@ -49,7 +49,7 @@ import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene from './scene';
 import {fetchJsonWithRetry} from './model-download';
-import {relationGraph, highlight, labels as relLabels, type Mode} from './organ-relations';
+import {relationGraph, highlight, type Mode} from './organ-relations';
 import {RelationCard} from './relation-card';
 import {
   DEFAULT_VISIBLE,
@@ -772,29 +772,14 @@ export default function Home() {
     combined={!chosenSupplement && state.selected.length > 1}/>;
 
   const aiContext = useMemo<AiContext>(() => {
-    const selectedId = chosenSupplement?.id ?? selected?.id ?? chosen?.id;
-    const selectedMeta = chosen ? getConceptMeta(chosen.id, kb) : selected ? getPartMeta(selected, kb) : undefined;
-    const selectedName = chosenSupplement?.zh ?? (chosen ? getConceptZh(chosen, kb) : selected ? getPartZh(selected, kb) : undefined);
-    const selectedTa2 = chosenSupplement?.ta2 ?? selectedMeta?.ta2;
-    const relationsSummary = activeRelations.length
-      ? activeRelations
-          .map(sec => {
-            const label = relLabels[sec.kind];
-            const items = sec.names.length ? sec.names.slice(0, 12).join('、') : '当前模型无对应网格';
-            const note = sec.notes.length ? `（${sec.notes.slice(0, 2).join('；')}）` : '';
-            return `- ${label}：${items}${note}`;
-          })
-          .join('\n')
-      : undefined;
+    const selectedId = chosenLandmark?.id ?? chosenSupplement?.id ??
+      (chosen && chosen.elements.length > 1 ? chosen.id : selected?.id ?? chosen?.id);
     return {
-      sex,
-      selectedId,
-      selectedName,
-      selectedEn: chosenSupplement?.en ?? selectedMeta?.en,
-      selectedTa2,
-      relationsSummary,
+      sex, selectedId,
+      selectedName: chosenLandmark?.zh ?? chosenSupplement?.zh ?? chosenDisplayZh,
+      selectedTa2: chosenLandmark?.ta2 ?? chosenSupplement?.ta2 ?? chosenMeta?.ta2,
     };
-  }, [sex, chosenSupplement, chosen, selected, kb, activeRelations]);
+  }, [sex, chosenLandmark, chosenSupplement, chosen, selected, chosenDisplayZh, chosenMeta]);
 
   const handleAiFocusId = useCallback((id: string): string | null => {
     const exactId = id.trim();
@@ -804,7 +789,7 @@ export default function Home() {
       chooseSupplement(sp);
       return sp.zh;
     }
-    const lm = allLandmarks.find(item => item.id === exactId);
+    const lm = landmarksData?.landmarks.find(item => item.id === exactId);
     if (lm) {
       chooseLandmark(lm);
       return lm.zh;
@@ -816,14 +801,11 @@ export default function Home() {
     }
     const part = parts.get(exactId);
     if (part) {
-      const owner = conceptsById.get(part.conceptId);
-      if (owner) {
-        choose(owner, true);
-        return getPartZh(part, kb);
-      }
+      choosePart(part.id, true);
+      return getPartZh(part, kb);
     }
     return null;
-  }, [atlas, landmarksData, allLandmarks, conceptsById, parts, kb, chooseSupplement, chooseLandmark, choose]);
+  }, [atlas, landmarksData, conceptsById, parts, kb, chooseSupplement, chooseLandmark, choose, choosePart]);
 
   const handleAiOpenPreset = useCallback((preset: AiPresetId) => {
     if (preset === 'full') {
@@ -1120,7 +1102,9 @@ export default function Home() {
           context={aiContext}
           onFocusId={handleAiFocusId}
           onShowRelations={mode => {
-            if (!activeRelations.length && mode !== 'none') return false;
+            if (mode === 'none') { clearRelations(); return true; }
+            if (!activeRelations.some(row => row.ids.length && (mode === 'all' || row.kind === mode))) return false;
+            if (activeRelMode === mode) return true;
             applyRelationHighlight(mode);
             return true;
           }}

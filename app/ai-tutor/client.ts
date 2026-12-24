@@ -30,9 +30,7 @@ export interface AiContext {
   sex: Sex;
   selectedId?: string;
   selectedName?: string;
-  selectedEn?: string;
   selectedTa2?: string;
-  relationsSummary?: string;
 }
 
 export interface AiChatResponse {
@@ -42,14 +40,9 @@ export interface AiChatResponse {
 }
 
 const DEVICE_ID_KEY = 'anatomy_pro_device_id';
-const DEFAULT_ENDPOINT = 'https://anatomy-ai-tutor.senki-anatomy.workers.dev/api/ai-tutor';
+const HOME = 'https://anatomy-3d-pro.pages.dev';
+const endpoint = location.origin === HOME ? '/api/ai-tutor' : HOME + '/api/ai-tutor';
 export const CONTACT_EMAIL = 'senki@dotmail.com';
-
-export function getAiEndpoint(): string {
-  const configured = (import.meta as ImportMeta & {env?: Record<string, string | undefined>}).env
-    ?.VITE_AI_TUTOR_ENDPOINT;
-  return (configured?.trim() || DEFAULT_ENDPOINT).replace(/\/+$/, '');
-}
 
 export function getDeviceId(): string {
   try {
@@ -76,69 +69,69 @@ export class AiTutorError extends Error {
   }
 }
 
-export async function fetchAiQuota(signal?: AbortSignal): Promise<AiQuota> {
-  const url = `${getAiEndpoint()}/quota?deviceId=${encodeURIComponent(getDeviceId())}`;
-  const res = await fetch(url, {method: 'GET', signal});
-  const text = await res.text();
-  let data: unknown = null;
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    throw new AiTutorError(
-      `AI 助教后端接口尚未部署或未配置（可发邮件至 ${CONTACT_EMAIL} 联系）。`,
-      res.status || 503,
-    );
+export interface Session {token:string;expires:number;quota:AiQuota}
+type Turnstile={render:(el:HTMLElement,opts:Record<string,unknown>)=>string;remove:(id:string)=>void};
+declare global { interface Window { turnstile?:Turnstile } }
+const supported=['https://anatomy-3d-pro.pages.dev','https://senki-zip.github.io'];
+export function challenge(host:HTMLElement,success:(token:string)=>void,fail:(note:string)=>void){
+  if(!supported.includes(location.origin)){
+    fail('助教仅在官方在线图谱开放。离线版请访问主站。');
+    return ()=>{};
   }
-  if (!res.ok || !data || typeof data !== 'object') {
-    const msg =
-      (data as {error?: string} | null)?.error ??
-      `暂无法获取今日剩余额度，请稍后重试（需求申请：${CONTACT_EMAIL}）。`;
-    throw new AiTutorError(msg, res.status || 500);
+  let stopped=false,id:string|undefined;
+  const bad=()=>fail('暂时无法验证，请检查网络或稍后重试。');
+  const timer=setTimeout(bad,45000);
+  const render=()=>{
+    if(stopped||!window.turnstile)return;
+    try{
+      id=window.turnstile.render(host,{
+        sitekey:'0x4AAAAAAG_PV2_DQbU5ZYJa',action:'atlas_tutor',size:'flexible',theme:'light',
+        callback:(proof:string)=>{clearTimeout(timer);if(!stopped)success(proof)},
+        'error-callback':bad,'expired-callback':bad,'timeout-callback':bad
+      });
+    }catch{bad()}
+  };
+  let script=document.getElementById('atlas-turnstile') as HTMLScriptElement|null;
+  if(window.turnstile)render();
+  else{
+    if(!script){
+      script=document.createElement('script');
+      script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.id='atlas-turnstile';script.async=true;
+      script.onerror=()=>{script?.remove();bad()};
+      document.head.appendChild(script);
+    }
+    script.addEventListener('load',render,{once:true});
   }
-  return data as AiQuota;
+  return ()=>{stopped=true;clearTimeout(timer);script?.removeEventListener('load',render);if(id)window.turnstile?.remove(id)};
 }
 
-export async function askAiTutor(
-  message: string,
-  context: AiContext,
-  signal?: AbortSignal,
-): Promise<AiChatResponse> {
-  const res = await fetch(getAiEndpoint(), {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      message,
-      deviceId: getDeviceId(),
-      context,
-    }),
-    signal,
-  });
-  const text = await res.text();
-  let data: unknown = null;
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    throw new AiTutorError(
-      `AI 助教接口尚未部署到当前站点。如需试用或教学对接，请发邮件至 ${CONTACT_EMAIL}。`,
-      res.status || 503,
-    );
-  }
-  if (!res.ok || !data || typeof data !== 'object') {
-    const payload = data as {error?: string; quota?: AiQuota} | null;
-    const msg =
-      payload?.error ??
-      (res.status === 429
-        ? `今日免费体验次数已用完，明日 0 点恢复；如用于教学或有更多调用需求，请发邮件至 ${CONTACT_EMAIL} 申请。`
-        : 'AI 助教暂时不可用，请稍后重试。');
-    throw new AiTutorError(msg, res.status || 500, payload?.quota);
-  }
-  const typed = data as Partial<AiChatResponse>;
-  if (typeof typed.reply !== 'string' || !typed.quota) {
-    throw new AiTutorError('AI 助教返回格式异常，请稍后重试。', 502);
-  }
-  return {
-    reply: typed.reply,
-    actions: Array.isArray(typed.actions) ? typed.actions : [],
-    quota: typed.quota,
-  };
+async function post<T>(suffix:string,body:object,token?:string,signal?:AbortSignal):Promise<T>{
+  const ac=new AbortController();
+  const cancel=()=>ac.abort();
+  const timer=setTimeout(cancel,25000);
+  signal?.addEventListener('abort',cancel);
+  try{
+    const res=await fetch(endpoint+suffix,{
+      method:'POST',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'origin',
+      headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},
+      body:JSON.stringify(body),signal:ac.signal
+    });
+    const data=await res.json() as {error?:string;quota?:AiQuota};
+    if(!res.ok||!data?.quota)throw new AiTutorError(data?.error||'服务暂不可用，请稍后再试。',res.status,data?.quota);
+    return data as T;
+  } catch(e) {
+    if(e instanceof AiTutorError)throw e;
+    throw new AiTutorError('连接超时或网络不可用，图谱仍可正常浏览。',503);
+  } finally {clearTimeout(timer);signal?.removeEventListener('abort',cancel)}
+}
+export function beginSession(proof:string,signal?:AbortSignal){
+  return post<Session>('/session',{proof,deviceId:getDeviceId()},undefined,signal);
+}
+export async function askAiTutor(message:string,context:AiContext,token:string){
+  const res=await post<AiChatResponse>('',{
+    message,sex:context.sex,selectedId:context.selectedId,requestId:crypto.randomUUID(),version:'atlas-tutor-v1'
+  },token);
+  if(typeof res.reply!=='string'||!Array.isArray(res.actions))throw new AiTutorError('回复格式错误。',502);
+  return res;
 }

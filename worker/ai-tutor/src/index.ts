@@ -45,7 +45,7 @@ async function planLesson(plan:NonNullable<Lesson['plan']>,env:Env){
   const content=JSON.stringify({task:plan.task,facts});
   if(encoder.encode(system+content).length>6800)throw Error('input budget');
   const r=await fetch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',{
-    method:'POST',redirect:'error',signal:AbortSignal.timeout(14500),
+    method:'POST',redirect:'manual',signal:AbortSignal.timeout(14500),
     headers:{Authorization:'Bearer '+env.BAILIAN_API_KEY,'Content-Type':'application/json'},
     body:JSON.stringify({model:'qwen-plus',temperature:0,max_tokens:100,enable_thinking:false,
       response_format:{type:'json_object'},messages:[{role:'system',content:system},{role:'user',content}]})
@@ -104,7 +104,7 @@ export default {
         if(typeof body.deviceId!=='string'||!idPattern.test(body.deviceId)||typeof body.proof!=='string'||!body.proof||body.proof.length>2048)return error(400,'验证参数无效。');
         const proof=body.proof;
         const result=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
-          method:'POST',redirect:'error',signal:AbortSignal.timeout(6000),body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:proof,remoteip:ipRaw})
+          method:'POST',redirect:'manual',signal:AbortSignal.timeout(6000),body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:proof,remoteip:ipRaw})
         });
         const check=result.ok?await readJson(result,8192):null;
         if(!check?.success||check.hostname!==new URL(origin).hostname||check.action!=='atlas_tutor')return error(403,'人机验证未通过，请重试。');

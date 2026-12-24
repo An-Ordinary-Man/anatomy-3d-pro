@@ -36,8 +36,8 @@
       ],
       "links": [
         {
-          "label": "打开当前可用三端离线安装包（v1.3.1）",
-          "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.3.1"
+          "label": "打开 v1.4.0 三端离线安装包下载页",
+          "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.4.0"
         }
       ],
       "closing": "感谢每一位同学的反馈与支持（特别感谢反馈 iPad 兼容问题的同学）！无论是提供勘误、参与志愿者运营，还是有意向协助提供阿里云学生额度支持 AI 助教长期免费运行，都欢迎发邮件至 senki@dotmail.com。祝大家期末顺利、逢考必过！"
@@ -327,5 +327,5 @@
       ]
     }
   ],
-  "release": "1.3.1"
+  "release": "1.4.0"
 }

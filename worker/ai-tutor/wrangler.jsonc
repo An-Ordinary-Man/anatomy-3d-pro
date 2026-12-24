@@ -1,0 +1,25 @@
+{
+  "name": "anatomy-ai-tutor",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-24",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "QUOTA_KV",
+      "id": "5c048238ff374dec897be888d61ebd19"
+    }
+  ],
+  "vars": {
+    "AI_BASE_URL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "AI_MODEL": "qwen-plus",
+    "USER_DAILY_LIMIT": "10",
+    "SITE_DAILY_LIMIT": "200",
+    "CONTACT_EMAIL": "senki@dotmail.com",
+    "ALLOWED_ORIGINS": "https://anatomy-3d-pro.pages.dev,https://senki-zip.github.io,http://localhost:3016,http://127.0.0.1:3016"
+  }
+}

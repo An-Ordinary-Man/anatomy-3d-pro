@@ -1,6 +1,8 @@
 import {AuthorAnnouncements} from './announcements';
 import {AuthorSupport} from './support';
 import {FundingTracker} from './funding';
+import {AiTutor} from './ai-tutor';
+import type {AiContext, AiPresetId} from './ai-tutor/client';
 import {
   DEFAULT_MOTION_STATE,
   JOINT_MOTIONS,
@@ -47,7 +49,7 @@ import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene from './scene';
 import {fetchJsonWithRetry} from './model-download';
-import {relationGraph, highlight, type Mode} from './organ-relations';
+import {relationGraph, highlight, labels as relLabels, type Mode} from './organ-relations';
 import {RelationCard} from './relation-card';
 import {
   DEFAULT_VISIBLE,
@@ -138,7 +140,7 @@ export default function Home() {
     () => typeof navigator !== 'undefined' && /aweme|bytedance|toutiao|micromessenger|qq\//i.test(navigator.userAgent),
     [],
   );
-  const [panel, setPanel] = useState<'layers' | 'search' | 'clip' | 'landmarks' | 'motion' | null>(null);
+  const [panel, setPanel] = useState<'layers' | 'search' | 'clip' | 'landmarks' | 'motion' | 'ai' | null>(null);
   const [expandedSystem, setExpandedSystem] = useState<SystemId | null>(null);
   const [systemFilter, setSystemFilter] = useState('');
   const [lmSearch, setLmSearch] = useState('');
@@ -769,6 +771,127 @@ export default function Home() {
     onPick={applyRelationHighlight} region={selected && graph?.region(selected.id)}
     combined={!chosenSupplement && state.selected.length > 1}/>;
 
+  const aiContext = useMemo<AiContext>(() => {
+    const selectedId = chosenSupplement?.id ?? selected?.id ?? chosen?.id;
+    const selectedMeta = chosen ? getConceptMeta(chosen.id, kb) : selected ? getPartMeta(selected, kb) : undefined;
+    const selectedName = chosenSupplement?.zh ?? (chosen ? getConceptZh(chosen, kb) : selected ? getPartZh(selected, kb) : undefined);
+    const selectedTa2 = chosenSupplement?.ta2 ?? selectedMeta?.ta2;
+    const relationsSummary = activeRelations.length
+      ? activeRelations
+          .map(sec => {
+            const label = relLabels[sec.kind];
+            const items = sec.names.length ? sec.names.slice(0, 12).join('、') : '当前模型无对应网格';
+            const note = sec.notes.length ? `（${sec.notes.slice(0, 2).join('；')}）` : '';
+            return `- ${label}：${items}${note}`;
+          })
+          .join('\n')
+      : undefined;
+    return {
+      sex,
+      selectedId,
+      selectedName,
+      selectedEn: chosenSupplement?.en ?? selectedMeta?.en,
+      selectedTa2,
+      relationsSummary,
+    };
+  }, [sex, chosenSupplement, chosen, selected, kb, activeRelations]);
+
+  const handleAiFocusId = useCallback((id: string): string | null => {
+    const exactId = id.trim();
+    if (!exactId || !atlas) return null;
+    const sp = landmarksData?.supplements.find(item => item.id === exactId);
+    if (sp) {
+      chooseSupplement(sp);
+      return sp.zh;
+    }
+    const lm = allLandmarks.find(item => item.id === exactId);
+    if (lm) {
+      chooseLandmark(lm);
+      return lm.zh;
+    }
+    const concept = conceptsById.get(exactId);
+    if (concept) {
+      choose(concept, true);
+      return getConceptZh(concept, kb);
+    }
+    const part = parts.get(exactId);
+    if (part) {
+      const owner = conceptsById.get(part.conceptId);
+      if (owner) {
+        choose(owner, true);
+        return getPartZh(part, kb);
+      }
+    }
+    return null;
+  }, [atlas, landmarksData, allLandmarks, conceptsById, parts, kb, chooseSupplement, chooseLandmark, choose]);
+
+  const handleAiOpenPreset = useCallback((preset: AiPresetId) => {
+    if (preset === 'full') {
+      setState(s => ({...s, selected: [], isolate: false, regionFocus: null, ghostSystems: [], visible: sex === 'female' ? DEFAULT_VISIBLE_FEMALE : DEFAULT_VISIBLE, reset: s.reset + 1}));
+    } else if (preset === 'skeleton') {
+      setState(s => ({...s, selected: [], isolate: false, regionFocus: null, ghostSystems: [], visible: ['skeletal']}));
+    } else if (preset === 'muscular') {
+      setState(s => ({...s, selected: [], isolate: false, ghostSystems: [], regionFocus: null, visible: ['skeletal', 'muscular', 'fascia', 'connective']}));
+    } else if (preset === 'fascia') {
+      setState(s => ({
+        ...s,
+        selected: [],
+        selectedLandmarkId: null,
+        selectedSupplementId: null,
+        isolate: false,
+        regionFocus: null,
+        ghostSystems: [],
+        visible: ['skeletal', 'muscular', 'fascia'],
+        supplementGroups: [...new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), 'fascia' as SupplementGroup])],
+      }));
+    } else if (preset === 'neurovasc') {
+      setState(s => ({...s, selected: [], isolate: false, ghostSystems: [], regionFocus: null, visible: ['cardiac', 'arterial', 'venous', 'nervous']}));
+    } else if (preset === 'viscera') {
+      setState(s => ({...s, selected: [], isolate: false, regionFocus: null, ghostSystems: [], visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'reproductive', 'endocrine']}));
+    } else if (preset === 'ent') {
+      setState(s => ({
+        ...s,
+        explode: 0,
+        selected: [],
+        selectedLandmarkId: null,
+        selectedSupplementId: null,
+        isolate: false,
+        regionFocus: 'ent_aerodigestive',
+        ghostSystems: [],
+        visible: ['sensory', 'skeletal', 'muscular', 'connective', 'respiratory', 'digestive', 'endocrine', 'arterial', 'venous', 'nervous', 'lymphatic'],
+        supplementGroups: [
+          ...new Set([
+            ...(s.supplementGroups ?? DEFAULT_SUP_GROUPS),
+            'pharynx' as SupplementGroup,
+            'viscera_gland' as SupplementGroup,
+            'cranial_nerve' as SupplementGroup,
+            'head_artery' as SupplementGroup,
+            'head_vein' as SupplementGroup,
+            'head_muscle' as SupplementGroup,
+            'lymph_nodes' as SupplementGroup,
+          ]),
+        ],
+        clipping: anchorClipping(s.clipping, [0, 1.445, 0.012], '耳鼻咽喉·气管食管中心', 90),
+        focusRequest: (s.focusRequest ?? 0) + 1,
+      }));
+    } else if (preset === 'eye') {
+      setState(s => ({
+        ...s,
+        explode: 0,
+        selected: [],
+        selectedLandmarkId: null,
+        selectedSupplementId: null,
+        isolate: false,
+        regionFocus: 'eye_orbit',
+        ghostSystems: [],
+        visible: ['sensory', 'muscular', 'connective', 'fascia', 'nervous', 'arterial', 'venous'],
+        supplementGroups: [...new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), 'eye_orbit' as SupplementGroup, 'cranial_nerve' as SupplementGroup, 'head_artery' as SupplementGroup, 'head_vein' as SupplementGroup, 'fascia' as SupplementGroup])],
+        clipping: anchorClipping(s.clipping, [0, 1.596, 0.045], '眼眶与眼球中心', 90),
+        focusRequest: (s.focusRequest ?? 0) + 1,
+      }));
+    }
+  }, [sex, anchorClipping]);
+
   const reset = () => {
     setState(s => ({...initial, visible: sex === 'female' ? DEFAULT_VISIBLE_FEMALE : DEFAULT_VISIBLE, reset: s.reset + 1}));
     setChosen(null);
@@ -860,7 +983,7 @@ export default function Home() {
     }));
   };
 
-  const openPanel = (next: 'layers' | 'search' | 'clip' | 'landmarks') => {
+  const openPanel = (next: 'layers' | 'search' | 'clip' | 'landmarks' | 'ai') => {
     if (state.motion?.active) {
       setState(s => ({...s, motion: {...(s.motion ?? DEFAULT_MOTION_STATE), active: false, playing: false}}));
     }
@@ -991,6 +1114,19 @@ export default function Home() {
           <Eye size={17} />
           <span>幽灵</span>
         </Button>
+        <AiTutor
+          open={panel === 'ai'}
+          onToggle={() => openPanel('ai')}
+          context={aiContext}
+          onFocusId={handleAiFocusId}
+          onShowRelations={mode => {
+            if (!activeRelations.length && mode !== 'none') return false;
+            applyRelationHighlight(mode);
+            return true;
+          }}
+          onOpenMotion={motionId => selectJointMotion(motionId)}
+          onOpenPreset={handleAiOpenPreset}
+        />
         <AuthorAnnouncements/>
         <FundingTracker/>
         <AuthorSupport/>

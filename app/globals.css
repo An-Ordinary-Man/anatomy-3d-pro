@@ -441,8 +441,8 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
 .relation-card button.rel-btn {background:white;border:1px solid #bfd7d6;min-height:32px}
 .relation-card button.rel-btn.active {background:#204851;color:white}
 
-/* === Tablet (iPad portrait 768-1180px & older iPadOS Safari) layout protection === */
-@media (min-width: 768px) and (max-width: 1180px) {
+/* === Tablet & compact laptop (768-1400px & older iPadOS Safari) layout protection === */
+@media (min-width: 768px) and (max-width: 1400px) {
   .identity {
     top: 18px;
     left: 20px;

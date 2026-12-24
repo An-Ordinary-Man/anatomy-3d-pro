@@ -1,4 +1,4 @@
-import {lesson, type Lesson} from './lesson';
+import {lesson, refusal, type ChatPlan, type Lesson} from './lesson';
 declare const TUTOR_PROMPT:string;
 export interface Env {
   ASSETS:Fetcher;
@@ -38,31 +38,38 @@ async function readJson(r:Request|Response,max:number){
   catch{throw new Block(400,'数据格式无效。')}
 }
 
-async function planLesson(plan:NonNullable<Lesson['plan']>,env:Env){
-  // No user strings or caller-selected roles, tools, models, destinations or URLs.
+async function askModel(plan:ChatPlan,env:Env):Promise<{reply:string;focusId:string|null}>{
+  const allowedIds=new Set<string>();
+  if(plan.selected)allowedIds.add(plan.selected.id);
+  for(const c of plan.candidates)allowedIds.add(c.id);
+  const payload={
+    sex:plan.sex,
+    want_action:plan.wantAction,
+    selected:plan.selected||null,
+    candidates:plan.candidates,
+    question:plan.question,
+  };
   const system=TUTOR_PROMPT;
-  const facts=plan.facts.map(f=>f.slice(0,115));
-  const content=JSON.stringify({task:plan.task,facts});
-  if(encoder.encode(system+content).length>6800)throw Error('input budget');
+  const content=JSON.stringify(payload);
+  if(encoder.encode(system+content).length>14000)throw Error('input budget');
   const r=await fetch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',{
-    method:'POST',redirect:'manual',signal:AbortSignal.timeout(14500),
+    method:'POST',redirect:'manual',signal:AbortSignal.timeout(18000),
     headers:{Authorization:'Bearer '+env.BAILIAN_API_KEY,'Content-Type':'application/json'},
-    body:JSON.stringify({model:'qwen-plus',temperature:0,max_tokens:100,enable_thinking:false,
+    body:JSON.stringify({model:'qwen-plus',temperature:0.2,max_tokens:450,enable_thinking:false,
       response_format:{type:'json_object'},messages:[{role:'system',content:system},{role:'user',content}]})
   });
   if(!r.ok)throw Error('model unavailable');
-  const msg=(await readJson(r,32768))?.choices?.[0]?.message;
+  const msg=(await readJson(r,65536))?.choices?.[0]?.message;
   if(msg?.tool_calls||msg?.function_call||typeof msg?.content!=='string')throw Error('invalid model reply');
-  const result=JSON.parse(msg.content);
-  if(!valid(result,['order'])||!Array.isArray(result.order)||!result.order.length||result.order.length>4||
-    result.order.some(n=>!Number.isInteger(n)||n<0||n>=facts.length)||new Set(result.order).size!==result.order.length)
-    throw Error('invalid evidence');
-  const lines=result.order.map(n=>plan.facts[n]);
-  if(plan.task==='出题')return '复习题：请回忆「'+plan.name+'」的一个结构特点或关联，再与图谱核对。\n参考答案：'+lines[0];
-  if(plan.task==='对比'&&!lines.some(line=>!line.startsWith(plan.name+' · '))){
-    const other=plan.facts.find(f=>!f.startsWith(plan.name+' · '));if(other)lines.push(other);
-  }
-  return plan.task+'要点\n'+lines.map((x,i)=>(i+1)+'. '+x).join('\n');
+  let raw=msg.content.trim();
+  if(raw.startsWith('```'))raw=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
+  const result=JSON.parse(raw);
+  if(typeof result?.in_scope!=='boolean'||typeof result?.reply!=='string'||!result.reply.trim())throw Error('invalid json');
+  if(!result.in_scope)return {reply:refusal,focusId:null};
+  const focusId=plan.wantAction&&typeof result.focus_id==='string'&&allowedIds.has(result.focus_id.trim())
+    ? result.focus_id.trim()
+    : null;
+  return {reply:result.reply.trim().slice(0,1200),focusId};
 }
 
 export default {
@@ -146,9 +153,9 @@ export default {
         .bind(id,now,day,ip,device,device,now-60000,ip,now-60000).run();
       if(!inserted.meta.changes)return error(429,'请求重复或过于频繁，请稍后重试。');
       const choice=await lesson(env.ASSETS,req.url,sex,selectedId,message.trim(),limit,siteLimit);
-      const direct=async(reply:string)=>send({reply,actions:choice.actions,quota:await quota()});
-      if(!choice.plan)return direct(choice.reply);
-      if(env.AI_DISABLED==='1'||!env.BAILIAN_API_KEY||env.AI_MODEL!=='qwen-plus')return direct('图谱查表（AI 整理暂不可用）\n'+choice.reply);
+      const direct=async(reply:string,actions=choice.actions)=>send({reply,actions,quota:await quota()});
+      if(!choice.chat)return direct(choice.reply);
+      if(env.AI_DISABLED==='1'||!env.BAILIAN_API_KEY||env.AI_MODEL!=='qwen-plus')return direct('AI 助教暂不可用。\n'+choice.reply);
       // One statement on D1 primary serializes admission and global/device reservations.
       const charge=await db.prepare(`UPDATE tutor_requests SET paid=1,busy=1,budget=1
         WHERE id=? AND budget=0
@@ -157,16 +164,16 @@ export default {
         AND (SELECT count(*) FROM tutor_requests WHERE day=? AND ip=? AND budget=1)<40
         AND NOT EXISTS (SELECT 1 FROM tutor_requests WHERE device=? AND busy=1 AND stamp>?)`)
         .bind(id,device,day,usersLeft,day,siteLeft,day,ip,device,now-30000).run();
-      if(!charge.meta.changes)return direct('AI 额度已满或仍有请求处理中，以下为图谱记录：\n'+choice.reply);
-      let reply:string;
-      try{reply=await planLesson(choice.plan,env)}
+      if(!charge.meta.changes)return direct('AI 额度已满或仍有请求处理中。\n'+choice.reply);
+      let modelOut:{reply:string;focusId:string|null};
+      try{modelOut=await askModel(choice.chat,env)}
       catch{
         // Return the user credit; keep a conservative global cost reservation.
         await db.prepare('UPDATE tutor_requests SET paid=0,busy=0 WHERE id=?').bind(id).run();
-        return direct('AI 整理暂不可用，未扣个人次数。图谱记录：\n'+choice.reply);
+        return direct('AI 暂不可用，未扣个人次数。\n'+choice.reply);
       }
       await db.prepare('UPDATE tutor_requests SET busy=0 WHERE id=?').bind(id).run();
-      return direct(reply);
+      return direct(modelOut.reply,modelOut.focusId?[{type:'focus_structure',id:modelOut.focusId}]:[]);
     }catch(e){
       if(e instanceof Block&&e.status<500)return error(e.status,e.message);
       console.log(JSON.stringify({event:'tutor_unavailable'}));

@@ -1,0 +1,151 @@
+name: Sync Upstream & Deploy CN Mirror
+
+on:
+  schedule:
+    # Check upstream every 3 hours (GitHub Actions only runs scheduled workflows on the repo's default branch)
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: 'Force rebuild and deploy even if upstream commit has not changed'
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-cn-mirror
+  cancel-in-progress: false
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check deployment secrets
+        id: config
+        env:
+          HOST: ${{ secrets.CN_DEPLOY_HOST }}
+          SSH_KEY: ${{ secrets.CN_DEPLOY_SSH_KEY }}
+          SITE_URL: ${{ vars.CN_SITE_URL || 'https://anatomy.cfopkit.com' }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$SSH_KEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Mirror deploy secrets (CN_DEPLOY_HOST / CN_DEPLOY_SSH_KEY) not configured; skipping."
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "site_url=${SITE_URL%/}" >> "$GITHUB_OUTPUT"
+
+      - name: Detect upstream updates
+        id: check
+        if: steps.config.outputs.ready == 'true'
+        env:
+          UPSTREAM_REPO: ${{ vars.UPSTREAM_REPO || 'Senki-zip/anatomy-3d-pro' }}
+          UPSTREAM_BRANCH: ${{ vars.UPSTREAM_BRANCH || 'main' }}
+          SITE_URL: ${{ steps.config.outputs.site_url }}
+          FORCE_DEPLOY: ${{ inputs.force_deploy || false }}
+        run: |
+          UPSTREAM_SHA=$(git ls-remote "https://github.com/${UPSTREAM_REPO}.git" "refs/heads/${UPSTREAM_BRANCH}" | awk '{print $1}')
+          if [ -z "$UPSTREAM_SHA" ]; then
+            echo "::error::Failed to resolve latest commit from ${UPSTREAM_REPO}@${UPSTREAM_BRANCH}"
+            exit 1
+          fi
+          RAW_REV=$(curl -fsSL --max-time 10 "${SITE_URL}/deploy-rev.txt?t=$(date +%s)" 2>/dev/null | tr -d '[:space:]' || true)
+          if echo "$RAW_REV" | grep -Eq '^[0-9a-f]{40}$'; then
+            DEPLOYED_SHA="$RAW_REV"
+          else
+            DEPLOYED_SHA=""
+          fi
+          echo "Upstream SHA : ${UPSTREAM_SHA}"
+          echo "Deployed SHA : ${DEPLOYED_SHA:-<none>}"
+          echo "upstream_sha=${UPSTREAM_SHA}" >> "$GITHUB_OUTPUT"
+
+          if [ "$FORCE_DEPLOY" = "true" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            echo "Force deploy enabled; proceeding."
+          elif [ "$UPSTREAM_SHA" = "$DEPLOYED_SHA" ]; then
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Upstream commit ${UPSTREAM_SHA} is already live; skipping build and upload."
+          else
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            echo "New upstream commit detected (${UPSTREAM_SHA}); proceeding with build and deploy."
+          fi
+
+      - name: Checkout upstream main
+        if: steps.check.outputs.should_deploy == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.UPSTREAM_REPO || 'Senki-zip/anatomy-3d-pro' }}
+          ref: ${{ steps.check.outputs.upstream_sha }}
+          fetch-depth: 0
+
+      - name: Apply fork Beian footer patch if not yet merged upstream
+        if: steps.check.outputs.should_deploy == 'true'
+        env:
+          FORK_REPO: ${{ github.repository }}
+          BEIAN_BRANCH: ${{ vars.BEIAN_PATCH_BRANCH || 'feat/optional-beian-footer' }}
+        run: |
+          if grep -q 'VITE_ICP_BEIAN' app/page.tsx; then
+            echo "Upstream already includes VITE_ICP_BEIAN support; no patch needed."
+            exit 0
+          fi
+          if git ls-remote --exit-code "https://github.com/${FORK_REPO}.git" "refs/heads/${BEIAN_BRANCH}" >/dev/null 2>&1; then
+            echo "Cherry-picking ${BEIAN_BRANCH} from ${FORK_REPO} until upstream merges PR..."
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git fetch "https://github.com/${FORK_REPO}.git" "${BEIAN_BRANCH}"
+            git cherry-pick FETCH_HEAD
+          else
+            echo "::warning::VITE_ICP_BEIAN not found in upstream and branch ${BEIAN_BRANCH} not found on ${FORK_REPO}; building upstream as-is."
+          fi
+
+      - name: Setup Node.js 22
+        if: steps.check.outputs.should_deploy == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install, type-check, and build production bundle
+        if: steps.check.outputs.should_deploy == 'true'
+        env:
+          GITHUB_REPOSITORY: ''
+          VITE_ICP_BEIAN: ${{ vars.VITE_ICP_BEIAN || secrets.VITE_ICP_BEIAN }}
+          VITE_MPS_BEIAN: ${{ vars.VITE_MPS_BEIAN || secrets.VITE_MPS_BEIAN }}
+        run: |
+          npm ci
+          npm run check
+          npm run build
+          printf '%s\n' "${{ steps.check.outputs.upstream_sha }}" > dist/deploy-rev.txt
+
+      - name: Incremental deploy to CN server via rsync
+        if: steps.check.outputs.should_deploy == 'true'
+        env:
+          SSH_KEY: ${{ secrets.CN_DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.CN_DEPLOY_HOST }}
+          USER: ${{ secrets.CN_DEPLOY_USER || 'deploy' }}
+          PORT: ${{ secrets.CN_DEPLOY_PORT || '22' }}
+          TARGET_DIR: ${{ secrets.CN_DEPLOY_DIR || '/www/wwwroot/anatomy.cfopkit.com' }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$PORT" "$HOST" >> ~/.ssh/known_hosts
+          rsync -avz --delete \
+            --exclude='.well-known' \
+            --exclude='.user.ini' \
+            --exclude='.htaccess' \
+            -e "ssh -i ~/.ssh/id_deploy -p $PORT" \
+            dist/ "${USER}@${HOST}:${TARGET_DIR}/"
+          rm -f ~/.ssh/id_deploy
+
+      - name: Verify live revision
+        if: steps.check.outputs.should_deploy == 'true'
+        env:
+          SITE_URL: ${{ steps.config.outputs.site_url }}
+          EXPECTED_SHA: ${{ steps.check.outputs.upstream_sha }}
+        run: |
+          LIVE_SHA=$(curl -fsSL --max-time 10 "${SITE_URL}/deploy-rev.txt?t=$(date +%s)" | tr -d '[:space:]')
+          echo "Live SHA: ${LIVE_SHA}"
+          if [ "$LIVE_SHA" != "$EXPECTED_SHA" ]; then
+            echo "::error::Expected live SHA ${EXPECTED_SHA}, got ${LIVE_SHA}"
+            exit 1
+          fi

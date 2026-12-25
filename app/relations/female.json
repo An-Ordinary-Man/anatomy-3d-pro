@@ -1,55 +1,55 @@
 {
- "SUP_Prevesical_nodes": {
-  "neighbor": {
-   "ref": "L",
-   "to": [
-    "HRAF0609",
-    "HRAF0610"
-   ],
-   "note": ""
+  "SUP_Prevesical_nodes": {
+    "neighbor": {
+      "to": [
+        "HRAF0609",
+        "HRAF0610"
+      ],
+      "note": "",
+      "ref": "L"
+    }
+  },
+  "SUP_Postvesical_nodes": {
+    "neighbor": {
+      "to": [
+        "HRAF0611"
+      ],
+      "note": "",
+      "ref": "L"
+    }
+  },
+  "SUP_Lateral_vesical_nodes_r": {
+    "neighbor": {
+      "to": [
+        "HRAF0609"
+      ],
+      "note": "",
+      "ref": "L"
+    }
+  },
+  "SUP_Lateral_vesical_nodes_l": {
+    "neighbor": {
+      "to": [
+        "HRAF0609"
+      ],
+      "note": "",
+      "ref": "L"
+    }
+  },
+  "SUP_Pararectal_nodes": {
+    "neighbor": {
+      "to": [
+        "HRAF0524"
+      ],
+      "note": "",
+      "ref": "L"
+    }
+  },
+  "SUP_Sigmoid_nodes": {
+    "neighbor": {
+      "to": [],
+      "note": "沿乙状结肠动脉分布，邻近乙状结肠。",
+      "ref": "L"
+    }
   }
- },
- "SUP_Postvesical_nodes": {
-  "neighbor": {
-   "ref": "L",
-   "to": [
-    "HRAF0611"
-   ],
-   "note": ""
-  }
- },
- "SUP_Lateral_vesical_nodes_r": {
-  "neighbor": {
-   "ref": "L",
-   "to": [
-    "HRAF0609"
-   ],
-   "note": ""
-  }
- },
- "SUP_Lateral_vesical_nodes_l": {
-  "neighbor": {
-   "ref": "L",
-   "to": [
-    "HRAF0609"
-   ],
-   "note": ""
-  }
- },
- "SUP_Pararectal_nodes": {
-  "neighbor": {
-   "ref": "L",
-   "to": [
-    "HRAF0524"
-   ],
-   "note": ""
-  }
- },
- "SUP_Sigmoid_nodes": {
-  "neighbor": {
-   "ref": "L",
-   "to": [],
-   "note": "沿乙状结肠动脉分布，邻近乙状结肠。"
-  }
- }
 }

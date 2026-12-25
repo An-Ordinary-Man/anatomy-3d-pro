@@ -2477,7 +2477,7 @@
     "artery": {
       "to": [
         "SUP_Iliolumbar_artery_r",
-        "SUP_Lumbar_arteries_r"
+        "FJ3636"
       ],
       "note": "",
       "ref": "M"
@@ -2499,7 +2499,7 @@
     "artery": {
       "to": [
         "SUP_Iliolumbar_artery_l",
-        "SUP_Lumbar_arteries_l"
+        "FJ3632"
       ],
       "note": "",
       "ref": "M"
@@ -6151,7 +6151,7 @@
   "FJ1522": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_r"
+        "FJ3636"
       ],
       "note": "腰动脉背支",
       "ref": "M"
@@ -6165,7 +6165,7 @@
   "FJ1522M": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_l"
+        "FJ3632"
       ],
       "note": "腰动脉背支",
       "ref": "M"
@@ -6179,7 +6179,7 @@
   "FJ1527": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_r"
+        "FJ3636"
       ],
       "note": "腰动脉背支",
       "ref": "M"
@@ -6193,7 +6193,7 @@
   "FJ1527M": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_l"
+        "FJ3632"
       ],
       "note": "腰动脉背支",
       "ref": "M"
@@ -6207,8 +6207,8 @@
   "FJ1548": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_l",
-        "SUP_Lumbar_arteries_r"
+        "FJ3632",
+        "FJ3636"
       ],
       "note": "腰动脉背支",
       "ref": "M"
@@ -6222,8 +6222,8 @@
   "FJ1548M": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_l",
-        "SUP_Lumbar_arteries_r"
+        "FJ3632",
+        "FJ3636"
       ],
       "note": "腰动脉背支",
       "ref": "M"
@@ -6237,8 +6237,8 @@
   "FJ1550": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_l",
-        "SUP_Lumbar_arteries_r"
+        "FJ3632",
+        "FJ3636"
       ],
       "note": "腰动脉背支",
       "ref": "M"
@@ -6252,8 +6252,8 @@
   "FJ1550M": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_l",
-        "SUP_Lumbar_arteries_r"
+        "FJ3632",
+        "FJ3636"
       ],
       "note": "腰动脉背支",
       "ref": "M"
@@ -6267,8 +6267,8 @@
   "FJ1547": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_l",
-        "SUP_Lumbar_arteries_r"
+        "FJ3632",
+        "FJ3636"
       ],
       "note": "",
       "ref": "M"
@@ -6282,8 +6282,8 @@
   "FJ1547M": {
     "artery": {
       "to": [
-        "SUP_Lumbar_arteries_l",
-        "SUP_Lumbar_arteries_r"
+        "FJ3632",
+        "FJ3636"
       ],
       "note": "",
       "ref": "M"
@@ -12057,22 +12057,13 @@
     "neighbor": {
       "to": [
         "FJ1771",
-        "FJ1818",
-        "SUP_Optic_chiasm_l",
-        "SUP_Optic_chiasm_r"
+        "FJ1818"
       ],
       "note": "",
       "ref": "V"
     }
   },
   "FJ1795": {
-    "artery": {
-      "to": [],
-      "note": "主要由大脑后动脉的脉络膜后支供血",
-      "ref": "V"
-    }
-  },
-  "SUP_Pineal_gland": {
     "artery": {
       "to": [],
       "note": "主要由大脑后动脉的脉络膜后支供血",
@@ -14818,25 +14809,6 @@
       "ref": "N"
     }
   },
-  "SUP_Tongue": {
-    "artery": {
-      "to": [],
-      "note": "舌动脉",
-      "ref": "V"
-    },
-    "sensory": {
-      "to": [
-        "SUP_Lingual_nerve_l",
-        "SUP_Lingual_nerve_r",
-        "SUP_Chorda_tympani_l",
-        "SUP_Chorda_tympani_r",
-        "SUP_Glossopharyngeal_nerve_IX_l",
-        "SUP_Glossopharyngeal_nerve_IX_r"
-      ],
-      "note": "舌前 2/3 一般感觉经舌神经，味觉经鼓索；后 1/3 主要经舌咽神经",
-      "ref": "N"
-    }
-  },
   "FJ2765": {
     "artery": {
       "to": [
@@ -15835,26 +15807,6 @@
       "ref": "J"
     }
   },
-  "SUP_Interosseous_membrane_of_leg_l": {
-    "neighbor": {
-      "to": [
-        "FJ3260",
-        "FJ3282"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Interosseous_membrane_of_leg_r": {
-    "neighbor": {
-      "to": [
-        "FJ3366",
-        "FJ3387"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
   "FJ1405": {
     "neighbor": {
       "to": [
@@ -15894,26 +15846,6 @@
       "to": [
         "FJ3256",
         "FJ3258"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Long_plantar_ligament_l": {
-    "neighbor": {
-      "to": [
-        "FJ3256",
-        "FJ3258"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Long_plantar_ligament_r": {
-    "neighbor": {
-      "to": [
-        "FJ3360",
-        "FJ3364"
       ],
       "note": "",
       "ref": "J"
@@ -16004,26 +15936,6 @@
       "to": [
         "FJ3277",
         "FJ3286"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Interosseous_membrane_of_forearm_l": {
-    "neighbor": {
-      "to": [
-        "FJ3277",
-        "FJ3286"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Interosseous_membrane_of_forearm_r": {
-    "neighbor": {
-      "to": [
-        "FJ3349",
-        "FJ3391"
       ],
       "note": "",
       "ref": "J"
@@ -17835,20 +17747,6 @@
       "ref": "J"
     }
   },
-  "SUP_Linea_alba": {
-    "neighbor": {
-      "to": [
-        "FJ1452",
-        "FJ1452M",
-        "SUP_Internal_abdominal_oblique_muscle_l",
-        "SUP_Internal_abdominal_oblique_muscle_r",
-        "SUP_Transversus_abdominis_muscle_l",
-        "SUP_Transversus_abdominis_muscle_r"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
   "SUP_Diaphragmatic_fascia": {
     "neighbor": {
       "to": [
@@ -17967,52 +17865,6 @@
     "neighbor": {
       "to": [
         "FJ1428"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Tendinous_arch_of_levator_ani_l": {
-    "neighbor": {
-      "to": [
-        "FJ1453M",
-        "FJ2544",
-        "FJ1457M",
-        "FJ2545"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Tendinous_arch_of_levator_ani_r": {
-    "neighbor": {
-      "to": [
-        "FJ2549",
-        "FJ2550"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Common_tendinous_ring_l": {
-    "neighbor": {
-      "to": [
-        "FJ1295",
-        "FJ1304",
-        "FJ1308",
-        "FJ1323"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Common_tendinous_ring_r": {
-    "neighbor": {
-      "to": [
-        "FJ1346",
-        "FJ1355",
-        "FJ1359",
-        "FJ1374"
       ],
       "note": "",
       "ref": "J"
@@ -20543,28 +20395,6 @@
     "neighbor": {
       "to": [
         "SUP_Bucinator_r"
-      ],
-      "note": "",
-      "ref": "N"
-    }
-  },
-  "SUP_Optic_nerve_II_l": {
-    "neighbor": {
-      "to": [
-        "FJ1771",
-        "FJ1818",
-        "SUP_Optic_chiasm_l"
-      ],
-      "note": "",
-      "ref": "N"
-    }
-  },
-  "SUP_Optic_nerve_II_r": {
-    "neighbor": {
-      "to": [
-        "FJ1771",
-        "FJ1818",
-        "SUP_Optic_chiasm_r"
       ],
       "note": "",
       "ref": "N"
@@ -25872,8 +25702,7 @@
   "FJ1766": {
     "neighbor": {
       "to": [
-        "FJ1773",
-        "SUP_Optic_tract_l"
+        "FJ1773"
       ],
       "note": "",
       "ref": "V"
@@ -25882,8 +25711,7 @@
   "FJ1813": {
     "neighbor": {
       "to": [
-        "FJ1820",
-        "SUP_Optic_tract_r"
+        "FJ1820"
       ],
       "note": "",
       "ref": "V"
@@ -25915,9 +25743,7 @@
         "FJ1772",
         "FJ1819",
         "FJ1773",
-        "FJ1820",
-        "SUP_Optic_tract_l",
-        "SUP_Optic_tract_r"
+        "FJ1820"
       ],
       "note": "",
       "ref": "V"
@@ -25931,33 +25757,7 @@
         "FJ1772",
         "FJ1819",
         "FJ1773",
-        "FJ1820",
-        "SUP_Optic_tract_l",
-        "SUP_Optic_tract_r"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Optic_chiasm_l": {
-    "neighbor": {
-      "to": [
-        "FJ1313",
-        "FJ1772",
-        "FJ1773",
-        "SUP_Optic_tract_l"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Optic_chiasm_r": {
-    "neighbor": {
-      "to": [
-        "FJ1364",
-        "FJ1819",
-        "FJ1820",
-        "SUP_Optic_tract_r"
+        "FJ1820"
       ],
       "note": "",
       "ref": "V"
@@ -25973,24 +25773,6 @@
     }
   },
   "FJ1820": {
-    "neighbor": {
-      "to": [
-        "FJ1813"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Optic_tract_l": {
-    "neighbor": {
-      "to": [
-        "FJ1766"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Optic_tract_r": {
     "neighbor": {
       "to": [
         "FJ1813"
@@ -26208,15 +25990,6 @@
       "ref": "V"
     }
   },
-  "SUP_Tentorium_cerebelli_r": {
-    "neighbor": {
-      "to": [
-        "SUP_Transverse_sinus_r"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
   "FJ2554": {
     "neighbor": {
       "to": [
@@ -26329,15 +26102,6 @@
     }
   },
   "FJ3397": {
-    "neighbor": {
-      "to": [
-        "FJ2565"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Meso_appendix": {
     "neighbor": {
       "to": [
         "FJ2565"
@@ -26553,106 +26317,6 @@
     "neighbor": {
       "to": [
         "FJ3393"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Common_carotid_bifurcation_l": {
-    "neighbor": {
-      "to": [
-        "FJ3483",
-        "SUP_Internal_jugular_vein_l",
-        "SUP_Vagus_nerve_X_l"
-      ],
-      "note": "颈动脉鞘内与颈内静脉、迷走神经伴行",
-      "ref": "V"
-    },
-    "parent": {
-      "to": [
-        "FJ3483"
-      ],
-      "note": "续接左颈总动脉主干",
-      "ref": "V"
-    },
-    "branch": {
-      "to": [
-        "FJ1682M",
-        "SUP_External_carotid_artery_l"
-      ],
-      "note": "分叉发出左颈内动脉与左颈外动脉",
-      "ref": "V"
-    },
-    "continuous": {
-      "to": [
-        "FJ3483",
-        "FJ1682M"
-      ],
-      "note": "下接左颈总动脉、上经颈动脉管延续为左颈内动脉颅内段",
-      "ref": "V"
-    },
-    "counterpart": {
-      "to": [
-        "SUP_Common_carotid_bifurcation_r"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Common_carotid_bifurcation_r": {
-    "neighbor": {
-      "to": [
-        "FJ3564",
-        "SUP_Internal_jugular_vein_r",
-        "SUP_Vagus_nerve_X_r"
-      ],
-      "note": "颈动脉鞘内与颈内静脉、迷走神经伴行",
-      "ref": "V"
-    },
-    "parent": {
-      "to": [
-        "FJ3564"
-      ],
-      "note": "续接右颈总动脉主干",
-      "ref": "V"
-    },
-    "branch": {
-      "to": [
-        "FJ1682",
-        "SUP_External_carotid_artery_r"
-      ],
-      "note": "分叉发出右颈内动脉与右颈外动脉",
-      "ref": "V"
-    },
-    "continuous": {
-      "to": [
-        "FJ3564",
-        "FJ1682"
-      ],
-      "note": "下接右颈总动脉、上经颈动脉管延续为右颈内动脉颅内段",
-      "ref": "V"
-    },
-    "counterpart": {
-      "to": [
-        "SUP_Common_carotid_bifurcation_l"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Vertebral_artery_v1_l": {
-    "neighbor": {
-      "to": [
-        "FJ1725M"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Vertebral_artery_v1_r": {
-    "neighbor": {
-      "to": [
-        "FJ1725"
       ],
       "note": "",
       "ref": "V"
@@ -27363,24 +27027,6 @@
       "ref": "V"
     }
   },
-  "SUP_Superior_lateral_genicular_artery_l": {
-    "parent": {
-      "to": [
-        "FJ2086"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Superior_lateral_genicular_artery_r": {
-    "parent": {
-      "to": [
-        "FJ2170"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
   "FJ2083": {
     "parent": {
       "to": [
@@ -27391,24 +27037,6 @@
     }
   },
   "FJ2166": {
-    "parent": {
-      "to": [
-        "FJ2170"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Superior_medial_genicular_artery_l": {
-    "parent": {
-      "to": [
-        "FJ2086"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Superior_medial_genicular_artery_r": {
     "parent": {
       "to": [
         "FJ2170"
@@ -27786,24 +27414,6 @@
       "ref": "V"
     }
   },
-  "SUP_Superficial_epigastric_artery_l": {
-    "parent": {
-      "to": [
-        "FJ2074"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Superficial_epigastric_artery_r": {
-    "parent": {
-      "to": [
-        "FJ2143"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
   "SUP_Angular_artery_l": {
     "parent": {
       "to": [
@@ -27961,24 +27571,6 @@
     "parent": {
       "to": [
         "FJ1695"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Inferior_thyroid_glandular_l": {
-    "parent": {
-      "to": [
-        "FJ2210"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Inferior_thyroid_glandular_r": {
-    "parent": {
-      "to": [
-        "FJ2209"
       ],
       "note": "",
       "ref": "V"
@@ -28173,24 +27765,6 @@
       "ref": "V"
     }
   },
-  "SUP_Common_plantar_digital_arteries_l": {
-    "parent": {
-      "to": [
-        "FJ2085"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Common_plantar_digital_arteries_r": {
-    "parent": {
-      "to": [
-        "FJ2169"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
   "SUP_Dorsal_metatarsal_arteries_l": {
     "parent": {
       "to": [
@@ -28204,24 +27778,6 @@
     "parent": {
       "to": [
         "FJ2133"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Superior_epigastric_artery_l": {
-    "parent": {
-      "to": [
-        "FJ1972"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Superior_epigastric_artery_r": {
-    "parent": {
-      "to": [
-        "FJ1937"
       ],
       "note": "",
       "ref": "V"
@@ -28355,24 +27911,6 @@
     }
   },
   "FJ2178": {
-    "drains": {
-      "to": [
-        "FJ2145"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Superficial_epigastric_vein_l": {
-    "drains": {
-      "to": [
-        "FJ2103"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Superficial_epigastric_vein_r": {
     "drains": {
       "to": [
         "FJ2145"
@@ -28570,15 +28108,6 @@
       "ref": "V"
     }
   },
-  "SUP_Left_gastro_omental_vein": {
-    "drains": {
-      "to": [
-        "FJ3641"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
   "FJ3530": {
     "drains": {
       "to": [
@@ -28597,34 +28126,7 @@
       "ref": "V"
     }
   },
-  "SUP_Superior_epigastric_veins_l": {
-    "drains": {
-      "to": [
-        "FJ1993M"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Superior_epigastric_veins_r": {
-    "drains": {
-      "to": [
-        "FJ1993"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
   "FJ3597": {
-    "drains": {
-      "to": [
-        "FJ3647"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Right_gastro_omental_vein": {
     "drains": {
       "to": [
         "FJ3647"
@@ -28663,7 +28165,7 @@
   "SUP_Sigmoid_sinus_l": {
     "drains": {
       "to": [
-        "SUP_Internal_jugular_vein_l"
+        "FJ3485"
       ],
       "note": "",
       "ref": "V"
@@ -28672,7 +28174,7 @@
   "SUP_Sigmoid_sinus_r": {
     "drains": {
       "to": [
-        "SUP_Internal_jugular_vein_r"
+        "FJ3585"
       ],
       "note": "",
       "ref": "V"
@@ -28719,7 +28221,7 @@
   "SUP_Inferior_petrosal_sinus_l": {
     "drains": {
       "to": [
-        "SUP_Internal_jugular_vein_l"
+        "FJ3485"
       ],
       "note": "",
       "ref": "V"
@@ -28728,7 +28230,7 @@
   "SUP_Inferior_petrosal_sinus_r": {
     "drains": {
       "to": [
-        "SUP_Internal_jugular_vein_r"
+        "FJ3585"
       ],
       "note": "",
       "ref": "V"
@@ -28773,7 +28275,7 @@
   "SUP_Common_facial_vein_l": {
     "drains": {
       "to": [
-        "SUP_Internal_jugular_vein_l"
+        "FJ3485"
       ],
       "note": "",
       "ref": "V"
@@ -28782,7 +28284,7 @@
   "SUP_Common_facial_vein_r": {
     "drains": {
       "to": [
-        "SUP_Internal_jugular_vein_r"
+        "FJ3585"
       ],
       "note": "",
       "ref": "V"
@@ -29009,7 +28511,7 @@
   "SUP_Lingual_vein_l": {
     "drains": {
       "to": [
-        "SUP_Internal_jugular_vein_l"
+        "FJ3485"
       ],
       "note": "",
       "ref": "V"
@@ -29018,7 +28520,7 @@
   "SUP_Lingual_vein_r": {
     "drains": {
       "to": [
-        "SUP_Internal_jugular_vein_r"
+        "FJ3585"
       ],
       "note": "",
       "ref": "V"
@@ -29114,24 +28616,6 @@
       "ref": "V"
     }
   },
-  "SUP_Trochlear_nerve_IV_l": {
-    "neighbor": {
-      "to": [
-        "FJ1330"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Trochlear_nerve_IV_r": {
-    "neighbor": {
-      "to": [
-        "FJ1381"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
   "SUP_Basilar_venous_plexus": {
     "neighbor": {
       "to": [
@@ -29157,24 +28641,6 @@
       "to": [
         "SUP_Cavernous_sinus_l",
         "SUP_Cavernous_sinus_r"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Internal_jugular_vein_l": {
-    "neighbor": {
-      "to": [
-        "FJ3485"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Internal_jugular_vein_r": {
-    "neighbor": {
-      "to": [
-        "FJ3585"
       ],
       "note": "",
       "ref": "V"
@@ -30539,25 +30005,25 @@
       "note": "直接起自主动脉弓（第二分支）",
       "ref": "V"
     },
-    "continuous": {
-      "to": [
-        "SUP_Common_carotid_bifurcation_l"
-      ],
-      "note": "向上延续为颈总动脉上段与颈动脉分叉",
-      "ref": "V"
-    },
     "branch": {
       "to": [
         "FJ1682M",
-        "SUP_External_carotid_artery_l",
-        "SUP_Common_carotid_bifurcation_l"
+        "SUP_External_carotid_artery_l"
       ],
       "note": "平甲状软骨上缘（约 C4 水平）分为左颈内动脉与左颈外动脉",
       "ref": "V"
     },
+    "neighbor": {
+      "to": [
+        "FJ3485",
+        "SUP_Vagus_nerve_X_l"
+      ],
+      "note": "颈动脉鞘内与左颈内静脉、左迷走神经伴行",
+      "ref": "V"
+    },
     "contains": {
       "to": [],
-      "note": "颈总动脉干（向上在颈动脉分叉处分为颈内动脉与颈外动脉）",
+      "note": "左颈总动脉主干（在颈动脉分叉处分为左颈内动脉与左颈外动脉）",
       "ref": "V"
     },
     "counterpart": {
@@ -30576,25 +30042,25 @@
       "note": "起自头臂干（无名动脉）",
       "ref": "V"
     },
-    "continuous": {
-      "to": [
-        "SUP_Common_carotid_bifurcation_r"
-      ],
-      "note": "向上延续为颈总动脉上段与颈动脉分叉",
-      "ref": "V"
-    },
     "branch": {
       "to": [
         "FJ1682",
-        "SUP_External_carotid_artery_r",
-        "SUP_Common_carotid_bifurcation_r"
+        "SUP_External_carotid_artery_r"
       ],
       "note": "平甲状软骨上缘（约 C4 水平）分为右颈内动脉与右颈外动脉",
       "ref": "V"
     },
+    "neighbor": {
+      "to": [
+        "FJ3585",
+        "SUP_Vagus_nerve_X_r"
+      ],
+      "note": "颈动脉鞘内与右颈内静脉、右迷走神经伴行",
+      "ref": "V"
+    },
     "contains": {
       "to": [],
-      "note": "颈总动脉干（向上在颈动脉分叉处分为颈内动脉与颈外动脉）",
+      "note": "右颈总动脉主干（在颈动脉分叉处分为右颈内动脉与右颈外动脉）",
       "ref": "V"
     },
     "counterpart": {
@@ -30608,8 +30074,7 @@
   "FJ1682M": {
     "parent": {
       "to": [
-        "FJ3483",
-        "SUP_Common_carotid_bifurcation_l"
+        "FJ3483"
       ],
       "note": "起自左颈总动脉（颈动脉分叉），颈部无分支，经颈动脉管入颅",
       "ref": "V"
@@ -30623,13 +30088,6 @@
         "FJ1692M"
       ],
       "note": "颅内发出眼动脉、后交通动脉、脉络膜前动脉，终分为大脑前动脉与大脑中动脉",
-      "ref": "V"
-    },
-    "continuous": {
-      "to": [
-        "SUP_Common_carotid_bifurcation_l"
-      ],
-      "note": "下续颈内动脉颈段与颈动脉分叉",
       "ref": "V"
     },
     "container": {
@@ -30648,8 +30106,7 @@
   "FJ1682": {
     "parent": {
       "to": [
-        "FJ3564",
-        "SUP_Common_carotid_bifurcation_r"
+        "FJ3564"
       ],
       "note": "起自右颈总动脉（颈动脉分叉），颈部无分支，经颈动脉管入颅",
       "ref": "V"
@@ -30663,13 +30120,6 @@
         "FJ1692"
       ],
       "note": "颅内发出眼动脉、后交通动脉、脉络膜前动脉，终分为大脑前动脉与大脑中动脉",
-      "ref": "V"
-    },
-    "continuous": {
-      "to": [
-        "SUP_Common_carotid_bifurcation_r"
-      ],
-      "note": "下续颈内动脉颈段与颈动脉分叉",
       "ref": "V"
     },
     "container": {
@@ -30706,10 +30156,9 @@
   "SUP_External_carotid_artery_l": {
     "parent": {
       "to": [
-        "FJ3483",
-        "SUP_Common_carotid_bifurcation_l"
+        "FJ3483"
       ],
-      "note": "平甲状软骨上缘起自颈总动脉分叉，向上穿经腮腺深面",
+      "note": "平甲状软骨上缘起自左颈总动脉分叉，向上穿经腮腺深面",
       "ref": "V"
     },
     "branch": {
@@ -30851,10 +30300,9 @@
   "SUP_External_carotid_artery_r": {
     "parent": {
       "to": [
-        "FJ3564",
-        "SUP_Common_carotid_bifurcation_r"
+        "FJ3564"
       ],
-      "note": "平甲状软骨上缘起自颈总动脉分叉，向上穿经腮腺深面",
+      "note": "平甲状软骨上缘起自右颈总动脉分叉，向上穿经腮腺深面",
       "ref": "V"
     },
     "branch": {

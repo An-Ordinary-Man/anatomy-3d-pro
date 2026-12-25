@@ -1,20 +1,21 @@
 {
-  "latestId": "2026-12-25-tps-multiselect-domestic",
+  "latestId": "2026-12-25-v1.4.3",
   "updatedAt": "2026-12-25",
-  "authorNote": "特别感谢 An-Ordinary-Man 提供独立域名与技术支持！欢迎访问国内推荐站 https://anatomy.cfopkit.com/ ，本次更新重导高精度连续对齐 Z-Anatomy 模型并新增多选与平移切换开关，AI 3D 解剖助教已切至独立接口域名并新增容灾通道。祝大家学业顺利、逢考必过！",
+  "authorNote": "特别感谢 An-Ordinary-Man 提供独立域名与技术支持！当前推荐直接访问最新独立域名站点 https://api.anatomy.cfopkit.com/（已上线 v1.4.3 高精度连续对齐模型、多选/平移开关与 AI 3D 解剖助教）。祝大家学业顺利、逢考必过！",
   "contact": "senki@dotmail.com",
   "items": [
     {
-      "id": "2026-12-25-tps-multiselect-domestic",
+      "id": "2026-12-25-v1.4.3",
       "date": "2026-12-25",
-      "tag": "重磅更新",
+      "version": "v1.4.3",
+      "tag": "v1.4.3 重磅更新",
       "pinned": true,
-      "title": "Z-Anatomy 模型连续重建与精度翻倍、新增多选与平移开关 & 特别鸣谢 An-Ordinary-Man",
-      "summary": "本次更新对全部 935 个 Z-Anatomy 补充结构进行了底层连续配准重建，彻底消除神经/血管跨区断层、面数翻倍至 192 万面且下载体积反降 70%；同步上线「多选模式」与「旋转 / 平移」切换开关，并正式推出国内站 anatomy.cfopkit.com 与独立 AI 接口域名。特别感谢 An-Ordinary-Man 慷慨提供域名与技术支持！",
+      "title": "v1.4.3：Z-Anatomy 模型连续重建与精度翻倍、多选与平移上线 & 推荐访问 api.anatomy.cfopkit.com",
+      "summary": "v1.4.3 对全部 935 个 Z-Anatomy 补充结构进行了底层连续配准重建，彻底消除神经/血管跨区断层、面数翻倍至 192 万面且下载体积反降 70%；同步上线「多选模式」与「旋转 / 平移」切换开关，并正式启用独立新子域名 https://api.anatomy.cfopkit.com/（已完整同步 v1.4.3 与 AI 助教）。特别感谢 An-Ordinary-Man 慷慨提供域名与技术支持！",
       "highlights": [
         {
-          "label": "特别鸣谢 An-Ordinary-Man & 推荐访问国内新站",
-          "detail": "诚挚感谢开源社区朋友 An-Ordinary-Man（https://github.com/An-Ordinary-Man）为项目提供独立域名与国内部署技术支持！欢迎优先收藏并访问国内新站点：https://anatomy.cfopkit.com/（备用入口：https://api.anatomy.cfopkit.com/ 与 GitHub Pages）。"
+          "label": "特别鸣谢 An-Ordinary-Man & 推荐直接使用新子域名",
+          "detail": "诚挚感谢开源社区朋友 An-Ordinary-Man（https://github.com/An-Ordinary-Man）为项目提供域名与技术支持！当前推荐直接收藏并访问 https://api.anatomy.cfopkit.com/（已抢先完整上线 v1.4.3 新模型、新交互与 AI 3D 解剖助教，绕开 pages.dev 阻断；GitHub Pages 备用站亦已同步更新）。"
         },
         {
           "label": "Z-Anatomy 补充模型连续对齐重建（消除断层 · 补齐臂丛前后股）",
@@ -29,21 +30,25 @@
           "detail": "顶栏新增「多选」按钮，支持跨主库与 Z-Anatomy 补充结构连续点选、顶部浮动栏一键聚焦/孤立/查看详情，右侧详情区支持逐项移除；右侧视角工具栏新增「旋转 / 平移」一键切换（快捷键 M），触控板、平板与手机单指即可顺畅平移画面。"
         },
         {
-          "label": "AI 3D 解剖助教接入独立接口域名与多模型容灾",
-          "detail": "AI 助教后端已切换至独立域名（api.anatomy.cfopkit.com）绕开 pages.dev 域名阻断，并新增多模型自动容灾通道（直连体验更稳定）；如遇系统代理导致验证异常，可切换直连或规则模式重试。"
+          "label": "AI 3D 解剖助教接入独立子域名与多模型容灾",
+          "detail": "AI 助教后端已随独立域名 https://api.anatomy.cfopkit.com/ 上线，并新增多模型自动容灾通道；如遇系统代理导致人机验证异常，建议切换直连或规则模式重试。"
         }
       ],
       "links": [
         {
-          "label": "打开国内推荐站（anatomy.cfopkit.com）",
-          "url": "https://anatomy.cfopkit.com/"
+          "label": "立即访问 v1.4.3 推荐站（api.anatomy.cfopkit.com）",
+          "url": "https://api.anatomy.cfopkit.com/"
         },
         {
           "label": "致谢 An-Ordinary-Man（GitHub）",
           "url": "https://github.com/An-Ordinary-Man"
         },
         {
-          "label": "下载三端离线安装包（GitHub Releases）",
+          "label": "打开 GitHub Pages 备用站",
+          "url": "https://senki-zip.github.io/anatomy-3d-pro/"
+        },
+        {
+          "label": "下载离线安装包（GitHub Releases）",
           "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases"
         }
       ],

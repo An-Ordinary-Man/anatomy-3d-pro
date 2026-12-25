@@ -1,6 +1,6 @@
-const CACHE_SHELL = 'anatomy-pro-shell-v23';
-const CACHE_MODELS = 'anatomy-pro-models-v5';
-const CACHE_SUP = 'anatomy-pro-sup-v12';
+const CACHE_SHELL = 'anatomy-pro-shell-v24';
+const CACHE_MODELS = 'anatomy-pro-models-v6';
+const CACHE_SUP = 'anatomy-pro-sup-v13';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

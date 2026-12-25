@@ -14728,42 +14728,6 @@
       "ref": "N"
     }
   },
-  "SUP_Soft_palate": {
-    "artery": {
-      "to": [
-        "SUP_Descending_palatine_artery_l",
-        "SUP_Descending_palatine_artery_r"
-      ],
-      "note": "腭小动脉、腭升动脉等",
-      "ref": "V"
-    },
-    "sensory": {
-      "to": [
-        "SUP_Maxillary_nerve_l",
-        "SUP_Maxillary_nerve_r"
-      ],
-      "note": "腭小神经（V2）",
-      "ref": "N"
-    }
-  },
-  "SUP_Uvula_of_palate": {
-    "artery": {
-      "to": [
-        "SUP_Descending_palatine_artery_l",
-        "SUP_Descending_palatine_artery_r"
-      ],
-      "note": "腭小动脉、腭升动脉等",
-      "ref": "V"
-    },
-    "sensory": {
-      "to": [
-        "SUP_Maxillary_nerve_l",
-        "SUP_Maxillary_nerve_r"
-      ],
-      "note": "腭小神经（V2）",
-      "ref": "N"
-    }
-  },
   "FJ2770": {
     "sensory": {
       "to": [
@@ -14980,8 +14944,8 @@
       "to": [
         "SUP_Olfactory_nerve_I_l",
         "SUP_Olfactory_nerve_I_r",
-        "SUP_Ophthalmic_nerve_l",
-        "SUP_Ophthalmic_nerve_r",
+        "FJ1312",
+        "FJ1363",
         "SUP_Maxillary_nerve_l",
         "SUP_Maxillary_nerve_r"
       ],
@@ -17449,32 +17413,6 @@
       "ref": "J"
     }
   },
-  "SUP_Flexor_retinaculum_of_wrist_l": {
-    "neighbor": {
-      "to": [
-        "SUP_Median_nerve_l",
-        "FJ1475M",
-        "FJ1499M",
-        "FJ1497M",
-        "FJ1498M"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
-  "SUP_Flexor_retinaculum_of_wrist_r": {
-    "neighbor": {
-      "to": [
-        "SUP_Median_nerve_r",
-        "FJ1475",
-        "FJ1499",
-        "FJ1497",
-        "FJ1498"
-      ],
-      "note": "",
-      "ref": "J"
-    }
-  },
   "SUP_Extensor_retinaculum_of_wrist_l": {
     "neighbor": {
       "to": [
@@ -18929,7 +18867,7 @@
   "SUP_Trigeminal_nerve_V_l": {
     "branch": {
       "to": [
-        "SUP_Ophthalmic_nerve_l",
+        "FJ1312",
         "SUP_Maxillary_nerve_l"
       ],
       "note": "",
@@ -18939,26 +18877,8 @@
   "SUP_Trigeminal_nerve_V_r": {
     "branch": {
       "to": [
-        "SUP_Ophthalmic_nerve_r",
+        "FJ1363",
         "SUP_Maxillary_nerve_r"
-      ],
-      "note": "",
-      "ref": "N"
-    }
-  },
-  "SUP_Ophthalmic_nerve_l": {
-    "parent": {
-      "to": [
-        "SUP_Trigeminal_nerve_V_l"
-      ],
-      "note": "",
-      "ref": "N"
-    }
-  },
-  "SUP_Ophthalmic_nerve_r": {
-    "parent": {
-      "to": [
-        "SUP_Trigeminal_nerve_V_r"
       ],
       "note": "",
       "ref": "N"
@@ -25981,15 +25901,6 @@
       "ref": "V"
     }
   },
-  "SUP_Tentorium_cerebelli_l": {
-    "neighbor": {
-      "to": [
-        "SUP_Transverse_sinus_l"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
   "FJ2554": {
     "neighbor": {
       "to": [
@@ -27630,60 +27541,6 @@
       "ref": "V"
     }
   },
-  "SUP_Thoraco_acromial_artery_l": {
-    "parent": {
-      "to": [
-        "FJ2216"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Thoraco_acromial_artery_r": {
-    "parent": {
-      "to": [
-        "FJ2268"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Ulnar_recurrent_artery_l": {
-    "parent": {
-      "to": [
-        "FJ2258"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Ulnar_recurrent_artery_r": {
-    "parent": {
-      "to": [
-        "FJ2310"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Radial_collateral_artery_l": {
-    "parent": {
-      "to": [
-        "FJ2225"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Radial_collateral_artery_r": {
-    "parent": {
-      "to": [
-        "FJ2277"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
   "SUP_Middle_collateral_artery_l": {
     "parent": {
       "to": [
@@ -27697,15 +27554,6 @@
     "parent": {
       "to": [
         "FJ2277"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Gastroduodenal_artery": {
-    "parent": {
-      "to": [
-        "FJ3078"
       ],
       "note": "",
       "ref": "V"
@@ -28557,24 +28405,6 @@
     "drains": {
       "to": [
         "FJ3583"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Brachial_veins_l": {
-    "drains": {
-      "to": [
-        "FJ2217"
-      ],
-      "note": "",
-      "ref": "V"
-    }
-  },
-  "SUP_Brachial_veins_r": {
-    "drains": {
-      "to": [
-        "FJ2269"
       ],
       "note": "",
       "ref": "V"
@@ -30438,6 +30268,68 @@
         "SUP_Maxillary_artery_r"
       ],
       "note": "起自上颌动脉翼段，分布于颞肌后部",
+      "ref": "V"
+    }
+  },
+  "SUP_Descending_palatine_artery_l": {
+    "parent": {
+      "to": [
+        "SUP_Maxillary_artery_l"
+      ],
+      "note": "起自左上颌动脉翼腭段，下行经翼腭管至腭部",
+      "ref": "V"
+    },
+    "branch": {
+      "to": [
+        "SUP_Greater_palatine_artery_l"
+      ],
+      "note": "向下分为左腭大动脉与腭小动脉",
+      "ref": "V"
+    },
+    "supplyTo": {
+      "to": [
+        "FJ2741",
+        "FJ2748"
+      ],
+      "note": "营养硬腭黏膜及左侧软腭肌群（腭帆提肌、腭帆张肌）",
+      "ref": "V"
+    },
+    "counterpart": {
+      "to": [
+        "SUP_Descending_palatine_artery_r"
+      ],
+      "note": "",
+      "ref": "V"
+    }
+  },
+  "SUP_Descending_palatine_artery_r": {
+    "parent": {
+      "to": [
+        "SUP_Maxillary_artery_r"
+      ],
+      "note": "起自右上颌动脉翼腭段，下行经翼腭管至腭部",
+      "ref": "V"
+    },
+    "branch": {
+      "to": [
+        "SUP_Greater_palatine_artery_r"
+      ],
+      "note": "向下分为右腭大动脉与腭小动脉",
+      "ref": "V"
+    },
+    "supplyTo": {
+      "to": [
+        "FJ2753",
+        "FJ2760"
+      ],
+      "note": "营养硬腭黏膜及右侧软腭肌群（腭帆提肌、腭帆张肌）",
+      "ref": "V"
+    },
+    "counterpart": {
+      "to": [
+        "SUP_Descending_palatine_artery_l"
+      ],
+      "note": "",
       "ref": "V"
     }
   }

@@ -107,13 +107,21 @@ jobs:
       - name: Install, type-check, and build production bundle
         if: steps.check.outputs.should_deploy == 'true'
         env:
-          GITHUB_REPOSITORY: ''
           VITE_ICP_BEIAN: ${{ vars.VITE_ICP_BEIAN || secrets.VITE_ICP_BEIAN }}
           VITE_MPS_BEIAN: ${{ vars.VITE_MPS_BEIAN || secrets.VITE_MPS_BEIAN }}
         run: |
           npm ci
           npm run check
-          npm run build
+          # GitHub Actions ignores YAML env overrides for reserved GITHUB_* vars, so unset it in the shell to force Vite base '/'
+          env -u GITHUB_REPOSITORY npm run build
+          if grep -q '/anatomy-3d-pro/' dist/index.html; then
+            echo "::error::dist/index.html unexpectedly contains '/anatomy-3d-pro/' sub-path; aborting deploy."
+            exit 1
+          fi
+          if ! grep -Eq 'src="/assets/index-[^"]+\.js"' dist/index.html; then
+            echo "::error::dist/index.html is missing root /assets/index-*.js entry; aborting deploy."
+            exit 1
+          fi
           printf '%s\n' "${{ steps.check.outputs.upstream_sha }}" > dist/deploy-rev.txt
 
       - name: Incremental deploy to CN server via rsync
@@ -149,3 +157,15 @@ jobs:
             echo "::error::Expected live SHA ${EXPECTED_SHA}, got ${LIVE_SHA}"
             exit 1
           fi
+          LIVE_HTML=$(curl -fsSL --max-time 10 "${SITE_URL}/?t=$(date +%s)")
+          if echo "$LIVE_HTML" | grep -q '/anatomy-3d-pro/'; then
+            echo "::error::Live index.html unexpectedly contains '/anatomy-3d-pro/' sub-path!"
+            exit 1
+          fi
+          ENTRY_JS=$(echo "$LIVE_HTML" | grep -Eo 'src="/assets/index-[^"]+\.js"' | head -n 1 | sed 's/^src="//; s/"$//' || true)
+          if [ -z "$ENTRY_JS" ]; then
+            echo "::error::Live index.html does not reference a root /assets/index-*.js bundle!"
+            exit 1
+          fi
+          curl -fsSI --max-time 10 "${SITE_URL}${ENTRY_JS}" >/dev/null
+          echo "Verified live entry bundle: ${SITE_URL}${ENTRY_JS}"

@@ -108,20 +108,27 @@ def za_world_verts_yup(obj, depsgraph) -> np.ndarray | None:
     return np.column_stack([w[:, 0], w[:, 2], -w[:, 1]])
 
 
+def bbox_center(verts: np.ndarray) -> np.ndarray:
+    """Bounding-box center is invariant to mesh tessellation density differences between atlases."""
+    return (verts.min(axis=0) + verts.max(axis=0)) * 0.5
+
+
 def extract_anchor_points(verts: np.ndarray, multi_point: bool = False) -> list[np.ndarray]:
-    """Return robust centroid (and proximal/distal 12%/88% axis points for long bones)."""
-    c = verts.mean(axis=0)
+    """Return robust bbox center (and proximal/distal 12%/88% slice bbox centers for tubular long bones only)."""
+    c = bbox_center(verts)
     bmin, bmax = verts.min(axis=0), verts.max(axis=0)
     span = bmax - bmin
-    if not multi_point or float(np.max(span)) < 0.08:
+    if not multi_point or float(np.max(span)) < 0.12:
         return [c]
-    # Dominant axis via PCA / bounding span
-    centered = verts - c
+    # Dominant axis via PCA
+    centered = verts - verts.mean(axis=0)
     cov = centered.T @ centered / max(len(verts), 1)
     eigvals, eigvecs = np.linalg.eigh(cov)
+    # Only allow multi-point on genuinely elongated tubular bones (lambda_max >= 5 * lambda_mid)
+    if eigvals[-1] < 5.0 * max(eigvals[-2], 1e-9):
+        return [c]
     axis = eigvecs[:, -1]
-    # Canonical orientation so Z-A and BP pick the same proximal/distal order:
-    # orient axis towards positive Y (or positive X if mostly horizontal like clavicle)
+    # Canonical orientation so Z-A and BP pick the same proximal/distal order
     if abs(axis[1]) >= abs(axis[0]) and abs(axis[1]) >= abs(axis[2]):
         if axis[1] < 0:
             axis = -axis
@@ -131,15 +138,14 @@ def extract_anchor_points(verts: np.ndarray, multi_point: bool = False) -> list[
     else:
         if axis[2] < 0:
             axis = -axis
-    proj = centered @ axis
-    lo_q, hi_q = np.quantile(proj, [0.10, 0.90])
-    lo_pts = verts[proj <= np.quantile(proj, 0.16)]
-    hi_pts = verts[proj >= np.quantile(proj, 0.84)]
+    proj = (verts - c) @ axis
+    lo_pts = verts[proj <= np.quantile(proj, 0.15)]
+    hi_pts = verts[proj >= np.quantile(proj, 0.85)]
     pts = [c]
-    if len(lo_pts) >= 5:
-        pts.append(lo_pts.mean(axis=0))
-    if len(hi_pts) >= 5:
-        pts.append(hi_pts.mean(axis=0))
+    if len(lo_pts) >= 8:
+        pts.append(bbox_center(lo_pts))
+    if len(hi_pts) >= 8:
+        pts.append(bbox_center(hi_pts))
     return pts
 
 
@@ -224,8 +230,8 @@ def fit_global_tps(zh_atlas: dict, en_atlas: dict, bp_part_verts: dict[str, np.n
         zv = za_world_verts_yup(obj, depsgraph)
         if zv is None:
             continue
-        c_za.append(zv.mean(axis=0))
-        c_bp.append(bp_entry[0].mean(axis=0))
+        c_za.append(bbox_center(zv))
+        c_bp.append(bbox_center(bp_entry[0]))
     c_za = np.array(c_za)
     c_bp = np.array(c_bp)
     g_sc, g_off = np.zeros(3), np.zeros(3)
@@ -264,18 +270,24 @@ def fit_global_tps(zh_atlas: dict, en_atlas: dict, bp_part_verts: dict[str, np.n
         "body of sternum": "body of sternum",
         "manubrium of sternum": "manubrium of sternum",
     }
+    # ONLY strictly tubular long bones may emit proximal/distal sub-anchors!
+    # Flat/curved/skull bones (temporal, parietal, frontal, occipital, mandible, scapula, ribs, pelvis)
+    # MUST use a single robust bounding-box center so PCA axis flips NEVER invert or twist the skull!
     MULTI_PT_KEYS = (
-        "humerus", "radius", "ulna", "femur", "tibia", "fibula",
-        "clavicle", "scapula", "hip bone", "sacrum", "mandible",
-        "frontal bone", "occipital bone", "temporal bone", "parietal bone",
-        "body of sternum", "rib",
+        "humerus", "radius", "ulna",
+        "femur", "tibia", "fibula",
+        "clavicle",
     )
 
     # Collect comprehensive skeletal + cartilage + brainstem anchors automatically
-    src_pts, dst_pts, labels = [], [], []
-    allowed_systems = {"skeletal", "respiratory", "brain", "cardiac"}
-    # Specifically skip huge soft tissues that differ strongly by posture/inspiration
-    skip_words = ("lung", "bronch", "trachea", "heart", "atrium", "ventricle", "cortex", "lobe", "gyrus", "sulcus")
+    raw_entries: list[tuple[str, np.ndarray, np.ndarray, bool]] = []
+    allowed_systems = {"skeletal", "respiratory", "brain"}
+    # Skip soft tissues, ligaments/tracts, teeth, and muscles that are tagged skeletal or differ in pose
+    skip_words = (
+        "lung", "bronch", "trachea", "heart", "atrium", "ventricle", "cortex", "lobe", "gyrus", "sulcus",
+        "tract", "ligament", "fascia", "membrane", "muscle", "gingiva", "palate", "constrictor",
+        "levator", "tooth", "incisor", "molar", "canine", "premolar", "meniscus", "disc", "tendon",
+    )
 
     for obj in bpy.data.objects:
         if obj.type != "MESH":
@@ -303,29 +315,92 @@ def fit_global_tps(zh_atlas: dict, en_atlas: dict, bp_part_verts: dict[str, np.n
 
         # Validate bbox similarity after coarse affine to reject mismatched structures
         za_coarse = za_v * g_sc + g_off
-        zc, bc = za_coarse.mean(axis=0), bp_v.mean(axis=0)
+        zc, bc = bbox_center(za_coarse), bbox_center(bp_v)
         coarse_err = float(np.linalg.norm(zc - bc))
-        if coarse_err > 0.065:
+        if coarse_err > 0.060:
             continue
         z_span = np.linalg.norm(za_coarse.max(axis=0) - za_coarse.min(axis=0))
         b_span = np.linalg.norm(bp_v.max(axis=0) - bp_v.min(axis=0))
         ratio = max(z_span, 1e-4) / max(b_span, 1e-4)
-        if ratio < 0.55 or ratio > 1.80:
+        if ratio < 0.62 or ratio > 1.60:
             continue
 
         is_multi = any(k in bp_key for k in MULTI_PT_KEYS)
         z_anchors = extract_anchor_points(za_v, multi_point=is_multi)
         b_anchors = extract_anchor_points(bp_v, multi_point=is_multi)
         if len(z_anchors) != len(b_anchors):
-            z_anchors, b_anchors = [za_v.mean(axis=0)], [bp_v.mean(axis=0)]
+            z_anchors, b_anchors = [bbox_center(za_v)], [bbox_center(bp_v)]
 
-        for za_p, bp_p in zip(z_anchors, b_anchors):
-            # Also check each sub-anchor isn't wildly reversed
-            if float(np.linalg.norm((za_p * g_sc + g_off) - bp_p)) > 0.065:
+        # Always keep verified center [0]; only keep tubular sub-anchors [1, 2] if direction & length closely match!
+        zc0, bc0 = z_anchors[0], b_anchors[0]
+        raw_entries.append((obj.name, zc0, bc0, False))
+        if len(z_anchors) == 3:
+            for sub_i in (1, 2):
+                vz = (z_anchors[sub_i] - zc0) * g_sc
+                vb = b_anchors[sub_i] - bc0
+                nz, nb = float(np.linalg.norm(vz)), float(np.linalg.norm(vb))
+                if nz < 0.02 or nb < 0.02:
+                    continue
+                cos_sim = float(np.dot(vz, vb) / (nz * nb))
+                len_ratio = nz / nb
+                vec_diff = float(np.linalg.norm(vz - vb))
+                if cos_sim >= 0.96 and 0.82 <= len_ratio <= 1.22 and vec_diff <= 0.024:
+                    raw_entries.append((f"{obj.name}#{sub_i}", z_anchors[sub_i], b_anchors[sub_i], True))
+
+    # Head/Face Rigid-Affine Consistency & Bilateral Symmetry Guard (y > 1.44):
+    # The human cranium/face is rigid across atlases; filter any outlier bone and enforce
+    # strict bilateral symmetry on paired cranial/facial bones so orbits, lips, and jaw never twist!
+    head_idx = [i for i, (_, _, dp, _) in enumerate(raw_entries) if dp[1] > 1.45]
+    if len(head_idx) >= 8:
+        # Iteratively trimmed 3D affine fit on head anchors
+        inliers = list(head_idx)
+        for _ in range(3):
+            H_src = np.hstack([np.array([raw_entries[i][1] for i in inliers]), np.ones((len(inliers), 1))])
+            H_dst = np.array([raw_entries[i][2] for i in inliers])
+            M_head, _, _, _ = np.linalg.lstsq(H_src, H_dst, rcond=None)
+            preds = H_src @ M_head
+            errs = np.linalg.norm(preds - H_dst, axis=1)
+            next_inliers = [inliers[k] for k in range(len(inliers)) if errs[k] <= 0.012]
+            if len(next_inliers) >= 8:
+                inliers = next_inliers
+        inlier_set = set(inliers)
+        dropped_head = [raw_entries[i][0] for i in head_idx if i not in inlier_set]
+        if dropped_head:
+            print(f"  Dropped {len(dropped_head)} head outlier anchors (>12mm from head affine): {dropped_head}")
+        raw_entries = [e for i, e in enumerate(raw_entries) if (i not in head_idx) or (i in inlier_set)]
+
+        # Enforce bilateral symmetry on head/neck paired anchors (.l / .r) when Z-Anatomy is symmetric
+        by_name = {e[0]: idx for idx, e in enumerate(raw_entries)}
+        mid_xs = [e[2][0] for e in raw_entries if e[2][1] > 1.45 and not e[0].endswith((".l", ".r")) and abs(e[1][0]) < 0.002]
+        bp_mid_x = float(np.median(mid_xs)) if mid_xs else -0.0005
+        sym_count = 0
+        for name, idx_l in list(by_name.items()):
+            if not name.endswith(".l"):
                 continue
-            src_pts.append(za_p)
-            dst_pts.append(bp_p)
-            labels.append(obj.name)
+            r_name = name[:-2] + ".r"
+            if r_name not in by_name:
+                continue
+            idx_r = by_name[r_name]
+            _, sl, dl, sub_l = raw_entries[idx_l]
+            _, sr, dr, sub_r = raw_entries[idx_r]
+            if dl[1] < 1.44 or dr[1] < 1.44 or sub_l or sub_r:
+                continue
+            # Only symmetrize if Z-Anatomy pair is itself symmetric (< 2mm)
+            if abs(sl[1] - sr[1]) < 0.002 and abs(sl[2] - sr[2]) < 0.002 and abs(sl[0] + sr[0]) < 0.002:
+                avg_y = 0.5 * (dl[1] + dr[1])
+                avg_z = 0.5 * (dl[2] + dr[2])
+                half_x = 0.5 * (abs(dl[0] - bp_mid_x) + abs(dr[0] - bp_mid_x))
+                sign_l = 1.0 if dl[0] >= bp_mid_x else -1.0
+                dl_sym = np.array([bp_mid_x + sign_l * half_x, avg_y, avg_z], dtype=np.float64)
+                dr_sym = np.array([bp_mid_x - sign_l * half_x, avg_y, avg_z], dtype=np.float64)
+                raw_entries[idx_l] = (name, sl, dl_sym, sub_l)
+                raw_entries[idx_r] = (r_name, sr, dr_sym, sub_r)
+                sym_count += 1
+        print(f"  Head bilateral symmetry enforced across {sym_count} paired cranial/facial bones (BP midline x={bp_mid_x:+.4f}m)")
+
+    src_pts = [e[1] for e in raw_entries]
+    dst_pts = [e[2] for e in raw_entries]
+    labels = [e[0] for e in raw_entries]
 
     # Deduplicate overly close control points (< 18 mm apart in target space) for numerical stability
     keep_src, keep_dst, keep_lbl = [], [], []
@@ -341,31 +416,38 @@ def fit_global_tps(zh_atlas: dict, en_atlas: dict, bp_part_verts: dict[str, np.n
     src_arr = np.array(keep_src, dtype=np.float64)
     dst_arr = np.array(keep_dst, dtype=np.float64)
 
-    # Fit TPS with gentle regularization so transformation is smooth & invertible everywhere
-    tps = TPS3D(src_arr, dst_arr, lam=8e-4)
+    # Fit TPS with smooth regularization so cranial/facial structures experience near-rigid local transform
+    tps = TPS3D(src_arr, dst_arr, lam=1.5e-3)
     pred = tps.transform(src_arr)
     err_mm = np.linalg.norm((pred - dst_arr) * 1000.0, axis=1)
 
-    # Leave-one-out approximate smoothness check: also evaluate Jacobian sign on a body grid
+    # Jacobian invertibility & head isotropy check
     rng = np.random.default_rng(42)
-    sample_idx = rng.choice(len(src_arr), size=min(80, len(src_arr)), replace=False)
+    sample_idx = rng.choice(len(src_arr), size=min(90, len(src_arr)), replace=False)
     eps = 1e-3
     neg_jac = 0
+    head_conds = []
     for idx in sample_idx:
         p0 = src_arr[idx]
         pts_j = np.vstack([p0, p0 + [eps, 0, 0], p0 + [0, eps, 0], p0 + [0, 0, eps]])
         tp = tps.transform(pts_j)
         J = np.column_stack([(tp[1] - tp[0]) / eps, (tp[2] - tp[0]) / eps, (tp[3] - tp[0]) / eps])
-        if np.linalg.det(J) <= 0.1:
+        det_j = float(np.linalg.det(J))
+        if det_j <= 0.25 or det_j >= 2.5:
             neg_jac += 1
+        if dst_arr[idx, 1] > 1.48:
+            sv = np.linalg.svd(J, compute_uv=False)
+            head_conds.append(float(sv[0] / max(sv[-1], 1e-6)))
 
-    print(f"\n=== GLOBAL CONTINUOUS TPS FIT ===")
+    print(f"\n=== GLOBAL CONTINUOUS TPS FIT (V2 BBOX-CENTER + RIGID HEAD GUARD) ===")
     print(f"Matched control points: {len(src_arr)} (from {len(src_pts)} raw anchors)")
     print(f"TPS anchor residual: median={np.median(err_mm):.2f} mm, p90={np.percentile(err_mm, 90):.2f} mm, max={np.max(err_mm):.2f} mm")
     print(f"Jacobian invertibility check: {neg_jac}/{len(sample_idx)} bad dets (0 = clean homeomorphism)")
+    if head_conds:
+        print(f"Head local anisotropy (sigma_max/sigma_min): median={np.median(head_conds):.3f}, max={np.max(head_conds):.3f}")
     if neg_jac > 0:
-        print("  Increasing regularization lam -> 3e-3 for guaranteed diffeomorphism...")
-        tps = TPS3D(src_arr, dst_arr, lam=3e-3)
+        print("  Increasing regularization lam -> 4e-3 for guaranteed diffeomorphism...")
+        tps = TPS3D(src_arr, dst_arr, lam=4e-3)
         pred = tps.transform(src_arr)
         err_mm = np.linalg.norm((pred - dst_arr) * 1000.0, axis=1)
         print(f"  Refitted residual: median={np.median(err_mm):.2f} mm, p90={np.percentile(err_mm, 90):.2f} mm, max={np.max(err_mm):.2f} mm")

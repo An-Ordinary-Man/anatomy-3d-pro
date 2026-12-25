@@ -10,12 +10,15 @@ const item = z.object({
   aside: z.object({title:text,intro:text,jokes:z.array(text),finding:text,quote:text,closing:z.array(text),signature:text}).optional()
 });
 export const feed = z.object({
-  latestId:text, updatedAt:text, release:stable, authorNote:text.optional(), contact:z.string().email().optional(),
+  latestId:text, updatedAt:text, release:stable, webRelease:stable.optional(), authorNote:text.optional(), contact:z.string().email().optional(),
   items:z.array(item).min(1)
-}).refine(d=>d.items.some(i=>i.id===d.latestId) && d.items.some(i=>i.version==='v'+d.release));
+}).refine(d=>d.items.some(i=>i.id===d.latestId) && d.items.some(i=>i.version==='v'+d.release) && (!d.webRelease || d.items.some(i=>i.version==='v'+d.webRelease)));
 export type News = z.infer<typeof feed>;
 export type Platform = 'android'|'darwin'|'win32'|'web';
 export const releases='https://github.com/Senki-zip/anatomy-3d-pro/releases';
+export function targetRelease(news:News,platform:Platform){
+  return platform==='web' ? (news.webRelease ?? news.release) : news.release;
+}
 export function download(version:string,platform:Platform){
   const tag='v'+stable.parse(version);
   if(platform==='web')return releases+'/tag/'+tag;
@@ -31,8 +34,13 @@ export function canNotify(version:string,skip:string|null,later:string|null,now=
   return skip!==version && !(v===version && Number(until)>now);
 }
 
-const hosts=['https://anatomy.cfopkit.com/','https://api.anatomy.cfopkit.com/','https://senki-zip.github.io/anatomy-3d-pro/','https://anatomy-3d-pro.pages.dev/'];
-export async function fetchNews(minimum:string):Promise<News>{
+const hosts=[
+  'https://api.anatomy.cfopkit.com/',
+  'https://senki-zip.github.io/anatomy-3d-pro/',
+  'https://anatomy-3d-pro.pages.dev/',
+  'https://anatomy.cfopkit.com/',
+];
+export async function fetchNews(minimum:string,platform:Platform='web',minUpdatedAt=''):Promise<News>{
   for(const host of hosts){
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),5500);
@@ -44,7 +52,10 @@ export async function fetchNews(minimum:string):Promise<News>{
       const raw=await r.text();
       if(raw.length>262144)continue;
       const parsed=feed.safeParse(JSON.parse(raw));
-      if(parsed.success && compare(parsed.data.release,minimum)>=0)return parsed.data;
+      if(!parsed.success)continue;
+      if(compare(targetRelease(parsed.data,platform),minimum)<0)continue;
+      if(minUpdatedAt && parsed.data.updatedAt<minUpdatedAt)continue;
+      return parsed.data;
     } catch { /* Try the other site. */ }
     finally {clearTimeout(timer)}
   }

@@ -3,22 +3,23 @@ import {createPortal} from 'react-dom';
 import {ExternalLink, Mail, Megaphone, Pin, Sparkles, X} from 'lucide-react';
 import './announcements.css';
 
-import {canNotify, compare, download, feed, fetchNews, releases, type Platform, type News} from './feed';
+import {canNotify, compare, download, feed, fetchNews, releases, targetRelease, type Platform, type News} from './feed';
 
 declare const __BUNDLED_NEWS__: unknown;
 declare const __ATLAS_VERSION__: string;
+declare const __ATLAS_WEB_VERSION__: string;
 declare global {
   interface Window {
     atlasDesktop?: {platform:string;read:(key:string)=>string|null;save:(key:string,value:string)=>void};
     Capacitor?: {getPlatform?:()=>string};
   }
 }
-const version=__ATLAS_VERSION__;
 const local=feed.parse(__BUNDLED_NEWS__);
 const desktop=window.atlasDesktop;
 const platform:Platform=desktop?.platform==='darwin'||desktop?.platform==='win32' ? desktop.platform :
   window.Capacitor?.getPlatform?.()==='android' ? 'android' : 'web';
 const installed=platform!=='web';
+const version=installed ? __ATLAS_VERSION__ : __ATLAS_WEB_VERSION__;
 const keyName=(key:string)=>key==='read'?'anatomy-pro-read-announcement-id':'atlas-update-'+key;
 function read(key:string){
   try{return desktop?desktop.read(key):localStorage.getItem(keyName(key))}catch{return null}
@@ -29,9 +30,26 @@ function save(key:string,value:string){
 function initial():News{
   try{
     const cached=feed.parse(JSON.parse(read('news')||'null'));
-    if(compare(cached.release,version)>=0 && cached.updatedAt>=local.updatedAt) return cached;
+    const cv=targetRelease(cached,platform);
+    const lv=targetRelease(local,platform);
+    if(compare(cv,version)>=0 && compare(cv,lv)>=0 && cached.updatedAt>=local.updatedAt && (cached.updatedAt>local.updatedAt || cached.latestId===local.latestId)) {
+      return cached;
+    }
   }catch{/* Missing or incomplete cache. */}
   return local;
+}
+async function reloadFreshWeb(){
+  try{
+    if('serviceWorker' in navigator){
+      const regs=await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r=>r.unregister()));
+    }
+    if('caches' in window){
+      const keys=await caches.keys();
+      await Promise.all(keys.filter(k=>k.startsWith('anatomy-pro-shell-')||k.startsWith('anatomy-pro-sup-')).map(k=>caches.delete(k)));
+    }
+  }catch{/* Fallback to reload */}
+  window.location.reload();
 }
 
 export function AuthorAnnouncements() {
@@ -50,16 +68,22 @@ export function AuthorAnnouncements() {
     const id=++run.current;
     setBusy(true);
     setStatus('正在检查更新…');
+    if(!installed && reason==='manual' && 'serviceWorker' in navigator){
+      void navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
+    }
     try{
-      const news=await (pending.current??=fetchNews(latest.current.release).finally(()=>{pending.current=null}));
+      const minVer=targetRelease(latest.current,platform);
+      const news=await (pending.current??=fetchNews(minVer,platform,latest.current.updatedAt).finally(()=>{pending.current=null}));
       if(id!==run.current)return;
+      const prevId=latest.current.latestId;
       latest.current=news;
       setData(news);
       save('news',JSON.stringify(news));
       if(dialog.current?.open){setSeen(news.latestId);save('read',news.latestId)}
-      const newer=compare(news.release,version)>0;
-      setStatus(newer?'有新版本 v'+news.release:'已是最新版本');
-      if(newer && (reason==='manual' || (installed && reason!=='open' && canNotify(news.release,read('skip'),read('later'))))){
+      const remoteVer=targetRelease(news,platform);
+      const newer=compare(remoteVer,version)>0;
+      setStatus(newer?'有新版本 v'+remoteVer:(news.latestId!==prevId?'已是最新版本（公告已同步）':'已是最新版本'));
+      if(newer && (reason==='manual' || (installed && reason!=='open' && canNotify(remoteVer,read('skip'),read('later'))))){
         setAvailable(news);
         if(!update.current?.open)update.current?.showModal();
       }
@@ -81,12 +105,14 @@ export function AuthorAnnouncements() {
   const close=()=>dialog.current?.close();
   function dismiss(skip=false){
     if(available){
-      if(skip) save('skip',available.release);
-      else save('later',available.release+'|'+(Date.now()+86400000));
+      const remoteVer=targetRelease(available,platform);
+      if(skip) save('skip',remoteVer);
+      else save('later',remoteVer+'|'+(Date.now()+86400000));
     }
     update.current?.close();
   }
-  const details=available?.items.find(i=>i.version==='v'+available.release);
+  const availableVer=available?targetRelease(available,platform):'';
+  const details=available?.items.find(i=>i.version==='v'+availableVer);
 
   return (
     <>
@@ -217,16 +243,16 @@ export function AuthorAnnouncements() {
         <dialog ref={update} className="ann-dialog app-update" aria-labelledby="update-title"
           onCancel={e=>{e.preventDefault();dismiss()}} onKeyDown={e=>e.stopPropagation()}>
           {available && <section>
-            <h2 id="update-title"><Sparkles size={20}/>发现新版本 v{available.release}</h2>
+            <h2 id="update-title"><Sparkles size={20}/>发现新版本 v{availableVer}</h2>
             <p className="ann-sub">当前版本 v{version}</p>
             <h3>{details?.title}</h3>
             <p>{details?.summary}</p>
             <ul>{details?.highlights?.slice(0,4).map(h=><li key={h.label}>{h.detail}</li>)}</ul>
             {installed ? <>
               <p>将通过浏览器下载{{android:' Android APK',darwin:' macOS Apple Silicon DMG',win32:' Windows x64 EXE',web:''}[platform]}，请在下载后手动安装。</p>
-              <a className="update-cta" href={download(available.release,platform)} target="_blank" rel="noopener noreferrer" onClick={()=>update.current?.close()}>立即更新</a>
-              <a className="update-fallback" target="_blank" rel="noopener noreferrer" href={releases+'/tag/v'+available.release}>查看发布页及校验文件 ↗</a>
-            </> : <button className="update-cta" onClick={()=>window.location.reload()}>刷新网页获取新版</button>}
+              <a className="update-cta" href={download(availableVer,platform)} target="_blank" rel="noopener noreferrer" onClick={()=>update.current?.close()}>立即更新</a>
+              <a className="update-fallback" target="_blank" rel="noopener noreferrer" href={releases+'/tag/v'+availableVer}>查看发布页及校验文件 ↗</a>
+            </> : <button className="update-cta" onClick={()=>void reloadFreshWeb()}>刷新网页获取新版</button>}
             <div className="update-choices">
               <button onClick={()=>dismiss()}>稍后提醒（24 小时）</button>
               <button onClick={()=>dismiss(true)}>跳过此版本</button>

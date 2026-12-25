@@ -48,8 +48,8 @@
           "url": "https://senki-zip.github.io/anatomy-3d-pro/"
         },
         {
-          "label": "下载离线安装包（GitHub Releases）",
-          "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases"
+          "label": "下载 v1.4.3 三端离线安装包（GitHub Releases）",
+          "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.4.3"
         }
       ],
       "closing": "再次衷心感谢 An-Ordinary-Man 提供的域名与技术支持，也感谢每一位反馈断层、精度与交互建议的同学！欢迎继续发邮件至 senki@dotmail.com 提出勘误或建议，祝大家期末顺利、逢考必过！"
@@ -441,6 +441,6 @@
       ]
     }
   ],
-  "release": "1.4.0",
+  "release": "1.4.3",
   "webRelease": "1.4.3"
 }

@@ -11,6 +11,7 @@ import {useEffect, useRef} from 'react';
 import * as T from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {createExplosionLayout} from './explosion-layout';
@@ -31,9 +32,9 @@ interface Props {
   landmarksData: LandmarksDataset | null;
   customLandmarks: LandmarkItem[];
   state: SceneState;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, additive?: boolean) => void;
   onSelectLandmark?: (lm: LandmarkItem) => void;
-  onSelectSupplement?: (sp: SupplementalItem) => void;
+  onSelectSupplement?: (sp: SupplementalItem, additive?: boolean) => void;
   onPickPoint?: (pos: [number, number, number]) => void;
   onPeel?: (id: string) => void;
   onProgress: (n: number) => void;
@@ -171,6 +172,7 @@ export default function AnatomyScene({
     controls.target.set(0, 0.85, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.085;
+    controls.screenSpacePanning = true;
     controls.minDistance = 0.04;
     controls.maxDistance = 40;
     controls.maxPolarAngle = Math.PI * 0.96;
@@ -959,7 +961,10 @@ export default function AnatomyScene({
     };
 
     // Load supplemental Z-Anatomy GLB asynchronously AFTER core body chunks finish (prevents mobile first-paint starvation!)
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath(resolveModelAssetUrl('/draco/'));
     const gltfLoader = new GLTFLoader();
+    gltfLoader.setDRACOLoader(dracoLoader);
     const loadSupGlb = (relPath: string) =>
       new Promise<void>(resolve => {
         if (disposed) {
@@ -988,12 +993,14 @@ export default function AnatomyScene({
               }
               const hex = meta?.color ?? '#d88a8f';
               const baseColor = new T.Color(hex);
+              const sysKey = (meta?.system as SystemId | undefined) ?? 'connective';
+              const profile = PBR_PROFILES[sysKey] ?? PBR_PROFILES.connective;
               const mat = new T.MeshPhysicalMaterial({
                 color: baseColor.clone(),
-                roughness: 0.34,
-                metalness: 0.04,
-                clearcoat: 0.38,
-                clearcoatRoughness: 0.22,
+                roughness: profile.roughness,
+                metalness: profile.metalness,
+                clearcoat: profile.clearcoat,
+                clearcoatRoughness: profile.clearcoatRoughness,
                 side: T.DoubleSide,
                 clippingPlanes: activeClipPlanes,
               });
@@ -1383,7 +1390,8 @@ export default function AnatomyScene({
           peelRef.current(hit.supId);
         } else if (selectSupRef.current) {
           const sp = lmDataRef.current?.supplements.find(s => s.id === hit.supId);
-          if (sp) selectSupRef.current(sp);
+          const additive = e.shiftKey || e.ctrlKey || e.metaKey || !!latest.current.multiSelect;
+          if (sp) selectSupRef.current(sp, additive);
         }
         return;
       }
@@ -1392,7 +1400,8 @@ export default function AnatomyScene({
       if (latest.current.peelMode && !e.shiftKey && peelRef.current) {
         peelRef.current(pid);
       } else {
-        selectRef.current(pid);
+        const additive = e.shiftKey || e.ctrlKey || e.metaKey || !!latest.current.multiSelect;
+        selectRef.current(pid, additive);
       }
     };
 
@@ -1538,7 +1547,7 @@ export default function AnatomyScene({
 
       // Sync supplemental Z-Anatomy meshes with BOTH supplementGroups, left-panel system visibility, AND 3D relation highlights!
       const supGroups = s.supplementGroups ?? ['fascia', 'eye_orbit', 'pharynx', 'head_muscle', 'head_artery', 'head_vein', 'inguinal_abdomen', 'cranial_nerve', 'lymph_nodes', 'joint_ligament', 'viscera_gland', 'peripheral_nerve', 'ligament'];
-      const supKey = `${motionActive}|${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.length > 0}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.relatedContext ?? []).join(',')}|${(s.relatedArteries ?? []).join(',')}|${(s.relatedNerves ?? []).join(',')}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
+      const supKey = `${motionActive}|${supGroups.join(',')}|${s.visible.join(',')}|${(s.ghostSystems ?? []).join(',')}|${!!s.xrayOthers}|${s.selected.join(',')}|${s.selectedLandmarkId ?? ''}|${s.selectedSupplementId ?? ''}|${(s.relatedContext ?? []).join(',')}|${(s.relatedArteries ?? []).join(',')}|${(s.relatedNerves ?? []).join(',')}|${(s.hiddenParts ?? []).join(',')}|${s.isolate}|${s.regionFocus ?? ''}|${amount > 0.05}|${supMeshes.size}`;
       if (supKey !== lastSupKey && lmDataRef.current) {
         const hiddenSet = new Set(s.hiddenParts ?? []);
         const visSet = new Set(s.visible);
@@ -1587,7 +1596,7 @@ export default function AnatomyScene({
           const {mesh, baseColor, mat} = entry;
           const meta = byId.get(supId);
           if (meta?.color) baseColor.set(meta.color);
-          const isSel = s.selectedSupplementId === supId;
+          const isSel = s.selectedSupplementId === supId || s.selected.includes(supId);
           const isRelContext = relContextSet.has(supId);
           const isRelArt = relArtSet.has(supId);
           const isRelNerve = relNerveSet.has(supId);
@@ -1975,9 +1984,11 @@ export default function AnatomyScene({
         lastIsolate = isolateKey;
       }
 
-      controls.enableRotate = amount < 0.8;
-      controls.mouseButtons.LEFT = amount < 0.8 ? T.MOUSE.ROTATE : T.MOUSE.PAN;
-      controls.touches.ONE = amount < 0.8 ? T.TOUCH.ROTATE : T.TOUCH.PAN;
+      const panActive = amount >= 0.8 || !!s.panMode;
+      controls.enableRotate = !panActive;
+      controls.mouseButtons.LEFT = panActive ? T.MOUSE.PAN : T.MOUSE.ROTATE;
+      controls.touches.ONE = panActive ? T.TOUCH.PAN : T.TOUCH.ROTATE;
+      renderer.domElement.classList.toggle('pan-mode', panActive);
       ground.visible = platform.visible = ring.visible = innerRing.visible = amount < 0.5 && !s.isolate;
       markers.visible = amount > 0.75;
       controls.autoRotate = s.rotate && !s.isolate && amount < 0.4;
@@ -2042,6 +2053,7 @@ export default function AnatomyScene({
       cancelAnimationFrame(frame);
       observer.disconnect();
       controls.dispose();
+      dracoLoader.dispose();
       clearMotionRig();
       geometries.forEach(g => g.dispose());
       materials.forEach(m => m.dispose());

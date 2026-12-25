@@ -1,6 +1,6 @@
-const CACHE_SHELL = 'anatomy-pro-shell-v19';
+const CACHE_SHELL = 'anatomy-pro-shell-v20';
 const CACHE_MODELS = 'anatomy-pro-models-v4';
-const CACHE_SUP = 'anatomy-pro-sup-v9';
+const CACHE_SUP = 'anatomy-pro-sup-v10';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -62,8 +62,8 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Immutable core body binary chunks & hashed JS/CSS assets: Cache-First
-  if (url.pathname.includes('/models/') || url.pathname.includes('/assets/') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg')) {
+  // Immutable core body binary chunks, Draco decoders & hashed JS/CSS assets: Cache-First
+  if (url.pathname.includes('/models/') || url.pathname.includes('/draco/') || url.pathname.includes('/assets/') || url.pathname.endsWith('.png') || url.pathname.endsWith('.svg')) {
     const cacheName = url.pathname.includes('/models/') ? CACHE_MODELS : CACHE_SHELL;
     event.respondWith(
       caches.open(cacheName).then(async cache => {

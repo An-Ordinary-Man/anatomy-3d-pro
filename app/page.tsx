@@ -26,13 +26,16 @@ import {
   Eye,
   EyeOff,
   Focus,
+  Hand,
   Info,
   Layers3,
+  ListChecks,
   Mail,
   MapPin,
   Pause,
   Play,
   Plus,
+  Rotate3d,
   RotateCcw,
   RotateCw,
   Scissors,
@@ -102,6 +105,8 @@ const initial: SceneState = {
   ghostSystems: [],
   xrayOthers: false,
   peelMode: false,
+  multiSelect: false,
+  panMode: false,
   focusRequest: 0,
   relatedContext: [],
   relatedArteries: [],
@@ -264,7 +269,10 @@ export default function Home() {
         setPanel(p => (p === 'landmarks' ? null : 'landmarks'));
       } else if (e.key === 'p' || e.key === 'P') {
         e.preventDefault();
-        setState(s => ({...s, peelMode: !s.peelMode, pinMode: false}));
+        setState(s => ({...s, peelMode: !s.peelMode, pinMode: false, multiSelect: false}));
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        setState(s => ({...s, panMode: !s.panMode, rotate: false}));
       } else if (e.key === 'x' || e.key === 'X') {
         e.preventDefault();
         setState(s => ({...s, xrayOthers: !s.xrayOthers}));
@@ -277,7 +285,7 @@ export default function Home() {
       } else if (e.key === 'Escape') {
         setPanel(null);
         setPendingPinPos(null);
-        setState(s => (s.peelMode || s.pinMode ? {...s, peelMode: false, pinMode: false} : s));
+        setState(s => (s.peelMode || s.pinMode || s.multiSelect ? {...s, peelMode: false, pinMode: false, multiSelect: false} : s));
       }
     };
     window.addEventListener('keydown', key);
@@ -356,7 +364,24 @@ export default function Home() {
     [atlas, landmarksData],
   );
   const activeSystems = SYSTEMS.filter(s => counts[s.id] > 0);
+  const supById = useMemo(
+    () => new Map((landmarksData?.supplements ?? []).map(sp => [sp.id, sp])),
+    [landmarksData],
+  );
   const selectedParts = state.selected.map(id => parts.get(id)).filter((p): p is NonNullable<typeof p> => !!p);
+  const selectedEntries = useMemo(
+    () =>
+      state.selected
+        .map(id => {
+          const p = parts.get(id);
+          if (p) return {id, zh: getPartMeta(p, kb).zh, isPart: true};
+          const sp = supById.get(id);
+          if (sp) return {id, zh: sp.zh, isPart: false};
+          return null;
+        })
+        .filter((x): x is {id: string; zh: string; isPart: boolean} => !!x),
+    [state.selected, parts, supById, kb],
+  );
   const selected = selectedParts[0];
   const system = SYSTEMS.find(s => s.id === selected?.system);
   const hiddenSet = useMemo(() => new Set(state.hiddenParts ?? []), [state.hiddenParts]);
@@ -485,9 +510,43 @@ export default function Home() {
   }, [atlas, choose]);
 
   const choosePart = useCallback(
-    (id: string, autoFocus = false) => {
+    (id: string, autoFocus = false, additive = false) => {
       const p = parts.get(id);
       if (!p) return;
+      if (additive) {
+        const exists = state.selected.includes(id);
+        const nextSelected = exists ? state.selected.filter(x => x !== id) : [...state.selected, id];
+        const primaryId = nextSelected.length > 0 ? nextSelected[nextSelected.length - 1] : null;
+        const primaryPart = primaryId ? parts.get(primaryId) : null;
+        if (primaryPart) {
+          const pc = conceptsById.get(primaryPart.conceptId);
+          setChosen(
+            pc ? {...pc, elements: nextSelected} : {id: primaryPart.conceptId, name: primaryPart.name, elements: nextSelected},
+          );
+        } else {
+          setChosen(null);
+        }
+        setChosenLandmark(null);
+        setChosenSupplement(null);
+        setAutoClippedNotice(false);
+        setActiveRelMode('none');
+        setState(s => ({
+          ...s,
+          selected: nextSelected,
+          selectedLandmarkId: null,
+          selectedSupplementId: null,
+          hiddenParts: (s.hiddenParts ?? []).filter(hid => hid !== id),
+          relatedContext: [],
+          relatedArteries: [],
+          relatedNerves: [],
+          isolate: nextSelected.length === 0 ? false : s.isolate,
+          rotate: false,
+          focusRequest: autoFocus ? (s.focusRequest ?? 0) + 1 : s.focusRequest,
+        }));
+        if (nextSelected.length === 0) setDetails(false);
+        setPanel(null);
+        return;
+      }
       const concept = conceptsById.get(p.conceptId);
       setChosen(concept ? {...concept, elements: [id]} : {id: p.conceptId, name: p.name, elements: [id]});
       setChosenLandmark(null);
@@ -513,7 +572,31 @@ export default function Home() {
       setDetails(true);
       setPanel(null);
     },
-    [parts, conceptsById, computePartAnchor, anchorClipping, kb],
+    [parts, state.selected, conceptsById, computePartAnchor, anchorClipping, kb],
+  );
+
+  const removeSelectedPart = useCallback(
+    (id: string) => {
+      const nextSelected = state.selected.filter(x => x !== id);
+      const primaryId = nextSelected.length > 0 ? nextSelected[nextSelected.length - 1] : null;
+      const primaryPart = primaryId ? parts.get(primaryId) : null;
+      const primarySup = primaryId ? supById.get(primaryId) : null;
+      if (primaryPart) {
+        const pc = conceptsById.get(primaryPart.conceptId);
+        setChosen(pc ? {...pc, elements: nextSelected} : {id: primaryPart.conceptId, name: primaryPart.name, elements: nextSelected});
+      } else if (primarySup) {
+        setChosen({id: primarySup.id, name: primarySup.zh, elements: nextSelected});
+      } else {
+        setChosen(null);
+        setDetails(false);
+      }
+      setState(s => ({
+        ...s,
+        selected: nextSelected,
+        isolate: nextSelected.length === 0 ? false : s.isolate,
+      }));
+    },
+    [state.selected, parts, supById, conceptsById],
   );
 
   const chooseLandmark = useCallback(
@@ -588,7 +671,43 @@ export default function Home() {
   );
 
   const chooseSupplement = useCallback(
-    (sp: SupplementalItem) => {
+    (sp: SupplementalItem, additive = false) => {
+      if (additive) {
+        const exists = state.selected.includes(sp.id);
+        const nextSelected = exists ? state.selected.filter(x => x !== sp.id) : [...state.selected, sp.id];
+        const primaryId = nextSelected.length > 0 ? nextSelected[nextSelected.length - 1] : null;
+        const primaryPart = primaryId ? parts.get(primaryId) : null;
+        const primarySup = primaryId ? supById.get(primaryId) : null;
+        if (primaryPart) {
+          const pc = conceptsById.get(primaryPart.conceptId);
+          setChosen(pc ? {...pc, elements: nextSelected} : {id: primaryPart.conceptId, name: primaryPart.name, elements: nextSelected});
+          setChosenSupplement(null);
+        } else if (primarySup) {
+          setChosen({id: primarySup.id, name: primarySup.zh, elements: nextSelected});
+          setChosenSupplement(null);
+        } else {
+          setChosen(null);
+          setChosenSupplement(null);
+        }
+        setChosenLandmark(null);
+        setAutoClippedNotice(false);
+        setActiveRelMode('none');
+        setState(s => ({
+          ...s,
+          selected: nextSelected,
+          selectedLandmarkId: null,
+          selectedSupplementId: null,
+          relatedContext: [],
+          relatedArteries: [],
+          relatedNerves: [],
+          isolate: nextSelected.length === 0 ? false : s.isolate,
+          rotate: false,
+          hiddenParts: (s.hiddenParts ?? []).filter(id => id !== sp.id),
+        }));
+        if (nextSelected.length === 0) setDetails(false);
+        setPanel(null);
+        return;
+      }
       setChosen(null);
       setChosenLandmark(null);
       setChosenSupplement(sp);
@@ -620,7 +739,7 @@ export default function Home() {
       setDetails(true);
       setPanel(null);
     },
-    [anchorClipping],
+    [state.selected, parts, supById, conceptsById, anchorClipping],
   );
 
   const handlePeelPart = useCallback((id: string) => {
@@ -974,7 +1093,7 @@ export default function Home() {
   };
 
   const hiddenCount = state.hiddenParts?.length ?? 0;
-  const inspectorHasContent = (selectedParts.length > 0 && !!chosen) || !!chosenLandmark || !!chosenSupplement;
+  const inspectorHasContent = (selectedEntries.length > 0 && !!chosen) || !!chosenLandmark || !!chosenSupplement;
 
   return (
     <main className="studio">
@@ -986,9 +1105,9 @@ export default function Home() {
           landmarksData={landmarksData}
           customLandmarks={customLandmarks}
           state={{...state, inspectorOpen: details && inspectorHasContent}}
-          onSelect={id => choosePart(id, false)}
+          onSelect={(id, additive) => choosePart(id, false, additive)}
           onSelectLandmark={chooseLandmark}
-          onSelectSupplement={chooseSupplement}
+          onSelectSupplement={(sp, additive) => chooseSupplement(sp, additive)}
           onPickPoint={pos => setPendingPinPos(pos)}
           onPeel={handlePeelPart}
           onProgress={n => {
@@ -1041,6 +1160,7 @@ export default function Home() {
       </header>
 
       <nav className="top-actions" aria-label="探索面板">
+        <AuthorAnnouncements/>
         <Button
           variant="ghost"
           className={`motion-trigger ${state.motion?.active ? 'active' : ''}`}
@@ -1081,11 +1201,21 @@ export default function Home() {
         <Button
           variant="ghost"
           className={state.peelMode ? 'active peel-active' : ''}
-          onClick={() => setState(s => ({...s, peelMode: !s.peelMode, pinMode: false}))}
+          onClick={() => setState(s => ({...s, peelMode: !s.peelMode, pinMode: false, multiSelect: false}))}
           title="洋葱式逐层剥离模式 (快捷键 P)"
         >
           <EyeOff size={17} />
           <span>剥离{hiddenCount > 0 ? ` (${hiddenCount})` : ''}</span>
+        </Button>
+        <Button
+          variant="ghost"
+          className={state.multiSelect ? 'active' : ''}
+          aria-pressed={!!state.multiSelect}
+          onClick={() => setState(s => ({...s, multiSelect: !s.multiSelect, peelMode: false, pinMode: false}))}
+          title="多选模式：点击多个结构累加选中（桌面端也可按住 Shift 点击）"
+        >
+          <ListChecks size={17} />
+          <span>多选{state.multiSelect && state.selected.length > 0 ? ` (${state.selected.length})` : ''}</span>
         </Button>
         <Button
           variant="ghost"
@@ -1111,7 +1241,6 @@ export default function Home() {
           onOpenMotion={motionId => selectJointMotion(motionId)}
           onOpenPreset={handleAiOpenPreset}
         />
-        <AuthorAnnouncements/>
         <FundingTracker/>
         <AuthorSupport/>
         <Button
@@ -1128,18 +1257,65 @@ export default function Home() {
         </Button>
       </nav>
 
-      {/* Floating Peel / Pin Calibrator Status Bar */}
-      {(state.peelMode || state.pinMode || hiddenCount > 0) && (
+      {/* Floating Peel / Multi-Select / Pin Calibrator Status Bar */}
+      {(state.peelMode || state.pinMode || state.multiSelect || hiddenCount > 0) && (
         <div className="peel-banner glass" role="status">
-          <span className={`peel-dot ${state.peelMode || state.pinMode ? 'live' : ''}`} />
+          <span className={`peel-dot ${state.peelMode || state.pinMode || state.multiSelect ? 'live' : ''}`} />
           <span>
             {state.pinMode
               ? '3D 标点校准模式：切开任意剖面并点击模型表面，即可定位新增解剖地标'
               : state.peelMode
                 ? '逐层剥离模式：点击任意组织即剥离（Shift+点击查看）'
-                : `已剥离隐藏 ${hiddenCount} 个结构`}
+                : state.multiSelect
+                  ? `多选模式：点击累加或取消（已选 ${state.selected.length} 个）`
+                  : `已剥离隐藏 ${hiddenCount} 个结构`}
           </span>
-          {hiddenCount > 0 && !state.pinMode && (
+          {state.multiSelect && !state.pinMode && !state.peelMode && (
+            <>
+              {state.selected.length > 0 && (
+                <>
+                  <Button
+                    variant="ghost"
+                    className="peel-btn"
+                    onClick={() => setState(s => ({...s, focusRequest: (s.focusRequest ?? 0) + 1, isolate: false}))}
+                    title="聚焦所有已选结构"
+                  >
+                    <Crosshair size={13} /> 聚焦
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="peel-btn"
+                    onClick={() => setState(s => ({...s, isolate: !s.isolate, explode: 0}))}
+                    title="孤立显示已选结构"
+                  >
+                    <Focus size={13} /> {state.isolate ? '显示全部' : '孤立'}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="peel-btn"
+                    onClick={() => setDetails(true)}
+                  >
+                    详情
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="peel-btn"
+                    onClick={() => {
+                      setChosen(null);
+                      setDetails(false);
+                      setState(s => ({...s, selected: [], isolate: false}));
+                    }}
+                  >
+                    清空
+                  </Button>
+                </>
+              )}
+              <Button variant="ghost" className="peel-btn peel-done" onClick={() => setState(s => ({...s, multiSelect: false}))}>
+                退出多选
+              </Button>
+            </>
+          )}
+          {hiddenCount > 0 && !state.pinMode && !state.multiSelect && (
             <>
               <Button variant="ghost" className="peel-btn" onClick={undoPeel} title="撤销上一步剥离 (Ctrl+Z)">
                 <Undo2 size={14} /> 撤销 ({hiddenCount})
@@ -1503,7 +1679,7 @@ export default function Home() {
                 className={`rel-btn ${state.pinMode ? 'active' : ''}`}
                 onClick={() => {
                   setPanel(null);
-                  setState(s => ({...s, pinMode: !s.pinMode, peelMode: false, showLandmarks: true}));
+                  setState(s => ({...s, pinMode: !s.pinMode, peelMode: false, multiSelect: false, showLandmarks: true}));
                 }}
               >
                 <Plus size={13} /> 3D 标点校准模式
@@ -2130,6 +2306,24 @@ export default function Home() {
         <i />
         <Button
           variant="ghost"
+          className={state.panMode || state.explode >= 0.8 ? 'active' : ''}
+          aria-pressed={!!state.panMode || state.explode >= 0.8}
+          disabled={state.explode >= 0.8}
+          onClick={() => setState(s => ({...s, panMode: !s.panMode, rotate: false}))}
+          title={
+            state.explode >= 0.8
+              ? '展开总览模式固定为平移拖动'
+              : state.panMode
+                ? '当前为平移拖动，点击切换回旋转 (快捷键 M)'
+                : '当前为旋转视角，点击切换为平移拖动 (快捷键 M)'
+          }
+          aria-label={state.panMode || state.explode >= 0.8 ? '切换为旋转视角' : '切换为平移拖动'}
+        >
+          {state.panMode || state.explode >= 0.8 ? <Hand size={17} /> : <Rotate3d size={17} />}
+        </Button>
+        <i />
+        <Button
+          variant="ghost"
           disabled={state.explode >= 0.4}
           aria-label={state.rotate ? '暂停旋转' : '旋转人体'}
           title="自动旋转"
@@ -2491,6 +2685,41 @@ export default function Home() {
               </div>
 
               <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`}>
+                {selectedEntries.length > 1 && (
+                  <div className="member-list selected-member-top">
+                    <h3>已选结构 ({selectedEntries.length})</h3>
+                    {selectedEntries.slice(0, 50).map(item => (
+                      <div className="selected-member-row" key={item.id}>
+                        <Button
+                          variant="ghost"
+                          className="selected-member-pick"
+                          onClick={() => {
+                            if (item.isPart) {
+                              choosePart(item.id, true, false);
+                            } else {
+                              const sp = supById.get(item.id);
+                              if (sp) chooseSupplement(sp, false);
+                            }
+                          }}
+                        >
+                          <span>{item.zh}</span>
+                          <ChevronRight size={14} />
+                        </Button>
+                        <button
+                          type="button"
+                          className="selected-member-remove"
+                          aria-label={`取消选中 ${item.zh}`}
+                          title="取消选中"
+                          onClick={() => removeSelectedPart(item.id)}
+                        >
+                          <X size={13} />
+                        </button>
+                      </div>
+                    ))}
+                    {selectedEntries.length > 50 && <p>另有 {selectedEntries.length - 50} 个三维结构。</p>}
+                  </div>
+                )}
+
                 {relationCard}
 
                 {chosenMeta?.med ? (
@@ -2535,22 +2764,6 @@ export default function Home() {
                     选中网格数<strong>{state.selected.length.toLocaleString()}</strong>
                   </span>
                 </div>
-
-                {selectedParts.length > 1 && (
-                  <div className="member-list">
-                    <h3>包含的子结构</h3>
-                    {selectedParts.slice(0, 50).map(p => {
-                      const pm = getPartMeta(p, kb);
-                      return (
-                        <Button variant="ghost" key={p.id} onClick={() => choosePart(p.id, true)}>
-                          <span>{pm.zh}</span>
-                          <ChevronRight size={14} />
-                        </Button>
-                      );
-                    })}
-                    {selectedParts.length > 50 && <p>另有 {selectedParts.length - 50} 个三维结构。</p>}
-                  </div>
-                )}
 
                 <a className="source-link" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">
                   查看 BodyParts3D 原始解剖来源 <ArrowUpRight size={14} />

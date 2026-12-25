@@ -501,6 +501,11 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
   .motion-panel {
     top: 154px;
   }
+  .peel-banner {
+    top: 148px;
+    z-index: 22;
+    max-width: calc(100vw - 40px);
+  }
   .anatomy-search-results {
     max-height: calc(100vh - 240px) !important;
     max-height: calc(100dvh - 240px) !important;
@@ -508,5 +513,68 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
   .detail-sheet {
     top: 154px !important;
     bottom: 156px !important;
+  }
+}
+
+/* Pan mode cursor & multi-select member removal */
+.scene canvas.pan-mode {
+  cursor: move;
+}
+.scene canvas.pan-mode:active {
+  cursor: grabbing;
+}
+.selected-member-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid #18253612;
+}
+.selected-member-top {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+.selected-member-row .selected-member-pick {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  border-bottom: 0;
+  padding: 8px 4px;
+}
+.selected-member-row .selected-member-pick span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.member-list .selected-member-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-bottom: 0;
+  border-radius: 6px;
+  color: #7c8793;
+}
+.member-list .selected-member-remove:hover {
+  background: #dc262614;
+  color: #b91c1c;
+}
+body:has(.detail-sheet) .peel-banner {
+  visibility: hidden;
+}
+.peel-banner {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 4px;
+}
+@media (max-width: 767px) {
+  .peel-banner {
+    white-space: normal;
+    border-radius: 14px;
+    max-width: calc(100vw - 24px);
+    text-align: center;
   }
 }

@@ -31,7 +31,7 @@ export function canNotify(version:string,skip:string|null,later:string|null,now=
   return skip!==version && !(v===version && Number(until)>now);
 }
 
-const hosts=['https://anatomy-3d-pro.pages.dev/','https://senki-zip.github.io/anatomy-3d-pro/'];
+const hosts=['https://anatomy.cfopkit.com/','https://api.anatomy.cfopkit.com/','https://senki-zip.github.io/anatomy-3d-pro/','https://anatomy-3d-pro.pages.dev/'];
 export async function fetchNews(minimum:string):Promise<News>{
   for(const host of hosts){
     const controller=new AbortController();

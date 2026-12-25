@@ -5,8 +5,13 @@ export interface Env {
   GUARD:D1Database;
   QUOTA_KV:KVNamespace;
   TURNSTILE_SECRET:string;
-  BAILIAN_API_KEY:string;
-  AI_MODEL:string;
+  BAILIAN_API_KEY?:string;
+  SDU_API_KEY?:string;
+  SDU_API_BASE?:string;
+  SDU_MODEL?:string;
+  STEPFUN_API_KEY?:string;
+  STEPFUN_MODEL?:string;
+  AI_MODEL?:string;
   ALLOWED_ORIGINS:string;
   USER_DAILY_LIMIT:string;
   SITE_DAILY_LIMIT:string;
@@ -17,7 +22,10 @@ export interface Env {
 }
 const path='/api/ai-tutor';
 const main='https://anatomy-3d-pro.pages.dev';
-const apps=new Set([main,'https://senki-zip.github.io']);
+const domestic='https://anatomy.cfopkit.com';
+const apiCustom='https://api.anatomy.cfopkit.com';
+const apiOrigins=new Set([apiCustom,main]);
+const apps=new Set([domestic,apiCustom,main,'https://senki-zip.github.io']);
 const idPattern=/^[A-Za-z0-9_-]{12,64}$/;
 const encoder=new TextEncoder();
 const bound=(v:string|undefined,def:number)=>v===undefined?def:/^\d{1,8}$/.test(v)?Math.min(Number(v),def):0;
@@ -38,6 +46,48 @@ async function readJson(r:Request|Response,max:number){
   catch{throw new Block(400,'数据格式无效。')}
 }
 
+type ProviderSpec={name:string;url:string;key:string;body:(system:string,content:string)=>Record<string,unknown>;timeoutMs:number};
+
+function getProviders(env:Env):ProviderSpec[]{
+  const list:ProviderSpec[]=[];
+  if(env.SDU_API_KEY){
+    const sduUrl=(env.SDU_API_BASE||'https://xplt.sdu.edu.cn:4000').replace(/\/+$/,'')+'/v1/chat/completions';
+    const sduModel=env.SDU_MODEL||'SDU-AI/DeepSeek-V4-Flash';
+    list.push({
+      name:'sdu',url:sduUrl,key:env.SDU_API_KEY,timeoutMs:15000,
+      body:(system,content)=>({
+        model:sduModel,temperature:0.2,max_tokens:500,
+        chat_template_kwargs:{enable_thinking:false},
+        response_format:{type:'json_object'},
+        messages:[{role:'system',content:system},{role:'user',content}],
+      }),
+    });
+  }
+  if(env.STEPFUN_API_KEY){
+    const stepModel=env.STEPFUN_MODEL||'step-2-mini';
+    list.push({
+      name:'stepfun',url:'https://api.stepfun.com/v1/chat/completions',key:env.STEPFUN_API_KEY,timeoutMs:15000,
+      body:(system,content)=>({
+        model:stepModel,temperature:0.2,max_tokens:500,
+        response_format:{type:'json_object'},
+        messages:[{role:'system',content:system},{role:'user',content}],
+      }),
+    });
+  }
+  if(env.BAILIAN_API_KEY){
+    const qwenModel=env.AI_MODEL||'qwen-plus';
+    list.push({
+      name:'bailian',url:'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',key:env.BAILIAN_API_KEY,timeoutMs:18000,
+      body:(system,content)=>({
+        model:qwenModel,temperature:0.2,max_tokens:450,enable_thinking:false,
+        response_format:{type:'json_object'},
+        messages:[{role:'system',content:system},{role:'user',content}],
+      }),
+    });
+  }
+  return list;
+}
+
 async function askModel(plan:ChatPlan,env:Env):Promise<{reply:string;focusId:string|null}>{
   const allowedIds=new Set<string>();
   if(plan.selected)allowedIds.add(plan.selected.id);
@@ -52,24 +102,34 @@ async function askModel(plan:ChatPlan,env:Env):Promise<{reply:string;focusId:str
   const system=TUTOR_PROMPT;
   const content=JSON.stringify(payload);
   if(encoder.encode(system+content).length>14000)throw Error('input budget');
-  const r=await fetch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',{
-    method:'POST',redirect:'manual',signal:AbortSignal.timeout(18000),
-    headers:{Authorization:'Bearer '+env.BAILIAN_API_KEY,'Content-Type':'application/json'},
-    body:JSON.stringify({model:'qwen-plus',temperature:0.2,max_tokens:450,enable_thinking:false,
-      response_format:{type:'json_object'},messages:[{role:'system',content:system},{role:'user',content}]})
-  });
-  if(!r.ok)throw Error('model unavailable');
-  const msg=(await readJson(r,65536))?.choices?.[0]?.message;
-  if(msg?.tool_calls||msg?.function_call||typeof msg?.content!=='string')throw Error('invalid model reply');
-  let raw=msg.content.trim();
-  if(raw.startsWith('```'))raw=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
-  const result=JSON.parse(raw);
-  if(typeof result?.in_scope!=='boolean'||typeof result?.reply!=='string'||!result.reply.trim())throw Error('invalid json');
-  if(!result.in_scope)return {reply:refusal,focusId:null};
-  const focusId=plan.wantAction&&typeof result.focus_id==='string'&&allowedIds.has(result.focus_id.trim())
-    ? result.focus_id.trim()
-    : null;
-  return {reply:result.reply.trim().slice(0,1200),focusId};
+  const providers=getProviders(env);
+  if(!providers.length)throw Error('no provider');
+  let lastErr:unknown=Error('model unavailable');
+  for(const p of providers){
+    try{
+      const r=await fetch(p.url,{
+        method:'POST',redirect:'manual',signal:AbortSignal.timeout(p.timeoutMs),
+        headers:{Authorization:'Bearer '+p.key,'Content-Type':'application/json'},
+        body:JSON.stringify(p.body(system,content)),
+      });
+      if(!r.ok)throw Error(p.name+' http '+r.status);
+      const msg=(await readJson(r,65536))?.choices?.[0]?.message;
+      if(msg?.tool_calls||msg?.function_call||typeof msg?.content!=='string')throw Error(p.name+' invalid reply');
+      let raw=msg.content.trim();
+      if(raw.startsWith('```'))raw=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
+      const result=JSON.parse(raw);
+      if(typeof result?.in_scope!=='boolean'||typeof result?.reply!=='string'||!result.reply.trim())throw Error(p.name+' invalid json');
+      if(!result.in_scope)return {reply:refusal,focusId:null};
+      const focusId=plan.wantAction&&typeof result.focus_id==='string'&&allowedIds.has(result.focus_id.trim())
+        ? result.focus_id.trim()
+        : null;
+      return {reply:result.reply.trim().slice(0,1200),focusId};
+    }catch(e){
+      lastErr=e;
+      console.log(JSON.stringify({event:'provider_failed',provider:p.name}));
+    }
+  }
+  throw lastErr;
 }
 
 export default {
@@ -83,7 +143,7 @@ export default {
     const send=(data:unknown,status=200)=>Response.json(data,{status,headers});
     const error=(status:number,message:string)=>send({error:message},status);
     try{
-      if(url.origin!==main||![path,path+'/session',path+'/quota'].includes(url.pathname)||url.search)return error(404,'接口不可用。');
+      if(!apiOrigins.has(url.origin)||![path,path+'/session',path+'/quota'].includes(url.pathname)||url.search)return error(404,'接口不可用。');
       if(req.method==='OPTIONS'&&allowed)return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Headers':'Content-Type, Authorization','Access-Control-Allow-Methods':'POST, GET, OPTIONS'}});
       const quotaOnly=url.pathname===path+'/quota';
       if((!allowed&&!(quotaOnly&&!origin))||!req.headers.get('CF-Connecting-IP'))return error(403,'请从官方站点打开助教。');
@@ -127,7 +187,7 @@ export default {
       }else{
         if(!/^Bearer [a-f0-9-]{36}$/.test(auth))return error(401,'请先完成人机验证。');
         const row=await db.prepare('SELECT device, legacy FROM tutor_sessions WHERE token=? AND ip=? AND origin=? AND expires>?')
-          .bind(await digest(auth.slice(7)),ip,origin||main,now).first<{device:string;legacy:string}>();
+          .bind(await digest(auth.slice(7)),ip,origin||url.origin,now).first<{device:string;legacy:string}>();
         if(!row)return error(401,'验证已过期，请重新验证。');
         device=row.device;legacy=row.legacy;
       }
@@ -155,7 +215,7 @@ export default {
       const choice=await lesson(env.ASSETS,req.url,sex,selectedId,message.trim(),limit,siteLimit);
       const direct=async(reply:string,actions=choice.actions)=>send({reply,actions,quota:await quota()});
       if(!choice.chat)return direct(choice.reply);
-      if(env.AI_DISABLED==='1'||!env.BAILIAN_API_KEY||env.AI_MODEL!=='qwen-plus')return direct('AI 助教暂不可用。\n'+choice.reply);
+      if(env.AI_DISABLED==='1'||!getProviders(env).length)return direct('AI 助教暂不可用。\n'+choice.reply);
       // One statement on D1 primary serializes admission and global/device reservations.
       const charge=await db.prepare(`UPDATE tutor_requests SET paid=1,busy=1,budget=1
         WHERE id=? AND budget=0

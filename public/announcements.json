@@ -1,9 +1,118 @@
 {
-  "latestId": "2026-12-24-v1.4.0",
-  "updatedAt": "2026-12-24",
-  "authorNote": "感谢每一位同学、医学生和同行的支持、转发与宝贵反馈！目前「AI 3D 解剖助教」的免费额度由作者自筹阿里云学生抵扣金维持，诚邀热心同学加入运营志愿者行列，或协助提供高校学生额度支持项目长期免费运行。祝大家学业顺利、逢考必过！",
+  "latestId": "2026-12-25-tps-multiselect-domestic",
+  "updatedAt": "2026-12-25",
+  "authorNote": "特别感谢 An-Ordinary-Man 提供独立域名与技术支持！欢迎访问国内推荐站 https://anatomy.cfopkit.com/ ，本次更新重导高精度连续对齐 Z-Anatomy 模型并新增多选与平移切换开关，AI 3D 解剖助教已切至独立接口域名并新增容灾通道。祝大家学业顺利、逢考必过！",
   "contact": "senki@dotmail.com",
   "items": [
+    {
+      "id": "2026-12-25-tps-multiselect-domestic",
+      "date": "2026-12-25",
+      "tag": "重磅更新",
+      "pinned": true,
+      "title": "Z-Anatomy 模型连续重建与精度翻倍、新增多选与平移开关 & 特别鸣谢 An-Ordinary-Man",
+      "summary": "本次更新对全部 935 个 Z-Anatomy 补充结构进行了底层连续配准重建，彻底消除神经/血管跨区断层、面数翻倍至 192 万面且下载体积反降 70%；同步上线「多选模式」与「旋转 / 平移」切换开关，并正式推出国内站 anatomy.cfopkit.com 与独立 AI 接口域名。特别感谢 An-Ordinary-Man 慷慨提供域名与技术支持！",
+      "highlights": [
+        {
+          "label": "特别鸣谢 An-Ordinary-Man & 推荐访问国内新站",
+          "detail": "诚挚感谢开源社区朋友 An-Ordinary-Man（https://github.com/An-Ordinary-Man）为项目提供独立域名与国内部署技术支持！欢迎优先收藏并访问国内新站点：https://anatomy.cfopkit.com/（备用入口：https://api.anatomy.cfopkit.com/ 与 GitHub Pages）。"
+        },
+        {
+          "label": "Z-Anatomy 补充模型连续对齐重建（消除断层 · 补齐臂丛前后股）",
+          "detail": "废除旧版 9 个互不连续的局部缩放盒，改用全身 181 处骨骼/脑干锚点拟合全局连续 3D TPS 非线性形变场重导全部 6 个补充包，并对跨库接口叠加平滑末端拉接；同步补齐此前漏导的 12 个臂丛前后股桥接段（严格按结构 ID 注册关联），彻底修复臂丛、桡/股/腓总神经分支、迷走神经喉支、颈总/颈外动脉、颈内静脉、骶正中动脉、直窦/下矢状窦及喉咽食管交界处的断层错位。"
+        },
+        {
+          "label": "建模精度翻倍 + 体积直降 70%（内置本地 Draco 压缩）",
+          "detail": "取消暴力减面并提升管状神经/血管细分、对原超低模纸片韧带与筋膜做平滑细分、全模型统一 Smooth Shading 与系统级 PBR 材质（消除塑料反光割裂感）。补充模型总三角面数由 97 万提升至 192 万、超低模纸片结构清零；借助内置本地 Draco 解码器，6 个补充包总下载体积反降 70%（22.7 MB → 6.87 MB），弱网与平板加载更轻快。"
+        },
+        {
+          "label": "新增「多选模式」与「旋转 / 平移」切换开关",
+          "detail": "顶栏新增「多选」按钮，支持跨主库与 Z-Anatomy 补充结构连续点选、顶部浮动栏一键聚焦/孤立/查看详情，右侧详情区支持逐项移除；右侧视角工具栏新增「旋转 / 平移」一键切换（快捷键 M），触控板、平板与手机单指即可顺畅平移画面。"
+        },
+        {
+          "label": "AI 3D 解剖助教接入独立接口域名与多模型容灾",
+          "detail": "AI 助教后端已切换至独立域名（api.anatomy.cfopkit.com）绕开 pages.dev 域名阻断，并新增多模型自动容灾通道（直连体验更稳定）；如遇系统代理导致验证异常，可切换直连或规则模式重试。"
+        }
+      ],
+      "links": [
+        {
+          "label": "打开国内推荐站（anatomy.cfopkit.com）",
+          "url": "https://anatomy.cfopkit.com/"
+        },
+        {
+          "label": "致谢 An-Ordinary-Man（GitHub）",
+          "url": "https://github.com/An-Ordinary-Man"
+        },
+        {
+          "label": "下载三端离线安装包（GitHub Releases）",
+          "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases"
+        }
+      ],
+      "closing": "再次衷心感谢 An-Ordinary-Man 提供的域名与技术支持，也感谢每一位反馈断层、精度与交互建议的同学！欢迎继续发邮件至 senki@dotmail.com 提出勘误或建议，祝大家期末顺利、逢考必过！"
+    },
+    {
+      "id": "2026-12-24-domestic-site",
+      "date": "2026-12-24",
+      "tag": "重要通知",
+      "pinned": false,
+      "title": "推荐访问国内站（anatomy.cfopkit.com）· AI 服务暂不可用",
+      "summary": "推荐大家优先使用国内新站点 https://anatomy.cfopkit.com/ 访问人体图谱 PRO（v1.4.0）；当前 AI 3D 解剖助教服务暂不可用，三维图谱全部核心功能均正常免费开放。",
+      "highlights": [
+        {
+          "label": "推荐国内站点",
+          "detail": "请优先收藏并访问国内站点：https://anatomy.cfopkit.com/"
+        },
+        {
+          "label": "AI 服务暂不可用说明",
+          "detail": "目前 AI 3D 解剖助教服务暂不可用（正在切换域名与接入新额度）；浏览、三语检索、分层、剖切、剥离与关节运动等功能均不受影响。"
+        },
+        {
+          "label": "备用访问与离线版",
+          "detail": "如需备用入口可访问 GitHub Pages（https://senki-zip.github.io/anatomy-3d-pro/），或下载 v1.4.0 离线客户端。"
+        }
+      ],
+      "links": [
+        {
+          "label": "打开国内推荐站（anatomy.cfopkit.com）",
+          "url": "https://anatomy.cfopkit.com/"
+        },
+        {
+          "label": "下载 v1.4.0 离线安装包",
+          "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.4.0"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24-domain-notice",
+      "date": "2026-12-24",
+      "tag": "紧急通知",
+      "pinned": false,
+      "title": "主站域名访问异常说明（正在紧急解决中）",
+      "summary": "当前主站默认域名（anatomy-3d-pro.pages.dev）在部分网络环境下出现解析污染/无法打开的情况，我们正在紧急解决中（预计迁移至独立域名）。请暂时无法进入的新老用户耐心等待，感谢大家的理解与支持！",
+      "highlights": [
+        {
+          "label": "备用网页入口（推荐）",
+          "detail": "如主站打不开，可先访问 GitHub Pages 备用站（已同步更新至最新 v1.4.0）：https://senki-zip.github.io/anatomy-3d-pro/"
+        },
+        {
+          "label": "全离线客户端",
+          "detail": "也可直接下载 v1.4.0 离线安装包（Android / Windows / macOS），无需网络即可完整使用三维图谱。"
+        },
+        {
+          "label": "处理进度",
+          "detail": "正在推进独立域名配置，切换完成后将第一时间在本公告栏与相关渠道同步。"
+        }
+      ],
+      "links": [
+        {
+          "label": "打开 GitHub 备用站（v1.4.0）",
+          "url": "https://senki-zip.github.io/anatomy-3d-pro/"
+        },
+        {
+          "label": "下载 v1.4.0 离线安装包",
+          "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.4.0"
+        }
+      ]
+    },
     {
       "id": "2026-12-24-v1.4.0",
       "date": "2026-12-24",

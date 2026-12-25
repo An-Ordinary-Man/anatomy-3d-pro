@@ -30223,5 +30223,209 @@
    "note": "",
    "ref": "V"
   }
+ },
+ "SUP_Anterior_division_of_superior_trunk_of_brachial_plexus_l": {
+  "parent": {
+   "to": [
+    "SUP_Superior_trunk_of_brachial_plexus_l"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Musculocutaneous_nerve_l",
+    "SUP_Median_nerve_l",
+    "SUP_Lateral_pectoral_nerve_l"
+   ],
+   "note": "与中干前股汇合形成臂丛外侧束",
+   "ref": "N"
+  }
+ },
+ "SUP_Anterior_division_of_middle_trunk_of_brachial_plexus_l": {
+  "parent": {
+   "to": [
+    "SUP_Middle_trunk_of_brachial_plexus_l"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Musculocutaneous_nerve_l",
+    "SUP_Median_nerve_l",
+    "SUP_Lateral_pectoral_nerve_l"
+   ],
+   "note": "与上干前股汇合形成臂丛外侧束",
+   "ref": "N"
+  }
+ },
+ "SUP_Anterior_division_of_inferior_trunk_of_brachial_plexus_l": {
+  "parent": {
+   "to": [
+    "SUP_Inferior_trunk_of_brachial_plexus_l"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Ulnar_nerve_l",
+    "SUP_Median_nerve_l",
+    "SUP_Medial_pectoral_nerve_l"
+   ],
+   "note": "延续形成臂丛内侧束",
+   "ref": "N"
+  }
+ },
+ "SUP_Posterior_division_of_superior_trunk_of_brachial_plexus_l": {
+  "parent": {
+   "to": [
+    "SUP_Superior_trunk_of_brachial_plexus_l"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Posterior_cord_of_brachial_plexus_l"
+   ],
+   "note": "与中、下干后股汇合形成臂丛后束",
+   "ref": "N"
+  }
+ },
+ "SUP_Posterior_division_of_middle_trunk_of_brachial_plexus_l": {
+  "parent": {
+   "to": [
+    "SUP_Middle_trunk_of_brachial_plexus_l"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Posterior_cord_of_brachial_plexus_l"
+   ],
+   "note": "与上、下干后股汇合形成臂丛后束",
+   "ref": "N"
+  }
+ },
+ "SUP_Posterior_division_of_inferior_trunk_of_brachial_plexus_l": {
+  "parent": {
+   "to": [
+    "SUP_Inferior_trunk_of_brachial_plexus_l"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Posterior_cord_of_brachial_plexus_l"
+   ],
+   "note": "与上、中干后股汇合形成臂丛后束",
+   "ref": "N"
+  }
+ },
+ "SUP_Anterior_division_of_superior_trunk_of_brachial_plexus_r": {
+  "parent": {
+   "to": [
+    "SUP_Superior_trunk_of_brachial_plexus_r"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Musculocutaneous_nerve_r",
+    "SUP_Median_nerve_r",
+    "SUP_Lateral_pectoral_nerve_r"
+   ],
+   "note": "与中干前股汇合形成臂丛外侧束",
+   "ref": "N"
+  }
+ },
+ "SUP_Anterior_division_of_middle_trunk_of_brachial_plexus_r": {
+  "parent": {
+   "to": [
+    "SUP_Middle_trunk_of_brachial_plexus_r"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Musculocutaneous_nerve_r",
+    "SUP_Median_nerve_r",
+    "SUP_Lateral_pectoral_nerve_r"
+   ],
+   "note": "与上干前股汇合形成臂丛外侧束",
+   "ref": "N"
+  }
+ },
+ "SUP_Anterior_division_of_inferior_trunk_of_brachial_plexus_r": {
+  "parent": {
+   "to": [
+    "SUP_Inferior_trunk_of_brachial_plexus_r"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Ulnar_nerve_r",
+    "SUP_Median_nerve_r",
+    "SUP_Medial_pectoral_nerve_r"
+   ],
+   "note": "延续形成臂丛内侧束",
+   "ref": "N"
+  }
+ },
+ "SUP_Posterior_division_of_superior_trunk_of_brachial_plexus_r": {
+  "parent": {
+   "to": [
+    "SUP_Superior_trunk_of_brachial_plexus_r"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Posterior_cord_of_brachial_plexus_r"
+   ],
+   "note": "与中、下干后股汇合形成臂丛后束",
+   "ref": "N"
+  }
+ },
+ "SUP_Posterior_division_of_middle_trunk_of_brachial_plexus_r": {
+  "parent": {
+   "to": [
+    "SUP_Middle_trunk_of_brachial_plexus_r"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Posterior_cord_of_brachial_plexus_r"
+   ],
+   "note": "与上、下干后股汇合形成臂丛后束",
+   "ref": "N"
+  }
+ },
+ "SUP_Posterior_division_of_inferior_trunk_of_brachial_plexus_r": {
+  "parent": {
+   "to": [
+    "SUP_Inferior_trunk_of_brachial_plexus_r"
+   ],
+   "note": "",
+   "ref": "N"
+  },
+  "branch": {
+   "to": [
+    "SUP_Posterior_cord_of_brachial_plexus_r"
+   ],
+   "note": "与上、中干后股汇合形成臂丛后束",
+   "ref": "N"
+  }
  }
 }

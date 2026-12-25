@@ -43,6 +43,8 @@ export interface SceneState {
   ghostSystems?: SystemId[];
   xrayOthers?: boolean;
   peelMode?: boolean;
+  multiSelect?: boolean;
+  panMode?: boolean;
   focusRequest?: number;
   relatedContext?: string[];
   relatedArteries?: string[];

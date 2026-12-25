@@ -40,8 +40,9 @@ export interface AiChatResponse {
 }
 
 const DEVICE_ID_KEY = 'anatomy_pro_device_id';
-const HOME = 'https://anatomy-3d-pro.pages.dev';
-const endpoint = location.origin === HOME ? '/api/ai-tutor' : HOME + '/api/ai-tutor';
+const API_HOME = 'https://api.anatomy.cfopkit.com';
+const LEGACY_HOME = 'https://anatomy-3d-pro.pages.dev';
+const endpoint = location.origin === API_HOME || location.origin === LEGACY_HOME ? '/api/ai-tutor' : API_HOME + '/api/ai-tutor';
 export const CONTACT_EMAIL = 'senki@dotmail.com';
 
 export function getDeviceId(): string {
@@ -72,7 +73,7 @@ export class AiTutorError extends Error {
 export interface Session {token:string;expires:number;quota:AiQuota}
 type Turnstile={render:(el:HTMLElement,opts:Record<string,unknown>)=>string;remove:(id:string)=>void};
 declare global { interface Window { turnstile?:Turnstile } }
-const supported=['https://anatomy-3d-pro.pages.dev','https://senki-zip.github.io'];
+const supported=['https://anatomy.cfopkit.com','https://api.anatomy.cfopkit.com','https://anatomy-3d-pro.pages.dev','https://senki-zip.github.io'];
 export function challenge(host:HTMLElement,success:(token:string)=>void,fail:(note:string)=>void){
   if(!supported.includes(location.origin)){
     fail('助教仅在官方在线图谱开放。离线版请访问主站。');

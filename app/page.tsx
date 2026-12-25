@@ -21,6 +21,7 @@ import {
   ArrowUpRight,
   ChevronDown,
   ChevronRight,
+  ChevronUp,
   Crosshair,
   Download,
   Eye,
@@ -368,18 +369,22 @@ export default function Home() {
     () => new Map((landmarksData?.supplements ?? []).map(sp => [sp.id, sp])),
     [landmarksData],
   );
+  const [multiListOpen, setMultiListOpen] = useState(true);
   const selectedParts = state.selected.map(id => parts.get(id)).filter((p): p is NonNullable<typeof p> => !!p);
   const selectedEntries = useMemo(
     () =>
       state.selected
         .map(id => {
           const p = parts.get(id);
-          if (p) return {id, zh: getPartMeta(p, kb).zh, isPart: true};
+          if (p) {
+            const sysColor = SYSTEMS.find(s => s.id === p.system)?.color ?? '#458a85';
+            return {id, zh: getPartMeta(p, kb).zh, isPart: true, color: sysColor};
+          }
           const sp = supById.get(id);
-          if (sp) return {id, zh: sp.zh, isPart: false};
+          if (sp) return {id, zh: sp.zh, isPart: false, color: sp.color || '#458a85'};
           return null;
         })
-        .filter((x): x is {id: string; zh: string; isPart: boolean} => !!x),
+        .filter((x): x is {id: string; zh: string; isPart: boolean; color: string} => !!x),
     [state.selected, parts, supById, kb],
   );
   const selected = selectedParts[0];
@@ -573,6 +578,66 @@ export default function Home() {
       setPanel(null);
     },
     [parts, state.selected, conceptsById, computePartAnchor, anchorClipping, kb],
+  );
+
+  const addToSelection = useCallback(
+    (incomingIds: string[], autoFocus = true) => {
+      const validIds = incomingIds.filter(id => parts.has(id) || supById.has(id));
+      if (validIds.length === 0) return;
+      const base =
+        state.selected.length > 0
+          ? state.selected
+          : state.selectedSupplementId
+            ? [state.selectedSupplementId]
+            : [];
+      const nextSelected = [...base];
+      for (const id of validIds) {
+        if (!nextSelected.includes(id)) nextSelected.push(id);
+      }
+      const primaryId = nextSelected[nextSelected.length - 1];
+      const primaryPart = parts.get(primaryId);
+      const primarySup = supById.get(primaryId);
+      if (primaryPart) {
+        const pc = conceptsById.get(primaryPart.conceptId);
+        setChosen(pc ? {...pc, elements: nextSelected} : {id: primaryPart.conceptId, name: primaryPart.name, elements: nextSelected});
+      } else if (primarySup) {
+        setChosen({id: primarySup.id, name: primarySup.zh, elements: nextSelected});
+      }
+      setChosenLandmark(null);
+      setChosenSupplement(null);
+      setAutoClippedNotice(false);
+      setActiveRelMode('none');
+      setMultiListOpen(true);
+
+      const addedSystems = new Set<SystemId>();
+      const addedSupGroups = new Set<SupplementGroup>();
+      for (const id of validIds) {
+        const p = parts.get(id);
+        if (p) addedSystems.add(p.system);
+        const sp = supById.get(id);
+        if (sp) {
+          if (sp.system) addedSystems.add(sp.system);
+          addedSupGroups.add(sp.group);
+        }
+      }
+
+      setState(s => ({
+        ...s,
+        selected: nextSelected,
+        selectedLandmarkId: null,
+        selectedSupplementId: null,
+        visible: Array.from(new Set([...s.visible, ...addedSystems])),
+        supplementGroups: Array.from(new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), ...addedSupGroups])),
+        hiddenParts: (s.hiddenParts ?? []).filter(hid => !validIds.includes(hid)),
+        relatedContext: [],
+        relatedArteries: [],
+        relatedNerves: [],
+        rotate: false,
+        focusRequest: autoFocus ? (s.focusRequest ?? 0) + 1 : s.focusRequest,
+      }));
+      setPanel(null);
+    },
+    [state.selected, state.selectedSupplementId, parts, supById, conceptsById],
   );
 
   const removeSelectedPart = useCallback(
@@ -1211,8 +1276,29 @@ export default function Home() {
           variant="ghost"
           className={state.multiSelect ? 'active' : ''}
           aria-pressed={!!state.multiSelect}
-          onClick={() => setState(s => ({...s, multiSelect: !s.multiSelect, peelMode: false, pinMode: false}))}
-          title="多选模式：点击多个结构累加选中（桌面端也可按住 Shift 点击）"
+          onClick={() => {
+            if (!state.multiSelect) {
+              setMultiListOpen(true);
+              if (state.selectedSupplementId && state.selected.length === 0) {
+                const sp = supById.get(state.selectedSupplementId);
+                if (sp) {
+                  setChosen({id: sp.id, name: sp.zh, elements: [sp.id]});
+                  setChosenSupplement(null);
+                }
+                setState(s => ({
+                  ...s,
+                  multiSelect: true,
+                  peelMode: false,
+                  pinMode: false,
+                  selected: s.selectedSupplementId ? [s.selectedSupplementId] : s.selected,
+                  selectedSupplementId: null,
+                }));
+                return;
+              }
+            }
+            setState(s => ({...s, multiSelect: !s.multiSelect, peelMode: false, pinMode: false}));
+          }}
+          title="多选模式：点击或搜索结构累加选中（桌面端也可按住 Shift 点击）"
         >
           <ListChecks size={17} />
           <span>多选{state.multiSelect && state.selected.length > 0 ? ` (${state.selected.length})` : ''}</span>
@@ -1267,11 +1353,19 @@ export default function Home() {
               : state.peelMode
                 ? '逐层剥离模式：点击任意组织即剥离（Shift+点击查看）'
                 : state.multiSelect
-                  ? `多选模式：点击累加或取消（已选 ${state.selected.length} 个）`
+                  ? `多选模式：点击或搜索加入（已选 ${state.selected.length} 个）`
                   : `已剥离隐藏 ${hiddenCount} 个结构`}
           </span>
           {state.multiSelect && !state.pinMode && !state.peelMode && (
             <>
+              <Button
+                variant="ghost"
+                className={`peel-btn ${multiListOpen ? 'peel-btn-on' : ''}`}
+                onClick={() => setMultiListOpen(o => !o)}
+                title="展开或收起已选结构编辑列表"
+              >
+                {multiListOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />} 已选列表 ({state.selected.length})
+              </Button>
               {state.selected.length > 0 && (
                 <>
                   <Button
@@ -1343,6 +1437,77 @@ export default function Home() {
             </Button>
           )}
         </div>
+      )}
+
+      {/* Editable Multi-Select List Tray */}
+      {state.multiSelect && multiListOpen && !state.pinMode && !state.peelMode && !details && panel !== 'search' && panel !== 'clip' && panel !== 'landmarks' && panel !== 'ai' && (
+        <aside className="multi-select-panel glass" aria-label="多选已选结构列表">
+          <div className="multi-panel-head">
+            <span>已选结构 ({selectedEntries.length})</span>
+            <div className="multi-panel-actions">
+              {selectedEntries.length > 0 && (
+                <button
+                  type="button"
+                  className="multi-panel-clear"
+                  onClick={() => {
+                    setChosen(null);
+                    setDetails(false);
+                    setState(s => ({...s, selected: [], isolate: false}));
+                  }}
+                >
+                  清空
+                </button>
+              )}
+              <button
+                type="button"
+                className="multi-panel-close"
+                aria-label="收起已选列表"
+                title="收起列表"
+                onClick={() => setMultiListOpen(false)}
+              >
+                <X size={14} />
+              </button>
+            </div>
+          </div>
+          {selectedEntries.length === 0 ? (
+            <p className="multi-panel-empty">点击 3D 结构或通过「三语检索」搜索，选中的结构将自动加入此列表。</p>
+          ) : (
+            <div className="multi-panel-list">
+              {selectedEntries.map(item => (
+                <div className="multi-panel-row" key={item.id}>
+                  <button
+                    type="button"
+                    className="multi-panel-pick"
+                    title="定位并高亮该结构"
+                    onClick={() => {
+                      const p = parts.get(item.id);
+                      const sp = supById.get(item.id);
+                      if (p) {
+                        const pc = conceptsById.get(p.conceptId);
+                        setChosen(pc ? {...pc, elements: state.selected} : {id: p.conceptId, name: p.name, elements: state.selected});
+                      } else if (sp) {
+                        setChosen({id: sp.id, name: sp.zh, elements: state.selected});
+                      }
+                      setState(s => ({...s, focusRequest: (s.focusRequest ?? 0) + 1}));
+                    }}
+                  >
+                    <span className="multi-panel-dot" style={{background: item.color}} />
+                    <span className="multi-panel-name">{item.zh}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="multi-panel-remove"
+                    aria-label={`从多选列表删除 ${item.zh}`}
+                    title="移出列表"
+                    onClick={() => removeSelectedPart(item.id)}
+                  >
+                    <X size={13} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </aside>
       )}
 
       {/* Pin Calibrator Save Popup */}
@@ -1591,7 +1756,7 @@ export default function Home() {
                           <button
                             key={p.id}
                             className={`sublist-item ${state.selected.includes(p.id) ? 'selected' : ''} ${isPeeled ? 'peeled' : ''}`}
-                            onClick={() => choosePart(p.id, true)}
+                            onClick={() => (state.multiSelect ? addToSelection([p.id], true) : choosePart(p.id, true))}
                           >
                             <span className="sublist-zh">{meta.zh}</span>
                             {meta.en && <span className="sublist-en">{meta.en}</span>}
@@ -1603,8 +1768,8 @@ export default function Home() {
                         return (
                           <button
                             key={sp.id}
-                            className={`sublist-item ${state.selectedSupplementId === sp.id ? 'selected' : ''} ${isPeeled ? 'peeled' : ''}`}
-                            onClick={() => chooseSupplement(sp)}
+                            className={`sublist-item ${state.selectedSupplementId === sp.id || state.selected.includes(sp.id) ? 'selected' : ''} ${isPeeled ? 'peeled' : ''}`}
+                            onClick={() => (state.multiSelect ? addToSelection([sp.id], true) : chooseSupplement(sp))}
                           >
                             <span className="sublist-zh">{sp.zh}</span>
                             {sp.en && <span className="sublist-en">{sp.en}</span>}
@@ -2178,7 +2343,10 @@ export default function Home() {
       {panel === 'search' && (
         <section className="search-panel glass" aria-label="三语查找解剖结构与地标">
           <div className="panel-heading">
-            <span>全量三语检索（实体网格 + 隐窝地标 + 补充神经/韧带）</span>
+            <span className="search-heading-wrap">
+              <span>全量三语检索（实体网格 + 隐窝地标 + 补充神经/韧带）</span>
+              {state.multiSelect && <span className="multi-search-badge">多选模式 · 选中自动加入列表</span>}
+            </span>
             <Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label="关闭搜索">
               <X size={18} />
             </Button>
@@ -2189,8 +2357,13 @@ export default function Home() {
             onValueChange={value => {
               if (!value) return;
               if (value.kind === 'landmark') chooseLandmark(value.landmark);
-              else if (value.kind === 'supplement') chooseSupplement(value.supplement);
-              else choose(value.concept, true);
+              else if (value.kind === 'supplement') {
+                if (state.multiSelect) addToSelection([value.supplement.id], true);
+                else chooseSupplement(value.supplement);
+              } else {
+                if (state.multiSelect) addToSelection(value.concept.elements, true);
+                else choose(value.concept, true);
+              }
             }}
             inputValue={query}
             onInputValueChange={setQuery}
@@ -2685,7 +2858,7 @@ export default function Home() {
               </div>
 
               <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`}>
-                {selectedEntries.length > 1 && (
+                {(selectedEntries.length > 1 || (state.multiSelect && selectedEntries.length > 0)) && (
                   <div className="member-list selected-member-top">
                     <h3>已选结构 ({selectedEntries.length})</h3>
                     {selectedEntries.slice(0, 50).map(item => (

@@ -1,9 +1,51 @@
 {
-  "latestId": "2026-12-26-christmas",
+  "latestId": "2026-12-26-v1.4.4",
   "updatedAt": "2026-12-26",
-  "authorNote": "特别感谢 An-Ordinary-Man 提供独立域名与技术支持！当前推荐直接访问最新独立域名站点 https://api.anatomy.cfopkit.com/（已上线 v1.4.3 高精度连续对齐模型、多选/平移开关与 AI 3D 解剖助教）。祝大家圣诞节快乐、学业顺利、逢考必过！",
+  "authorNote": "特别感谢 An-Ordinary-Man 提供独立域名与技术支持！v1.4.4 已发布并同步上线 https://api.anatomy.cfopkit.com/（全面修复筋膜模式显示、左侧 51 个筋膜法线翻转与肌面重叠，并勘误右肺/肾段动脉 FMA 归属）。祝大家圣诞节快乐、期末逢考必过！",
   "contact": "senki@dotmail.com",
   "items": [
+    {
+      "id": "2026-12-26-v1.4.4",
+      "date": "2026-12-26",
+      "version": "v1.4.4",
+      "tag": "v1.4.4 修复更新",
+      "pinned": true,
+      "title": "v1.4.4：筋膜模式与左侧全筋膜显示修复、肌面重叠校准 & 肾段动脉 FMA 勘误",
+      "summary": "v1.4.4 集中修复了筋膜模式的三大显示问题（不再连带开启全部肌肉、平滑外推消除与肌肉穿模、修复全部 51 个左侧筋膜网格法线翻转导致的隐身问题），并完成了右肺/肾段动脉 FMA 编号与归属勘误；同步更新网页版与三端离线安装包。",
+      "highlights": [
+        {
+          "label": "修复全部 51 个左侧筋膜网格法线翻转（含左胸筋膜）",
+          "detail": "修正左胸筋膜、左三角肌筋膜、左腹壁筋膜、左阔筋膜、左咬肌筋膜等全部 51 个左侧筋膜网格在原始镜像时未翻转绕序导致的正面背面剔除隐身问题，双侧对称显示现已恢复完整。"
+        },
+        {
+          "label": "筋膜模式视图与肌面重叠校准",
+          "detail": "点击「筋膜」快捷模式现仅显示骨骼与筋膜（不再连带显示 465 块肌肉）；对 74 个外层被覆筋膜、腱膜、支持带与腱鞘执行沿肌面法线的平滑外推（1.4–2.2 mm 间隙），并启用 polygonOffset 消除筋膜与肌肉同屏时的深度闪烁。"
+        },
+        {
+          "label": "右肺 / 肾段动脉 FMA 编号与归属勘误",
+          "detail": "修正原误归入右肺 FMA7309 与 FMA8620 的右肾前上/前下段动脉分支（FJ2041/FJ2044 及镜像对侧）至官方 FMA 编号 FMA86342–FMA86345 及双侧概念 FMA70500/FMA70501，恢复 FMA8620 为“右肺前段动脉”并移除无效编号 FMA8621。"
+        },
+        {
+          "label": "三端离线安装包同步更新（v1.4.4）",
+          "detail": "macOS (arm64 .dmg)、Windows (x64 .exe) 与 Android (.apk) 三端离线安装包已同步发布至 GitHub Releases，PWA 缓存键已自动递增。"
+        }
+      ],
+      "links": [
+        {
+          "label": "立即访问 v1.4.4 推荐站（api.anatomy.cfopkit.com）",
+          "url": "https://api.anatomy.cfopkit.com/"
+        },
+        {
+          "label": "打开 GitHub Pages 备用站",
+          "url": "https://senki-zip.github.io/anatomy-3d-pro/"
+        },
+        {
+          "label": "下载 v1.4.4 三端离线安装包（GitHub Releases）",
+          "url": "https://github.com/Senki-zip/anatomy-3d-pro/releases/tag/v1.4.4"
+        }
+      ],
+      "closing": "感谢大家第一时间反馈左胸筋膜与筋膜重叠细节！欢迎继续发邮件至 senki@dotmail.com 反馈任何解剖或显示问题。"
+    },
     {
       "id": "2026-12-26-christmas",
       "date": "2026-12-26",
@@ -28,7 +70,7 @@
       "date": "2026-12-25",
       "version": "v1.4.3",
       "tag": "v1.4.3 重磅更新",
-      "pinned": true,
+      "pinned": false,
       "title": "v1.4.3：Z-Anatomy 模型连续重建与精度翻倍、多选与平移上线 & 推荐访问 api.anatomy.cfopkit.com",
       "summary": "v1.4.3 对全部 935 个 Z-Anatomy 补充结构进行了底层连续配准重建，彻底消除神经/血管跨区断层、面数翻倍至 192 万面且下载体积反降 70%；同步上线「多选模式」与「旋转 / 平移」切换开关，并正式启用独立新子域名 https://api.anatomy.cfopkit.com/（已完整同步 v1.4.3 与 AI 助教）。特别感谢 An-Ordinary-Man 慷慨提供域名与技术支持！",
       "highlights": [
@@ -460,6 +502,6 @@
       ]
     }
   ],
-  "release": "1.4.3",
-  "webRelease": "1.4.3"
+  "release": "1.4.4",
+  "webRelease": "1.4.4"
 }

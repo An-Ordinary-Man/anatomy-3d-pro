@@ -1591,7 +1591,7 @@ export default function AnatomyScene({
           return false;
         };
 
-        const fasciaFocusMode = visSet.has('fascia') && (!visSet.has('muscular') || ghostSet.has('muscular') || visSet.size <= 3);
+        const fasciaFocusMode = visSet.has('fascia') && (!visSet.has('muscular') || ghostSet.has('muscular'));
         supMeshes.forEach((entry, supId) => {
           const {mesh, baseColor, mat} = entry;
           const meta = byId.get(supId);
@@ -1716,6 +1716,9 @@ export default function AnatomyScene({
               ? (isOuterSheath ? 0.44 : isTendonSheath ? 0.78 : 0.72)
               : (isOuterSheath ? 0.14 : isTendonSheath ? 0.42 : 0.34);
             mat.depthWrite = fasciaFocusMode && !isOuterSheath;
+            mat.polygonOffset = true;
+            mat.polygonOffsetFactor = -1;
+            mat.polygonOffsetUnits = -1;
             mat.roughness = 0.42;
             mat.clearcoat = 0.24;
             mesh.renderOrder = isOuterSheath ? 7 : 5;
@@ -1729,6 +1732,7 @@ export default function AnatomyScene({
             mat.transparent = false;
             mat.opacity = 1.0;
             mat.depthWrite = true;
+            mat.polygonOffset = false;
             mesh.renderOrder = 0;
             mat.color.copy(baseColor);
             mat.emissive.set('#000000');

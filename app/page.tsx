@@ -1014,7 +1014,7 @@ export default function Home() {
         isolate: false,
         regionFocus: null,
         ghostSystems: [],
-        visible: ['skeletal', 'muscular', 'fascia'],
+        visible: ['skeletal', 'fascia'],
         supplementGroups: [...new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), 'fascia' as SupplementGroup])],
       }));
     } else if (preset === 'neurovasc') {
@@ -1611,7 +1611,7 @@ export default function Home() {
                 isolate: false,
                 regionFocus: null,
                 ghostSystems: [],
-                visible: ['skeletal', 'muscular', 'fascia'],
+                visible: ['skeletal', 'fascia'],
                 supplementGroups: [...new Set([...(s.supplementGroups ?? DEFAULT_SUP_GROUPS), 'fascia' as SupplementGroup])],
               }))
             }

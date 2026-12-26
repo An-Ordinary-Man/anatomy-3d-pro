@@ -213,11 +213,17 @@
     "FJ1993M": {
       "en": "Left internal thoracic vein"
     },
+    "FJ2041": {
+      "en": "Anterior superior segmental branch of right renal artery"
+    },
+    "FJ2044": {
+      "en": "Anterior inferior segmental branch of right renal artery"
+    },
     "FJ2041M": {
-      "en": "Left anterior segmental renal artery"
+      "en": "Anterior superior segmental branch of left renal artery"
     },
     "FJ2044M": {
-      "en": "Left anterior segmental renal artery"
+      "en": "Anterior inferior segmental branch of left renal artery"
     },
     "FJ2367M": {
       "en": "Medial proper palmar digital artery of left middle finger"
@@ -1231,8 +1237,23 @@
     "FMA4759": {
       "en": "left internal thoracic vein"
     },
-    "FMA8621": {
-      "en": "left anterior segmental renal artery"
+    "FMA86342": {
+      "en": "anterior superior segmental branch of right renal artery"
+    },
+    "FMA86343": {
+      "en": "anterior superior segmental branch of left renal artery"
+    },
+    "FMA86344": {
+      "en": "anterior inferior segmental branch of right renal artery"
+    },
+    "FMA86345": {
+      "en": "anterior inferior segmental branch of left renal artery"
+    },
+    "FMA70500": {
+      "en": "anterior superior segmental renal artery"
+    },
+    "FMA70501": {
+      "en": "anterior inferior segmental renal artery"
     },
     "FMA85113": {
       "en": "medial proper palmar digital artery of left middle finger"

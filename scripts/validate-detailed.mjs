@@ -75,14 +75,21 @@ for (const entry of registry.organs) {
     }
 
     const nodeIds = new Set();
+    const seenEnInGroup = new Set();
     for (const n of v.nodes || []) {
       assert(!nodeIds.has(n.id), `Duplicate node id ${n.id} in ${v.id}`);
       nodeIds.add(n.id);
+      const enKey = `${n.groupId}::${(n.en || '').trim().toLowerCase()}`;
+      assert(!seenEnInGroup.has(enKey), `Duplicate EN name in ${manifest.id}/${v.id}: ${n.en} (${n.groupId})`);
+      seenEnInGroup.add(enKey);
       if (isSubtree) {
         if (n.assetId === 'supplemental') {
           assert(v.supplementalGlb && v.supplementalGlb.length > 0, `Supplemental node ${n.id} requires variant.supplementalGlb`);
         } else {
-          assert(allPartIds.has(n.nodeName), `Subtree node ${n.id} references unknown part ${n.nodeName}`);
+          const pNames = Array.isArray(n.nodeNames) && n.nodeNames.length > 0 ? n.nodeNames : [n.nodeName];
+          for (const pn of pNames) {
+            assert(allPartIds.has(pn), `Subtree node ${n.id} references unknown part ${pn}`);
+          }
         }
       } else {
         assert(assetIds.has(n.assetId), `Node ${n.id} references unknown asset ${n.assetId}`);
@@ -91,6 +98,17 @@ for (const entry of registry.organs) {
       assert(n.zh && n.en && (n.uberonId || n.fmaId), `Node ${n.id} missing zh/en/ontologyId`);
       assert(n.summary && n.summary.length > 0, `Node ${n.id} missing summary`);
       assert(n.triangles > 0, `Node ${n.id} has 0 triangles (must only include pickable mesh nodes)`);
+    }
+    if (v.atlasOverlay) {
+      for (const op of v.atlasOverlay.parts || []) {
+        const enKey = `${op.groupId}::${(op.en || '').trim().toLowerCase()}`;
+        assert(!seenEnInGroup.has(enKey), `Duplicate overlay EN name in ${manifest.id}/${v.id}: ${op.en} (${op.groupId})`);
+        seenEnInGroup.add(enKey);
+        const pIds = Array.isArray(op.partIds) && op.partIds.length > 0 ? op.partIds : [op.partId];
+        for (const pid of pIds) {
+          assert(allPartIds.has(pid), `Overlay part ${op.id} references unknown part ${pid}`);
+        }
+      }
     }
     assert.equal(v.meshCount, v.nodes.length, `meshCount mismatch in ${v.id}`);
   }

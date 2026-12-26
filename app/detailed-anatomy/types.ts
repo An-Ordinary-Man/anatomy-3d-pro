@@ -50,6 +50,8 @@ export interface DetailedNodeSpec {
   id: string;
   assetId: string;
   nodeName: string;
+  /** Optional list of merged main-atlas part IDs when multiple sub-branch meshes share one structure */
+  nodeNames?: string[];
   zh: string;
   en: string;
   la?: string;
@@ -68,6 +70,10 @@ export interface DetailedNodeSpec {
 export interface DetailedAtlasOverlayPart {
   id: string;
   partId: string;
+  /** Optional list of merged main-atlas part IDs when multiple sub-branch meshes share one vessel/duct */
+  partIds?: string[];
+  /** True for structures intentionally outside organ parenchyma (e.g. gallbladder, cystic duct) */
+  extraParenchymal?: boolean;
   zh: string;
   en: string;
   la?: string;
@@ -85,6 +91,12 @@ export interface DetailedAtlasOverlaySpec {
   sourceBounds: [[number, number, number], [number, number, number]];
   /** Target bounding box in HRA variant coordinates (defaults to variant.focusBounds) */
   targetBounds?: [[number, number, number], [number, number, number]];
+  /** Optional source-space box to clip extraparenchymal trunk vessels (e.g. renal/splenic hilum) */
+  clipBounds?: [[number, number, number], [number, number, number]];
+  /** How to keep internal vessels/ducts within the HRA organ boundary */
+  constrainMode?: 'inside' | 'hilum-clip' | 'none';
+  /** Allow mild per-axis scaling to match curved organs (e.g. pancreas, kidney, liver) */
+  anisotropicFit?: boolean;
   parts: DetailedAtlasOverlayPart[];
 }
 

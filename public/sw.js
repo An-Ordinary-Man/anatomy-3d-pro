@@ -1,4 +1,4 @@
-const CACHE_SHELL = 'anatomy-pro-shell-v29';
+const CACHE_SHELL = 'anatomy-pro-shell-v30';
 const CACHE_MODELS = 'anatomy-pro-models-v7';
 const CACHE_SUP = 'anatomy-pro-sup-v14';
 

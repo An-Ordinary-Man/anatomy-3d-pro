@@ -243,35 +243,21 @@
             0.04126
           ]
         ],
+        "clipBounds": [
+          [
+            0.05563,
+            1.12972,
+            -0.0538
+          ],
+          [
+            0.11387,
+            1.19995,
+            0.04126
+          ]
+        ],
+        "constrainMode": "hilum-clip",
+        "anisotropicFit": true,
         "parts": [
-          {
-            "id": "atlas:FJ2562",
-            "partId": "FJ2562",
-            "zh": "脾动脉",
-            "en": "Splenic artery",
-            "la": "Arteria splenica",
-            "fmaId": "FMA14773",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
-            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
-          },
-          {
-            "id": "atlas:FJ3420",
-            "partId": "FJ3420",
-            "zh": "脾动脉",
-            "en": "Splenic artery",
-            "la": "Arteria splenica",
-            "fmaId": "FMA14773",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
-            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
-          },
           {
             "id": "atlas:FJ3544",
             "partId": "FJ3544",
@@ -284,21 +270,12 @@
             "color": "#d64e44",
             "defaultOpacity": 1.0,
             "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
-            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
-          },
-          {
-            "id": "atlas:FJ3640",
-            "partId": "FJ3640",
-            "zh": "脾动脉",
-            "en": "Splenic artery",
-            "la": "Arteria splenica",
-            "fmaId": "FMA14773",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
-            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。",
+            "partIds": [
+              "FJ3544",
+              "FJ3640",
+              "FJ3420"
+            ]
           },
           {
             "id": "atlas:FJ3641",
@@ -514,35 +491,21 @@
             0.04126
           ]
         ],
+        "clipBounds": [
+          [
+            0.05563,
+            1.12972,
+            -0.0538
+          ],
+          [
+            0.11387,
+            1.19995,
+            0.04126
+          ]
+        ],
+        "constrainMode": "hilum-clip",
+        "anisotropicFit": true,
         "parts": [
-          {
-            "id": "atlas:FJ2562",
-            "partId": "FJ2562",
-            "zh": "脾动脉",
-            "en": "Splenic artery",
-            "la": "Arteria splenica",
-            "fmaId": "FMA14773",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
-            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
-          },
-          {
-            "id": "atlas:FJ3420",
-            "partId": "FJ3420",
-            "zh": "脾动脉",
-            "en": "Splenic artery",
-            "la": "Arteria splenica",
-            "fmaId": "FMA14773",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
-            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
-          },
           {
             "id": "atlas:FJ3544",
             "partId": "FJ3544",
@@ -555,21 +518,12 @@
             "color": "#d64e44",
             "defaultOpacity": 1.0,
             "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
-            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
-          },
-          {
-            "id": "atlas:FJ3640",
-            "partId": "FJ3640",
-            "zh": "脾动脉",
-            "en": "Splenic artery",
-            "la": "Arteria splenica",
-            "fmaId": "FMA14773",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
-            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。",
+            "partIds": [
+              "FJ3544",
+              "FJ3640",
+              "FJ3420"
+            ]
           },
           {
             "id": "atlas:FJ3641",

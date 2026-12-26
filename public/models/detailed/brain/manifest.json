@@ -430,7 +430,7 @@
       "labelZh": "标准脑图谱（283 核团分区 + 脑血管）",
       "labelEn": "Allen Brain 283 Regions + Cerebral Arteries (Male Entry)",
       "totalBytes": 0,
-      "meshCount": 317,
+      "meshCount": 312,
       "focusBounds": [
         [
           -0.06729,
@@ -8712,9 +8712,9 @@
           "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
         },
         {
-          "id": "brain-male:FJ1660",
+          "id": "brain-male:FJ1694",
           "assetId": "atlas-female",
-          "nodeName": "FJ1660",
+          "nodeName": "FJ1694",
           "zh": "右大脑中动脉岛叶段",
           "en": "Insular part of right middle cerebral artery",
           "la": "",
@@ -8724,26 +8724,30 @@
           "fmaId": "FMA50369",
           "color": "#d64e44",
           "defaultOpacity": 1.0,
-          "triangles": 834,
+          "triangles": 1898,
           "bounds": [
             [
-              -0.0433409,
-              1.6211111999999999,
-              0.0058969999999999995
+              -0.05339,
+              1.62111,
+              -0.02968
             ],
             [
-              -0.037433999999999995,
-              1.6351512,
-              0.012186000000000002
+              -0.03657,
+              1.64852,
+              0.01219
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
+          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。",
+          "nodeNames": [
+            "FJ1694",
+            "FJ1660"
+          ]
         },
         {
-          "id": "brain-male:FJ1660M",
+          "id": "brain-male:FJ1694M",
           "assetId": "atlas-female",
-          "nodeName": "FJ1660M",
+          "nodeName": "FJ1694M",
           "zh": "左大脑中动脉岛叶段",
           "en": "Insular part of left middle cerebral artery",
           "la": "",
@@ -8753,21 +8757,25 @@
           "fmaId": "FMA50370",
           "color": "#d64e44",
           "defaultOpacity": 1.0,
-          "triangles": 820,
+          "triangles": 1904,
           "bounds": [
             [
-              0.037433999999999995,
-              1.6211111999999999,
-              0.0058959999999999985
+              0.03657,
+              1.62111,
+              -0.02968
             ],
             [
-              0.0433409,
-              1.6351612,
-              0.012186000000000002
+              0.05339,
+              1.64852,
+              0.01219
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
+          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。",
+          "nodeNames": [
+            "FJ1694M",
+            "FJ1660M"
+          ]
         },
         {
           "id": "brain-male:FJ1662",
@@ -8782,21 +8790,25 @@
           "fmaId": "FMA50377",
           "color": "#d64e44",
           "defaultOpacity": 1.0,
-          "triangles": 968,
+          "triangles": 1272,
           "bounds": [
             [
-              -0.0299024,
-              1.6142012,
-              -0.023400000000000004
+              -0.0299,
+              1.61413,
+              -0.0234
             ],
             [
-              -0.0123859,
-              1.6500712,
-              0.018436000000000008
+              -0.00829,
+              1.65007,
+              0.01844
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
+          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。",
+          "nodeNames": [
+            "FJ1662",
+            "FJ1663"
+          ]
         },
         {
           "id": "brain-male:FJ1662M",
@@ -8811,79 +8823,25 @@
           "fmaId": "FMA50378",
           "color": "#d64e44",
           "defaultOpacity": 1.0,
-          "triangles": 972,
+          "triangles": 1274,
           "bounds": [
             [
-              0.0123859,
-              1.6142012,
-              -0.023400000000000004
+              0.00829,
+              1.61413,
+              -0.0234
             ],
             [
-              0.0299024,
-              1.6500712,
-              0.018436000000000008
+              0.0299,
+              1.65007,
+              0.01844
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-male:FJ1663",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1663",
-          "zh": "右大脑中动脉前外侧中央支",
-          "en": "Anterolateral central branch of right middle cerebral artery",
-          "la": "",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50377",
-          "fmaId": "FMA50377",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 304,
-          "bounds": [
-            [
-              -0.0262,
-              1.6141311999999999,
-              -0.016052899999999995
-            ],
-            [
-              -0.00828644,
-              1.6320412,
-              0.008825999999999987
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-male:FJ1663M",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1663M",
-          "zh": "左大脑中动脉前外侧中央支",
-          "en": "Anterolateral central branch of left middle cerebral artery",
-          "la": "",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50378",
-          "fmaId": "FMA50378",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 302,
-          "bounds": [
-            [
-              0.00828644,
-              1.6141311999999999,
-              -0.016052899999999995
-            ],
-            [
-              0.0262,
-              1.6320412,
-              0.008825999999999987
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
+          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。",
+          "nodeNames": [
+            "FJ1662M",
+            "FJ1663M"
+          ]
         },
         {
           "id": "brain-male:FJ1672",
@@ -9141,64 +9099,6 @@
               0.0709318,
               1.6444412,
               -0.008251900000000006
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-male:FJ1694",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1694",
-          "zh": "右大脑中动脉岛叶段",
-          "en": "Insular part of right middle cerebral artery",
-          "la": "",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50369",
-          "fmaId": "FMA50369",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 1064,
-          "bounds": [
-            [
-              -0.0533913,
-              1.6251811999999999,
-              -0.0296844
-            ],
-            [
-              -0.0365662,
-              1.6485212,
-              0.005535999999999999
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-male:FJ1694M",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1694M",
-          "zh": "左大脑中动脉岛叶段",
-          "en": "Insular part of left middle cerebral artery",
-          "la": "",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50370",
-          "fmaId": "FMA50370",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 1084,
-          "bounds": [
-            [
-              0.0365662,
-              1.6251811999999999,
-              -0.029684299999999997
-            ],
-            [
-              0.0533913,
-              1.6485212,
-              0.005535999999999999
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
@@ -9609,35 +9509,6 @@
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
           "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-male:FJ1844",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1844",
-          "zh": "基底动脉",
-          "en": "Basilar artery",
-          "la": "Arteria basilaris",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50542",
-          "fmaId": "FMA50542",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 238,
-          "bounds": [
-            [
-              -0.0022814800000000002,
-              1.5807412,
-              -0.016449400000000003
-            ],
-            [
-              0.000948449,
-              1.6103812,
-              -0.0018318000000000084
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
         }
       ]
     },
@@ -9648,7 +9519,7 @@
       "labelZh": "标准脑图谱（283 核团分区 + 脑血管）",
       "labelEn": "Allen Brain 283 Regions + Cerebral Arteries (Female Entry)",
       "totalBytes": 0,
-      "meshCount": 317,
+      "meshCount": 312,
       "focusBounds": [
         [
           -0.06729,
@@ -17930,9 +17801,9 @@
           "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
         },
         {
-          "id": "brain-female:FJ1660",
+          "id": "brain-female:FJ1694",
           "assetId": "atlas-female",
-          "nodeName": "FJ1660",
+          "nodeName": "FJ1694",
           "zh": "右大脑中动脉岛叶段",
           "en": "Insular part of right middle cerebral artery",
           "la": "",
@@ -17942,26 +17813,30 @@
           "fmaId": "FMA50369",
           "color": "#d64e44",
           "defaultOpacity": 1.0,
-          "triangles": 834,
+          "triangles": 1898,
           "bounds": [
             [
-              -0.0433409,
-              1.6211111999999999,
-              0.0058969999999999995
+              -0.05339,
+              1.62111,
+              -0.02968
             ],
             [
-              -0.037433999999999995,
-              1.6351512,
-              0.012186000000000002
+              -0.03657,
+              1.64852,
+              0.01219
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
+          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。",
+          "nodeNames": [
+            "FJ1694",
+            "FJ1660"
+          ]
         },
         {
-          "id": "brain-female:FJ1660M",
+          "id": "brain-female:FJ1694M",
           "assetId": "atlas-female",
-          "nodeName": "FJ1660M",
+          "nodeName": "FJ1694M",
           "zh": "左大脑中动脉岛叶段",
           "en": "Insular part of left middle cerebral artery",
           "la": "",
@@ -17971,21 +17846,25 @@
           "fmaId": "FMA50370",
           "color": "#d64e44",
           "defaultOpacity": 1.0,
-          "triangles": 820,
+          "triangles": 1904,
           "bounds": [
             [
-              0.037433999999999995,
-              1.6211111999999999,
-              0.0058959999999999985
+              0.03657,
+              1.62111,
+              -0.02968
             ],
             [
-              0.0433409,
-              1.6351612,
-              0.012186000000000002
+              0.05339,
+              1.64852,
+              0.01219
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
+          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。",
+          "nodeNames": [
+            "FJ1694M",
+            "FJ1660M"
+          ]
         },
         {
           "id": "brain-female:FJ1662",
@@ -18000,21 +17879,25 @@
           "fmaId": "FMA50377",
           "color": "#d64e44",
           "defaultOpacity": 1.0,
-          "triangles": 968,
+          "triangles": 1272,
           "bounds": [
             [
-              -0.0299024,
-              1.6142012,
-              -0.023400000000000004
+              -0.0299,
+              1.61413,
+              -0.0234
             ],
             [
-              -0.0123859,
-              1.6500712,
-              0.018436000000000008
+              -0.00829,
+              1.65007,
+              0.01844
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
+          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。",
+          "nodeNames": [
+            "FJ1662",
+            "FJ1663"
+          ]
         },
         {
           "id": "brain-female:FJ1662M",
@@ -18029,79 +17912,25 @@
           "fmaId": "FMA50378",
           "color": "#d64e44",
           "defaultOpacity": 1.0,
-          "triangles": 972,
+          "triangles": 1274,
           "bounds": [
             [
-              0.0123859,
-              1.6142012,
-              -0.023400000000000004
+              0.00829,
+              1.61413,
+              -0.0234
             ],
             [
-              0.0299024,
-              1.6500712,
-              0.018436000000000008
+              0.0299,
+              1.65007,
+              0.01844
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-female:FJ1663",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1663",
-          "zh": "右大脑中动脉前外侧中央支",
-          "en": "Anterolateral central branch of right middle cerebral artery",
-          "la": "",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50377",
-          "fmaId": "FMA50377",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 304,
-          "bounds": [
-            [
-              -0.0262,
-              1.6141311999999999,
-              -0.016052899999999995
-            ],
-            [
-              -0.00828644,
-              1.6320412,
-              0.008825999999999987
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-female:FJ1663M",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1663M",
-          "zh": "左大脑中动脉前外侧中央支",
-          "en": "Anterolateral central branch of left middle cerebral artery",
-          "la": "",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50378",
-          "fmaId": "FMA50378",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 302,
-          "bounds": [
-            [
-              0.00828644,
-              1.6141311999999999,
-              -0.016052899999999995
-            ],
-            [
-              0.0262,
-              1.6320412,
-              0.008825999999999987
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
+          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。",
+          "nodeNames": [
+            "FJ1662M",
+            "FJ1663M"
+          ]
         },
         {
           "id": "brain-female:FJ1672",
@@ -18359,64 +18188,6 @@
               0.0709318,
               1.6444412,
               -0.008251900000000006
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-female:FJ1694",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1694",
-          "zh": "右大脑中动脉岛叶段",
-          "en": "Insular part of right middle cerebral artery",
-          "la": "",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50369",
-          "fmaId": "FMA50369",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 1064,
-          "bounds": [
-            [
-              -0.0533913,
-              1.6251811999999999,
-              -0.0296844
-            ],
-            [
-              -0.0365662,
-              1.6485212,
-              0.005535999999999999
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-female:FJ1694M",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1694M",
-          "zh": "左大脑中动脉岛叶段",
-          "en": "Insular part of left middle cerebral artery",
-          "la": "",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50370",
-          "fmaId": "FMA50370",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 1084,
-          "bounds": [
-            [
-              0.0365662,
-              1.6251811999999999,
-              -0.029684299999999997
-            ],
-            [
-              0.0533913,
-              1.6485212,
-              0.005535999999999999
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
@@ -18823,35 +18594,6 @@
               0.0626886,
               1.6476112,
               0.005941999999999989
-            ]
-          ],
-          "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",
-          "clinical": "大脑中动脉闭塞致对侧偏瘫偏身感觉障碍与失语；Willis 环分叉处为颅内囊状动脉瘤最高发部位。"
-        },
-        {
-          "id": "brain-female:FJ1844",
-          "assetId": "atlas-female",
-          "nodeName": "FJ1844",
-          "zh": "基底动脉",
-          "en": "Basilar artery",
-          "la": "Arteria basilaris",
-          "groupId": "overlay_artery",
-          "layer": 3,
-          "uberonId": "FMA50542",
-          "fmaId": "FMA50542",
-          "color": "#d64e44",
-          "defaultOpacity": 1.0,
-          "triangles": 238,
-          "bounds": [
-            [
-              -0.0022814800000000002,
-              1.5807412,
-              -0.016449400000000003
-            ],
-            [
-              0.000948449,
-              1.6103812,
-              -0.0018318000000000084
             ]
           ],
           "summary": "大脑动脉环（Willis 环）及大脑前、中、后动脉为全脑皮层与深部核团提供侧支代偿与区域血供。",

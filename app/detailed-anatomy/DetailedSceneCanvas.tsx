@@ -8,6 +8,7 @@ import type {Atlas, Sex} from '../anatomy';
 import {fetchJsonWithRetry, fetchModelChunk, resolveModelAssetUrl} from '../model-download';
 import {PointerTap} from '../pointer-tap';
 import {loadDetailedVariantBuffers} from './loader';
+import {buildOrganInsideVolume, clipGeometryToBox, clipGeometryToVolume, guideContinuousDuctInsideVolume} from './organ-fit';
 import type {DetailedClipState, DetailedNodeSpec, DetailedVariantSpec} from './types';
 
 const atlasCache = new Map<Sex, Promise<Atlas>>();
@@ -406,6 +407,7 @@ export default function DetailedSceneCanvas({
       try {
         let allFromCache = true;
         let meshSeq = 0;
+        const hraOrganMeshes: T.Mesh[] = [];
 
         if (variant.assets.length === 0) {
           // Mode A (whole-body-subtree): build directly from local main-atlas binary chunks (0 MB external download)
@@ -422,8 +424,11 @@ export default function DetailedSceneCanvas({
           const partById = new Map(targetAtlas.parts.map(p => [p.id, p]));
           const neededChunks = new Set<number>();
           for (const spec of variant.nodes) {
-            const p = partById.get(spec.nodeName);
-            if (p) neededChunks.add(p.chunk);
+            const pNames = spec.nodeNames && spec.nodeNames.length > 0 ? spec.nodeNames : [spec.nodeName];
+            for (const pn of pNames) {
+              const p = partById.get(pn);
+              if (p) neededChunks.add(p.chunk);
+            }
           }
 
           const chunkBufs = new Map<number, ArrayBuffer>();
@@ -450,36 +455,50 @@ export default function DetailedSceneCanvas({
 
           const subtreeGroup = new T.Group();
           for (const spec of variant.nodes) {
-            const p = partById.get(spec.nodeName);
-            if (!p) continue;
-            const buf = chunkBufs.get(p.chunk);
-            if (!buf) continue;
-
-            const g = new T.BufferGeometry();
-            g.setAttribute('position', new T.BufferAttribute(new Float32Array(buf, p.positions, p.vertexCount * 3), 3));
-            g.setAttribute('normal', new T.BufferAttribute(new Int16Array(buf, p.normals, p.vertexCount * 3), 3, true));
-            g.setIndex(new T.BufferAttribute(new Uint32Array(buf, p.indices, p.indexCount), 1));
-            g.computeBoundingBox();
-            g.computeBoundingSphere();
+            if (spec.assetId === 'supplemental') continue;
+            const pNames = spec.nodeNames && spec.nodeNames.length > 0 ? spec.nodeNames : [spec.nodeName];
+            const nodeMeshes: T.Mesh[] = [];
+            const nodeMats: T.MeshPhysicalMaterial[] = [];
+            const nodeBasePos: T.Vector3[] = [];
 
             const layerOffset = spec.layer === 0 ? -4.0 : spec.layer === 1 ? -2.0 : spec.layer === 2 ? 0.0 : 1.5;
-            const mat = new T.MeshPhysicalMaterial({
-              color: new T.Color(spec.color),
-              roughness: spec.layer === 3 ? 0.30 : 0.38,
-              metalness: 0.04,
-              clearcoat: spec.layer === 0 ? 0.5 : 0.35,
-              clearcoatRoughness: 0.22,
-              transparent: spec.defaultOpacity < 0.99,
-              opacity: spec.defaultOpacity,
-              depthWrite: true,
-              polygonOffset: true,
-              polygonOffsetFactor: layerOffset,
-              polygonOffsetUnits: layerOffset * 2.5 + (meshSeq++ % 8) * 0.25,
-            });
-            const mesh = new T.Mesh(g, mat);
-            mesh.userData.detailedNodeId = spec.id;
-            subtreeGroup.add(mesh);
-            pickables.push(mesh);
+
+            for (const pn of pNames) {
+              const p = partById.get(pn);
+              if (!p) continue;
+              const buf = chunkBufs.get(p.chunk);
+              if (!buf) continue;
+
+              const g = new T.BufferGeometry();
+              g.setAttribute('position', new T.BufferAttribute(new Float32Array(buf, p.positions, p.vertexCount * 3), 3));
+              g.setAttribute('normal', new T.BufferAttribute(new Int16Array(buf, p.normals, p.vertexCount * 3), 3, true));
+              g.setIndex(new T.BufferAttribute(new Uint32Array(buf, p.indices, p.indexCount), 1));
+              g.computeBoundingBox();
+              g.computeBoundingSphere();
+
+              const mat = new T.MeshPhysicalMaterial({
+                color: new T.Color(spec.color),
+                roughness: spec.layer === 3 ? 0.30 : 0.38,
+                metalness: 0.04,
+                clearcoat: spec.layer === 0 ? 0.5 : 0.35,
+                clearcoatRoughness: 0.22,
+                transparent: spec.defaultOpacity < 0.99,
+                opacity: spec.defaultOpacity,
+                depthWrite: true,
+                polygonOffset: true,
+                polygonOffsetFactor: layerOffset,
+                polygonOffsetUnits: layerOffset * 2.5 + (meshSeq++ % 8) * 0.25,
+              });
+              const mesh = new T.Mesh(g, mat);
+              mesh.userData.detailedNodeId = spec.id;
+              subtreeGroup.add(mesh);
+              pickables.push(mesh);
+              nodeMeshes.push(mesh);
+              nodeMats.push(mat);
+              nodeBasePos.push(mesh.position.clone());
+            }
+
+            if (nodeMeshes.length === 0) continue;
 
             const bMin = new T.Vector3(...spec.bounds[0]);
             const bMax = new T.Vector3(...spec.bounds[1]);
@@ -490,9 +509,9 @@ export default function DetailedSceneCanvas({
 
             records.set(spec.id, {
               node: spec,
-              meshes: [mesh],
-              materials: [mat],
-              basePositions: [mesh.position.clone()],
+              meshes: nodeMeshes,
+              materials: nodeMats,
+              basePositions: nodeBasePos,
               explodeDir,
               center,
             });
@@ -643,6 +662,9 @@ export default function DetailedSceneCanvas({
               obj.material = mat;
               obj.userData.detailedNodeId = spec.id;
               pickables.push(obj);
+              if (spec.layer <= 2) {
+                hraOrganMeshes.push(obj);
+              }
 
               let rec = records.get(spec.id);
               if (!rec) {
@@ -678,8 +700,11 @@ export default function DetailedSceneCanvas({
           const partById = new Map(atlas.parts.map(p => [p.id, p]));
           const neededChunks = new Set<number>();
           for (const op of ov.parts) {
-            const p = partById.get(op.partId);
-            if (p) neededChunks.add(p.chunk);
+            const pIds = op.partIds && op.partIds.length > 0 ? op.partIds : [op.partId];
+            for (const pid of pIds) {
+              const p = partById.get(pid);
+              if (p) neededChunks.add(p.chunk);
+            }
           }
 
           if (neededChunks.size > 0) {
@@ -712,45 +737,120 @@ export default function DetailedSceneCanvas({
               const sx = sSize.x > 1e-4 ? tSize.x / sSize.x : 1;
               const sy = sSize.y > 1e-4 ? tSize.y / sSize.y : 1;
               const sz = sSize.z > 1e-4 ? tSize.z / sSize.z : 1;
-              // Uniform scale clamped to anatomical fit so tubes don't distort
-              const uScale = Math.min(sx, sy, sz) * 0.94;
+              const uScale = Math.min(sx, sy, sz) * 0.90;
+
+              const scaleVec = ov.anisotropicFit
+                ? new T.Vector3(
+                    Math.min(sx * 0.88, uScale * 1.25),
+                    Math.min(sy * 0.88, uScale * 1.25),
+                    Math.min(sz * 0.88, uScale * 1.25),
+                  )
+                : new T.Vector3(uScale, uScale, uScale);
 
               const overlayGroup = new T.Group();
-              // Transform: p_hra = (p_atlas - sCenter) * uScale + tCenter
-              overlayGroup.position.copy(tCenter).addScaledVector(sCenter, -uScale);
-              overlayGroup.scale.setScalar(uScale);
+              // Transform: p_hra = (p_atlas - sCenter) * scaleVec + tCenter
+              overlayGroup.position.set(
+                tCenter.x - sCenter.x * scaleVec.x,
+                tCenter.y - sCenter.y * scaleVec.y,
+                tCenter.z - sCenter.z * scaleVec.z,
+              );
+              overlayGroup.scale.copy(scaleVec);
+
+              // Precompute organ inside-volume mask if constraining intra-organ vessels/ducts inside HRA surface
+              rootGroup.updateMatrixWorld(true);
+              overlayGroup.updateMatrix();
+              const overlayToWorld = new T.Matrix4().multiplyMatrices(rootGroup.matrixWorld, overlayGroup.matrix);
+
+              let organVolume = null;
+              if (ov.constrainMode === 'inside' && hraOrganMeshes.length > 0) {
+                const organWorldBox = new T.Box3();
+                for (const hm of hraOrganMeshes) {
+                  organWorldBox.expandByObject(hm);
+                }
+                if (!organWorldBox.isEmpty()) {
+                  organVolume = buildOrganInsideVolume(hraOrganMeshes, organWorldBox, 48);
+                }
+              }
+
+              // Continuous single-duct organs (e.g. pancreas) use smooth centerline guidance
+              // instead of triangle-only clipping so the duct stays uninterrupted & smooth.
+              const isContinuousDuctOverlay =
+                ov.constrainMode === 'inside' && !ov.clipBounds && ov.parts.length <= 4;
+
+              const clipMin = ov.clipBounds ? new T.Vector3(...ov.clipBounds[0]) : null;
+              const clipMax = ov.clipBounds ? new T.Vector3(...ov.clipBounds[1]) : null;
 
               for (const op of ov.parts) {
-                const p = partById.get(op.partId);
-                if (!p) continue;
-                const buf = chunkBufs.get(p.chunk);
-                if (!buf) continue;
+                const pIds = op.partIds && op.partIds.length > 0 ? op.partIds : [op.partId];
+                const opMeshes: T.Mesh[] = [];
+                const opMats: T.MeshPhysicalMaterial[] = [];
+                const opBasePos: T.Vector3[] = [];
+                let totalTris = 0;
+                const unionMin = new T.Vector3(Infinity, Infinity, Infinity);
+                const unionMax = new T.Vector3(-Infinity, -Infinity, -Infinity);
 
-                const g = new T.BufferGeometry();
-                g.setAttribute('position', new T.BufferAttribute(new Float32Array(buf, p.positions, p.vertexCount * 3), 3));
-                g.setAttribute('normal', new T.BufferAttribute(new Int16Array(buf, p.normals, p.vertexCount * 3), 3, true));
-                g.setIndex(new T.BufferAttribute(new Uint32Array(buf, p.indices, p.indexCount), 1));
-                g.computeBoundingBox();
-                g.computeBoundingSphere();
+                for (const pid of pIds) {
+                  const p = partById.get(pid);
+                  if (!p) continue;
+                  const buf = chunkBufs.get(p.chunk);
+                  if (!buf) continue;
 
-                const mat = new T.MeshPhysicalMaterial({
-                  color: new T.Color(op.color),
-                  roughness: 0.30,
-                  metalness: 0.05,
-                  clearcoat: 0.48,
-                  clearcoatRoughness: 0.18,
-                  polygonOffset: true,
-                  polygonOffsetFactor: 0.8,
-                  polygonOffsetUnits: 1.0,
-                });
-                const mesh = new T.Mesh(g, mat);
-                mesh.userData.detailedNodeId = op.id;
-                overlayGroup.add(mesh);
-                pickables.push(mesh);
+                  let g: T.BufferGeometry | null = new T.BufferGeometry();
+                  g.setAttribute('position', new T.BufferAttribute(new Float32Array(buf, p.positions, p.vertexCount * 3), 3));
+                  g.setAttribute('normal', new T.BufferAttribute(new Int16Array(buf, p.normals, p.vertexCount * 3), 3, true));
+                  g.setIndex(new T.BufferAttribute(new Uint32Array(buf, p.indices, p.indexCount), 1));
 
-                const bMin = new T.Vector3(...p.bounds[0]).sub(sCenter).multiplyScalar(uScale).add(tCenter);
-                const bMax = new T.Vector3(...p.bounds[1]).sub(sCenter).multiplyScalar(uScale).add(tCenter);
-                const center = bMin.clone().add(bMax).multiplyScalar(0.5);
+                  if (clipMin && clipMax && !op.extraParenchymal) {
+                    const clipped = clipGeometryToBox(g, clipMin, clipMax);
+                    if (clipped !== g) g.dispose();
+                    g = clipped;
+                    if (!g) continue;
+                  }
+
+                  if (organVolume && !op.extraParenchymal) {
+                    if (isContinuousDuctOverlay) {
+                      guideContinuousDuctInsideVolume(g, overlayToWorld, organVolume);
+                    }
+                    const trimmed = clipGeometryToVolume(g, overlayToWorld, organVolume);
+                    if (trimmed !== g) g.dispose();
+                    g = trimmed;
+                    if (!g) continue;
+                  }
+
+                  g.computeBoundingBox();
+                  g.computeBoundingSphere();
+
+                  const mat = new T.MeshPhysicalMaterial({
+                    color: new T.Color(op.color),
+                    roughness: 0.30,
+                    metalness: 0.05,
+                    clearcoat: 0.48,
+                    clearcoatRoughness: 0.18,
+                    polygonOffset: true,
+                    polygonOffsetFactor: 0.8,
+                    polygonOffsetUnits: 1.0,
+                  });
+                  const mesh = new T.Mesh(g, mat);
+                  mesh.userData.detailedNodeId = op.id;
+                  overlayGroup.add(mesh);
+                  pickables.push(mesh);
+                  opMeshes.push(mesh);
+                  opMats.push(mat);
+                  opBasePos.push(mesh.position.clone());
+
+                  const idx = g.getIndex();
+                  totalTris += idx ? Math.floor(idx.count / 3) : Math.floor((g.getAttribute('position')?.count ?? 0) / 3);
+                  if (g.boundingBox) {
+                    const b0 = g.boundingBox.min.clone().sub(sCenter).multiply(scaleVec).add(tCenter);
+                    const b1 = g.boundingBox.max.clone().sub(sCenter).multiply(scaleVec).add(tCenter);
+                    unionMin.min(b0);
+                    unionMax.max(b1);
+                  }
+                }
+
+                if (opMeshes.length === 0) continue;
+
+                const center = unionMin.clone().add(unionMax).multiplyScalar(0.5);
                 const explodeDir = center.clone().sub(focusCenter);
                 if (explodeDir.lengthSq() < 1e-6) explodeDir.set(0, 1, 0);
                 else explodeDir.normalize();
@@ -768,10 +868,10 @@ export default function DetailedSceneCanvas({
                   fmaId: op.fmaId,
                   color: op.color,
                   defaultOpacity: op.defaultOpacity,
-                  triangles: Math.floor(p.indexCount / 3),
+                  triangles: totalTris,
                   bounds: [
-                    [bMin.x, bMin.y, bMin.z],
-                    [bMax.x, bMax.y, bMax.z],
+                    [unionMin.x, unionMin.y, unionMin.z],
+                    [unionMax.x, unionMax.y, unionMax.z],
                   ],
                   summary: op.summary,
                   clinical: op.clinical,
@@ -779,9 +879,9 @@ export default function DetailedSceneCanvas({
 
                 records.set(op.id, {
                   node: nodeSpec,
-                  meshes: [mesh],
-                  materials: [mat],
-                  basePositions: [mesh.position.clone()],
+                  meshes: opMeshes,
+                  materials: opMats,
+                  basePositions: opBasePos,
                   explodeDir,
                   center,
                 });

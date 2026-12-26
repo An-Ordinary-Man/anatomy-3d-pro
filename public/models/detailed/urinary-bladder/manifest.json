@@ -4,7 +4,7 @@
   "mode": "standalone-glb",
   "titleZh": "膀胱与膀胱三角精细解剖",
   "titleEn": "Detailed Urinary Bladder Anatomy",
-  "subtitleZh": "膀胱顶体底颈 · 逼尿肌 · 膀胱三角与输尿管口 · 髂内动脉血供",
+  "subtitleZh": "膀胱顶体底颈 · 逼尿肌 · 膀胱三角与输尿管口",
   "system": "urinary",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -48,13 +48,6 @@
       "en": "Bladder Trigone",
       "layer": 3,
       "color": "#D4B45A"
-    },
-    {
-      "id": "overlay_artery",
-      "zh": "器官供血动脉系统",
-      "en": "Organ Arterial Supply",
-      "layer": 3,
-      "color": "#d64e44"
     }
   ],
   "variants": [
@@ -270,51 +263,7 @@
           "summary": "位于膀胱底内面、由左右输尿管口与尿道内口围成的倒三角形光滑区，缺乏黏膜下层，无论膀胱充盈或空虚均无皱襞。",
           "clinical": "膀胱三角是膀胱结核、慢性膀胱炎及尿路上皮癌的好发部位，也是膀胱镜检查定位输尿管口的关键标志。"
         }
-      ],
-      "atlasOverlay": {
-        "sourceBounds": [
-          [
-            -0.03415,
-            0.86784,
-            -0.04347
-          ],
-          [
-            0.03262,
-            0.9081,
-            0.02824
-          ]
-        ],
-        "parts": [
-          {
-            "id": "atlas:FJ3468",
-            "partId": "FJ3468",
-            "zh": "左髂内动脉",
-            "en": "Left internal iliac artery",
-            "la": "Arteria iliaca interna",
-            "fmaId": "FMA18810",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "髂内动脉前干发出膀胱上动脉与膀胱下动脉，为膀胱壁逼尿肌及黏膜提供丰富血供。",
-            "clinical": "盆腔严重出血或膀胱癌难以控制的肉眼血尿可行髂内动脉超选择性栓塞止血。"
-          },
-          {
-            "id": "atlas:FJ3569",
-            "partId": "FJ3569",
-            "zh": "右髂内动脉",
-            "en": "Right internal iliac artery",
-            "la": "Arteria iliaca interna",
-            "fmaId": "FMA18809",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "髂内动脉前干发出膀胱上动脉与膀胱下动脉，为膀胱壁逼尿肌及黏膜提供丰富血供。",
-            "clinical": "盆腔严重出血或膀胱癌难以控制的肉眼血尿可行髂内动脉超选择性栓塞止血。"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "female-midline",
@@ -528,52 +477,8 @@
           "summary": "左侧输尿管斜穿膀胱壁后在膀胱三角左上角形成的裂隙状开口，与右输尿管口之间以输尿管间襞相连。",
           "clinical": "先天性壁内段过短可导致膀胱输尿管反流，引起反复尿路感染及反流性肾病。"
         }
-      ],
-      "atlasOverlay": {
-        "sourceBounds": [
-          [
-            -0.03415,
-            0.86784,
-            -0.04347
-          ],
-          [
-            0.03262,
-            0.9081,
-            0.02824
-          ]
-        ],
-        "parts": [
-          {
-            "id": "atlas:FJ3468",
-            "partId": "FJ3468",
-            "zh": "左髂内动脉",
-            "en": "Left internal iliac artery",
-            "la": "Arteria iliaca interna",
-            "fmaId": "FMA18810",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "髂内动脉前干发出膀胱上动脉与膀胱下动脉，为膀胱壁逼尿肌及黏膜提供丰富血供。",
-            "clinical": "盆腔严重出血或膀胱癌难以控制的肉眼血尿可行髂内动脉超选择性栓塞止血。"
-          },
-          {
-            "id": "atlas:FJ3569",
-            "partId": "FJ3569",
-            "zh": "右髂内动脉",
-            "en": "Right internal iliac artery",
-            "la": "Arteria iliaca interna",
-            "fmaId": "FMA18809",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "髂内动脉前干发出膀胱上动脉与膀胱下动脉，为膀胱壁逼尿肌及黏膜提供丰富血供。",
-            "clinical": "盆腔严重出血或膀胱癌难以控制的肉眼血尿可行髂内动脉超选择性栓塞止血。"
-          }
-        ]
-      }
+      ]
     }
   ],
-  "deepPresetLabelZh": "膀胱三角与盆腔动脉"
+  "deepPresetLabelZh": "膀胱三角与输尿管口"
 }

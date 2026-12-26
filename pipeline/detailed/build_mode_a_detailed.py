@@ -14,6 +14,7 @@ Updates `public/models/detailed/registry.json` cleanly (idempotent).
 
 import json
 import re
+from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -756,6 +757,80 @@ def build_placenta(atlas_f: dict) -> tuple[dict, dict]:
     return manifest, reg_entry
 
 
+CANONICAL_MODE_A_ZH_BY_EN: dict[str, str] = {
+    "anterior part of right apical segmental vein": "右肺上叶尖段静脉前部",
+    "inferior lingular bronchial tree": "左肺上叶下舌段支气管树",
+    "superior branch of medial segmental artery": "右肺中叶内侧段动脉上支",
+    "inferior branch of medial segmental artery": "右肺中叶内侧段动脉下支",
+    "superior part of medial segmental vein": "右肺中叶内侧段静脉上支",
+    "inferior part of medial segmental vein": "右肺中叶内侧段静脉下支",
+    "anterior branch of lateral segmental artery": "右肺中叶外侧段动脉前支",
+    "posterior branch of lateral segmental artery": "右肺中叶外侧段动脉后支",
+    "anterior part of lateral segmental vein": "右肺中叶外侧段静脉前支",
+    "posterior part of lateral segmental vein": "右肺中叶外侧段静脉后支",
+}
+
+
+def _box_iou(b1: list[list[float]], b2: list[list[float]]) -> float:
+    inter = 1.0
+    v1 = 1.0
+    v2 = 1.0
+    for i in range(3):
+        lo = max(b1[0][i], b2[0][i])
+        hi = min(b1[1][i], b2[1][i])
+        inter *= max(0.0, hi - lo)
+        v1 *= max(1e-12, b1[1][i] - b1[0][i])
+        v2 *= max(1e-12, b2[1][i] - b2[0][i])
+    denom = v1 + v2 - inter
+    return inter / denom if denom > 0 else 0.0
+
+
+def deduplicate_and_merge_nodes(nodes: list[dict]) -> list[dict]:
+    """
+    Deduplicate high-overlap redundant meshes (IoU >= 0.65) and merge
+    complementary multi-branch meshes sharing the same (en, groupId) into
+    a single DetailedNodeSpec with `nodeNames: [...]`.
+    """
+    grouped: OrderedDict[tuple[str, str], list[dict]] = OrderedDict()
+    for n in nodes:
+        en_norm = n["en"].strip().lower()
+        if en_norm in CANONICAL_MODE_A_ZH_BY_EN:
+            n = dict(n)
+            n["zh"] = CANONICAL_MODE_A_ZH_BY_EN[en_norm]
+        key = (en_norm, n["groupId"])
+        grouped.setdefault(key, []).append(n)
+
+    merged: list[dict] = []
+    for (_en_key, _gid), items in grouped.items():
+        if len(items) == 1:
+            merged.append(items[0])
+            continue
+
+        items_sorted = sorted(items, key=lambda x: x.get("triangles", 0), reverse=True)
+        kept: list[dict] = []
+        for cand in items_sorted:
+            cb = cand.get("bounds")
+            is_dup = False
+            if cb:
+                for prev in kept:
+                    pb = prev.get("bounds")
+                    if pb and _box_iou(cb, pb) >= 0.65:
+                        is_dup = True
+                        break
+            if not is_dup:
+                kept.append(cand)
+
+        primary = dict(kept[0])
+        if len(kept) > 1:
+            primary["nodeNames"] = [k["nodeName"] for k in kept]
+            primary["triangles"] = sum(k.get("triangles", 0) for k in kept)
+            mins = [min(k["bounds"][0][i] for k in kept) for i in range(3)]
+            maxs = [max(k["bounds"][1][i] for k in kept) for i in range(3)]
+            primary["bounds"] = [[round(v, 5) for v in mins], [round(v, 5) for v in maxs]]
+        merged.append(primary)
+    return merged
+
+
 def main():
     atlas_m = json.loads(ATLAS_M_PATH.read_text(encoding="utf-8"))
     atlas_f = json.loads(ATLAS_F_PATH.read_text(encoding="utf-8"))
@@ -768,6 +843,11 @@ def main():
         build_mammary(atlas_f),
         build_placenta(atlas_f),
     ]
+
+    for manifest, _reg_entry in built:
+        for v in manifest["variants"]:
+            v["nodes"] = deduplicate_and_merge_nodes(v["nodes"])
+            v["meshCount"] = len(v["nodes"])
 
     reg_path = DETAILED_DIR / "registry.json"
     reg = json.loads(reg_path.read_text(encoding="utf-8"))

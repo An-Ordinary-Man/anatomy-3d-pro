@@ -232,21 +232,9 @@
             0.04638
           ]
         ],
+        "constrainMode": "inside",
+        "anisotropicFit": true,
         "parts": [
-          {
-            "id": "atlas:FJ1896",
-            "partId": "FJ1896",
-            "zh": "胰管",
-            "en": "Pancreatic duct",
-            "la": "Ductus pancreaticus",
-            "fmaId": "FMA10419",
-            "groupId": "overlay_duct",
-            "layer": 3,
-            "color": "#6aa86e",
-            "defaultOpacity": 1.0,
-            "summary": "胰管系统（主胰管 Wirsung 管及分支树）属胰腺外分泌管道，收集胰腺腺泡分泌的胰液并经十二指肠大乳头排入十二指肠。",
-            "clinical": "胆总管下端或壶腹部结石/肿瘤阻塞胰管开口时，可诱发急性胆源性胰腺炎或胰管扩张（双管征）。"
-          },
           {
             "id": "atlas:FJ2630",
             "partId": "FJ2630",
@@ -461,21 +449,9 @@
             0.04638
           ]
         ],
+        "constrainMode": "inside",
+        "anisotropicFit": true,
         "parts": [
-          {
-            "id": "atlas:FJ1896",
-            "partId": "FJ1896",
-            "zh": "胰管",
-            "en": "Pancreatic duct",
-            "la": "Ductus pancreaticus",
-            "fmaId": "FMA10419",
-            "groupId": "overlay_duct",
-            "layer": 3,
-            "color": "#6aa86e",
-            "defaultOpacity": 1.0,
-            "summary": "胰管系统（主胰管 Wirsung 管及分支树）属胰腺外分泌管道，收集胰腺腺泡分泌的胰液并经十二指肠大乳头排入十二指肠。",
-            "clinical": "胆总管下端或壶腹部结石/肿瘤阻塞胰管开口时，可诱发急性胆源性胰腺炎或胰管扩张（双管征）。"
-          },
           {
             "id": "atlas:FJ2630",
             "partId": "FJ2630",

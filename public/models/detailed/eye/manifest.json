@@ -4,7 +4,7 @@
   "mode": "standalone-glb",
   "titleZh": "眼球壁、屈光系统与眼睑精细解剖",
   "titleEn": "Detailed Eye & Orbit Anatomy",
-  "subtitleZh": "角膜 · 晶状体 · 虹膜睫状体 · 视网膜黄斑 · 眼外肌 · 眼动脉与视神经",
+  "subtitleZh": "角膜 · 巩膜静脉窦 · 虹膜睫状体 · 晶状体 · 视网膜黄斑与视神经盘",
   "system": "sensory",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -67,20 +67,6 @@
       "en": "Retina Lens",
       "layer": 3,
       "color": "#D1874D"
-    },
-    {
-      "id": "overlay_artery",
-      "zh": "器官供血动脉系统",
-      "en": "Organ Arterial Supply",
-      "layer": 3,
-      "color": "#d64e44"
-    },
-    {
-      "id": "overlay_nerve",
-      "zh": "器官主导神经通路",
-      "en": "Associated Neural Pathway",
-      "layer": 3,
-      "color": "#e3c368"
     }
   ],
   "variants": [
@@ -789,65 +775,7 @@
           "summary": "构成左眼球纤维膜后5/6的致密不透明外膜，前接角膜缘，后方有筛板供视神经纤维穿出。",
           "clinical": "自身免疫性疾病（如类风湿关节炎）可引起痛性巩膜炎；成骨不全患者常呈现典型蓝色巩膜。"
         }
-      ],
-      "atlasOverlay": {
-        "sourceBounds": [
-          [
-            0.01077,
-            1.56586,
-            0.01904
-          ],
-          [
-            0.04647,
-            1.61507,
-            0.06631
-          ]
-        ],
-        "parts": [
-          {
-            "id": "atlas:FJ1695M",
-            "partId": "FJ1695M",
-            "zh": "左眼动脉",
-            "en": "Left ophthalmic artery",
-            "la": "Arteria ophthalmica",
-            "fmaId": "FMA49870",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "眼动脉起自颈内动脉，经视神经管入眶，发出视网膜中央动脉及睫状动脉为眼球与眼外肌供血。",
-            "clinical": "视网膜中央动脉阻塞（CRAO）属眼科急症，表现为突发无痛性视力丧失与眼底黄斑樱桃红斑。"
-          },
-          {
-            "id": "atlas:FJ1313",
-            "partId": "FJ1313",
-            "zh": "左视神经",
-            "en": "Left optic nerve",
-            "la": "Nervus opticus (II)",
-            "fmaId": "FMA50878",
-            "groupId": "overlay_nerve",
-            "layer": 3,
-            "color": "#e3c368",
-            "defaultOpacity": 1.0,
-            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
-            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
-          },
-          {
-            "id": "atlas:FJ1772",
-            "partId": "FJ1772",
-            "zh": "左视神经",
-            "en": "Left optic nerve",
-            "la": "Nervus opticus (II)",
-            "fmaId": "FMA50878",
-            "groupId": "overlay_nerve",
-            "layer": 3,
-            "color": "#e3c368",
-            "defaultOpacity": 1.0,
-            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
-            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "male-right",
@@ -1554,65 +1482,7 @@
           "summary": "充填右眼晶状体后方玻璃体腔的透明凝胶状物质，含水约99%及透明质酸与胶原网，支撑视网膜紧贴脉络膜。",
           "clinical": "玻璃体液化与后脱离常引起“飞蚊症”和闪光感，若牵拉视网膜周边裂孔可诱发孔源性视网膜脱离。"
         }
-      ],
-      "atlasOverlay": {
-        "sourceBounds": [
-          [
-            -0.0478,
-            1.56583,
-            0.01904
-          ],
-          [
-            0.03739,
-            1.61508,
-            0.06631
-          ]
-        ],
-        "parts": [
-          {
-            "id": "atlas:FJ1695",
-            "partId": "FJ1695",
-            "zh": "右眼动脉",
-            "en": "Right ophthalmic artery",
-            "la": "Arteria ophthalmica",
-            "fmaId": "FMA49869",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "眼动脉起自颈内动脉，经视神经管入眶，发出视网膜中央动脉及睫状动脉为眼球与眼外肌供血。",
-            "clinical": "视网膜中央动脉阻塞（CRAO）属眼科急症，表现为突发无痛性视力丧失与眼底黄斑樱桃红斑。"
-          },
-          {
-            "id": "atlas:FJ1364",
-            "partId": "FJ1364",
-            "zh": "右视神经",
-            "en": "Right optic nerve",
-            "la": "Nervus opticus (II)",
-            "fmaId": "FMA50875",
-            "groupId": "overlay_nerve",
-            "layer": 3,
-            "color": "#e3c368",
-            "defaultOpacity": 1.0,
-            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
-            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
-          },
-          {
-            "id": "atlas:FJ1819",
-            "partId": "FJ1819",
-            "zh": "右视神经",
-            "en": "Right optic nerve",
-            "la": "Nervus opticus (II)",
-            "fmaId": "FMA50875",
-            "groupId": "overlay_nerve",
-            "layer": 3,
-            "color": "#e3c368",
-            "defaultOpacity": 1.0,
-            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
-            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "female-left",
@@ -2319,65 +2189,7 @@
           "summary": "构成左眼球纤维膜后5/6的致密不透明外膜，前接角膜缘，后方有筛板供视神经纤维穿出。",
           "clinical": "自身免疫性疾病（如类风湿关节炎）可引起痛性巩膜炎；成骨不全患者常呈现典型蓝色巩膜。"
         }
-      ],
-      "atlasOverlay": {
-        "sourceBounds": [
-          [
-            0.01077,
-            1.56586,
-            0.01904
-          ],
-          [
-            0.04647,
-            1.61507,
-            0.06631
-          ]
-        ],
-        "parts": [
-          {
-            "id": "atlas:FJ1695M",
-            "partId": "FJ1695M",
-            "zh": "左眼动脉",
-            "en": "Left ophthalmic artery",
-            "la": "Arteria ophthalmica",
-            "fmaId": "FMA49870",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "眼动脉起自颈内动脉，经视神经管入眶，发出视网膜中央动脉及睫状动脉为眼球与眼外肌供血。",
-            "clinical": "视网膜中央动脉阻塞（CRAO）属眼科急症，表现为突发无痛性视力丧失与眼底黄斑樱桃红斑。"
-          },
-          {
-            "id": "atlas:FJ1313",
-            "partId": "FJ1313",
-            "zh": "左视神经",
-            "en": "Left optic nerve",
-            "la": "Nervus opticus (II)",
-            "fmaId": "FMA50878",
-            "groupId": "overlay_nerve",
-            "layer": 3,
-            "color": "#e3c368",
-            "defaultOpacity": 1.0,
-            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
-            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
-          },
-          {
-            "id": "atlas:FJ1772",
-            "partId": "FJ1772",
-            "zh": "左视神经",
-            "en": "Left optic nerve",
-            "la": "Nervus opticus (II)",
-            "fmaId": "FMA50878",
-            "groupId": "overlay_nerve",
-            "layer": 3,
-            "color": "#e3c368",
-            "defaultOpacity": 1.0,
-            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
-            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "female-right",
@@ -3084,65 +2896,7 @@
           "summary": "充填右眼晶状体后方玻璃体腔的透明凝胶状物质，含水约99%及透明质酸与胶原网，支撑视网膜紧贴脉络膜。",
           "clinical": "玻璃体液化与后脱离常引起“飞蚊症”和闪光感，若牵拉视网膜周边裂孔可诱发孔源性视网膜脱离。"
         }
-      ],
-      "atlasOverlay": {
-        "sourceBounds": [
-          [
-            -0.0478,
-            1.56583,
-            0.01904
-          ],
-          [
-            0.03739,
-            1.61508,
-            0.06631
-          ]
-        ],
-        "parts": [
-          {
-            "id": "atlas:FJ1695",
-            "partId": "FJ1695",
-            "zh": "右眼动脉",
-            "en": "Right ophthalmic artery",
-            "la": "Arteria ophthalmica",
-            "fmaId": "FMA49869",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "眼动脉起自颈内动脉，经视神经管入眶，发出视网膜中央动脉及睫状动脉为眼球与眼外肌供血。",
-            "clinical": "视网膜中央动脉阻塞（CRAO）属眼科急症，表现为突发无痛性视力丧失与眼底黄斑樱桃红斑。"
-          },
-          {
-            "id": "atlas:FJ1364",
-            "partId": "FJ1364",
-            "zh": "右视神经",
-            "en": "Right optic nerve",
-            "la": "Nervus opticus (II)",
-            "fmaId": "FMA50875",
-            "groupId": "overlay_nerve",
-            "layer": 3,
-            "color": "#e3c368",
-            "defaultOpacity": 1.0,
-            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
-            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
-          },
-          {
-            "id": "atlas:FJ1819",
-            "partId": "FJ1819",
-            "zh": "右视神经",
-            "en": "Right optic nerve",
-            "la": "Nervus opticus (II)",
-            "fmaId": "FMA50875",
-            "groupId": "overlay_nerve",
-            "layer": 3,
-            "color": "#e3c368",
-            "defaultOpacity": 1.0,
-            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
-            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
-          }
-        ]
-      }
+      ]
     }
   ],
   "defaultVariantByTrigger": {
@@ -3166,5 +2920,5 @@
     "FJ1331": "left",
     "FJ1286": "left"
   },
-  "deepPresetLabelZh": "视网膜 · 视神经与眼动脉"
+  "deepPresetLabelZh": "视网膜 · 黄斑与视神经盘"
 }

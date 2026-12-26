@@ -959,6 +959,8 @@
             0.10241
           ]
         ],
+        "constrainMode": "inside",
+        "anisotropicFit": true,
         "parts": [
           {
             "id": "atlas:FJ1883",
@@ -975,9 +977,9 @@
             "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
           },
           {
-            "id": "atlas:FJ1893",
-            "partId": "FJ1893",
-            "zh": "左门静脉",
+            "id": "atlas:FJ2404",
+            "partId": "FJ2404",
+            "zh": "肝门静脉左支",
             "en": "Left portal vein",
             "la": "",
             "fmaId": "FMA15415",
@@ -986,12 +988,16 @@
             "color": "#7b63a8",
             "defaultOpacity": 1.0,
             "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
+            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。",
+            "partIds": [
+              "FJ2404",
+              "FJ1893"
+            ]
           },
           {
-            "id": "atlas:FJ1913",
-            "partId": "FJ1913",
-            "zh": "右门静脉",
+            "id": "atlas:FJ2405",
+            "partId": "FJ2405",
+            "zh": "肝门静脉右支",
             "en": "Right portal vein",
             "la": "",
             "fmaId": "FMA15414",
@@ -1000,7 +1006,11 @@
             "color": "#7b63a8",
             "defaultOpacity": 1.0,
             "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
+            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。",
+            "partIds": [
+              "FJ2405",
+              "FJ1913"
+            ]
           },
           {
             "id": "atlas:FJ1914",
@@ -1029,48 +1039,6 @@
             "defaultOpacity": 1.0,
             "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
             "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
-          },
-          {
-            "id": "atlas:FJ2386",
-            "partId": "FJ2386",
-            "zh": "肝右动脉尾状叶支",
-            "en": "Caudate lobe branch of right hepatic artery",
-            "la": "",
-            "fmaId": "FMA70447",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
-          },
-          {
-            "id": "atlas:FJ2404",
-            "partId": "FJ2404",
-            "zh": "肝门静脉左支",
-            "en": "Left portal vein",
-            "la": "",
-            "fmaId": "FMA15415",
-            "groupId": "overlay_portal_vein",
-            "layer": 3,
-            "color": "#7b63a8",
-            "defaultOpacity": 1.0,
-            "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
-          },
-          {
-            "id": "atlas:FJ2405",
-            "partId": "FJ2405",
-            "zh": "肝门静脉右支",
-            "en": "Right portal vein",
-            "la": "",
-            "fmaId": "FMA15414",
-            "groupId": "overlay_portal_vein",
-            "layer": 3,
-            "color": "#7b63a8",
-            "defaultOpacity": 1.0,
-            "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
           },
           {
             "id": "atlas:FJ2415",
@@ -1159,7 +1127,7 @@
           {
             "id": "atlas:FJ3075",
             "partId": "FJ3075",
-            "zh": "肝右动脉右叶支分支",
+            "zh": "肝右动脉前下段支",
             "en": "Anterior inferior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70443",
@@ -1173,7 +1141,7 @@
           {
             "id": "atlas:FJ3076",
             "partId": "FJ3076",
-            "zh": "肝右动脉右叶支分支",
+            "zh": "肝右动脉前上段支",
             "en": "Anterior superior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70442",
@@ -1224,25 +1192,15 @@
             "color": "#4f83b8",
             "defaultOpacity": 1.0,
             "summary": "肝左、中、右静脉走行于肝叶/肝段间裂内，收集肝血窦回流血液并于第二肝门直接汇入下腔静脉。",
-            "clinical": "肝静脉主干是 Couinaud 肝段划分的重要解剖界标；肝静脉流出道梗阻可致布-加综合征（Budd-Chiari）。"
+            "clinical": "肝静脉主干是 Couinaud 肝段划分的重要解剖界标；肝静脉流出道梗阻可致布-加综合征（Budd-Chiari）。",
+            "partIds": [
+              "FJ3083",
+              "FJ3086"
+            ]
           },
           {
-            "id": "atlas:FJ3086",
-            "partId": "FJ3086",
-            "zh": "肝中静脉右前下段支",
-            "en": "Anterior inferior segmental tributary of middle hepatic vein",
-            "la": "",
-            "fmaId": "FMA15800",
-            "groupId": "overlay_hepatic_vein",
-            "layer": 3,
-            "color": "#4f83b8",
-            "defaultOpacity": 1.0,
-            "summary": "肝左、中、右静脉走行于肝叶/肝段间裂内，收集肝血窦回流血液并于第二肝门直接汇入下腔静脉。",
-            "clinical": "肝静脉主干是 Couinaud 肝段划分的重要解剖界标；肝静脉流出道梗阻可致布-加综合征（Budd-Chiari）。"
-          },
-          {
-            "id": "atlas:FJ3088",
-            "partId": "FJ3088",
+            "id": "atlas:FJ3090",
+            "partId": "FJ3090",
             "zh": "肝左外上段胆管支",
             "en": "Lateral superior tributary of left hepatic biliary tree",
             "la": "",
@@ -1252,7 +1210,11 @@
             "color": "#6aa86e",
             "defaultOpacity": 1.0,
             "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
+            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。",
+            "partIds": [
+              "FJ3090",
+              "FJ3088"
+            ]
           },
           {
             "id": "atlas:FJ3089",
@@ -1269,23 +1231,9 @@
             "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
           },
           {
-            "id": "atlas:FJ3090",
-            "partId": "FJ3090",
-            "zh": "肝左外上段胆管支",
-            "en": "Lateral superior tributary of left hepatic biliary tree",
-            "la": "",
-            "fmaId": "FMA71887",
-            "groupId": "overlay_duct",
-            "layer": 3,
-            "color": "#6aa86e",
-            "defaultOpacity": 1.0,
-            "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
-          },
-          {
             "id": "atlas:FJ3091",
             "partId": "FJ3091",
-            "zh": "肝左动脉左叶支分支",
+            "zh": "肝左动脉外上段支",
             "en": "Lateral superior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70452",
@@ -1294,29 +1242,19 @@
             "color": "#d64e44",
             "defaultOpacity": 1.0,
             "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
+            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。",
+            "partIds": [
+              "FJ3091",
+              "FJ3093"
+            ]
           },
           {
             "id": "atlas:FJ3092",
             "partId": "FJ3092",
-            "zh": "肝左动脉左叶支分支",
+            "zh": "肝左动脉外下段支",
             "en": "Lateral inferior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70453",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
-          },
-          {
-            "id": "atlas:FJ3093",
-            "partId": "FJ3093",
-            "zh": "肝左动脉左叶支分支",
-            "en": "Lateral superior segmental hepatic artery",
-            "la": "",
-            "fmaId": "FMA70452",
             "groupId": "overlay_artery",
             "layer": 3,
             "color": "#d64e44",
@@ -1392,26 +1330,16 @@
             "color": "#6aa86e",
             "defaultOpacity": 1.0,
             "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
-          },
-          {
-            "id": "atlas:FJ3105",
-            "partId": "FJ3105",
-            "zh": "肝左内上段胆管支",
-            "en": "Medial superior tributary of left hepatic biliary tree",
-            "la": "",
-            "fmaId": "FMA71885",
-            "groupId": "overlay_duct",
-            "layer": 3,
-            "color": "#6aa86e",
-            "defaultOpacity": 1.0,
-            "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
+            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。",
+            "partIds": [
+              "FJ3104",
+              "FJ3105"
+            ]
           },
           {
             "id": "atlas:FJ3106",
             "partId": "FJ3106",
-            "zh": "肝左动脉左叶支分支",
+            "zh": "肝左动脉内下段支",
             "en": "Medial inferior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70450",
@@ -1425,7 +1353,7 @@
           {
             "id": "atlas:FJ3107",
             "partId": "FJ3107",
-            "zh": "肝左动脉左叶支分支",
+            "zh": "肝左动脉内上段支",
             "en": "Medial superior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70449",
@@ -1451,20 +1379,6 @@
             "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
           },
           {
-            "id": "atlas:FJ3109",
-            "partId": "FJ3109",
-            "zh": "肝右后叶上段胆管支",
-            "en": "Posterior superior tributary of right hepatic biliary tree",
-            "la": "",
-            "fmaId": "FMA71869",
-            "groupId": "overlay_duct",
-            "layer": 3,
-            "color": "#6aa86e",
-            "defaultOpacity": 1.0,
-            "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
-          },
-          {
             "id": "atlas:FJ3110",
             "partId": "FJ3110",
             "zh": "肝右后叶上段胆管支",
@@ -1476,7 +1390,11 @@
             "color": "#6aa86e",
             "defaultOpacity": 1.0,
             "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
+            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。",
+            "partIds": [
+              "FJ3110",
+              "FJ3109"
+            ]
           },
           {
             "id": "atlas:FJ3111",
@@ -1485,20 +1403,6 @@
             "en": "Posterior inferior segmental branch of right portal vein",
             "la": "",
             "fmaId": "FMA15424",
-            "groupId": "overlay_portal_vein",
-            "layer": 3,
-            "color": "#7b63a8",
-            "defaultOpacity": 1.0,
-            "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
-          },
-          {
-            "id": "atlas:FJ3112",
-            "partId": "FJ3112",
-            "zh": "肝门静脉右后叶上段支",
-            "en": "Posterior superior segmental branch of right portal vein",
-            "la": "",
-            "fmaId": "FMA15423",
             "groupId": "overlay_portal_vein",
             "layer": 3,
             "color": "#7b63a8",
@@ -1518,12 +1422,16 @@
             "color": "#7b63a8",
             "defaultOpacity": 1.0,
             "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
+            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。",
+            "partIds": [
+              "FJ3113",
+              "FJ3112"
+            ]
           },
           {
             "id": "atlas:FJ3114",
             "partId": "FJ3114",
-            "zh": "肝右动脉右叶支分支",
+            "zh": "肝右动脉后下段支",
             "en": "Posterior inferior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70446",
@@ -1537,7 +1445,7 @@
           {
             "id": "atlas:FJ3115",
             "partId": "FJ3115",
-            "zh": "肝右动脉右叶支分支",
+            "zh": "肝右动脉后上段支",
             "en": "Posterior superior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70445",
@@ -1546,21 +1454,11 @@
             "color": "#d64e44",
             "defaultOpacity": 1.0,
             "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
-          },
-          {
-            "id": "atlas:FJ3116",
-            "partId": "FJ3116",
-            "zh": "肝右动脉右叶支分支",
-            "en": "Posterior superior segmental hepatic artery",
-            "la": "",
-            "fmaId": "FMA70445",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
+            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。",
+            "partIds": [
+              "FJ3115",
+              "FJ3116"
+            ]
           },
           {
             "id": "atlas:FJ3117",
@@ -1677,7 +1575,7 @@
           {
             "id": "atlas:FJ1867",
             "partId": "FJ1867",
-            "zh": "中肝静脉",
+            "zh": "肝中静脉属支",
             "en": "Tributary of middle hepatic vein",
             "la": "",
             "fmaId": "FMA15793",
@@ -1691,7 +1589,7 @@
           {
             "id": "atlas:FJ2414",
             "partId": "FJ2414",
-            "zh": "中肝静脉",
+            "zh": "肝中静脉主干",
             "en": "Middle hepatic vein",
             "la": "",
             "fmaId": "FMA14340",
@@ -1714,7 +1612,8 @@
             "color": "#549c59",
             "defaultOpacity": 1.0,
             "summary": "胆囊位于肝脏面胆囊窝内（Couinaud IVb 与 V 段之间），分为胆囊底、体、颈与 Hartmann 袋，负责储存与浓缩肝细胞分泌的胆汁。",
-            "clinical": "急性胆囊炎体查可见 Murphy 征阳性；胆囊结石嵌顿于胆囊颈或胆囊管可诱发胆绞痛或急性化脓性胆囊炎。"
+            "clinical": "急性胆囊炎体查可见 Murphy 征阳性；胆囊结石嵌顿于胆囊颈或胆囊管可诱发胆绞痛或急性化脓性胆囊炎。",
+            "extraParenchymal": true
           },
           {
             "id": "atlas:FJ3080",
@@ -1728,7 +1627,8 @@
             "color": "#63aa67",
             "defaultOpacity": 1.0,
             "summary": "胆囊管连接胆囊颈与肝总管，管腔内有 Heister 螺旋瓣，与肝总管汇合形成胆总管，共同构成胆囊三角（Calot 三角）的下外侧界。",
-            "clinical": "腹腔镜胆囊切除术（LC）中必须精准辨认 Calot 三角内的胆囊管与胆囊动脉，避免误伤肝总管或胆总管。"
+            "clinical": "腹腔镜胆囊切除术（LC）中必须精准辨认 Calot 三角内的胆囊管与胆囊动脉，避免误伤肝总管或胆总管。",
+            "extraParenchymal": true
           },
           {
             "id": "atlas:FJ3079",
@@ -1742,7 +1642,8 @@
             "color": "#63aa67",
             "defaultOpacity": 1.0,
             "summary": "肝总管由左、右肝管在第一肝门处汇合而成，下行于肝十二指肠韧带内，与胆囊管汇合后延续为胆总管。",
-            "clinical": "肝门部胆管癌（Klatskin 瘤）好发于左右肝管汇合部及肝总管上段，常表现为进行性无痛性梗阻性黄疸。"
+            "clinical": "肝门部胆管癌（Klatskin 瘤）好发于左右肝管汇合部及肝总管上段，常表现为进行性无痛性梗阻性黄疸。",
+            "extraParenchymal": true
           }
         ]
       }
@@ -2553,6 +2454,8 @@
             0.10241
           ]
         ],
+        "constrainMode": "inside",
+        "anisotropicFit": true,
         "parts": [
           {
             "id": "atlas:FJ1883",
@@ -2569,9 +2472,9 @@
             "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
           },
           {
-            "id": "atlas:FJ1893",
-            "partId": "FJ1893",
-            "zh": "左门静脉",
+            "id": "atlas:FJ2404",
+            "partId": "FJ2404",
+            "zh": "肝门静脉左支",
             "en": "Left portal vein",
             "la": "",
             "fmaId": "FMA15415",
@@ -2580,12 +2483,16 @@
             "color": "#7b63a8",
             "defaultOpacity": 1.0,
             "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
+            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。",
+            "partIds": [
+              "FJ2404",
+              "FJ1893"
+            ]
           },
           {
-            "id": "atlas:FJ1913",
-            "partId": "FJ1913",
-            "zh": "右门静脉",
+            "id": "atlas:FJ2405",
+            "partId": "FJ2405",
+            "zh": "肝门静脉右支",
             "en": "Right portal vein",
             "la": "",
             "fmaId": "FMA15414",
@@ -2594,7 +2501,11 @@
             "color": "#7b63a8",
             "defaultOpacity": 1.0,
             "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
+            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。",
+            "partIds": [
+              "FJ2405",
+              "FJ1913"
+            ]
           },
           {
             "id": "atlas:FJ1914",
@@ -2623,48 +2534,6 @@
             "defaultOpacity": 1.0,
             "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
             "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
-          },
-          {
-            "id": "atlas:FJ2386",
-            "partId": "FJ2386",
-            "zh": "肝右动脉尾状叶支",
-            "en": "Caudate lobe branch of right hepatic artery",
-            "la": "",
-            "fmaId": "FMA70447",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
-          },
-          {
-            "id": "atlas:FJ2404",
-            "partId": "FJ2404",
-            "zh": "肝门静脉左支",
-            "en": "Left portal vein",
-            "la": "",
-            "fmaId": "FMA15415",
-            "groupId": "overlay_portal_vein",
-            "layer": 3,
-            "color": "#7b63a8",
-            "defaultOpacity": 1.0,
-            "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
-          },
-          {
-            "id": "atlas:FJ2405",
-            "partId": "FJ2405",
-            "zh": "肝门静脉右支",
-            "en": "Right portal vein",
-            "la": "",
-            "fmaId": "FMA15414",
-            "groupId": "overlay_portal_vein",
-            "layer": 3,
-            "color": "#7b63a8",
-            "defaultOpacity": 1.0,
-            "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
           },
           {
             "id": "atlas:FJ2415",
@@ -2753,7 +2622,7 @@
           {
             "id": "atlas:FJ3075",
             "partId": "FJ3075",
-            "zh": "肝右动脉右叶支分支",
+            "zh": "肝右动脉前下段支",
             "en": "Anterior inferior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70443",
@@ -2767,7 +2636,7 @@
           {
             "id": "atlas:FJ3076",
             "partId": "FJ3076",
-            "zh": "肝右动脉右叶支分支",
+            "zh": "肝右动脉前上段支",
             "en": "Anterior superior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70442",
@@ -2818,25 +2687,15 @@
             "color": "#4f83b8",
             "defaultOpacity": 1.0,
             "summary": "肝左、中、右静脉走行于肝叶/肝段间裂内，收集肝血窦回流血液并于第二肝门直接汇入下腔静脉。",
-            "clinical": "肝静脉主干是 Couinaud 肝段划分的重要解剖界标；肝静脉流出道梗阻可致布-加综合征（Budd-Chiari）。"
+            "clinical": "肝静脉主干是 Couinaud 肝段划分的重要解剖界标；肝静脉流出道梗阻可致布-加综合征（Budd-Chiari）。",
+            "partIds": [
+              "FJ3083",
+              "FJ3086"
+            ]
           },
           {
-            "id": "atlas:FJ3086",
-            "partId": "FJ3086",
-            "zh": "肝中静脉右前下段支",
-            "en": "Anterior inferior segmental tributary of middle hepatic vein",
-            "la": "",
-            "fmaId": "FMA15800",
-            "groupId": "overlay_hepatic_vein",
-            "layer": 3,
-            "color": "#4f83b8",
-            "defaultOpacity": 1.0,
-            "summary": "肝左、中、右静脉走行于肝叶/肝段间裂内，收集肝血窦回流血液并于第二肝门直接汇入下腔静脉。",
-            "clinical": "肝静脉主干是 Couinaud 肝段划分的重要解剖界标；肝静脉流出道梗阻可致布-加综合征（Budd-Chiari）。"
-          },
-          {
-            "id": "atlas:FJ3088",
-            "partId": "FJ3088",
+            "id": "atlas:FJ3090",
+            "partId": "FJ3090",
             "zh": "肝左外上段胆管支",
             "en": "Lateral superior tributary of left hepatic biliary tree",
             "la": "",
@@ -2846,7 +2705,11 @@
             "color": "#6aa86e",
             "defaultOpacity": 1.0,
             "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
+            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。",
+            "partIds": [
+              "FJ3090",
+              "FJ3088"
+            ]
           },
           {
             "id": "atlas:FJ3089",
@@ -2863,23 +2726,9 @@
             "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
           },
           {
-            "id": "atlas:FJ3090",
-            "partId": "FJ3090",
-            "zh": "肝左外上段胆管支",
-            "en": "Lateral superior tributary of left hepatic biliary tree",
-            "la": "",
-            "fmaId": "FMA71887",
-            "groupId": "overlay_duct",
-            "layer": 3,
-            "color": "#6aa86e",
-            "defaultOpacity": 1.0,
-            "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
-          },
-          {
             "id": "atlas:FJ3091",
             "partId": "FJ3091",
-            "zh": "肝左动脉左叶支分支",
+            "zh": "肝左动脉外上段支",
             "en": "Lateral superior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70452",
@@ -2888,29 +2737,19 @@
             "color": "#d64e44",
             "defaultOpacity": 1.0,
             "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
+            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。",
+            "partIds": [
+              "FJ3091",
+              "FJ3093"
+            ]
           },
           {
             "id": "atlas:FJ3092",
             "partId": "FJ3092",
-            "zh": "肝左动脉左叶支分支",
+            "zh": "肝左动脉外下段支",
             "en": "Lateral inferior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70453",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
-          },
-          {
-            "id": "atlas:FJ3093",
-            "partId": "FJ3093",
-            "zh": "肝左动脉左叶支分支",
-            "en": "Lateral superior segmental hepatic artery",
-            "la": "",
-            "fmaId": "FMA70452",
             "groupId": "overlay_artery",
             "layer": 3,
             "color": "#d64e44",
@@ -2986,26 +2825,16 @@
             "color": "#6aa86e",
             "defaultOpacity": 1.0,
             "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
-          },
-          {
-            "id": "atlas:FJ3105",
-            "partId": "FJ3105",
-            "zh": "肝左内上段胆管支",
-            "en": "Medial superior tributary of left hepatic biliary tree",
-            "la": "",
-            "fmaId": "FMA71885",
-            "groupId": "overlay_duct",
-            "layer": 3,
-            "color": "#6aa86e",
-            "defaultOpacity": 1.0,
-            "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
+            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。",
+            "partIds": [
+              "FJ3104",
+              "FJ3105"
+            ]
           },
           {
             "id": "atlas:FJ3106",
             "partId": "FJ3106",
-            "zh": "肝左动脉左叶支分支",
+            "zh": "肝左动脉内下段支",
             "en": "Medial inferior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70450",
@@ -3019,7 +2848,7 @@
           {
             "id": "atlas:FJ3107",
             "partId": "FJ3107",
-            "zh": "肝左动脉左叶支分支",
+            "zh": "肝左动脉内上段支",
             "en": "Medial superior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70449",
@@ -3045,20 +2874,6 @@
             "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
           },
           {
-            "id": "atlas:FJ3109",
-            "partId": "FJ3109",
-            "zh": "肝右后叶上段胆管支",
-            "en": "Posterior superior tributary of right hepatic biliary tree",
-            "la": "",
-            "fmaId": "FMA71869",
-            "groupId": "overlay_duct",
-            "layer": 3,
-            "color": "#6aa86e",
-            "defaultOpacity": 1.0,
-            "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
-          },
-          {
             "id": "atlas:FJ3110",
             "partId": "FJ3110",
             "zh": "肝右后叶上段胆管支",
@@ -3070,7 +2885,11 @@
             "color": "#6aa86e",
             "defaultOpacity": 1.0,
             "summary": "肝内胆道树属肝脏外分泌管道，汇集各肝段毛细胆管与小叶间胆管分泌的胆汁，经左右肝管汇入肝总管。",
-            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。"
+            "clinical": "肝内胆管结石、胆管癌或胆道梗阻常沿特定肝段胆管树分布，MRCP 与 ERCP 可清晰显影其解剖走行。",
+            "partIds": [
+              "FJ3110",
+              "FJ3109"
+            ]
           },
           {
             "id": "atlas:FJ3111",
@@ -3079,20 +2898,6 @@
             "en": "Posterior inferior segmental branch of right portal vein",
             "la": "",
             "fmaId": "FMA15424",
-            "groupId": "overlay_portal_vein",
-            "layer": 3,
-            "color": "#7b63a8",
-            "defaultOpacity": 1.0,
-            "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
-          },
-          {
-            "id": "atlas:FJ3112",
-            "partId": "FJ3112",
-            "zh": "肝门静脉右后叶上段支",
-            "en": "Posterior superior segmental branch of right portal vein",
-            "la": "",
-            "fmaId": "FMA15423",
             "groupId": "overlay_portal_vein",
             "layer": 3,
             "color": "#7b63a8",
@@ -3112,12 +2917,16 @@
             "color": "#7b63a8",
             "defaultOpacity": 1.0,
             "summary": "肝门静脉在肝内沿 Glisson 鞘分级分支，将富含消化道营养物质的功能性静脉血输送至各 Couinaud 肝段肝血窦。",
-            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。"
+            "clinical": "肝硬化门脉高压可引起食管胃底静脉曲张、脾大及腹水；肝段切除术需精准辨认各段门静脉蒂。",
+            "partIds": [
+              "FJ3113",
+              "FJ3112"
+            ]
           },
           {
             "id": "atlas:FJ3114",
             "partId": "FJ3114",
-            "zh": "肝右动脉右叶支分支",
+            "zh": "肝右动脉后下段支",
             "en": "Posterior inferior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70446",
@@ -3131,7 +2940,7 @@
           {
             "id": "atlas:FJ3115",
             "partId": "FJ3115",
-            "zh": "肝右动脉右叶支分支",
+            "zh": "肝右动脉后上段支",
             "en": "Posterior superior segmental hepatic artery",
             "la": "",
             "fmaId": "FMA70445",
@@ -3140,21 +2949,11 @@
             "color": "#d64e44",
             "defaultOpacity": 1.0,
             "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
-          },
-          {
-            "id": "atlas:FJ3116",
-            "partId": "FJ3116",
-            "zh": "肝右动脉右叶支分支",
-            "en": "Posterior superior segmental hepatic artery",
-            "la": "",
-            "fmaId": "FMA70445",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "肝动脉分支伴随门静脉和胆管共同走行于 Glisson 鞘内，为肝实质与胆管壁提供富含氧的营养性血供。",
-            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。"
+            "clinical": "肝细胞癌主要依赖肝动脉供血，经动脉化疗栓塞术（TACE）即利用此血供特点精准栓塞肿瘤供血分支。",
+            "partIds": [
+              "FJ3115",
+              "FJ3116"
+            ]
           },
           {
             "id": "atlas:FJ3117",
@@ -3271,7 +3070,7 @@
           {
             "id": "atlas:FJ1867",
             "partId": "FJ1867",
-            "zh": "中肝静脉",
+            "zh": "肝中静脉属支",
             "en": "Tributary of middle hepatic vein",
             "la": "",
             "fmaId": "FMA15793",
@@ -3285,7 +3084,7 @@
           {
             "id": "atlas:FJ2414",
             "partId": "FJ2414",
-            "zh": "中肝静脉",
+            "zh": "肝中静脉主干",
             "en": "Middle hepatic vein",
             "la": "",
             "fmaId": "FMA14340",
@@ -3308,7 +3107,8 @@
             "color": "#549c59",
             "defaultOpacity": 1.0,
             "summary": "胆囊位于肝脏面胆囊窝内（Couinaud IVb 与 V 段之间），分为胆囊底、体、颈与 Hartmann 袋，负责储存与浓缩肝细胞分泌的胆汁。",
-            "clinical": "急性胆囊炎体查可见 Murphy 征阳性；胆囊结石嵌顿于胆囊颈或胆囊管可诱发胆绞痛或急性化脓性胆囊炎。"
+            "clinical": "急性胆囊炎体查可见 Murphy 征阳性；胆囊结石嵌顿于胆囊颈或胆囊管可诱发胆绞痛或急性化脓性胆囊炎。",
+            "extraParenchymal": true
           },
           {
             "id": "atlas:FJ3080",
@@ -3322,7 +3122,8 @@
             "color": "#63aa67",
             "defaultOpacity": 1.0,
             "summary": "胆囊管连接胆囊颈与肝总管，管腔内有 Heister 螺旋瓣，与肝总管汇合形成胆总管，共同构成胆囊三角（Calot 三角）的下外侧界。",
-            "clinical": "腹腔镜胆囊切除术（LC）中必须精准辨认 Calot 三角内的胆囊管与胆囊动脉，避免误伤肝总管或胆总管。"
+            "clinical": "腹腔镜胆囊切除术（LC）中必须精准辨认 Calot 三角内的胆囊管与胆囊动脉，避免误伤肝总管或胆总管。",
+            "extraParenchymal": true
           },
           {
             "id": "atlas:FJ3079",
@@ -3336,7 +3137,8 @@
             "color": "#63aa67",
             "defaultOpacity": 1.0,
             "summary": "肝总管由左、右肝管在第一肝门处汇合而成，下行于肝十二指肠韧带内，与胆囊管汇合后延续为胆总管。",
-            "clinical": "肝门部胆管癌（Klatskin 瘤）好发于左右肝管汇合部及肝总管上段，常表现为进行性无痛性梗阻性黄疸。"
+            "clinical": "肝门部胆管癌（Klatskin 瘤）好发于左右肝管汇合部及肝总管上段，常表现为进行性无痛性梗阻性黄疸。",
+            "extraParenchymal": true
           }
         ]
       }

@@ -383,7 +383,7 @@
       "mode": "standalone-glb",
       "titleZh": "膀胱与膀胱三角精细解剖",
       "titleEn": "Detailed Urinary Bladder Anatomy",
-      "subtitleZh": "膀胱顶体底颈 · 逼尿肌 · 膀胱三角与输尿管口 · 髂内动脉血供",
+      "subtitleZh": "膀胱顶体底颈 · 逼尿肌 · 膀胱三角与输尿管口",
       "system": "urinary",
       "manifestUrl": "models/detailed/urinary-bladder/manifest.json",
       "triggerPartIds": [
@@ -543,7 +543,7 @@
       "mode": "standalone-glb",
       "titleZh": "眼球壁、屈光系统与眼睑精细解剖",
       "titleEn": "Detailed Eye & Orbit Anatomy",
-      "subtitleZh": "角膜 · 晶状体 · 虹膜睫状体 · 视网膜黄斑 · 眼外肌 · 眼动脉与视神经",
+      "subtitleZh": "角膜 · 巩膜静脉窦 · 虹膜睫状体 · 晶状体 · 视网膜黄斑与视神经盘",
       "system": "sensory",
       "manifestUrl": "models/detailed/eye/manifest.json",
       "triggerPartIds": [

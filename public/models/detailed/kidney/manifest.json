@@ -1195,6 +1195,20 @@
             0.00019
           ]
         ],
+        "clipBounds": [
+          [
+            0.02484,
+            1.06261,
+            -0.04041
+          ],
+          [
+            0.09038,
+            1.16855,
+            0.00019
+          ]
+        ],
+        "constrainMode": "inside",
+        "anisotropicFit": true,
         "parts": [
           {
             "id": "atlas:FJ2046",
@@ -1239,20 +1253,6 @@
             "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。"
           },
           {
-            "id": "atlas:FJ2053",
-            "partId": "FJ2053",
-            "zh": "左肾后段动脉",
-            "en": "Posterior segmental branch of left renal artery",
-            "la": "",
-            "fmaId": "FMA86349",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "肾动脉经肾门入肾后分为前干、后干及五个肾段动脉，各段动脉之间无吻合支，构成独立肾段血供。",
-            "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。"
-          },
-          {
             "id": "atlas:FJ2054",
             "partId": "FJ2054",
             "zh": "左肾后段动脉",
@@ -1264,21 +1264,11 @@
             "color": "#d64e44",
             "defaultOpacity": 1.0,
             "summary": "肾动脉经肾门入肾后分为前干、后干及五个肾段动脉，各段动脉之间无吻合支，构成独立肾段血供。",
-            "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。"
-          },
-          {
-            "id": "atlas:FJ3477",
-            "partId": "FJ3477",
-            "zh": "左肾静脉",
-            "en": "Left renal vein",
-            "la": "Vena renalis dextra",
-            "fmaId": "FMA14336",
-            "groupId": "overlay_vein",
-            "layer": 3,
-            "color": "#4f83b8",
-            "defaultOpacity": 1.0,
-            "summary": "肾静脉经肾门出肾并汇入下腔静脉，通常位于肾动脉前方；左肾静脉较长且跨腹主动脉前方。",
-            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。"
+            "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。",
+            "partIds": [
+              "FJ2054",
+              "FJ2053"
+            ]
           },
           {
             "id": "atlas:FJ3478",
@@ -1292,7 +1282,11 @@
             "color": "#4f83b8",
             "defaultOpacity": 1.0,
             "summary": "肾静脉经肾门出肾并汇入下腔静脉，通常位于肾动脉前方；左肾静脉较长且跨腹主动脉前方。",
-            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。"
+            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。",
+            "partIds": [
+              "FJ3478",
+              "FJ3477"
+            ]
           },
           {
             "id": "atlas:FJ2041M",
@@ -2465,6 +2459,20 @@
             0.01186
           ]
         ],
+        "clipBounds": [
+          [
+            -0.08758,
+            1.04492,
+            -0.0353
+          ],
+          [
+            -0.02243,
+            1.14935,
+            0.01186
+          ]
+        ],
+        "constrainMode": "inside",
+        "anisotropicFit": true,
         "parts": [
           {
             "id": "atlas:FJ2038",
@@ -2551,20 +2559,6 @@
             "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。"
           },
           {
-            "id": "atlas:FJ3577",
-            "partId": "FJ3577",
-            "zh": "右肾静脉",
-            "en": "Right renal vein",
-            "la": "Vena renalis dextra",
-            "fmaId": "FMA14335",
-            "groupId": "overlay_vein",
-            "layer": 3,
-            "color": "#4f83b8",
-            "defaultOpacity": 1.0,
-            "summary": "肾静脉经肾门出肾并汇入下腔静脉，通常位于肾动脉前方；左肾静脉较长且跨腹主动脉前方。",
-            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。"
-          },
-          {
             "id": "atlas:FJ3578",
             "partId": "FJ3578",
             "zh": "右肾静脉",
@@ -2576,7 +2570,11 @@
             "color": "#4f83b8",
             "defaultOpacity": 1.0,
             "summary": "肾静脉经肾门出肾并汇入下腔静脉，通常位于肾动脉前方；左肾静脉较长且跨腹主动脉前方。",
-            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。"
+            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。",
+            "partIds": [
+              "FJ3578",
+              "FJ3577"
+            ]
           }
         ]
       }
@@ -3866,6 +3864,20 @@
             0.00019
           ]
         ],
+        "clipBounds": [
+          [
+            0.02484,
+            1.06261,
+            -0.04041
+          ],
+          [
+            0.09038,
+            1.16855,
+            0.00019
+          ]
+        ],
+        "constrainMode": "inside",
+        "anisotropicFit": true,
         "parts": [
           {
             "id": "atlas:FJ2046",
@@ -3910,20 +3922,6 @@
             "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。"
           },
           {
-            "id": "atlas:FJ2053",
-            "partId": "FJ2053",
-            "zh": "左肾后段动脉",
-            "en": "Posterior segmental branch of left renal artery",
-            "la": "",
-            "fmaId": "FMA86349",
-            "groupId": "overlay_artery",
-            "layer": 3,
-            "color": "#d64e44",
-            "defaultOpacity": 1.0,
-            "summary": "肾动脉经肾门入肾后分为前干、后干及五个肾段动脉，各段动脉之间无吻合支，构成独立肾段血供。",
-            "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。"
-          },
-          {
             "id": "atlas:FJ2054",
             "partId": "FJ2054",
             "zh": "左肾后段动脉",
@@ -3935,21 +3933,11 @@
             "color": "#d64e44",
             "defaultOpacity": 1.0,
             "summary": "肾动脉经肾门入肾后分为前干、后干及五个肾段动脉，各段动脉之间无吻合支，构成独立肾段血供。",
-            "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。"
-          },
-          {
-            "id": "atlas:FJ3477",
-            "partId": "FJ3477",
-            "zh": "左肾静脉",
-            "en": "Left renal vein",
-            "la": "Vena renalis dextra",
-            "fmaId": "FMA14336",
-            "groupId": "overlay_vein",
-            "layer": 3,
-            "color": "#4f83b8",
-            "defaultOpacity": 1.0,
-            "summary": "肾静脉经肾门出肾并汇入下腔静脉，通常位于肾动脉前方；左肾静脉较长且跨腹主动脉前方。",
-            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。"
+            "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。",
+            "partIds": [
+              "FJ2054",
+              "FJ2053"
+            ]
           },
           {
             "id": "atlas:FJ3478",
@@ -3963,7 +3951,11 @@
             "color": "#4f83b8",
             "defaultOpacity": 1.0,
             "summary": "肾静脉经肾门出肾并汇入下腔静脉，通常位于肾动脉前方；左肾静脉较长且跨腹主动脉前方。",
-            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。"
+            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。",
+            "partIds": [
+              "FJ3478",
+              "FJ3477"
+            ]
           },
           {
             "id": "atlas:FJ2041M",
@@ -5194,6 +5186,20 @@
             0.01186
           ]
         ],
+        "clipBounds": [
+          [
+            -0.08758,
+            1.04492,
+            -0.0353
+          ],
+          [
+            -0.02243,
+            1.14935,
+            0.01186
+          ]
+        ],
+        "constrainMode": "inside",
+        "anisotropicFit": true,
         "parts": [
           {
             "id": "atlas:FJ2038",
@@ -5280,20 +5286,6 @@
             "clinical": "肾段动脉属终末动脉，某一分支栓塞将导致对应肾段楔形梗死，也为肾部分切除术提供了少出血解剖平面。"
           },
           {
-            "id": "atlas:FJ3577",
-            "partId": "FJ3577",
-            "zh": "右肾静脉",
-            "en": "Right renal vein",
-            "la": "Vena renalis dextra",
-            "fmaId": "FMA14335",
-            "groupId": "overlay_vein",
-            "layer": 3,
-            "color": "#4f83b8",
-            "defaultOpacity": 1.0,
-            "summary": "肾静脉经肾门出肾并汇入下腔静脉，通常位于肾动脉前方；左肾静脉较长且跨腹主动脉前方。",
-            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。"
-          },
-          {
             "id": "atlas:FJ3578",
             "partId": "FJ3578",
             "zh": "右肾静脉",
@@ -5305,7 +5297,11 @@
             "color": "#4f83b8",
             "defaultOpacity": 1.0,
             "summary": "肾静脉经肾门出肾并汇入下腔静脉，通常位于肾动脉前方；左肾静脉较长且跨腹主动脉前方。",
-            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。"
+            "clinical": "左肾静脉受肠系膜上动脉与腹主动脉夹角压迫时可引发胡桃夹综合征（血尿、蛋白尿）。",
+            "partIds": [
+              "FJ3578",
+              "FJ3577"
+            ]
           }
         ]
       }

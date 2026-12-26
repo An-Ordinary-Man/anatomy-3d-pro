@@ -2,8 +2,9 @@ name: Sync Upstream & Deploy CN Mirror
 
 on:
   schedule:
-    # Check upstream every 3 hours (GitHub Actions only runs scheduled workflows on the repo's default branch)
-    - cron: '0 */3 * * *'
+    # Check upstream hourly at an off-peak minute (:23) to avoid GitHub Actions :00 queue drops
+    # (GitHub Actions only runs scheduled workflows on the repo's default branch)
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       force_deploy:

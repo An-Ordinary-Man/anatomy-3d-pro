@@ -1,9 +1,28 @@
 {
-  "latestId": "2026-12-25-v1.4.3",
-  "updatedAt": "2026-12-25",
-  "authorNote": "特别感谢 An-Ordinary-Man 提供独立域名与技术支持！当前推荐直接访问最新独立域名站点 https://api.anatomy.cfopkit.com/（已上线 v1.4.3 高精度连续对齐模型、多选/平移开关与 AI 3D 解剖助教）。祝大家学业顺利、逢考必过！",
+  "latestId": "2026-12-26-christmas",
+  "updatedAt": "2026-12-26",
+  "authorNote": "特别感谢 An-Ordinary-Man 提供独立域名与技术支持！当前推荐直接访问最新独立域名站点 https://api.anatomy.cfopkit.com/（已上线 v1.4.3 高精度连续对齐模型、多选/平移开关与 AI 3D 解剖助教）。祝大家圣诞节快乐、学业顺利、逢考必过！",
   "contact": "senki@dotmail.com",
   "items": [
+    {
+      "id": "2026-12-26-christmas",
+      "date": "2026-12-26",
+      "tag": "节日祝福",
+      "pinned": true,
+      "title": "迟到的圣诞快乐！昨天考试太忙啦",
+      "summary": "昨天考试实在太忙，没来得及准点发声，在这里补祝大家圣诞节快乐！感谢大家一直以来的支持与陪伴，也祝正在备考期末的同学们复习顺利、逢考必过！",
+      "highlights": [
+        {
+          "label": "节日问候",
+          "detail": "迟到但真挚地祝每一位同学、老师和朋友圣诞节快乐，冬日安康、一切顺心！"
+        },
+        {
+          "label": "后续更新预告",
+          "detail": "考完试后会继续整理大家反馈的细节优化与修复，并随下一次更新一并推送。"
+        }
+      ],
+      "closing": "Merry Christmas! 祝大家学业顺利、期末高分通过！"
+    },
     {
       "id": "2026-12-25-v1.4.3",
       "date": "2026-12-25",

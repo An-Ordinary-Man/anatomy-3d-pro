@@ -284,21 +284,18 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
 
     variants = []
     trigger_parts: set[str] = set()
-    default_by_trigger: dict[str, str] = {"FMA7309": "right", "FMA7310": "left"}
 
     for sex, p_map, c_map, kb in (("male", pm_m, cm_m, kb_m), ("female", pm_f, cm_f, kb_f)):
         kb_c = kb.get("concepts", {})
         kb_p = kb.get("parts", {})
-        for side, cid, zh_side, en_side in (
-            ("right", "FMA7309", "右肺", "Right Lung"),
-            ("left", "FMA7310", "左肺", "Left Lung"),
-        ):
-            els = [p_map[pid] for pid in c_map[cid]["elements"] if pid in p_map]
-            nodes = []
-            # Outer lung parenchyma lobes (layer 0, translucent in layered mode)
+        nodes = []
+        all_els = []
+
+        # All 5 outer lung parenchyma lobes (right 3 + left 2, layer 0 translucent shell)
+        for side in ("right", "left"):
             for lobe in LUNG_LOBES[side]:
                 nodes.append({
-                    "id": f"lung-{sex}-{side}:{lobe['nodeName']}",
+                    "id": f"lung-{sex}:{lobe['nodeName']}",
                     "assetId": "supplemental",
                     "nodeName": lobe["nodeName"],
                     "zh": lobe["zh"],
@@ -315,9 +312,17 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
                     "summary": lobe["summary"],
                     "clinical": lobe["clinical"],
                 })
-            for p in els:
+
+        # Both right (FMA7309) & left (FMA7310) internal bronchopulmonary trees together
+        seen_pids: set[str] = set()
+        for cid in ("FMA7309", "FMA7310"):
+            for pid in c_map[cid]["elements"]:
+                if pid in seen_pids or pid not in p_map:
+                    continue
+                seen_pids.add(pid)
+                p = p_map[pid]
+                all_els.append(p)
                 trigger_parts.add(p["id"])
-                default_by_trigger[p["id"]] = side
                 ck = kb_c.get(p["conceptId"], {})
                 pk = kb_p.get(p["id"], {})
                 zh = pk.get("zh") or ck.get("zh") or p["name"]
@@ -338,7 +343,7 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
                     clinical = "段间肺静脉是胸腔镜精准肺段切除术中辨认段间平面的核心解剖标志。"
 
                 nodes.append({
-                    "id": f"lung-{sex}-{side}:{p['id']}",
+                    "id": f"lung-{sex}:{p['id']}",
                     "assetId": f"atlas-{sex}",
                     "nodeName": p["id"],
                     "zh": zh,
@@ -356,36 +361,37 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
                     "clinical": clinical,
                 })
 
-            all_bounds_items = els + [{"bounds": l["bounds"]} for l in LUNG_LOBES[side]]
-            variants.append({
-                "id": f"lung-{sex}-{side}",
-                "sex": sex,
-                "side": side,
-                "labelZh": f"{'男性' if sex == 'male' else '女性'} · {zh_side}",
-                "labelEn": f"{'Male' if sex == 'male' else 'Female'} {en_side}",
-                "totalBytes": 0,
-                "meshCount": len(nodes),
-                "focusBounds": compute_bounds(all_bounds_items),
-                "atlasSource": sex,
-                "supplementalGlb": "/models/supplemental-organs.glb",
-                "assets": [],
-                "nodes": nodes,
-            })
+        all_bounds_items = all_els + [
+            {"bounds": l["bounds"]} for side in ("right", "left") for l in LUNG_LOBES[side]
+        ]
+        variants.append({
+            "id": f"lung-{sex}",
+            "sex": sex,
+            "side": "midline",
+            "labelZh": f"{'男性' if sex == 'male' else '女性'} · 双肺整体",
+            "labelEn": f"{'Male' if sex == 'male' else 'Female'} Bilateral Lungs",
+            "totalBytes": 0,
+            "meshCount": len(nodes),
+            "focusBounds": compute_bounds(all_bounds_items),
+            "atlasSource": sex,
+            "supplementalGlb": "/models/supplemental-organs.glb",
+            "assets": [],
+            "nodes": nodes,
+        })
 
     manifest = {
         "schemaVersion": "1.0.0",
         "id": "lung",
         "mode": "whole-body-subtree",
-        "titleZh": "肺（肺叶实质 · 支气管与肺段脉管）",
-        "titleEn": "Lungs & Bronchopulmonary Tree",
-        "subtitleZh": "5 大肺叶实质 · 叶与段支气管树 · 肺动脉段支 · 肺静脉段间属支（左 126 / 右 157 精细结构）",
+        "titleZh": "双肺（肺叶实质 · 支气管与肺段脉管）",
+        "titleEn": "Bilateral Lungs & Bronchopulmonary Tree",
+        "subtitleZh": "双肺 5 大肺叶实质 · 叶与段支气管树 · 肺动脉段支 · 肺静脉段间属支（双侧共 283 精细结构）",
         "system": "respiratory",
         "license": "CC-BY-4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "attribution": "BodyParts3D / DBCLS (CC BY-SA 2.1 JP / FMA ontology mapping) — built-in subtree",
         "triggerPartIds": sorted(trigger_parts),
         "triggerConceptIds": ["FMA7309", "FMA7310"],
-        "defaultVariantByTrigger": default_by_trigger,
         "deepPresetLabelZh": "肺动脉与肺静脉树",
         "groups": groups,
         "variants": variants,
@@ -400,7 +406,6 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
         "manifestUrl": "models/detailed/lung/manifest.json",
         "triggerPartIds": manifest["triggerPartIds"],
         "triggerConceptIds": manifest["triggerConceptIds"],
-        "defaultVariantByTrigger": default_by_trigger,
         "variantCount": len(variants),
         "approxDownloadMb": 0,
         "license": "CC-BY-4.0",

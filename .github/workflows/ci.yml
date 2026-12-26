@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  web:
+    name: Web Check, Data Validation & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run check
+
+      - name: Validate anatomical relations
+        run: npm run test:relations
+
+      - name: Validate detailed anatomy manifests
+        run: npm run test:detailed
+
+      - name: Validate announcements & release metadata
+        run: node --experimental-strip-types scripts/validate-updates.mjs
+
+      - name: Build production bundle
+        run: |
+          npm run build
+          test -f dist/index.html
+
+  pipeline:
+    name: Python Pipeline Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Run portable path & syntax unit tests
+        run: python -B -m unittest pipeline/test_paths.py -v

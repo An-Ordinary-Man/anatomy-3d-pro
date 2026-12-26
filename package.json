@@ -1,6 +1,6 @@
 {
   "name": "anatomy-studio",
-  "version": "1.4.4",
+  "version": "1.5.0",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -10,7 +10,8 @@
     "build": "vite build",
     "build:vercel": "vite build",
     "check": "tsc --noEmit",
-    "test:relations": "node --experimental-strip-types scripts/validate-relations.mjs"
+    "test:relations": "node --experimental-strip-types scripts/validate-relations.mjs",
+    "test:detailed": "node scripts/validate-detailed.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.7.0",

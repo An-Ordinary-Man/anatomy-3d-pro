@@ -1,0 +1,226 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "thymus",
+  "mode": "standalone-glb",
+  "titleZh": "胸腺左右叶精细解剖",
+  "titleEn": "Detailed Thymus Anatomy",
+  "subtitleZh": "胸腺左叶 · 胸腺右叶",
+  "system": "lymphatic",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ3150",
+    "FJ3151"
+  ],
+  "triggerConceptIds": [
+    "FMA9607"
+  ],
+  "groups": [
+    {
+      "id": "lobe",
+      "zh": "胸腺叶",
+      "en": "Lobe",
+      "layer": 1,
+      "color": "#D8AE82"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 胸腺",
+      "labelEn": "Male · Thymus",
+      "totalBytes": 74912,
+      "meshCount": 2,
+      "focusBounds": [
+        [
+          -0.02672,
+          0.50014,
+          0.02575
+        ],
+        [
+          0.01028,
+          0.57583,
+          0.06083
+        ]
+      ],
+      "assets": [
+        {
+          "id": "thymus-male@v1.3",
+          "role": "thymus",
+          "slug": "thymus-male",
+          "version": "v1.3",
+          "file": "3d-vh-m-thymus.glb",
+          "bytes": 74912,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/thymus-male/v1.3/assets/3d-vh-m-thymus.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/thymus-male/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: thymus-male v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "thymus-male:VH_M_thymus_lobe_L",
+          "assetId": "thymus-male@v1.3",
+          "nodeName": "VH_M_thymus_lobe_L",
+          "zh": "胸腺左叶",
+          "en": "Left lobe of thymus",
+          "la": "Lobus sinister thymi",
+          "groupId": "lobe",
+          "layer": 1,
+          "uberonId": "UBERON:0005457",
+          "fmaId": "FMA71195",
+          "color": "#D8AE82",
+          "defaultOpacity": 1.0,
+          "triangles": 1574,
+          "bounds": [
+            [
+              -0.02672,
+              0.50014,
+              0.02575
+            ],
+            [
+              -0.00707,
+              0.57583,
+              0.05835
+            ]
+          ],
+          "summary": "位于前上纵隔胸骨柄后方的胸腺左侧分叶，常较右叶略长，下端可达心包及左头臂静脉前方，是T淋巴细胞分化、成熟及中枢免疫耐受建立的核心中枢免疫器官。",
+          "clinical": "胸腺瘤及重症肌无力相关胸腺增生好发于前上纵隔，胸腔镜扩大切除术需完整清除双侧胸腺叶及纵隔脂肪组织，同时注意保护左膈神经。"
+        },
+        {
+          "id": "thymus-male:VH_M_thymus_lobe_R",
+          "assetId": "thymus-male@v1.3",
+          "nodeName": "VH_M_thymus_lobe_R",
+          "zh": "胸腺右叶",
+          "en": "Right lobe of thymus",
+          "la": "Lobus dexter thymi",
+          "groupId": "lobe",
+          "layer": 1,
+          "uberonId": "UBERON:0005469",
+          "fmaId": "FMA71194",
+          "color": "#CBA074",
+          "defaultOpacity": 1.0,
+          "triangles": 1156,
+          "bounds": [
+            [
+              -0.02274,
+              0.50043,
+              0.03325
+            ],
+            [
+              0.01028,
+              0.57362,
+              0.06083
+            ]
+          ],
+          "summary": "位于前上纵隔右侧、与左叶借结缔组织紧密相连的胸腺右侧分叶，后方紧贴上腔静脉与主动脉弓，青春期后逐渐发生生理性退化并被脂肪组织替代。",
+          "clinical": "成人胸部CT若在前纵隔发现软组织密度结节或实性占位，需结合年龄鉴别胸腺退化不全、胸腺反弹增生与胸腺上皮肿瘤。"
+        }
+      ]
+    },
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 胸腺",
+      "labelEn": "Female · Thymus",
+      "totalBytes": 71968,
+      "meshCount": 2,
+      "focusBounds": [
+        [
+          -0.02065,
+          0.44414,
+          -0.05042
+        ],
+        [
+          0.06538,
+          0.56771,
+          0.00335
+        ]
+      ],
+      "assets": [
+        {
+          "id": "thymus-female@v1.3",
+          "role": "thymus",
+          "slug": "thymus-female",
+          "version": "v1.3",
+          "file": "3d-vh-f-thymus.glb",
+          "bytes": 71968,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/thymus-female/v1.3/assets/3d-vh-f-thymus.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/thymus-female/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: thymus-female v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "thymus-female:VH_F_thymus_lobe_L",
+          "assetId": "thymus-female@v1.3",
+          "nodeName": "VH_F_thymus_lobe_L",
+          "zh": "胸腺左叶",
+          "en": "Left lobe of thymus",
+          "la": "Lobus sinister thymi",
+          "groupId": "lobe",
+          "layer": 1,
+          "uberonId": "UBERON:0005457",
+          "fmaId": "FMA71195",
+          "color": "#D8AE82",
+          "defaultOpacity": 1.0,
+          "triangles": 2144,
+          "bounds": [
+            [
+              -0.0081,
+              0.44414,
+              -0.05042
+            ],
+            [
+              0.06538,
+              0.56771,
+              0.00335
+            ]
+          ],
+          "summary": "位于前上纵隔胸骨柄后方的胸腺左侧分叶，常较右叶略长，下端可达心包及左头臂静脉前方，是T淋巴细胞分化、成熟及中枢免疫耐受建立的核心中枢免疫器官。",
+          "clinical": "胸腺瘤及重症肌无力相关胸腺增生好发于前上纵隔，胸腔镜扩大切除术需完整清除双侧胸腺叶及纵隔脂肪组织，同时注意保护左膈神经。"
+        },
+        {
+          "id": "thymus-female:VH_F_thymus_lobe_R",
+          "assetId": "thymus-female@v1.3",
+          "nodeName": "VH_F_thymus_lobe_R",
+          "zh": "胸腺右叶",
+          "en": "Right lobe of thymus",
+          "la": "Lobus dexter thymi",
+          "groupId": "lobe",
+          "layer": 1,
+          "uberonId": "UBERON:0005469",
+          "fmaId": "FMA71194",
+          "color": "#CBA074",
+          "defaultOpacity": 1.0,
+          "triangles": 1720,
+          "bounds": [
+            [
+              -0.02065,
+              0.44433,
+              -0.04855
+            ],
+            [
+              0.01644,
+              0.56306,
+              0.00107
+            ]
+          ],
+          "summary": "位于前上纵隔右侧、与左叶借结缔组织紧密相连的胸腺右侧分叶，后方紧贴上腔静脉与主动脉弓，青春期后逐渐发生生理性退化并被脂肪组织替代。",
+          "clinical": "成人胸部CT若在前纵隔发现软组织密度结节或实性占位，需结合年龄鉴别胸腺退化不全、胸腺反弹增生与胸腺上皮肿瘤。"
+        }
+      ]
+    }
+  ]
+}

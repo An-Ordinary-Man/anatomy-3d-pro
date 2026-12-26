@@ -1,0 +1,579 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "urinary-bladder",
+  "mode": "standalone-glb",
+  "titleZh": "膀胱与膀胱三角精细解剖",
+  "titleEn": "Detailed Urinary Bladder Anatomy",
+  "subtitleZh": "膀胱顶体底颈 · 逼尿肌 · 膀胱三角与输尿管口 · 髂内动脉血供",
+  "system": "urinary",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ3149",
+    "HRAF0609",
+    "HRAF0610",
+    "HRAF0611",
+    "HRAF0612",
+    "HRAF0613",
+    "HRAF0614"
+  ],
+  "triggerConceptIds": [
+    "FMA15900",
+    "HRA:fundus_of_urinary_bladder_base",
+    "HRA:fundus_of_urinary_bladder_dome",
+    "HRA:trigone_of_urinary_bladder",
+    "HRA:ureteral_orifice_L",
+    "HRA:ureteral_orifice_R",
+    "HRA:urinary_bladder_neck_smooth_muscle"
+  ],
+  "groups": [
+    {
+      "id": "bladder_wall",
+      "zh": "膀胱壁与底",
+      "en": "Bladder Wall",
+      "layer": 0,
+      "color": "#D98C7A"
+    },
+    {
+      "id": "bladder_neck",
+      "zh": "膀胱颈与括约肌",
+      "en": "Bladder Neck",
+      "layer": 1,
+      "color": "#C96E62"
+    },
+    {
+      "id": "bladder_trigone",
+      "zh": "膀胱三角与开口",
+      "en": "Bladder Trigone",
+      "layer": 3,
+      "color": "#D4B45A"
+    },
+    {
+      "id": "overlay_artery",
+      "zh": "器官供血动脉系统",
+      "en": "Organ Arterial Supply",
+      "layer": 3,
+      "color": "#d64e44"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 膀胱",
+      "labelEn": "Male · Urinary Bladder",
+      "totalBytes": 199044,
+      "meshCount": 6,
+      "focusBounds": [
+        [
+          -0.03688,
+          0.01044,
+          -0.01745
+        ],
+        [
+          0.02693,
+          0.0503,
+          0.05486
+        ]
+      ],
+      "assets": [
+        {
+          "id": "urinary-bladder-male@v1.2",
+          "role": "urinary-bladder",
+          "slug": "urinary-bladder-male",
+          "version": "v1.2",
+          "file": "3d-vh-m-urinary-bladder.glb",
+          "bytes": 199044,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/urinary-bladder-male/v1.2/assets/3d-vh-m-urinary-bladder.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/urinary-bladder-male/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: urinary-bladder-male v1.2, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "urinary-bladder-male:VH_M_urinary_bladder_neck_smooth_muscle",
+          "assetId": "urinary-bladder-male@v1.2",
+          "nodeName": "VH_M_urinary_bladder_neck_smooth_muscle",
+          "zh": "膀胱颈平滑肌",
+          "en": "Urinary bladder neck smooth muscle",
+          "la": "Musculus sphincter vesicae",
+          "groupId": "bladder_neck",
+          "layer": 1,
+          "uberonId": "UBERON:0004230",
+          "fmaId": "FMA67990",
+          "color": "#C96E62",
+          "defaultOpacity": 0.85,
+          "triangles": 112,
+          "bounds": [
+            [
+              -0.00702,
+              0.01044,
+              -0.01042
+            ],
+            [
+              0.00642,
+              0.01847,
+              0.00358
+            ]
+          ],
+          "summary": "环绕尿道内口增厚的平滑肌束，构成尿道内括约肌的主要部分，受交感神经支配，在储尿期维持膀胱出口闭合。",
+          "clinical": "前列腺增生或膀胱颈挛缩可致排尿困难；男性膀胱颈手术损伤易引起逆行射精。"
+        },
+        {
+          "id": "urinary-bladder-male:VH_M_fundus_of_urinary_bladder_dome",
+          "assetId": "urinary-bladder-male@v1.2",
+          "nodeName": "VH_M_fundus_of_urinary_bladder_dome",
+          "zh": "膀胱底 #1",
+          "en": "Fundus of urinary bladder #1",
+          "la": "Fundus vesicae",
+          "groupId": "bladder_wall",
+          "layer": 0,
+          "uberonId": "UBERON:0006082",
+          "fmaId": "FMA15908",
+          "color": "#D98C7A",
+          "defaultOpacity": 0.58,
+          "triangles": 4498,
+          "bounds": [
+            [
+              -0.03688,
+              0.02607,
+              -0.01538
+            ],
+            [
+              0.02693,
+              0.0503,
+              0.05486
+            ]
+          ],
+          "summary": "膀胱后下部的三角形区域，壁由黏膜、逼尿肌及外膜构成，后方在男性邻接精囊与直肠、在女性邻接子宫颈与阴道前壁。",
+          "clinical": "膀胱底邻近盆腔脏器，盆腔肿瘤浸润或经膀胱超声/MRI评估膀胱壁分期时需重点观察此区。"
+        },
+        {
+          "id": "urinary-bladder-male:VH_M_ureteral_orifice_R",
+          "assetId": "urinary-bladder-male@v1.2",
+          "nodeName": "VH_M_ureteral_orifice_R",
+          "zh": "右输尿管口",
+          "en": "Right ureteral orifice",
+          "la": "Ostium ureteris dextrum",
+          "groupId": "bladder_trigone",
+          "layer": 3,
+          "uberonId": "FMA:15939",
+          "fmaId": "",
+          "color": "#D4B45A",
+          "defaultOpacity": 1.0,
+          "triangles": 88,
+          "bounds": [
+            [
+              -0.03142,
+              0.04366,
+              -0.017
+            ],
+            [
+              -0.02314,
+              0.04982,
+              -0.00674
+            ]
+          ],
+          "summary": "右侧输尿管斜穿膀胱壁后在膀胱三角右上角形成的裂隙状开口，壁内段斜行走行形成生理性抗反流瓣膜机制。",
+          "clinical": "输尿管末端结石常嵌顿于此并引发肾绞痛；膀胱镜下可经此口行输尿管插管或支架置入。"
+        },
+        {
+          "id": "urinary-bladder-male:VH_M_ureteral_orifice_L",
+          "assetId": "urinary-bladder-male@v1.2",
+          "nodeName": "VH_M_ureteral_orifice_L",
+          "zh": "左输尿管口",
+          "en": "Left ureteral orifice",
+          "la": "Ostium ureteris sinistrum",
+          "groupId": "bladder_trigone",
+          "layer": 3,
+          "uberonId": "FMA:15940",
+          "fmaId": "",
+          "color": "#C7A64E",
+          "defaultOpacity": 1.0,
+          "triangles": 44,
+          "bounds": [
+            [
+              0.01573,
+              0.03551,
+              -0.01513
+            ],
+            [
+              0.02576,
+              0.0448,
+              -0.00552
+            ]
+          ],
+          "summary": "左侧输尿管斜穿膀胱壁后在膀胱三角左上角形成的裂隙状开口，与右输尿管口之间以输尿管间襞相连。",
+          "clinical": "先天性壁内段过短可导致膀胱输尿管反流，引起反复尿路感染及反流性肾病。"
+        },
+        {
+          "id": "urinary-bladder-male:VH_M_fundus_of_urinary_bladder_base1",
+          "assetId": "urinary-bladder-male@v1.2",
+          "nodeName": "VH_M_fundus_of_urinary_bladder_base1",
+          "zh": "膀胱底 #2",
+          "en": "Fundus of urinary bladder #2",
+          "la": "Fundus vesicae",
+          "groupId": "bladder_wall",
+          "layer": 0,
+          "uberonId": "UBERON:0006082",
+          "fmaId": "FMA15908",
+          "color": "#D98C7A",
+          "defaultOpacity": 0.58,
+          "triangles": 4888,
+          "bounds": [
+            [
+              -0.03649,
+              0.01125,
+              -0.01745
+            ],
+            [
+              0.02589,
+              0.04957,
+              0.05486
+            ]
+          ],
+          "summary": "膀胱后下部的三角形区域，壁由黏膜、逼尿肌及外膜构成，后方在男性邻接精囊与直肠、在女性邻接子宫颈与阴道前壁。",
+          "clinical": "膀胱底邻近盆腔脏器，盆腔肿瘤浸润或经膀胱超声/MRI评估膀胱壁分期时需重点观察此区。"
+        },
+        {
+          "id": "urinary-bladder-male:VH_M_trigone_of_urinary_bladder",
+          "assetId": "urinary-bladder-male@v1.2",
+          "nodeName": "VH_M_trigone_of_urinary_bladder",
+          "zh": "膀胱三角",
+          "en": "Trigone of urinary bladder",
+          "la": "Trigonum vesicae",
+          "groupId": "bladder_trigone",
+          "layer": 3,
+          "uberonId": "UBERON:0001257",
+          "fmaId": "FMA15910",
+          "color": "#E0A389",
+          "defaultOpacity": 1.0,
+          "triangles": 443,
+          "bounds": [
+            [
+              -0.02698,
+              0.01543,
+              -0.01614
+            ],
+            [
+              0.01982,
+              0.04531,
+              -0.00272
+            ]
+          ],
+          "summary": "位于膀胱底内面、由左右输尿管口与尿道内口围成的倒三角形光滑区，缺乏黏膜下层，无论膀胱充盈或空虚均无皱襞。",
+          "clinical": "膀胱三角是膀胱结核、慢性膀胱炎及尿路上皮癌的好发部位，也是膀胱镜检查定位输尿管口的关键标志。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            -0.03415,
+            0.86784,
+            -0.04347
+          ],
+          [
+            0.03262,
+            0.9081,
+            0.02824
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ3468",
+            "partId": "FJ3468",
+            "zh": "左髂内动脉",
+            "en": "Left internal iliac artery",
+            "la": "Arteria iliaca interna",
+            "fmaId": "FMA18810",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "髂内动脉前干发出膀胱上动脉与膀胱下动脉，为膀胱壁逼尿肌及黏膜提供丰富血供。",
+            "clinical": "盆腔严重出血或膀胱癌难以控制的肉眼血尿可行髂内动脉超选择性栓塞止血。"
+          },
+          {
+            "id": "atlas:FJ3569",
+            "partId": "FJ3569",
+            "zh": "右髂内动脉",
+            "en": "Right internal iliac artery",
+            "la": "Arteria iliaca interna",
+            "fmaId": "FMA18809",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "髂内动脉前干发出膀胱上动脉与膀胱下动脉，为膀胱壁逼尿肌及黏膜提供丰富血供。",
+            "clinical": "盆腔严重出血或膀胱癌难以控制的肉眼血尿可行髂内动脉超选择性栓塞止血。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 膀胱",
+      "labelEn": "Female · Urinary Bladder",
+      "totalBytes": 765224,
+      "meshCount": 6,
+      "focusBounds": [
+        [
+          -0.04054,
+          -0.01799,
+          -0.05928
+        ],
+        [
+          0.01144,
+          0.02623,
+          0.00242
+        ]
+      ],
+      "assets": [
+        {
+          "id": "urinary-bladder-female@v1.2",
+          "role": "urinary-bladder",
+          "slug": "urinary-bladder-female",
+          "version": "v1.2",
+          "file": "3d-vh-f-urinary-bladder.glb",
+          "bytes": 765224,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/urinary-bladder-female/v1.2/assets/3d-vh-f-urinary-bladder.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/urinary-bladder-female/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: urinary-bladder-female v1.2, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "urinary-bladder-female:VH_F_fundus_of_urinary_bladder_dome",
+          "assetId": "urinary-bladder-female@v1.2",
+          "nodeName": "VH_F_fundus_of_urinary_bladder_dome",
+          "zh": "膀胱底 #1",
+          "en": "Fundus of urinary bladder #1",
+          "la": "Fundus vesicae",
+          "groupId": "bladder_wall",
+          "layer": 0,
+          "uberonId": "UBERON:0006082",
+          "fmaId": "FMA15908",
+          "color": "#D98C7A",
+          "defaultOpacity": 0.58,
+          "triangles": 11916,
+          "bounds": [
+            [
+              -0.04054,
+              0.0078,
+              -0.05876
+            ],
+            [
+              0.01144,
+              0.02623,
+              0.00242
+            ]
+          ],
+          "summary": "膀胱后下部的三角形区域，壁由黏膜、逼尿肌及外膜构成，后方在男性邻接精囊与直肠、在女性邻接子宫颈与阴道前壁。",
+          "clinical": "膀胱底邻近盆腔脏器，盆腔肿瘤浸润或经膀胱超声/MRI评估膀胱壁分期时需重点观察此区。"
+        },
+        {
+          "id": "urinary-bladder-female:VH_F_urinary_bladder_neck_smooth_muscle",
+          "assetId": "urinary-bladder-female@v1.2",
+          "nodeName": "VH_F_urinary_bladder_neck_smooth_muscle",
+          "zh": "膀胱颈平滑肌",
+          "en": "Urinary bladder neck smooth muscle",
+          "la": "Musculus sphincter vesicae",
+          "groupId": "bladder_neck",
+          "layer": 1,
+          "uberonId": "UBERON:0004230",
+          "fmaId": "FMA67990",
+          "color": "#C96E62",
+          "defaultOpacity": 0.85,
+          "triangles": 1790,
+          "bounds": [
+            [
+              -0.01608,
+              -0.01799,
+              -0.05494
+            ],
+            [
+              -0.0092,
+              -0.01376,
+              -0.04924
+            ]
+          ],
+          "summary": "环绕尿道内口增厚的平滑肌束，构成尿道内括约肌的主要部分，受交感神经支配，在储尿期维持膀胱出口闭合。",
+          "clinical": "前列腺增生或膀胱颈挛缩可致排尿困难；男性膀胱颈手术损伤易引起逆行射精。"
+        },
+        {
+          "id": "urinary-bladder-female:VH_F_fundus_of_urinary_bladder_base",
+          "assetId": "urinary-bladder-female@v1.2",
+          "nodeName": "VH_F_fundus_of_urinary_bladder_base",
+          "zh": "膀胱底 #2",
+          "en": "Fundus of urinary bladder #2",
+          "la": "Fundus vesicae",
+          "groupId": "bladder_wall",
+          "layer": 0,
+          "uberonId": "UBERON:0006082",
+          "fmaId": "FMA15908",
+          "color": "#D98C7A",
+          "defaultOpacity": 0.58,
+          "triangles": 25526,
+          "bounds": [
+            [
+              -0.04054,
+              -0.01522,
+              -0.05928
+            ],
+            [
+              0.01144,
+              0.02015,
+              0.00242
+            ]
+          ],
+          "summary": "膀胱后下部的三角形区域，壁由黏膜、逼尿肌及外膜构成，后方在男性邻接精囊与直肠、在女性邻接子宫颈与阴道前壁。",
+          "clinical": "膀胱底邻近盆腔脏器，盆腔肿瘤浸润或经膀胱超声/MRI评估膀胱壁分期时需重点观察此区。"
+        },
+        {
+          "id": "urinary-bladder-female:VH_F_trigone_of_urinary_bladder",
+          "assetId": "urinary-bladder-female@v1.2",
+          "nodeName": "VH_F_trigone_of_urinary_bladder",
+          "zh": "膀胱三角",
+          "en": "Trigone of urinary bladder",
+          "la": "Trigonum vesicae",
+          "groupId": "bladder_trigone",
+          "layer": 3,
+          "uberonId": "UBERON:0001257",
+          "fmaId": "FMA15910",
+          "color": "#E0A389",
+          "defaultOpacity": 1.0,
+          "triangles": 1684,
+          "bounds": [
+            [
+              -0.03412,
+              -0.01433,
+              -0.05565
+            ],
+            [
+              0.00866,
+              0.01203,
+              -0.05087
+            ]
+          ],
+          "summary": "位于膀胱底内面、由左右输尿管口与尿道内口围成的倒三角形光滑区，缺乏黏膜下层，无论膀胱充盈或空虚均无皱襞。",
+          "clinical": "膀胱三角是膀胱结核、慢性膀胱炎及尿路上皮癌的好发部位，也是膀胱镜检查定位输尿管口的关键标志。"
+        },
+        {
+          "id": "urinary-bladder-female:VH_F_ureteral_orifice_R",
+          "assetId": "urinary-bladder-female@v1.2",
+          "nodeName": "VH_F_ureteral_orifice_R",
+          "zh": "右输尿管口",
+          "en": "Right ureteral orifice",
+          "la": "Ostium ureteris dextrum",
+          "groupId": "bladder_trigone",
+          "layer": 3,
+          "uberonId": "FMA:15939",
+          "fmaId": "",
+          "color": "#D4B45A",
+          "defaultOpacity": 1.0,
+          "triangles": 180,
+          "bounds": [
+            [
+              -0.03656,
+              0.00961,
+              -0.05601
+            ],
+            [
+              -0.03312,
+              0.01301,
+              -0.05381
+            ]
+          ],
+          "summary": "右侧输尿管斜穿膀胱壁后在膀胱三角右上角形成的裂隙状开口，壁内段斜行走行形成生理性抗反流瓣膜机制。",
+          "clinical": "输尿管末端结石常嵌顿于此并引发肾绞痛；膀胱镜下可经此口行输尿管插管或支架置入。"
+        },
+        {
+          "id": "urinary-bladder-female:VH_F_ureteral_orifice_L",
+          "assetId": "urinary-bladder-female@v1.2",
+          "nodeName": "VH_F_ureteral_orifice_L",
+          "zh": "左输尿管口",
+          "en": "Left ureteral orifice",
+          "la": "Ostium ureteris sinistrum",
+          "groupId": "bladder_trigone",
+          "layer": 3,
+          "uberonId": "FMA:15940",
+          "fmaId": "",
+          "color": "#C7A64E",
+          "defaultOpacity": 1.0,
+          "triangles": 194,
+          "bounds": [
+            [
+              0.00819,
+              0.00847,
+              -0.05201
+            ],
+            [
+              0.01054,
+              0.01185,
+              -0.04905
+            ]
+          ],
+          "summary": "左侧输尿管斜穿膀胱壁后在膀胱三角左上角形成的裂隙状开口，与右输尿管口之间以输尿管间襞相连。",
+          "clinical": "先天性壁内段过短可导致膀胱输尿管反流，引起反复尿路感染及反流性肾病。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            -0.03415,
+            0.86784,
+            -0.04347
+          ],
+          [
+            0.03262,
+            0.9081,
+            0.02824
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ3468",
+            "partId": "FJ3468",
+            "zh": "左髂内动脉",
+            "en": "Left internal iliac artery",
+            "la": "Arteria iliaca interna",
+            "fmaId": "FMA18810",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "髂内动脉前干发出膀胱上动脉与膀胱下动脉，为膀胱壁逼尿肌及黏膜提供丰富血供。",
+            "clinical": "盆腔严重出血或膀胱癌难以控制的肉眼血尿可行髂内动脉超选择性栓塞止血。"
+          },
+          {
+            "id": "atlas:FJ3569",
+            "partId": "FJ3569",
+            "zh": "右髂内动脉",
+            "en": "Right internal iliac artery",
+            "la": "Arteria iliaca interna",
+            "fmaId": "FMA18809",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "髂内动脉前干发出膀胱上动脉与膀胱下动脉，为膀胱壁逼尿肌及黏膜提供丰富血供。",
+            "clinical": "盆腔严重出血或膀胱癌难以控制的肉眼血尿可行髂内动脉超选择性栓塞止血。"
+          }
+        ]
+      }
+    }
+  ],
+  "deepPresetLabelZh": "膀胱三角与盆腔动脉"
+}

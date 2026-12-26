@@ -1,0 +1,720 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "large-intestine",
+  "mode": "standalone-glb",
+  "titleZh": "大肠与结肠分段精细解剖",
+  "titleEn": "Detailed Large Intestine Anatomy",
+  "subtitleZh": "盲肠 · 阑尾 · 升结肠 · 肝曲 · 横结肠 · 脾曲 · 降结肠 · 乙状结肠 · 直肠",
+  "system": "digestive",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ2566",
+    "FJ2567",
+    "FJ2568",
+    "FJ2569",
+    "FJ2570",
+    "FJ2571",
+    "FJ2572",
+    "FJ2599",
+    "HRAF0524"
+  ],
+  "triggerConceptIds": [
+    "FMA7201",
+    "HRA:rectum"
+  ],
+  "groups": [
+    {
+      "id": "cecum",
+      "zh": "盲肠与阑尾",
+      "en": "Cecum",
+      "layer": 2,
+      "color": "#C98574"
+    },
+    {
+      "id": "colon",
+      "zh": "结肠分段",
+      "en": "Colon",
+      "layer": 2,
+      "color": "#C47D6C"
+    },
+    {
+      "id": "rectum",
+      "zh": "直肠",
+      "en": "Rectum",
+      "layer": 2,
+      "color": "#9C584A"
+    },
+    {
+      "id": "valve",
+      "zh": "回盲瓣",
+      "en": "Valve",
+      "layer": 3,
+      "color": "#E0A484"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 大肠",
+      "labelEn": "Male · Large Intestine",
+      "totalBytes": 687076,
+      "meshCount": 10,
+      "focusBounds": [
+        [
+          -0.11608,
+          -0.0389,
+          -0.08586
+        ],
+        [
+          0.14305,
+          0.4114,
+          0.13898
+        ]
+      ],
+      "assets": [
+        {
+          "id": "large-intestine-male@v1.3",
+          "role": "large-intestine",
+          "slug": "large-intestine-male",
+          "version": "v1.3",
+          "file": "3d-sbu-m-large-intestine.glb",
+          "bytes": 687076,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/large-intestine-male/v1.3/assets/3d-sbu-m-large-intestine.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/large-intestine-male/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: large-intestine-male v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "large-intestine-male:VH_M_ascending_colon",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_ascending_colon",
+          "zh": "升结肠",
+          "en": "Ascending colon",
+          "la": "Colon ascendens",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0001156",
+          "fmaId": "FMA14545",
+          "color": "#C47D6C",
+          "defaultOpacity": 1.0,
+          "triangles": 4451,
+          "bounds": [
+            [
+              -0.11608,
+              0.16199,
+              -0.00065
+            ],
+            [
+              -0.04001,
+              0.36455,
+              0.09241
+            ]
+          ],
+          "summary": "起自盲肠上端、沿腹后壁右侧垂直上行至肝右叶下方移行为结肠右曲的大肠段，为腹膜间位器官，后方紧贴右髂肌、腰方肌及右肾下极。",
+          "clinical": "右半结肠癌（含升结肠）因肠腔宽大、内容物呈液态，常以贫血、乏力及腹部隐痛为主，较左半结肠癌较少早期出现肠梗阻。"
+        },
+        {
+          "id": "large-intestine-male:VH_M_descending_colon",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_descending_colon",
+          "zh": "降结肠",
+          "en": "Descending colon",
+          "la": "Colon descendens",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0001158",
+          "fmaId": "FMA14547",
+          "color": "#B06A5A",
+          "defaultOpacity": 1.0,
+          "triangles": 3304,
+          "bounds": [
+            [
+              0.05285,
+              0.06345,
+              -0.01623
+            ],
+            [
+              0.14305,
+              0.40679,
+              0.08699
+            ]
+          ],
+          "summary": "起自结肠左曲、沿腹后壁左侧垂直下行至左髂嵴水平续为乙状结肠的大肠段，为腹膜间位器官，管径较升结肠细，后方毗邻左肾外侧缘及左侧输尿管。",
+          "clinical": "左半结肠癌行游离降结肠时需沿Toldt筋膜间隙解剖，注意识别并保护后方的左侧输尿管与生殖血管。"
+        },
+        {
+          "id": "large-intestine-male:VH_M_hepatic_flexure_of_colon",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_hepatic_flexure_of_colon",
+          "zh": "结肠右曲（肝曲）",
+          "en": "Hepatic flexure of colon",
+          "la": "Flexura coli dextra",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0022277",
+          "fmaId": "FMA14550",
+          "color": "#CF8B7A",
+          "defaultOpacity": 1.0,
+          "triangles": 2332,
+          "bounds": [
+            [
+              -0.10951,
+              0.28191,
+              -0.00065
+            ],
+            [
+              -0.01624,
+              0.36455,
+              0.11862
+            ]
+          ],
+          "summary": "升结肠在肝右叶下方急转向左移行至横结肠形成的钝角弯曲，位置较结肠左曲略低，上方紧贴肝结肠压迹与胆囊底，后方毗邻右肾下极与十二指肠降部。",
+          "clinical": "右半结肠癌根治术游离结肠肝曲时，须注意辨认并保护其后内侧紧贴的十二指肠降部及胰头，避免医源性损伤。"
+        },
+        {
+          "id": "large-intestine-male:VH_M_rectum",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_rectum",
+          "zh": "直肠",
+          "en": "Rectum",
+          "la": "Rectum",
+          "groupId": "rectum",
+          "layer": 2,
+          "uberonId": "UBERON:0001052",
+          "fmaId": "FMA14544",
+          "color": "#9C584A",
+          "defaultOpacity": 1.0,
+          "triangles": 1890,
+          "bounds": [
+            [
+              -0.0287,
+              -0.0389,
+              -0.08586
+            ],
+            [
+              0.02504,
+              0.11339,
+              -0.01228
+            ]
+          ],
+          "summary": "大肠的末端管道，平第3骶椎水平上接乙状结肠，沿骶尾骨前面下行穿过盆膈移行为肛管，具有骶曲和会阴曲两个矢状弯曲及直肠壶腹膨大。",
+          "clinical": "直肠癌是消化道高发恶性肿瘤，直肠指检与盆腔高分辨MRI对评估直肠系膜筋膜（MRF）受侵及制定全直肠系膜切除术（TME）至关重要。"
+        },
+        {
+          "id": "large-intestine-male:VH_M_sigmoid_colon",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_sigmoid_colon",
+          "zh": "乙状结肠",
+          "en": "Sigmoid colon",
+          "la": "Colon sigmoideum",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0001159",
+          "fmaId": "FMA14548",
+          "color": "#A66152",
+          "defaultOpacity": 1.0,
+          "triangles": 3694,
+          "bounds": [
+            [
+              -0.0447,
+              0.04332,
+              -0.01943
+            ],
+            [
+              0.05964,
+              0.12178,
+              0.08744
+            ]
+          ],
+          "summary": "位于左髂窝及小骨盆内、呈“S”形弯曲连接降结肠与直肠的腹膜内位肠段，具有较长的乙状结肠系膜，活动度显著。",
+          "clinical": "乙状结肠系膜长而根部窄，老年人易发生乙状结肠扭转（X线呈“咖啡豆征”），同时也是结肠憩室病和结肠癌的高发部位。"
+        },
+        {
+          "id": "large-intestine-male:VH_M_splenic_flexure_of_colon",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_splenic_flexure_of_colon",
+          "zh": "结肠左曲（脾曲）",
+          "en": "Splenic flexure of colon",
+          "la": "Flexura coli sinistra",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0022276",
+          "fmaId": "FMA14551",
+          "color": "#C78170",
+          "defaultOpacity": 1.0,
+          "triangles": 2000,
+          "bounds": [
+            [
+              0.06575,
+              0.33287,
+              -0.01623
+            ],
+            [
+              0.13299,
+              0.4114,
+              0.08795
+            ]
+          ],
+          "summary": "横结肠与降结肠在左上腹脾下极附近移行形成的锐角弯曲，位置较结肠右曲高且深，借膈结肠韧带固定于左膈，恰位于肠系膜上、下动脉供血交界（Griffiths点）。",
+          "clinical": "因地处动脉供血分水岭区，结肠脾曲是缺血性结肠炎最易累及的部位；结肠镜通过此处锐角时亦易因过度推进引发脾包膜牵拉伤。"
+        },
+        {
+          "id": "large-intestine-male:VH_M_transverse_colon",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_transverse_colon",
+          "zh": "横结肠",
+          "en": "Transverse colon",
+          "la": "Colon transversum",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0001157",
+          "fmaId": "FMA14546",
+          "color": "#BA7362",
+          "defaultOpacity": 1.0,
+          "triangles": 8888,
+          "bounds": [
+            [
+              -0.08839,
+              0.21725,
+              -0.00192
+            ],
+            [
+              0.1318,
+              0.4114,
+              0.13898
+            ]
+          ],
+          "summary": "起自结肠右曲、呈弓形下垂横跨腹腔至结肠左曲的大肠段，借横结肠系膜悬附于腹后壁，活动度大，是腹膜内位器官。它是腹腔结肠上区与结肠下区的天然分界。",
+          "clinical": "横结肠系膜将腹膜腔分隔为上下两区，对限制急性腹膜炎渗液扩散方向具有重要作用，同时也是结肠造口术的常用肠段。"
+        },
+        {
+          "id": "large-intestine-male:VH_M_ileocecal_valve",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_ileocecal_valve",
+          "zh": "回盲瓣",
+          "en": "Ileocecal valve",
+          "la": "Valva ileocaecalis",
+          "groupId": "valve",
+          "layer": 3,
+          "uberonId": "UBERON:0000569",
+          "fmaId": "FMA15973",
+          "color": "#E0A484",
+          "defaultOpacity": 1.0,
+          "triangles": 4096,
+          "bounds": [
+            [
+              -0.05046,
+              0.16934,
+              0.05546
+            ],
+            [
+              -0.03837,
+              0.1795,
+              0.06664
+            ]
+          ],
+          "summary": "回肠末端突入盲肠后内侧壁形成的上下两片半月形黏膜皱襞及环形括约肌结构。它可调控小肠食糜排入大肠的节律，并阻止结肠内容物与细菌向回肠反流。",
+          "clinical": "结肠镜检查以抵达回盲瓣及阑尾开口作为完成全结肠检查的标志；若远端结肠梗阻合并回盲瓣功能健全，可形成闭袢性梗阻致盲肠穿孔。"
+        },
+        {
+          "id": "large-intestine-male:VH_M_caecum",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_caecum",
+          "zh": "盲肠",
+          "en": "Cecum",
+          "la": "Caecum",
+          "groupId": "cecum",
+          "layer": 2,
+          "uberonId": "UBERON:0001153",
+          "fmaId": "FMA14541",
+          "color": "#C98574",
+          "defaultOpacity": 1.0,
+          "triangles": 3331,
+          "bounds": [
+            [
+              -0.10881,
+              0.09042,
+              0.03179
+            ],
+            [
+              -0.02246,
+              0.20099,
+              0.10894
+            ]
+          ],
+          "summary": "大肠的起始盲袋状膨大部，位于右髂窝内，上续升结肠，左侧接回肠末端，三条结肠带在此向下汇集于阑尾根部。盲肠壁较薄且管腔最宽。",
+          "clinical": "依据拉普拉斯定律，盲肠管径最大、肠壁张力最高，远端结肠完全性梗阻时盲肠最先扩张并发生缺血穿孔风险。"
+        },
+        {
+          "id": "large-intestine-male:VH_M_vermiform_appendix",
+          "assetId": "large-intestine-male@v1.3",
+          "nodeName": "VH_M_vermiform_appendix",
+          "zh": "阑尾",
+          "en": "Vermiform appendix",
+          "la": "Appendix vermiformis",
+          "groupId": "cecum",
+          "layer": 2,
+          "uberonId": "UBERON:0001154",
+          "fmaId": "FMA14542",
+          "color": "#B56F60",
+          "defaultOpacity": 1.0,
+          "triangles": 192,
+          "bounds": [
+            [
+              -0.065,
+              0.11509,
+              0.01623
+            ],
+            [
+              -0.00448,
+              0.13695,
+              0.03597
+            ]
+          ],
+          "summary": "附着于盲肠后内侧壁三条结肠带汇合处的蚯蚓状盲管，长约6至8厘米，黏膜下层富含淋巴组织，由单一终末动脉——阑尾动脉供血。",
+          "clinical": "阑尾管腔狭细且系膜动脉无侧支吻合，粪石阻塞极易诱发急性阑尾炎及坏疽穿孔，临床体表投影常位于麦氏点（McBurney点）。"
+        }
+      ]
+    },
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 大肠",
+      "labelEn": "Female · Large Intestine",
+      "totalBytes": 387376,
+      "meshCount": 10,
+      "focusBounds": [
+        [
+          -0.12645,
+          -0.01328,
+          -0.14651
+        ],
+        [
+          0.11682,
+          0.28167,
+          0.04691
+        ]
+      ],
+      "assets": [
+        {
+          "id": "large-intestine-female@v1.3",
+          "role": "large-intestine",
+          "slug": "large-intestine-female",
+          "version": "v1.3",
+          "file": "3d-sbu-f-large-intestine.glb",
+          "bytes": 387376,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/large-intestine-female/v1.3/assets/3d-sbu-f-large-intestine.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/large-intestine-female/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: large-intestine-female v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "large-intestine-female:VH_F_hepatic_flexure_of_colon",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_hepatic_flexure_of_colon",
+          "zh": "结肠右曲（肝曲）",
+          "en": "Hepatic flexure of colon",
+          "la": "Flexura coli dextra",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0022277",
+          "fmaId": "FMA14550",
+          "color": "#CF8B7A",
+          "defaultOpacity": 1.0,
+          "triangles": 1479,
+          "bounds": [
+            [
+              -0.12198,
+              0.18996,
+              -0.08296
+            ],
+            [
+              -0.05358,
+              0.26069,
+              -0.004
+            ]
+          ],
+          "summary": "升结肠在肝右叶下方急转向左移行至横结肠形成的钝角弯曲，位置较结肠左曲略低，上方紧贴肝结肠压迹与胆囊底，后方毗邻右肾下极与十二指肠降部。",
+          "clinical": "右半结肠癌根治术游离结肠肝曲时，须注意辨认并保护其后内侧紧贴的十二指肠降部及胰头，避免医源性损伤。"
+        },
+        {
+          "id": "large-intestine-female:VH_F_transverse_colon",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_transverse_colon",
+          "zh": "横结肠",
+          "en": "Transverse colon",
+          "la": "Colon transversum",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0001157",
+          "fmaId": "FMA14546",
+          "color": "#BA7362",
+          "defaultOpacity": 1.0,
+          "triangles": 5001,
+          "bounds": [
+            [
+              -0.10218,
+              0.17612,
+              -0.06985
+            ],
+            [
+              0.09911,
+              0.28167,
+              0.04691
+            ]
+          ],
+          "summary": "起自结肠右曲、呈弓形下垂横跨腹腔至结肠左曲的大肠段，借横结肠系膜悬附于腹后壁，活动度大，是腹膜内位器官。它是腹腔结肠上区与结肠下区的天然分界。",
+          "clinical": "横结肠系膜将腹膜腔分隔为上下两区，对限制急性腹膜炎渗液扩散方向具有重要作用，同时也是结肠造口术的常用肠段。"
+        },
+        {
+          "id": "large-intestine-female:VH_F_ascending_colon",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_ascending_colon",
+          "zh": "升结肠",
+          "en": "Ascending colon",
+          "la": "Colon ascendens",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0001156",
+          "fmaId": "FMA14545",
+          "color": "#C47D6C",
+          "defaultOpacity": 1.0,
+          "triangles": 1656,
+          "bounds": [
+            [
+              -0.12645,
+              0.13547,
+              -0.08316
+            ],
+            [
+              -0.07499,
+              0.26085,
+              -0.02643
+            ]
+          ],
+          "summary": "起自盲肠上端、沿腹后壁右侧垂直上行至肝右叶下方移行为结肠右曲的大肠段，为腹膜间位器官，后方紧贴右髂肌、腰方肌及右肾下极。",
+          "clinical": "右半结肠癌（含升结肠）因肠腔宽大、内容物呈液态，常以贫血、乏力及腹部隐痛为主，较左半结肠癌较少早期出现肠梗阻。"
+        },
+        {
+          "id": "large-intestine-female:VH_F_vermiform_appendix",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_vermiform_appendix",
+          "zh": "阑尾",
+          "en": "Vermiform appendix",
+          "la": "Appendix vermiformis",
+          "groupId": "cecum",
+          "layer": 2,
+          "uberonId": "UBERON:0001154",
+          "fmaId": "FMA14542",
+          "color": "#B56F60",
+          "defaultOpacity": 1.0,
+          "triangles": 264,
+          "bounds": [
+            [
+              -0.09044,
+              0.0851,
+              -0.02389
+            ],
+            [
+              -0.07425,
+              0.10894,
+              -0.00045
+            ]
+          ],
+          "summary": "附着于盲肠后内侧壁三条结肠带汇合处的蚯蚓状盲管，长约6至8厘米，黏膜下层富含淋巴组织，由单一终末动脉——阑尾动脉供血。",
+          "clinical": "阑尾管腔狭细且系膜动脉无侧支吻合，粪石阻塞极易诱发急性阑尾炎及坏疽穿孔，临床体表投影常位于麦氏点（McBurney点）。"
+        },
+        {
+          "id": "large-intestine-female:VH_F_descending_colon",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_descending_colon",
+          "zh": "降结肠",
+          "en": "Descending colon",
+          "la": "Colon descendens",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0001158",
+          "fmaId": "FMA14547",
+          "color": "#B06A5A",
+          "defaultOpacity": 1.0,
+          "triangles": 4871,
+          "bounds": [
+            [
+              -0.01949,
+              0.02618,
+              -0.06845
+            ],
+            [
+              0.11682,
+              0.28167,
+              0.01188
+            ]
+          ],
+          "summary": "起自结肠左曲、沿腹后壁左侧垂直下行至左髂嵴水平续为乙状结肠的大肠段，为腹膜间位器官，管径较升结肠细，后方毗邻左肾外侧缘及左侧输尿管。",
+          "clinical": "左半结肠癌行游离降结肠时需沿Toldt筋膜间隙解剖，注意识别并保护后方的左侧输尿管与生殖血管。"
+        },
+        {
+          "id": "large-intestine-female:VH_F_ileocecal_valve",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_ileocecal_valve",
+          "zh": "回盲瓣",
+          "en": "Ileocecal valve",
+          "la": "Valva ileocaecalis",
+          "groupId": "valve",
+          "layer": 3,
+          "uberonId": "UBERON:0000569",
+          "fmaId": "FMA15973",
+          "color": "#E0A484",
+          "defaultOpacity": 1.0,
+          "triangles": 46,
+          "bounds": [
+            [
+              -0.08133,
+              0.1422,
+              -0.0439
+            ],
+            [
+              -0.07546,
+              0.16194,
+              -0.02382
+            ]
+          ],
+          "summary": "回肠末端突入盲肠后内侧壁形成的上下两片半月形黏膜皱襞及环形括约肌结构。它可调控小肠食糜排入大肠的节律，并阻止结肠内容物与细菌向回肠反流。",
+          "clinical": "结肠镜检查以抵达回盲瓣及阑尾开口作为完成全结肠检查的标志；若远端结肠梗阻合并回盲瓣功能健全，可形成闭袢性梗阻致盲肠穿孔。"
+        },
+        {
+          "id": "large-intestine-female:VH_F_caecum",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_caecum",
+          "zh": "盲肠",
+          "en": "Cecum",
+          "la": "Caecum",
+          "groupId": "cecum",
+          "layer": 2,
+          "uberonId": "UBERON:0001153",
+          "fmaId": "FMA14541",
+          "color": "#C98574",
+          "defaultOpacity": 1.0,
+          "triangles": 840,
+          "bounds": [
+            [
+              -0.121,
+              0.09825,
+              -0.05438
+            ],
+            [
+              -0.06722,
+              0.1675,
+              -0.00277
+            ]
+          ],
+          "summary": "大肠的起始盲袋状膨大部，位于右髂窝内，上续升结肠，左侧接回肠末端，三条结肠带在此向下汇集于阑尾根部。盲肠壁较薄且管腔最宽。",
+          "clinical": "依据拉普拉斯定律，盲肠管径最大、肠壁张力最高，远端结肠完全性梗阻时盲肠最先扩张并发生缺血穿孔风险。"
+        },
+        {
+          "id": "large-intestine-female:VH_F_rectum",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_rectum",
+          "zh": "直肠",
+          "en": "Rectum",
+          "la": "Rectum",
+          "groupId": "rectum",
+          "layer": 2,
+          "uberonId": "UBERON:0001052",
+          "fmaId": "FMA14544",
+          "color": "#9C584A",
+          "defaultOpacity": 1.0,
+          "triangles": 1880,
+          "bounds": [
+            [
+              -0.02386,
+              -0.01328,
+              -0.14651
+            ],
+            [
+              0.02907,
+              0.09256,
+              -0.08314
+            ]
+          ],
+          "summary": "大肠的末端管道，平第3骶椎水平上接乙状结肠，沿骶尾骨前面下行穿过盆膈移行为肛管，具有骶曲和会阴曲两个矢状弯曲及直肠壶腹膨大。",
+          "clinical": "直肠癌是消化道高发恶性肿瘤，直肠指检与盆腔高分辨MRI对评估直肠系膜筋膜（MRF）受侵及制定全直肠系膜切除术（TME）至关重要。"
+        },
+        {
+          "id": "large-intestine-female:VH_F_sigmoid_colon",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_sigmoid_colon",
+          "zh": "乙状结肠",
+          "en": "Sigmoid colon",
+          "la": "Colon sigmoideum",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0001159",
+          "fmaId": "FMA14548",
+          "color": "#A66152",
+          "defaultOpacity": 1.0,
+          "triangles": 2848,
+          "bounds": [
+            [
+              -0.05375,
+              0.03186,
+              -0.08903
+            ],
+            [
+              0.03428,
+              0.09509,
+              0.00378
+            ]
+          ],
+          "summary": "位于左髂窝及小骨盆内、呈“S”形弯曲连接降结肠与直肠的腹膜内位肠段，具有较长的乙状结肠系膜，活动度显著。",
+          "clinical": "乙状结肠系膜长而根部窄，老年人易发生乙状结肠扭转（X线呈“咖啡豆征”），同时也是结肠憩室病和结肠癌的高发部位。"
+        },
+        {
+          "id": "large-intestine-female:VH_F_splenic_flexure_of_colon",
+          "assetId": "large-intestine-female@v1.3",
+          "nodeName": "VH_F_splenic_flexure_of_colon",
+          "zh": "结肠左曲（脾曲）",
+          "en": "Splenic flexure of colon",
+          "la": "Flexura coli sinistra",
+          "groupId": "colon",
+          "layer": 2,
+          "uberonId": "UBERON:0022276",
+          "fmaId": "FMA14551",
+          "color": "#C78170",
+          "defaultOpacity": 1.0,
+          "triangles": 1536,
+          "bounds": [
+            [
+              0.0504,
+              0.20699,
+              -0.06216
+            ],
+            [
+              0.11526,
+              0.28148,
+              0.00995
+            ]
+          ],
+          "summary": "横结肠与降结肠在左上腹脾下极附近移行形成的锐角弯曲，位置较结肠右曲高且深，借膈结肠韧带固定于左膈，恰位于肠系膜上、下动脉供血交界（Griffiths点）。",
+          "clinical": "因地处动脉供血分水岭区，结肠脾曲是缺血性结肠炎最易累及的部位；结肠镜通过此处锐角时亦易因过度推进引发脾包膜牵拉伤。"
+        }
+      ]
+    }
+  ],
+  "deepPresetLabelZh": "远端结直肠"
+}

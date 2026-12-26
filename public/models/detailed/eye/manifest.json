@@ -1,0 +1,3170 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "eye",
+  "mode": "standalone-glb",
+  "titleZh": "眼球壁、屈光系统与眼睑精细解剖",
+  "titleEn": "Detailed Eye & Orbit Anatomy",
+  "subtitleZh": "角膜 · 晶状体 · 虹膜睫状体 · 视网膜黄斑 · 眼外肌 · 眼动脉与视神经",
+  "system": "sensory",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ1282",
+    "FJ1285",
+    "FJ1286",
+    "FJ1289",
+    "FJ1297",
+    "FJ1305",
+    "FJ1317",
+    "FJ1320",
+    "FJ1331",
+    "FJ1336",
+    "FJ1337",
+    "FJ1340",
+    "FJ1348",
+    "FJ1356",
+    "FJ1368",
+    "FJ1371",
+    "FJ1382"
+  ],
+  "triggerConceptIds": [
+    "FMA12514",
+    "FMA12515"
+  ],
+  "groups": [
+    {
+      "id": "conjunctiva",
+      "zh": "结膜与附属结构",
+      "en": "Conjunctiva",
+      "layer": 0,
+      "color": "#E0A6A6"
+    },
+    {
+      "id": "outer_coat",
+      "zh": "眼球纤维膜与房水通道",
+      "en": "Outer Coat",
+      "layer": 0,
+      "color": "#C0D8E5"
+    },
+    {
+      "id": "vascular_coat",
+      "zh": "眼球血管膜（葡萄膜）",
+      "en": "Vascular Coat",
+      "layer": 1,
+      "color": "#735C47"
+    },
+    {
+      "id": "refractive_media",
+      "zh": "眼球屈光介质",
+      "en": "Refractive Media",
+      "layer": 2,
+      "color": "#C1D9E0"
+    },
+    {
+      "id": "retina_lens",
+      "zh": "视网膜与眼底结构",
+      "en": "Retina Lens",
+      "layer": 3,
+      "color": "#D1874D"
+    },
+    {
+      "id": "overlay_artery",
+      "zh": "器官供血动脉系统",
+      "en": "Organ Arterial Supply",
+      "layer": 3,
+      "color": "#d64e44"
+    },
+    {
+      "id": "overlay_nerve",
+      "zh": "器官主导神经通路",
+      "en": "Associated Neural Pathway",
+      "layer": 3,
+      "color": "#e3c368"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-left",
+      "sex": "male",
+      "side": "left",
+      "labelZh": "男性 · 左眼",
+      "labelEn": "Male · Left Eye",
+      "totalBytes": 27462616,
+      "meshCount": 23,
+      "focusBounds": [
+        [
+          0.02425,
+          0.79806,
+          0.07125
+        ],
+        [
+          0.04871,
+          0.82247,
+          0.097
+        ]
+      ],
+      "assets": [
+        {
+          "id": "eye-male-left@v1.3",
+          "role": "eye",
+          "slug": "eye-male-left",
+          "version": "v1.3",
+          "file": "3d-vh-m-eye-l.glb",
+          "bytes": 27462616,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/eye-male-left/v1.3/assets/3d-vh-m-eye-l.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/eye-male-left/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: eye-male-left v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "eye-male-left:VH_M_retina_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_retina_L",
+          "zh": "左视网膜",
+          "en": "Left retina",
+          "la": "Retina",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58303",
+          "fmaId": "",
+          "color": "#D1874D",
+          "defaultOpacity": 0.92,
+          "triangles": 10778,
+          "bounds": [
+            [
+              0.02546,
+              0.79924,
+              0.07254
+            ],
+            [
+              0.04735,
+              0.82124,
+              0.09095
+            ]
+          ],
+          "summary": "衬覆于左眼脉络膜内面的精细中枢神经延伸组织，含视锥与视杆细胞，负责明暗视觉与色觉编码。",
+          "clinical": "视网膜血管是全身唯一可直接无创活体观察的微血管，可直观反映高血压与动脉硬化靶器官损害。"
+        },
+        {
+          "id": "eye-male-left:VH_M_fovea_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_fovea_L",
+          "zh": "左中央凹",
+          "en": "Left fovea centralis",
+          "la": "Fovea centralis",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58663",
+          "fmaId": "",
+          "color": "#EAC154",
+          "defaultOpacity": 1.0,
+          "triangles": 226,
+          "bounds": [
+            [
+              0.03597,
+              0.80939,
+              0.07283
+            ],
+            [
+              0.03705,
+              0.81043,
+              0.0733
+            ]
+          ],
+          "summary": "位于左眼黄斑中心的无血管凹陷区，光线可直接投射至视锥细胞外节，赋予人类最高空间分辨率。",
+          "clinical": "特发性黄斑裂孔累及中央凹时表现为中心暗点与视物扭曲，玻璃体切割联合内界膜剥除可有效闭合裂孔。"
+        },
+        {
+          "id": "eye-male-left:VH_M_macula_lutea_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_macula_lutea_L",
+          "zh": "左黄斑",
+          "en": "Left macula lutea",
+          "la": "Macula lutea",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58639",
+          "fmaId": "",
+          "color": "#DEB045",
+          "defaultOpacity": 1.0,
+          "triangles": 2224,
+          "bounds": [
+            [
+              0.03437,
+              0.80781,
+              0.07287
+            ],
+            [
+              0.03825,
+              0.81161,
+              0.07355
+            ]
+          ],
+          "summary": "位于左眼视觉轴线后极部的特化视网膜区，富含叶黄素以滤过蓝光，承担精细阅读与面部识别功能。",
+          "clinical": "光学相干断层扫描（OCT）是诊断黄斑裂孔、糖尿病黄斑水肿及中浆病变的金标准影像工具。"
+        },
+        {
+          "id": "eye-male-left:VH_M_optic_disc_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_optic_disc_L",
+          "zh": "左视神经盘（视乳头）",
+          "en": "Left optic disc",
+          "la": "Discus nervi optici",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58636",
+          "fmaId": "",
+          "color": "#E8CE82",
+          "defaultOpacity": 1.0,
+          "triangles": 12418,
+          "bounds": [
+            [
+              0.03166,
+              0.80894,
+              0.07282
+            ],
+            [
+              0.03406,
+              0.8116,
+              0.07407
+            ]
+          ],
+          "summary": "位于左眼眼底偏鼻侧的视神经起始部，视网膜中央动静脉由此穿行出入眼底。",
+          "clinical": "视神经炎、缺血性视神经病变及青光眼均会导致视神经盘苍白萎缩与相应视野缺损。"
+        },
+        {
+          "id": "eye-male-left:VH_M_palpebral_conjunctiva_of_upper_eyelid_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_palpebral_conjunctiva_of_upper_eyelid_L",
+          "zh": "左上睑结膜",
+          "en": "Palpebral conjunctiva of left upper eyelid",
+          "la": "Tunica conjunctiva palpebrarum",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:223078",
+          "fmaId": "",
+          "color": "#E0A6A6",
+          "defaultOpacity": 0.5,
+          "triangles": 8984,
+          "bounds": [
+            [
+              0.02835,
+              0.8105,
+              0.09187
+            ],
+            [
+              0.04576,
+              0.81876,
+              0.09683
+            ]
+          ],
+          "summary": "紧密衬覆于左侧上睑板内面的黏膜层，含杯状细胞分泌黏蛋白以维持泪膜稳定。",
+          "clinical": "翻转上睑检查上睑结膜是排查角膜擦伤病因及结膜结石的常规眼科操作。"
+        },
+        {
+          "id": "eye-male-left:VH_M_palpebral_conjunctiva_of_lower_eyelid_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_palpebral_conjunctiva_of_lower_eyelid_L",
+          "zh": "左下睑结膜",
+          "en": "Palpebral conjunctiva of left lower eyelid",
+          "la": "Tunica conjunctiva palpebrarum",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:223075",
+          "fmaId": "",
+          "color": "#DEA2A2",
+          "defaultOpacity": 0.5,
+          "triangles": 8694,
+          "bounds": [
+            [
+              0.02814,
+              0.80142,
+              0.09194
+            ],
+            [
+              0.04596,
+              0.81081,
+              0.097
+            ]
+          ],
+          "summary": "紧贴左侧下眼睑内面的薄层黏膜，血管丰富，与下结膜穹隆共同形成滴眼液滞留的结膜囊。",
+          "clinical": "滴眼液常规滴入下睑结膜囊内；结膜囊异物或下睑结膜结石可引起明显磨痛。"
+        },
+        {
+          "id": "eye-male-left:VH_M_vitreous_humor_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_vitreous_humor_L",
+          "zh": "左玻璃体液",
+          "en": "Humor of left vitreous body",
+          "la": "Humor vitreus",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:261238",
+          "fmaId": "",
+          "color": "#C1D9E0",
+          "defaultOpacity": 0.48,
+          "triangles": 37464,
+          "bounds": [
+            [
+              0.0263,
+              0.79977,
+              0.07282
+            ],
+            [
+              0.04734,
+              0.82084,
+              0.09115
+            ]
+          ],
+          "summary": "占据左眼球后4/5容积的无血管透明凝胶介质，兼具屈光传导与机械缓冲保护作用。",
+          "clinical": "糖尿病视网膜病变或视网膜静脉阻塞易引发玻璃体积血，吸收不良时需行微创玻璃体切割术。"
+        },
+        {
+          "id": "eye-male-left:VH_M_cornea_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_cornea_L",
+          "zh": "左角膜",
+          "en": "Left cornea",
+          "la": "Cornea",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58240",
+          "fmaId": "",
+          "color": "#C0D8E5",
+          "defaultOpacity": 0.48,
+          "triangles": 9788,
+          "bounds": [
+            [
+              0.03106,
+              0.80448,
+              0.09254
+            ],
+            [
+              0.04322,
+              0.81673,
+              0.09629
+            ]
+          ],
+          "summary": "位于左眼球最前部的透明凸镜状纤维膜，由上皮、前弹力层、基质、后弹力层与内皮五层构成，靠泪膜与房水营养。",
+          "clinical": "角膜无血管特性使其成为人体移植排斥率最低的组织之一，角膜内皮失代偿可致大泡性角膜病变。"
+        },
+        {
+          "id": "eye-male-left:VH_M_bulbar_conjunctiva_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_bulbar_conjunctiva_L",
+          "zh": "左球结膜",
+          "en": "Left bulbar conjunctiva",
+          "la": "Tunica conjunctiva bulbi",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:59029",
+          "fmaId": "",
+          "color": "#E6BEBE",
+          "defaultOpacity": 0.48,
+          "triangles": 16062,
+          "bounds": [
+            [
+              0.02837,
+              0.80151,
+              0.09137
+            ],
+            [
+              0.0459,
+              0.81886,
+              0.09379
+            ]
+          ],
+          "summary": "覆盖于左眼球前部巩膜表面的透明黏膜，下方结缔组织疏松，允许眼球自由转动。",
+          "clinical": "翼状胬肉多自鼻侧球结膜向角膜生长，黄疸患者常早期出现球结膜下巩膜黄染。"
+        },
+        {
+          "id": "eye-male-left:VH_M_iris_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_iris_L",
+          "zh": "左虹膜",
+          "en": "Left iris",
+          "la": "Iris",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58237",
+          "fmaId": "",
+          "color": "#735C47",
+          "defaultOpacity": 0.92,
+          "triangles": 32829,
+          "bounds": [
+            [
+              0.03171,
+              0.80513,
+              0.09187
+            ],
+            [
+              0.0422,
+              0.81561,
+              0.09318
+            ]
+          ],
+          "summary": "左眼葡萄膜最前方的环状隔膜，基质色素含量决定虹膜颜色，借自主神经支配的平滑肌动态调节瞳孔大小。",
+          "clinical": "糖尿病视网膜病变等缺血性眼病可诱发虹膜新生血管（虹膜红变），进而进展为难治性新生血管性青光眼。"
+        },
+        {
+          "id": "eye-male-left:VH_M_trabecular_meshwork_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_trabecular_meshwork_L",
+          "zh": "眼小梁网",
+          "en": "Eye trabecular meshwork",
+          "la": "Reticulum trabeculare",
+          "groupId": "outer_coat",
+          "layer": 1,
+          "uberonId": "UBERON:0005969",
+          "fmaId": "FMA77660",
+          "color": "#B5C7B8",
+          "defaultOpacity": 0.92,
+          "triangles": 24552,
+          "bounds": [
+            [
+              0.03154,
+              0.80505,
+              0.09199
+            ],
+            [
+              0.04248,
+              0.81591,
+              0.09268
+            ]
+          ],
+          "summary": "位于前房角内壁、呈多孔海绵状的结缔组织滤网，覆盖于Schlemm管内侧，承担绝大部分房水外流滤过。",
+          "clinical": "小梁网细胞外基质沉积致房水外流受阻是开角型青光眼的核心病理基础，选择性激光小梁成形术（SLT）可有效降压。"
+        },
+        {
+          "id": "eye-male-left:VH_M_ciliary_body_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_ciliary_body_L",
+          "zh": "左睫状体",
+          "en": "Left ciliary body",
+          "la": "Corpus ciliare",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58297",
+          "fmaId": "",
+          "color": "#874F4B",
+          "defaultOpacity": 0.85,
+          "triangles": 15886,
+          "bounds": [
+            [
+              0.02945,
+              0.80307,
+              0.09019
+            ],
+            [
+              0.04448,
+              0.81808,
+              0.0923
+            ]
+          ],
+          "summary": "位于左眼葡萄膜中部的环状结构，切面呈三角形，内部富含睫状肌与血管，连接晶状体悬韧带。",
+          "clinical": "眼球钝挫伤可引起睫状体脱离伴持续性低眼压；睫状体光凝术用于难治性青光眼以减少房水生成。"
+        },
+        {
+          "id": "eye-male-left:VH_M_ciliary_muscle_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_ciliary_muscle_L",
+          "zh": "左睫状肌",
+          "en": "Left ciliary muscle",
+          "la": "Musculus ciliaris",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:49153",
+          "fmaId": "",
+          "color": "#9B5751",
+          "defaultOpacity": 0.88,
+          "triangles": 54614,
+          "bounds": [
+            [
+              0.02961,
+              0.80298,
+              0.09046
+            ],
+            [
+              0.04449,
+              0.81788,
+              0.09243
+            ]
+          ],
+          "summary": "左眼睫状体内的环形与纵行平滑肌，通过改变晶状体曲度实现看近与看远的精准屈光调节。",
+          "clinical": "毛果芸香碱等拟胆碱药收缩睫状肌纵行纤维可牵拉巩膜突、开放小梁网间隙，从而降低眼压。"
+        },
+        {
+          "id": "eye-male-left:VH_M_aqueous_humor_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_aqueous_humor_L",
+          "zh": "左眼房水",
+          "en": "Aqueous humor of left eyeball",
+          "la": "Humor aquosus",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58821",
+          "fmaId": "",
+          "color": "#B0D5E2",
+          "defaultOpacity": 0.5,
+          "triangles": 5697,
+          "bounds": [
+            [
+              0.03195,
+              0.80515,
+              0.09193
+            ],
+            [
+              0.04197,
+              0.81584,
+              0.09514
+            ]
+          ],
+          "summary": "循环于左眼后房与前房的透明水样液，每分钟约更新1%–2%，对维持眼球光学透明与正常眼压不可或缺。",
+          "clinical": "前房穿刺抽取微量房水进行病原学PCR或细胞因子检测，常用于疑难眼内炎与病毒性葡萄膜炎的精准诊断。"
+        },
+        {
+          "id": "eye-male-left:VH_M_schlemms_canal_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_schlemms_canal_L",
+          "zh": "左巩膜静脉窦（Schlemm管）",
+          "en": "Left scleral venous sinus (Schlemm's canal)",
+          "la": "Sinus venosus sclerae",
+          "groupId": "outer_coat",
+          "layer": 1,
+          "uberonId": "FMA:51875",
+          "fmaId": "",
+          "color": "#6688AC",
+          "defaultOpacity": 0.95,
+          "triangles": 25232,
+          "bounds": [
+            [
+              0.03176,
+              0.80509,
+              0.09219
+            ],
+            [
+              0.04233,
+              0.81566,
+              0.09269
+            ]
+          ],
+          "summary": "位于左眼角膜缘深部、紧邻小梁网外侧的环形房水引流管道，是房水回流入静脉循环的关键通道。",
+          "clinical": "Schlemm管成形术与小梁切开术通过疏通该管腔降低眼内压，控制青光眼视神经损害。"
+        },
+        {
+          "id": "eye-male-left:VH_M_lens_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_lens_L",
+          "zh": "左晶状体",
+          "en": "Left lens",
+          "la": "Lens",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58243",
+          "fmaId": "",
+          "color": "#D5E5EA",
+          "defaultOpacity": 0.75,
+          "triangles": 1684,
+          "bounds": [
+            [
+              0.03309,
+              0.80642,
+              0.08949
+            ],
+            [
+              0.04081,
+              0.81433,
+              0.09328
+            ]
+          ],
+          "summary": "位于左眼瞳孔后方的透明双凸屈光体，外包透明囊膜，与睫状肌协同改变表面曲度以完成近距对焦。",
+          "clinical": "中老年人晶状体硬化弹性减退导致调节力下降（老视）；外伤或马凡综合征可引发晶状体半脱位。"
+        },
+        {
+          "id": "eye-male-left:VH_M_corneo_scleral_junction_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_corneo_scleral_junction_L",
+          "zh": "左角膜缘",
+          "en": "Left corneoscleral junction",
+          "la": "Limbus corneae",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58344",
+          "fmaId": "",
+          "color": "#CCD7DA",
+          "defaultOpacity": 0.65,
+          "triangles": 4928,
+          "bounds": [
+            [
+              0.03104,
+              0.80449,
+              0.09246
+            ],
+            [
+              0.04324,
+              0.81676,
+              0.09382
+            ]
+          ],
+          "summary": "左眼角膜与巩膜交界的环形移行区，富含血管网与上皮干细胞，是角膜上皮再生的源泉。",
+          "clinical": "化学性眼烧伤若广泛破坏角膜缘干细胞，预后极差；老年人角膜缘脂质沉积可形成老年环。"
+        },
+        {
+          "id": "eye-male-left:VH_M_ora_serrata_of_retina_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_ora_serrata_of_retina_L",
+          "zh": "左视网膜锯齿缘",
+          "en": "Left ora serrata",
+          "la": "Ora serrata",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58602",
+          "fmaId": "",
+          "color": "#BF733D",
+          "defaultOpacity": 0.95,
+          "triangles": 13326,
+          "bounds": [
+            [
+              0.02938,
+              0.80298,
+              0.09025
+            ],
+            [
+              0.0446,
+              0.81821,
+              0.09114
+            ]
+          ],
+          "summary": "左眼视网膜感光区最前缘的波浪锯齿状边界，位于角膜缘后方约7–8毫米处。",
+          "clinical": "周边视网膜格子样变性与撕裂孔常邻近锯齿缘，预防性激光光凝可有效封闭裂孔防止视网膜脱离。"
+        },
+        {
+          "id": "eye-male-left:VH_M_suspensory_ligament_of_lens_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_suspensory_ligament_of_lens_L",
+          "zh": "左晶状体悬韧带（睫状小带）",
+          "en": "Suspensory ligament of left lens",
+          "la": "Zonula ciliaris",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58840",
+          "fmaId": "",
+          "color": "#CDC8BB",
+          "defaultOpacity": 0.9,
+          "triangles": 10456,
+          "bounds": [
+            [
+              0.02961,
+              0.80322,
+              0.09027
+            ],
+            [
+              0.04439,
+              0.81801,
+              0.09198
+            ]
+          ],
+          "summary": "固定左眼晶状体于瞳孔后正中位置的透明纤维环带，睫状肌舒张时绷紧使晶状体变扁平以视远。",
+          "clinical": "假性剥脱综合征患者常伴悬韧带脆弱，白内障术中需警惕囊袋不稳定并备好张力环。"
+        },
+        {
+          "id": "eye-male-left:VH_M_ciliary_processes_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_ciliary_processes_L",
+          "zh": "睫状突",
+          "en": "Ciliary processes",
+          "la": "Processus ciliares",
+          "groupId": "vascular_coat",
+          "layer": 2,
+          "uberonId": "UBERON:0010427",
+          "fmaId": "FMA76551",
+          "color": "#B06A62",
+          "defaultOpacity": 0.95,
+          "triangles": 25536,
+          "bounds": [
+            [
+              0.03052,
+              0.80421,
+              0.09058
+            ],
+            [
+              0.04345,
+              0.81709,
+              0.09197
+            ]
+          ],
+          "summary": "位于睫状体前部内表面、呈放射状排列的70–80条血管性皱襞，表面无色素上皮主动分泌房水至后房。",
+          "clinical": "碳酸酐酶抑制剂与β受体阻滞剂通过抑制睫状突上皮房水生成而成为青光眼一线降眼压药物。"
+        },
+        {
+          "id": "eye-male-left:VH_M_pupil_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_pupil_L",
+          "zh": "左瞳孔",
+          "en": "Left pupil",
+          "la": "Pupilla",
+          "groupId": "vascular_coat",
+          "layer": 2,
+          "uberonId": "UBERON:0010223",
+          "fmaId": "FMA58254",
+          "color": "#29282E",
+          "defaultOpacity": 0.95,
+          "triangles": 960,
+          "bounds": [
+            [
+              0.03537,
+              0.80876,
+              0.09317
+            ],
+            [
+              0.03857,
+              0.81196,
+              0.09331
+            ]
+          ],
+          "summary": "左眼虹膜中央的透光孔，其直径受副交感（缩瞳）与交感（扩瞳）神经双重精密调控。",
+          "clinical": "相对性传入性瞳孔障碍（RAPD）提示视神经或大范围视网膜病变；Horner综合征表现为患侧瞳孔缩小。"
+        },
+        {
+          "id": "eye-male-left:VH_M_optic_choroid_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_optic_choroid_L",
+          "zh": "左脉络膜",
+          "en": "Left choroid",
+          "la": "Choroidea",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58300",
+          "fmaId": "",
+          "color": "#75393C",
+          "defaultOpacity": 0.72,
+          "triangles": 12100,
+          "bounds": [
+            [
+              0.02528,
+              0.79907,
+              0.07234
+            ],
+            [
+              0.04764,
+              0.82139,
+              0.09148
+            ]
+          ],
+          "summary": "衬于左眼巩膜内面的致密血管与色素层，血流量在人体单位组织中居前列，构成眼内暗房并营养光感受器。",
+          "clinical": "脉络膜黑色素瘤是成人最常见的原发性眼内恶性肿瘤，OCT增强深度成像（EDI-OCT）可精确测量脉络膜厚度。"
+        },
+        {
+          "id": "eye-male-left:VH_M_sclera_L",
+          "assetId": "eye-male-left@v1.3",
+          "nodeName": "VH_M_sclera_L",
+          "zh": "左巩膜",
+          "en": "Left sclera",
+          "la": "Sclera",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58272",
+          "fmaId": "",
+          "color": "#E4E0D9",
+          "defaultOpacity": 0.52,
+          "triangles": 12192,
+          "bounds": [
+            [
+              0.02425,
+              0.79806,
+              0.07125
+            ],
+            [
+              0.04871,
+              0.82247,
+              0.09377
+            ]
+          ],
+          "summary": "构成左眼球纤维膜后5/6的致密不透明外膜，前接角膜缘，后方有筛板供视神经纤维穿出。",
+          "clinical": "自身免疫性疾病（如类风湿关节炎）可引起痛性巩膜炎；成骨不全患者常呈现典型蓝色巩膜。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            0.01077,
+            1.56586,
+            0.01904
+          ],
+          [
+            0.04647,
+            1.61507,
+            0.06631
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ1695M",
+            "partId": "FJ1695M",
+            "zh": "左眼动脉",
+            "en": "Left ophthalmic artery",
+            "la": "Arteria ophthalmica",
+            "fmaId": "FMA49870",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "眼动脉起自颈内动脉，经视神经管入眶，发出视网膜中央动脉及睫状动脉为眼球与眼外肌供血。",
+            "clinical": "视网膜中央动脉阻塞（CRAO）属眼科急症，表现为突发无痛性视力丧失与眼底黄斑樱桃红斑。"
+          },
+          {
+            "id": "atlas:FJ1313",
+            "partId": "FJ1313",
+            "zh": "左视神经",
+            "en": "Left optic nerve",
+            "la": "Nervus opticus (II)",
+            "fmaId": "FMA50878",
+            "groupId": "overlay_nerve",
+            "layer": 3,
+            "color": "#e3c368",
+            "defaultOpacity": 1.0,
+            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
+            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
+          },
+          {
+            "id": "atlas:FJ1772",
+            "partId": "FJ1772",
+            "zh": "左视神经",
+            "en": "Left optic nerve",
+            "la": "Nervus opticus (II)",
+            "fmaId": "FMA50878",
+            "groupId": "overlay_nerve",
+            "layer": 3,
+            "color": "#e3c368",
+            "defaultOpacity": 1.0,
+            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
+            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "male-right",
+      "sex": "male",
+      "side": "right",
+      "labelZh": "男性 · 右眼",
+      "labelEn": "Male · Right Eye",
+      "totalBytes": 20697584,
+      "meshCount": 23,
+      "focusBounds": [
+        [
+          -0.0469,
+          0.79865,
+          0.07137
+        ],
+        [
+          -0.02244,
+          0.82307,
+          0.09712
+        ]
+      ],
+      "assets": [
+        {
+          "id": "eye-male-right@v1.3",
+          "role": "eye",
+          "slug": "eye-male-right",
+          "version": "v1.3",
+          "file": "3d-vh-m-eye-r.glb",
+          "bytes": 20697584,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/eye-male-right/v1.3/assets/3d-vh-m-eye-r.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/eye-male-right/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: eye-male-right v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "eye-male-right:VH_M_retina_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_retina_R",
+          "zh": "右视网膜",
+          "en": "Right retina",
+          "la": "Retina",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58302",
+          "fmaId": "",
+          "color": "#D98E54",
+          "defaultOpacity": 0.92,
+          "triangles": 10778,
+          "bounds": [
+            [
+              -0.04554,
+              0.79984,
+              0.07266
+            ],
+            [
+              -0.02365,
+              0.82183,
+              0.09107
+            ]
+          ],
+          "summary": "右眼球壁最内层的感光神经薄膜，由视网膜色素上皮与九层神经感觉层构成，将光信号转化为神经电冲动。",
+          "clinical": "视网膜脱离、糖尿病视网膜病变及视网膜中央动脉阻塞均为常见致盲眼病，眼底照相与OCT可早期检出。"
+        },
+        {
+          "id": "eye-male-right:VH_M_fovea_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_fovea_R",
+          "zh": "右中央凹",
+          "en": "Right fovea centralis",
+          "la": "Fovea centralis",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58661",
+          "fmaId": "",
+          "color": "#F2C95C",
+          "defaultOpacity": 1.0,
+          "triangles": 226,
+          "bounds": [
+            [
+              -0.03524,
+              0.80999,
+              0.07295
+            ],
+            [
+              -0.03416,
+              0.81103,
+              0.07343
+            ]
+          ],
+          "summary": "位于右眼黄斑正中的浅漏斗状凹陷，仅含高密度视锥细胞且无视网膜内层血管遮挡，是全眼视觉最敏锐的点。",
+          "clinical": "中央凹微结构（如椭圆体带）完整性直接决定最佳矫正视力，中心性浆液性脉络膜视网膜病变常致此处积液。"
+        },
+        {
+          "id": "eye-male-right:VH_M_macula_lutea_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_macula_lutea_R",
+          "zh": "右黄斑",
+          "en": "Right macula lutea",
+          "la": "Macula lutea",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58638",
+          "fmaId": "",
+          "color": "#E6B84C",
+          "defaultOpacity": 1.0,
+          "triangles": 2224,
+          "bounds": [
+            [
+              -0.03666,
+              0.80862,
+              0.07297
+            ],
+            [
+              -0.03277,
+              0.81241,
+              0.07365
+            ]
+          ],
+          "summary": "位于右眼视神经盘颞侧约3.5毫米处的椭圆形富叶黄素区，视锥细胞高度密集，主司中心视力与色觉。",
+          "clinical": "年龄相关性黄斑变性（AMD）、黄斑水肿与黄斑前膜可迅速导致视物变形及中心视力丧失。"
+        },
+        {
+          "id": "eye-male-right:VH_M_optic_disc_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_optic_disc_R",
+          "zh": "右视神经盘（视乳头）",
+          "en": "Right optic disc",
+          "la": "Discus nervi optici",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58635",
+          "fmaId": "",
+          "color": "#F0D68A",
+          "defaultOpacity": 1.0,
+          "triangles": 12418,
+          "bounds": [
+            [
+              -0.03226,
+              0.80953,
+              0.07294
+            ],
+            [
+              -0.02985,
+              0.8122,
+              0.07419
+            ]
+          ],
+          "summary": "位于右眼后极部偏鼻侧的淡红色圆盘，系视网膜神经节细胞轴突汇集穿出眼球形成视神经之处，无感光细胞故称生理盲点。",
+          "clinical": "青光眼表现为视杯扩大（杯盘比C/D增大），颅内压增高则引起双侧视乳头水肿，是眼底必查标志。"
+        },
+        {
+          "id": "eye-male-right:VH_M_palpebral_conjunctiva_of_upper_eyelid_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_palpebral_conjunctiva_of_upper_eyelid_R",
+          "zh": "右上睑结膜",
+          "en": "Palpebral conjunctiva of right upper eyelid",
+          "la": "Tunica conjunctiva palpebrarum",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:223076",
+          "fmaId": "",
+          "color": "#E6AEAE",
+          "defaultOpacity": 0.5,
+          "triangles": 8984,
+          "bounds": [
+            [
+              -0.04395,
+              0.8111,
+              0.092
+            ],
+            [
+              -0.02655,
+              0.81935,
+              0.09696
+            ]
+          ],
+          "summary": "紧密附着于右侧上睑板内面的光滑黏膜，表面湿润，眨眼时协助泪膜均匀涂布角膜。",
+          "clinical": "眼表异物极易嵌顿于上睑结膜睑板下沟，沙眼瘢痕与巨乳头性结膜炎也主要累及上睑结膜。"
+        },
+        {
+          "id": "eye-male-right:VH_M_palpebral_conjunctiva_of_lower_eyelid_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_palpebral_conjunctiva_of_lower_eyelid_R",
+          "zh": "右下睑结膜",
+          "en": "Palpebral conjunctiva of right lower eyelid",
+          "la": "Tunica conjunctiva palpebrarum",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:223074",
+          "fmaId": "",
+          "color": "#E3A8A8",
+          "defaultOpacity": 0.5,
+          "triangles": 8694,
+          "bounds": [
+            [
+              -0.04415,
+              0.80202,
+              0.09207
+            ],
+            [
+              -0.02633,
+              0.81141,
+              0.09712
+            ]
+          ],
+          "summary": "紧贴右侧下眼睑内面的半透明黏膜，富含毛细血管网，向下移行至下结膜穹隆。",
+          "clinical": "临床常轻翻下睑观察下睑结膜色泽，苍白提示贫血，充血或滤泡增生见于结膜炎与沙眼。"
+        },
+        {
+          "id": "eye-male-right:VH_M_sclera_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_sclera_R",
+          "zh": "右巩膜",
+          "en": "Right sclera",
+          "la": "Sclera",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58271",
+          "fmaId": "",
+          "color": "#EAE6DF",
+          "defaultOpacity": 0.52,
+          "triangles": 12192,
+          "bounds": [
+            [
+              -0.0469,
+              0.79865,
+              0.07137
+            ],
+            [
+              -0.02244,
+              0.82307,
+              0.09389
+            ]
+          ],
+          "summary": "构成右眼球纤维膜后5/6的乳白色致密胶原纤维膜，坚韧不透明，维持眼球形态并供眼外肌附着。",
+          "clinical": "巩膜外伤破裂多发生在直肌止点后方等薄弱区；高度近视眼轴拉长可致后极部巩膜变薄形成后巩膜葡萄肿。"
+        },
+        {
+          "id": "eye-male-right:VH_M_optic_choroid_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_optic_choroid_R",
+          "zh": "右脉络膜",
+          "en": "Right choroid",
+          "la": "Choroidea",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58299",
+          "fmaId": "",
+          "color": "#7D3F42",
+          "defaultOpacity": 0.72,
+          "triangles": 12100,
+          "bounds": [
+            [
+              -0.04584,
+              0.79967,
+              0.07246
+            ],
+            [
+              -0.02347,
+              0.82199,
+              0.0916
+            ]
+          ],
+          "summary": "位于右眼巩膜与视网膜之间的棕色富血管色素膜，占葡萄膜后2/3，为视网膜外层及黄斑提供营养并吸收散射光。",
+          "clinical": "脉络膜新生血管（CNV）是湿性年龄相关性黄斑变性与病理性近视致盲的主要机制，抗VEGF治疗效果显著。"
+        },
+        {
+          "id": "eye-male-right:VH_M_pupil_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_pupil_R",
+          "zh": "右瞳孔",
+          "en": "Right pupil",
+          "la": "Pupilla",
+          "groupId": "vascular_coat",
+          "layer": 2,
+          "uberonId": "UBERON:0010224",
+          "fmaId": "FMA58253",
+          "color": "#2E2D33",
+          "defaultOpacity": 0.95,
+          "triangles": 960,
+          "bounds": [
+            [
+              -0.03676,
+              0.80935,
+              0.09329
+            ],
+            [
+              -0.03356,
+              0.81255,
+              0.09344
+            ]
+          ],
+          "summary": "右眼虹膜中央的圆形孔洞，作为光线进入眼内的光阑，正常直径约2.5–4毫米，随光照与调节反射动态变化。",
+          "clinical": "双侧瞳孔大小、对称性及直接/间接对光反射是评估颅内压增高、脑疝及动眼神经损伤的核心神经体征。"
+        },
+        {
+          "id": "eye-male-right:VH_M_ciliary_processes_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_ciliary_processes_R",
+          "zh": "睫状突",
+          "en": "Ciliary processes",
+          "la": "Processus ciliares",
+          "groupId": "vascular_coat",
+          "layer": 2,
+          "uberonId": "UBERON:0010427",
+          "fmaId": "FMA76551",
+          "color": "#B06A62",
+          "defaultOpacity": 0.95,
+          "triangles": 25536,
+          "bounds": [
+            [
+              -0.04164,
+              0.80481,
+              0.0907
+            ],
+            [
+              -0.02871,
+              0.81768,
+              0.09209
+            ]
+          ],
+          "summary": "位于睫状体前部内表面、呈放射状排列的70–80条血管性皱襞，表面无色素上皮主动分泌房水至后房。",
+          "clinical": "碳酸酐酶抑制剂与β受体阻滞剂通过抑制睫状突上皮房水生成而成为青光眼一线降眼压药物。"
+        },
+        {
+          "id": "eye-male-right:VH_M_suspensory_ligament_of_lens_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_suspensory_ligament_of_lens_R",
+          "zh": "右晶状体悬韧带（睫状小带）",
+          "en": "Suspensory ligament of right lens",
+          "la": "Zonula ciliaris",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58839",
+          "fmaId": "",
+          "color": "#D4CFC2",
+          "defaultOpacity": 0.9,
+          "triangles": 10456,
+          "bounds": [
+            [
+              -0.04258,
+              0.80382,
+              0.09039
+            ],
+            [
+              -0.0278,
+              0.81861,
+              0.0921
+            ]
+          ],
+          "summary": "环绕右眼晶状体赤道部、呈放射状连接睫状体的透明微原纤维束，将睫状肌张力传递至晶状体囊膜。",
+          "clinical": "马凡综合征（FBN1基因突变）或眼球钝挫伤易致悬韧带断裂，引起晶状体脱位与继发性青光眼。"
+        },
+        {
+          "id": "eye-male-right:VH_M_ora_serrata_of_retina_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_ora_serrata_of_retina_R",
+          "zh": "右视网膜锯齿缘",
+          "en": "Right ora serrata",
+          "la": "Ora serrata",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58601",
+          "fmaId": "",
+          "color": "#C77A44",
+          "defaultOpacity": 0.95,
+          "triangles": 13326,
+          "bounds": [
+            [
+              -0.04279,
+              0.80358,
+              0.09037
+            ],
+            [
+              -0.02757,
+              0.81881,
+              0.09126
+            ]
+          ],
+          "summary": "右眼视网膜感光视部与前方睫状体盲部之间的锯齿状交界线，附近紧邻玻璃体基底部附着。",
+          "clinical": "眼球钝挫伤易引起锯齿缘离断，导致外伤性视网膜脱离，广角眼底检查或巩膜压陷检查可发现。"
+        },
+        {
+          "id": "eye-male-right:VH_M_corneo_scleral_junction_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_corneo_scleral_junction_R",
+          "zh": "右角膜缘",
+          "en": "Right corneoscleral junction",
+          "la": "Limbus corneae",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58343",
+          "fmaId": "",
+          "color": "#D2DDE0",
+          "defaultOpacity": 0.65,
+          "triangles": 4928,
+          "bounds": [
+            [
+              -0.04143,
+              0.80508,
+              0.09259
+            ],
+            [
+              -0.02923,
+              0.81735,
+              0.09395
+            ]
+          ],
+          "summary": "右眼透明角膜与不透明巩膜之间的环形移行带，宽约1–2毫米，蕴含角膜上皮干细胞，深面对应前房角。",
+          "clinical": "角膜缘干细胞缺乏会导致角膜结膜化与新生血管；白内障及青光眼内眼手术切口常选在角膜缘。"
+        },
+        {
+          "id": "eye-male-right:VH_M_lens_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_lens_R",
+          "zh": "右晶状体",
+          "en": "Right lens",
+          "la": "Lens",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58242",
+          "fmaId": "",
+          "color": "#DCEBF0",
+          "defaultOpacity": 0.75,
+          "triangles": 1684,
+          "bounds": [
+            [
+              -0.039,
+              0.80701,
+              0.08961
+            ],
+            [
+              -0.03128,
+              0.81493,
+              0.0934
+            ]
+          ],
+          "summary": "位于右眼虹膜与玻璃体之间的双凸透明弹性体，无血管神经，借悬韧带悬吊于睫状体，随年龄增长弹性逐渐下降。",
+          "clinical": "晶状体蛋白质变性混浊即形成白内障，超声乳化吸除联合人工晶状体植入术是目前最成熟有效的复明手术。"
+        },
+        {
+          "id": "eye-male-right:VH_M_schlemms_canal_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_schlemms_canal_R",
+          "zh": "右巩膜静脉窦（Schlemm管）",
+          "en": "Right scleral venous sinus (Schlemm's canal)",
+          "la": "Sinus venosus sclerae",
+          "groupId": "outer_coat",
+          "layer": 1,
+          "uberonId": "FMA:51874",
+          "fmaId": "",
+          "color": "#6D8FB3",
+          "defaultOpacity": 0.95,
+          "triangles": 25232,
+          "bounds": [
+            [
+              -0.04053,
+              0.80569,
+              0.09232
+            ],
+            [
+              -0.02995,
+              0.81626,
+              0.09281
+            ]
+          ],
+          "summary": "环绕右眼角膜缘深部巩膜内沟的环形内皮管道，接收经小梁网滤过的房水并经集液管汇入巩膜表面静脉。",
+          "clinical": "Schlemm管塌陷或外流阻力增高是原发性开角型青光眼眼压升高的重要机制，微创青光眼手术（MIGS）常以此为靶点。"
+        },
+        {
+          "id": "eye-male-right:VH_M_aqueous_humor_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_aqueous_humor_R",
+          "zh": "右眼房水",
+          "en": "Aqueous humor of right eyeball",
+          "la": "Humor aquosus",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58820",
+          "fmaId": "",
+          "color": "#B8DCE8",
+          "defaultOpacity": 0.5,
+          "triangles": 5697,
+          "bounds": [
+            [
+              -0.04016,
+              0.80575,
+              0.09205
+            ],
+            [
+              -0.03015,
+              0.81644,
+              0.09526
+            ]
+          ],
+          "summary": "充满右眼前房与后房的无色透明液体，由睫状突产生，经瞳孔流至前房角排出，维持眼内压并营养角膜与晶状体。",
+          "clinical": "房水生成与排出失衡导致眼压升高即青光眼；前葡萄膜炎时房水出现丁达尔现象（房水闪辉）。"
+        },
+        {
+          "id": "eye-male-right:VH_M_ciliary_body_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_ciliary_body_R",
+          "zh": "右睫状体",
+          "en": "Right ciliary body",
+          "la": "Corpus ciliare",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58296",
+          "fmaId": "",
+          "color": "#8F5652",
+          "defaultOpacity": 0.85,
+          "triangles": 15886,
+          "bounds": [
+            [
+              -0.04267,
+              0.80367,
+              0.09031
+            ],
+            [
+              -0.02764,
+              0.81868,
+              0.09243
+            ]
+          ],
+          "summary": "位于右眼虹膜根部与脉络膜之间的环形增厚葡萄膜结构，前部为睫状冠、后部为睫状体平坦部，兼具分泌房水与调节焦距功能。",
+          "clinical": "玻璃体腔注药及玻璃体切割术穿刺口常选在睫状体平坦部（角膜缘后3.5–4毫米）以避免损伤视网膜与晶状体。"
+        },
+        {
+          "id": "eye-male-right:VH_M_ciliary_muscle_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_ciliary_muscle_R",
+          "zh": "右睫状肌",
+          "en": "Right ciliary muscle",
+          "la": "Musculus ciliaris",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:49152",
+          "fmaId": "",
+          "color": "#A35E58",
+          "defaultOpacity": 0.88,
+          "triangles": 54614,
+          "bounds": [
+            [
+              -0.04269,
+              0.80357,
+              0.09058
+            ],
+            [
+              -0.0278,
+              0.81848,
+              0.09255
+            ]
+          ],
+          "summary": "右眼睫状体内的平滑肌群，由纵行、放射状与环形纤维构成，受动眼神经副交感纤维支配，收缩时放松悬韧带使晶状体变凸。",
+          "clinical": "长时间近距离用眼可致睫状肌持续痉挛引起假性近视，阿托品等睫状肌麻痹剂常用于儿童散瞳验光。"
+        },
+        {
+          "id": "eye-male-right:VH_M_trabecular_meshwork_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_trabecular_meshwork_R",
+          "zh": "眼小梁网",
+          "en": "Eye trabecular meshwork",
+          "la": "Reticulum trabeculare",
+          "groupId": "outer_coat",
+          "layer": 1,
+          "uberonId": "UBERON:0005969",
+          "fmaId": "FMA77660",
+          "color": "#B5C7B8",
+          "defaultOpacity": 0.92,
+          "triangles": 24552,
+          "bounds": [
+            [
+              -0.04067,
+              0.80564,
+              0.09211
+            ],
+            [
+              -0.02973,
+              0.81651,
+              0.0928
+            ]
+          ],
+          "summary": "位于前房角内壁、呈多孔海绵状的结缔组织滤网，覆盖于Schlemm管内侧，承担绝大部分房水外流滤过。",
+          "clinical": "小梁网细胞外基质沉积致房水外流受阻是开角型青光眼的核心病理基础，选择性激光小梁成形术（SLT）可有效降压。"
+        },
+        {
+          "id": "eye-male-right:VH_M_iris_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_iris_R",
+          "zh": "右虹膜",
+          "en": "Right iris",
+          "la": "Iris",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58236",
+          "fmaId": "",
+          "color": "#7A634E",
+          "defaultOpacity": 0.92,
+          "triangles": 32829,
+          "bounds": [
+            [
+              -0.04039,
+              0.80572,
+              0.092
+            ],
+            [
+              -0.0299,
+              0.81621,
+              0.0933
+            ]
+          ],
+          "summary": "右眼葡萄膜最前部的环形有色薄膜，将眼前段分为前房与后房，内含瞳孔括约肌与开大肌以调节进光量。",
+          "clinical": "急性前葡萄膜炎（虹膜睫状体炎）可致虹膜后粘连与瞳孔变形，需及时散瞳与抗炎治疗。"
+        },
+        {
+          "id": "eye-male-right:VH_M_bulbar_conjunctiva_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_bulbar_conjunctiva_R",
+          "zh": "右球结膜",
+          "en": "Right bulbar conjunctiva",
+          "la": "Tunica conjunctiva bulbi",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:59028",
+          "fmaId": "",
+          "color": "#EBC4C4",
+          "defaultOpacity": 0.48,
+          "triangles": 16062,
+          "bounds": [
+            [
+              -0.04409,
+              0.80211,
+              0.0915
+            ],
+            [
+              -0.02656,
+              0.81945,
+              0.09391
+            ]
+          ],
+          "summary": "疏松覆盖于右眼球前部巩膜表面的透明黏膜，止于角膜缘并与角膜上皮相续。",
+          "clinical": "结膜炎时球结膜血管呈鲜红色充血且可推动；球结膜下出血虽外观鲜红但多为良性自限。"
+        },
+        {
+          "id": "eye-male-right:VH_M_cornea_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_cornea_R",
+          "zh": "右角膜",
+          "en": "Right cornea",
+          "la": "Cornea",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58239",
+          "fmaId": "",
+          "color": "#C7DFEB",
+          "defaultOpacity": 0.48,
+          "triangles": 9788,
+          "bounds": [
+            [
+              -0.04141,
+              0.80507,
+              0.09266
+            ],
+            [
+              -0.02925,
+              0.81733,
+              0.09641
+            ]
+          ],
+          "summary": "位于右眼球纤维膜前1/6的无血管透明屈光组织，胶原纤维排列高度规则，富含三叉神经末梢，承担全眼约2/3屈光力。",
+          "clinical": "角膜溃疡、圆锥角膜及角膜白斑严重影响视力；准分子/飞秒激光屈光手术即通过重塑角膜基质矫正近视。"
+        },
+        {
+          "id": "eye-male-right:VH_M_vitreous_humor_R",
+          "assetId": "eye-male-right@v1.3",
+          "nodeName": "VH_M_vitreous_humor_R",
+          "zh": "右玻璃体液",
+          "en": "Humor of right vitreous body",
+          "la": "Humor vitreus",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:261236",
+          "fmaId": "",
+          "color": "#C9E0E6",
+          "defaultOpacity": 0.48,
+          "triangles": 37464,
+          "bounds": [
+            [
+              -0.04553,
+              0.80037,
+              0.07294
+            ],
+            [
+              -0.02449,
+              0.82144,
+              0.09127
+            ]
+          ],
+          "summary": "充填右眼晶状体后方玻璃体腔的透明凝胶状物质，含水约99%及透明质酸与胶原网，支撑视网膜紧贴脉络膜。",
+          "clinical": "玻璃体液化与后脱离常引起“飞蚊症”和闪光感，若牵拉视网膜周边裂孔可诱发孔源性视网膜脱离。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            -0.0478,
+            1.56583,
+            0.01904
+          ],
+          [
+            0.03739,
+            1.61508,
+            0.06631
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ1695",
+            "partId": "FJ1695",
+            "zh": "右眼动脉",
+            "en": "Right ophthalmic artery",
+            "la": "Arteria ophthalmica",
+            "fmaId": "FMA49869",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "眼动脉起自颈内动脉，经视神经管入眶，发出视网膜中央动脉及睫状动脉为眼球与眼外肌供血。",
+            "clinical": "视网膜中央动脉阻塞（CRAO）属眼科急症，表现为突发无痛性视力丧失与眼底黄斑樱桃红斑。"
+          },
+          {
+            "id": "atlas:FJ1364",
+            "partId": "FJ1364",
+            "zh": "右视神经",
+            "en": "Right optic nerve",
+            "la": "Nervus opticus (II)",
+            "fmaId": "FMA50875",
+            "groupId": "overlay_nerve",
+            "layer": 3,
+            "color": "#e3c368",
+            "defaultOpacity": 1.0,
+            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
+            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
+          },
+          {
+            "id": "atlas:FJ1819",
+            "partId": "FJ1819",
+            "zh": "右视神经",
+            "en": "Right optic nerve",
+            "la": "Nervus opticus (II)",
+            "fmaId": "FMA50875",
+            "groupId": "overlay_nerve",
+            "layer": 3,
+            "color": "#e3c368",
+            "defaultOpacity": 1.0,
+            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
+            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "female-left",
+      "sex": "female",
+      "side": "left",
+      "labelZh": "女性 · 左眼",
+      "labelEn": "Female · Left Eye",
+      "totalBytes": 27462656,
+      "meshCount": 23,
+      "focusBounds": [
+        [
+          0.01929,
+          0.75271,
+          0.00677
+        ],
+        [
+          0.04375,
+          0.77712,
+          0.03252
+        ]
+      ],
+      "assets": [
+        {
+          "id": "eye-female-left@v1.3",
+          "role": "eye",
+          "slug": "eye-female-left",
+          "version": "v1.3",
+          "file": "3d-vh-f-eye-l.glb",
+          "bytes": 27462656,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/eye-female-left/v1.3/assets/3d-vh-f-eye-l.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/eye-female-left/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: eye-female-left v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "eye-female-left:VH_F_retina_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_retina_L",
+          "zh": "左视网膜",
+          "en": "Left retina",
+          "la": "Retina",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58303",
+          "fmaId": "",
+          "color": "#D1874D",
+          "defaultOpacity": 0.92,
+          "triangles": 10778,
+          "bounds": [
+            [
+              0.0205,
+              0.7539,
+              0.00806
+            ],
+            [
+              0.04239,
+              0.77589,
+              0.02647
+            ]
+          ],
+          "summary": "衬覆于左眼脉络膜内面的精细中枢神经延伸组织，含视锥与视杆细胞，负责明暗视觉与色觉编码。",
+          "clinical": "视网膜血管是全身唯一可直接无创活体观察的微血管，可直观反映高血压与动脉硬化靶器官损害。"
+        },
+        {
+          "id": "eye-female-left:VH_F_fovea_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_fovea_L",
+          "zh": "左中央凹",
+          "en": "Left fovea centralis",
+          "la": "Fovea centralis",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58663",
+          "fmaId": "",
+          "color": "#EAC154",
+          "defaultOpacity": 1.0,
+          "triangles": 226,
+          "bounds": [
+            [
+              0.03101,
+              0.76405,
+              0.00835
+            ],
+            [
+              0.03209,
+              0.76509,
+              0.00882
+            ]
+          ],
+          "summary": "位于左眼黄斑中心的无血管凹陷区，光线可直接投射至视锥细胞外节，赋予人类最高空间分辨率。",
+          "clinical": "特发性黄斑裂孔累及中央凹时表现为中心暗点与视物扭曲，玻璃体切割联合内界膜剥除可有效闭合裂孔。"
+        },
+        {
+          "id": "eye-female-left:VH_F_macula_lutea_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_macula_lutea_L",
+          "zh": "左黄斑",
+          "en": "Left macula lutea",
+          "la": "Macula lutea",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58639",
+          "fmaId": "",
+          "color": "#DEB045",
+          "defaultOpacity": 1.0,
+          "triangles": 2224,
+          "bounds": [
+            [
+              0.02941,
+              0.76247,
+              0.00839
+            ],
+            [
+              0.03329,
+              0.76626,
+              0.00907
+            ]
+          ],
+          "summary": "位于左眼视觉轴线后极部的特化视网膜区，富含叶黄素以滤过蓝光，承担精细阅读与面部识别功能。",
+          "clinical": "光学相干断层扫描（OCT）是诊断黄斑裂孔、糖尿病黄斑水肿及中浆病变的金标准影像工具。"
+        },
+        {
+          "id": "eye-female-left:VH_F_optic_disc_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_optic_disc_L",
+          "zh": "左视神经盘（视乳头）",
+          "en": "Left optic disc",
+          "la": "Discus nervi optici",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58636",
+          "fmaId": "",
+          "color": "#E8CE82",
+          "defaultOpacity": 1.0,
+          "triangles": 12418,
+          "bounds": [
+            [
+              0.0267,
+              0.76359,
+              0.00834
+            ],
+            [
+              0.0291,
+              0.76626,
+              0.00959
+            ]
+          ],
+          "summary": "位于左眼眼底偏鼻侧的视神经起始部，视网膜中央动静脉由此穿行出入眼底。",
+          "clinical": "视神经炎、缺血性视神经病变及青光眼均会导致视神经盘苍白萎缩与相应视野缺损。"
+        },
+        {
+          "id": "eye-female-left:VH_F_palpebral_conjunctiva_of_left_upper_eyelid",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_palpebral_conjunctiva_of_left_upper_eyelid",
+          "zh": "左上睑结膜",
+          "en": "Palpebral conjunctiva of left upper eyelid",
+          "la": "Tunica conjunctiva palpebrarum",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:223078",
+          "fmaId": "",
+          "color": "#E0A6A6",
+          "defaultOpacity": 0.5,
+          "triangles": 8984,
+          "bounds": [
+            [
+              0.02339,
+              0.76516,
+              0.02739
+            ],
+            [
+              0.0408,
+              0.77341,
+              0.03235
+            ]
+          ],
+          "summary": "紧密衬覆于左侧上睑板内面的黏膜层，含杯状细胞分泌黏蛋白以维持泪膜稳定。",
+          "clinical": "翻转上睑检查上睑结膜是排查角膜擦伤病因及结膜结石的常规眼科操作。"
+        },
+        {
+          "id": "eye-female-left:VH_F_palpebral_conjunctiva_of_left_lower_eyelid",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_palpebral_conjunctiva_of_left_lower_eyelid",
+          "zh": "左下睑结膜",
+          "en": "Palpebral conjunctiva of left lower eyelid",
+          "la": "Tunica conjunctiva palpebrarum",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:223075",
+          "fmaId": "",
+          "color": "#DEA2A2",
+          "defaultOpacity": 0.5,
+          "triangles": 8694,
+          "bounds": [
+            [
+              0.02318,
+              0.75607,
+              0.02746
+            ],
+            [
+              0.041,
+              0.76547,
+              0.03252
+            ]
+          ],
+          "summary": "紧贴左侧下眼睑内面的薄层黏膜，血管丰富，与下结膜穹隆共同形成滴眼液滞留的结膜囊。",
+          "clinical": "滴眼液常规滴入下睑结膜囊内；结膜囊异物或下睑结膜结石可引起明显磨痛。"
+        },
+        {
+          "id": "eye-female-left:VH_F_vitreous_humor_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_vitreous_humor_L",
+          "zh": "左玻璃体液",
+          "en": "Humor of left vitreous body",
+          "la": "Humor vitreus",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:261238",
+          "fmaId": "",
+          "color": "#C1D9E0",
+          "defaultOpacity": 0.48,
+          "triangles": 37464,
+          "bounds": [
+            [
+              0.02134,
+              0.75443,
+              0.00834
+            ],
+            [
+              0.04238,
+              0.7755,
+              0.02667
+            ]
+          ],
+          "summary": "占据左眼球后4/5容积的无血管透明凝胶介质，兼具屈光传导与机械缓冲保护作用。",
+          "clinical": "糖尿病视网膜病变或视网膜静脉阻塞易引发玻璃体积血，吸收不良时需行微创玻璃体切割术。"
+        },
+        {
+          "id": "eye-female-left:VH_F_cornea_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_cornea_L",
+          "zh": "左角膜",
+          "en": "Left cornea",
+          "la": "Cornea",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58240",
+          "fmaId": "",
+          "color": "#C0D8E5",
+          "defaultOpacity": 0.48,
+          "triangles": 9788,
+          "bounds": [
+            [
+              0.0261,
+              0.75913,
+              0.02806
+            ],
+            [
+              0.03826,
+              0.77139,
+              0.03181
+            ]
+          ],
+          "summary": "位于左眼球最前部的透明凸镜状纤维膜，由上皮、前弹力层、基质、后弹力层与内皮五层构成，靠泪膜与房水营养。",
+          "clinical": "角膜无血管特性使其成为人体移植排斥率最低的组织之一，角膜内皮失代偿可致大泡性角膜病变。"
+        },
+        {
+          "id": "eye-female-left:VH_F_bulbar_conjunctiva_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_bulbar_conjunctiva_L",
+          "zh": "左球结膜",
+          "en": "Left bulbar conjunctiva",
+          "la": "Tunica conjunctiva bulbi",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:59029",
+          "fmaId": "",
+          "color": "#E6BEBE",
+          "defaultOpacity": 0.48,
+          "triangles": 16062,
+          "bounds": [
+            [
+              0.02341,
+              0.75616,
+              0.02689
+            ],
+            [
+              0.04094,
+              0.77351,
+              0.02931
+            ]
+          ],
+          "summary": "覆盖于左眼球前部巩膜表面的透明黏膜，下方结缔组织疏松，允许眼球自由转动。",
+          "clinical": "翼状胬肉多自鼻侧球结膜向角膜生长，黄疸患者常早期出现球结膜下巩膜黄染。"
+        },
+        {
+          "id": "eye-female-left:VH_F_iris_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_iris_L",
+          "zh": "左虹膜",
+          "en": "Left iris",
+          "la": "Iris",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58237",
+          "fmaId": "",
+          "color": "#735C47",
+          "defaultOpacity": 0.92,
+          "triangles": 32829,
+          "bounds": [
+            [
+              0.02675,
+              0.75978,
+              0.02739
+            ],
+            [
+              0.03724,
+              0.77027,
+              0.0287
+            ]
+          ],
+          "summary": "左眼葡萄膜最前方的环状隔膜，基质色素含量决定虹膜颜色，借自主神经支配的平滑肌动态调节瞳孔大小。",
+          "clinical": "糖尿病视网膜病变等缺血性眼病可诱发虹膜新生血管（虹膜红变），进而进展为难治性新生血管性青光眼。"
+        },
+        {
+          "id": "eye-female-left:VH_F_trabecular_meshwork_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_trabecular_meshwork_L",
+          "zh": "眼小梁网",
+          "en": "Eye trabecular meshwork",
+          "la": "Reticulum trabeculare",
+          "groupId": "outer_coat",
+          "layer": 1,
+          "uberonId": "UBERON:0005969",
+          "fmaId": "FMA77660",
+          "color": "#B5C7B8",
+          "defaultOpacity": 0.92,
+          "triangles": 24552,
+          "bounds": [
+            [
+              0.02658,
+              0.7597,
+              0.0275
+            ],
+            [
+              0.03752,
+              0.77056,
+              0.0282
+            ]
+          ],
+          "summary": "位于前房角内壁、呈多孔海绵状的结缔组织滤网，覆盖于Schlemm管内侧，承担绝大部分房水外流滤过。",
+          "clinical": "小梁网细胞外基质沉积致房水外流受阻是开角型青光眼的核心病理基础，选择性激光小梁成形术（SLT）可有效降压。"
+        },
+        {
+          "id": "eye-female-left:VH_F_ciliary_body_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_ciliary_body_L",
+          "zh": "左睫状体",
+          "en": "Left ciliary body",
+          "la": "Corpus ciliare",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58297",
+          "fmaId": "",
+          "color": "#874F4B",
+          "defaultOpacity": 0.85,
+          "triangles": 15886,
+          "bounds": [
+            [
+              0.02449,
+              0.75772,
+              0.02571
+            ],
+            [
+              0.03952,
+              0.77273,
+              0.02782
+            ]
+          ],
+          "summary": "位于左眼葡萄膜中部的环状结构，切面呈三角形，内部富含睫状肌与血管，连接晶状体悬韧带。",
+          "clinical": "眼球钝挫伤可引起睫状体脱离伴持续性低眼压；睫状体光凝术用于难治性青光眼以减少房水生成。"
+        },
+        {
+          "id": "eye-female-left:VH_F_ciliary_muscle_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_ciliary_muscle_L",
+          "zh": "左睫状肌",
+          "en": "Left ciliary muscle",
+          "la": "Musculus ciliaris",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:49153",
+          "fmaId": "",
+          "color": "#9B5751",
+          "defaultOpacity": 0.88,
+          "triangles": 54614,
+          "bounds": [
+            [
+              0.02465,
+              0.75763,
+              0.02598
+            ],
+            [
+              0.03953,
+              0.77254,
+              0.02794
+            ]
+          ],
+          "summary": "左眼睫状体内的环形与纵行平滑肌，通过改变晶状体曲度实现看近与看远的精准屈光调节。",
+          "clinical": "毛果芸香碱等拟胆碱药收缩睫状肌纵行纤维可牵拉巩膜突、开放小梁网间隙，从而降低眼压。"
+        },
+        {
+          "id": "eye-female-left:VH_F_aqueous_humor_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_aqueous_humor_L",
+          "zh": "左眼房水",
+          "en": "Aqueous humor of left eyeball",
+          "la": "Humor aquosus",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58821",
+          "fmaId": "",
+          "color": "#B0D5E2",
+          "defaultOpacity": 0.5,
+          "triangles": 5697,
+          "bounds": [
+            [
+              0.02699,
+              0.7598,
+              0.02744
+            ],
+            [
+              0.03701,
+              0.77049,
+              0.03066
+            ]
+          ],
+          "summary": "循环于左眼后房与前房的透明水样液，每分钟约更新1%–2%，对维持眼球光学透明与正常眼压不可或缺。",
+          "clinical": "前房穿刺抽取微量房水进行病原学PCR或细胞因子检测，常用于疑难眼内炎与病毒性葡萄膜炎的精准诊断。"
+        },
+        {
+          "id": "eye-female-left:VH_F_schlemms_canal_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_schlemms_canal_L",
+          "zh": "左巩膜静脉窦（Schlemm管）",
+          "en": "Left scleral venous sinus (Schlemm's canal)",
+          "la": "Sinus venosus sclerae",
+          "groupId": "outer_coat",
+          "layer": 1,
+          "uberonId": "FMA:51875",
+          "fmaId": "",
+          "color": "#6688AC",
+          "defaultOpacity": 0.95,
+          "triangles": 25232,
+          "bounds": [
+            [
+              0.0268,
+              0.75975,
+              0.02771
+            ],
+            [
+              0.03737,
+              0.77032,
+              0.0282
+            ]
+          ],
+          "summary": "位于左眼角膜缘深部、紧邻小梁网外侧的环形房水引流管道，是房水回流入静脉循环的关键通道。",
+          "clinical": "Schlemm管成形术与小梁切开术通过疏通该管腔降低眼内压，控制青光眼视神经损害。"
+        },
+        {
+          "id": "eye-female-left:VH_F_lens_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_lens_L",
+          "zh": "左晶状体",
+          "en": "Left lens",
+          "la": "Lens",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58243",
+          "fmaId": "",
+          "color": "#D5E5EA",
+          "defaultOpacity": 0.75,
+          "triangles": 1684,
+          "bounds": [
+            [
+              0.02813,
+              0.76107,
+              0.02501
+            ],
+            [
+              0.03585,
+              0.76898,
+              0.0288
+            ]
+          ],
+          "summary": "位于左眼瞳孔后方的透明双凸屈光体，外包透明囊膜，与睫状肌协同改变表面曲度以完成近距对焦。",
+          "clinical": "中老年人晶状体硬化弹性减退导致调节力下降（老视）；外伤或马凡综合征可引发晶状体半脱位。"
+        },
+        {
+          "id": "eye-female-left:VH_F_corneo_scleral_junction_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_corneo_scleral_junction_L",
+          "zh": "左角膜缘",
+          "en": "Left corneoscleral junction",
+          "la": "Limbus corneae",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58344",
+          "fmaId": "",
+          "color": "#CCD7DA",
+          "defaultOpacity": 0.65,
+          "triangles": 4928,
+          "bounds": [
+            [
+              0.02608,
+              0.75914,
+              0.02798
+            ],
+            [
+              0.03828,
+              0.77141,
+              0.02934
+            ]
+          ],
+          "summary": "左眼角膜与巩膜交界的环形移行区，富含血管网与上皮干细胞，是角膜上皮再生的源泉。",
+          "clinical": "化学性眼烧伤若广泛破坏角膜缘干细胞，预后极差；老年人角膜缘脂质沉积可形成老年环。"
+        },
+        {
+          "id": "eye-female-left:VH_F_ora_serrata_of_retina_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_ora_serrata_of_retina_L",
+          "zh": "左视网膜锯齿缘",
+          "en": "Left ora serrata",
+          "la": "Ora serrata",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58602",
+          "fmaId": "",
+          "color": "#BF733D",
+          "defaultOpacity": 0.95,
+          "triangles": 13326,
+          "bounds": [
+            [
+              0.02442,
+              0.75763,
+              0.02577
+            ],
+            [
+              0.03964,
+              0.77287,
+              0.02666
+            ]
+          ],
+          "summary": "左眼视网膜感光区最前缘的波浪锯齿状边界，位于角膜缘后方约7–8毫米处。",
+          "clinical": "周边视网膜格子样变性与撕裂孔常邻近锯齿缘，预防性激光光凝可有效封闭裂孔防止视网膜脱离。"
+        },
+        {
+          "id": "eye-female-left:VH_F_suspensory_ligament_of_lens_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_suspensory_ligament_of_lens_L",
+          "zh": "左晶状体悬韧带（睫状小带）",
+          "en": "Suspensory ligament of left lens",
+          "la": "Zonula ciliaris",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58840",
+          "fmaId": "",
+          "color": "#CDC8BB",
+          "defaultOpacity": 0.9,
+          "triangles": 10456,
+          "bounds": [
+            [
+              0.02465,
+              0.75787,
+              0.02579
+            ],
+            [
+              0.03943,
+              0.77267,
+              0.02749
+            ]
+          ],
+          "summary": "固定左眼晶状体于瞳孔后正中位置的透明纤维环带，睫状肌舒张时绷紧使晶状体变扁平以视远。",
+          "clinical": "假性剥脱综合征患者常伴悬韧带脆弱，白内障术中需警惕囊袋不稳定并备好张力环。"
+        },
+        {
+          "id": "eye-female-left:VH_F_ciliary_processes_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_ciliary_processes_L",
+          "zh": "睫状突",
+          "en": "Ciliary processes",
+          "la": "Processus ciliares",
+          "groupId": "vascular_coat",
+          "layer": 2,
+          "uberonId": "UBERON:0010427",
+          "fmaId": "FMA76551",
+          "color": "#B06A62",
+          "defaultOpacity": 0.95,
+          "triangles": 25536,
+          "bounds": [
+            [
+              0.02556,
+              0.75887,
+              0.0261
+            ],
+            [
+              0.03849,
+              0.77174,
+              0.02749
+            ]
+          ],
+          "summary": "位于睫状体前部内表面、呈放射状排列的70–80条血管性皱襞，表面无色素上皮主动分泌房水至后房。",
+          "clinical": "碳酸酐酶抑制剂与β受体阻滞剂通过抑制睫状突上皮房水生成而成为青光眼一线降眼压药物。"
+        },
+        {
+          "id": "eye-female-left:VH_F_pupil_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_pupil_L",
+          "zh": "左瞳孔",
+          "en": "Left pupil",
+          "la": "Pupilla",
+          "groupId": "vascular_coat",
+          "layer": 2,
+          "uberonId": "UBERON:0010223",
+          "fmaId": "FMA58254",
+          "color": "#29282E",
+          "defaultOpacity": 0.95,
+          "triangles": 960,
+          "bounds": [
+            [
+              0.03041,
+              0.76341,
+              0.02869
+            ],
+            [
+              0.03361,
+              0.76661,
+              0.02883
+            ]
+          ],
+          "summary": "左眼虹膜中央的透光孔，其直径受副交感（缩瞳）与交感（扩瞳）神经双重精密调控。",
+          "clinical": "相对性传入性瞳孔障碍（RAPD）提示视神经或大范围视网膜病变；Horner综合征表现为患侧瞳孔缩小。"
+        },
+        {
+          "id": "eye-female-left:VH_F_optic_choroid_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_optic_choroid_L",
+          "zh": "左脉络膜",
+          "en": "Left choroid",
+          "la": "Choroidea",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58300",
+          "fmaId": "",
+          "color": "#75393C",
+          "defaultOpacity": 0.72,
+          "triangles": 12100,
+          "bounds": [
+            [
+              0.02032,
+              0.75372,
+              0.00785
+            ],
+            [
+              0.04268,
+              0.77605,
+              0.027
+            ]
+          ],
+          "summary": "衬于左眼巩膜内面的致密血管与色素层，血流量在人体单位组织中居前列，构成眼内暗房并营养光感受器。",
+          "clinical": "脉络膜黑色素瘤是成人最常见的原发性眼内恶性肿瘤，OCT增强深度成像（EDI-OCT）可精确测量脉络膜厚度。"
+        },
+        {
+          "id": "eye-female-left:VH_F_sclera_L",
+          "assetId": "eye-female-left@v1.3",
+          "nodeName": "VH_F_sclera_L",
+          "zh": "左巩膜",
+          "en": "Left sclera",
+          "la": "Sclera",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58272",
+          "fmaId": "",
+          "color": "#E4E0D9",
+          "defaultOpacity": 0.52,
+          "triangles": 12192,
+          "bounds": [
+            [
+              0.01929,
+              0.75271,
+              0.00677
+            ],
+            [
+              0.04375,
+              0.77712,
+              0.02929
+            ]
+          ],
+          "summary": "构成左眼球纤维膜后5/6的致密不透明外膜，前接角膜缘，后方有筛板供视神经纤维穿出。",
+          "clinical": "自身免疫性疾病（如类风湿关节炎）可引起痛性巩膜炎；成骨不全患者常呈现典型蓝色巩膜。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            0.01077,
+            1.56586,
+            0.01904
+          ],
+          [
+            0.04647,
+            1.61507,
+            0.06631
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ1695M",
+            "partId": "FJ1695M",
+            "zh": "左眼动脉",
+            "en": "Left ophthalmic artery",
+            "la": "Arteria ophthalmica",
+            "fmaId": "FMA49870",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "眼动脉起自颈内动脉，经视神经管入眶，发出视网膜中央动脉及睫状动脉为眼球与眼外肌供血。",
+            "clinical": "视网膜中央动脉阻塞（CRAO）属眼科急症，表现为突发无痛性视力丧失与眼底黄斑樱桃红斑。"
+          },
+          {
+            "id": "atlas:FJ1313",
+            "partId": "FJ1313",
+            "zh": "左视神经",
+            "en": "Left optic nerve",
+            "la": "Nervus opticus (II)",
+            "fmaId": "FMA50878",
+            "groupId": "overlay_nerve",
+            "layer": 3,
+            "color": "#e3c368",
+            "defaultOpacity": 1.0,
+            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
+            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
+          },
+          {
+            "id": "atlas:FJ1772",
+            "partId": "FJ1772",
+            "zh": "左视神经",
+            "en": "Left optic nerve",
+            "la": "Nervus opticus (II)",
+            "fmaId": "FMA50878",
+            "groupId": "overlay_nerve",
+            "layer": 3,
+            "color": "#e3c368",
+            "defaultOpacity": 1.0,
+            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
+            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "female-right",
+      "sex": "female",
+      "side": "right",
+      "labelZh": "女性 · 右眼",
+      "labelEn": "Female · Right Eye",
+      "totalBytes": 20697640,
+      "meshCount": 23,
+      "focusBounds": [
+        [
+          -0.05363,
+          0.75315,
+          0.00748
+        ],
+        [
+          -0.02917,
+          0.77756,
+          0.03323
+        ]
+      ],
+      "assets": [
+        {
+          "id": "eye-female-right@v1.3",
+          "role": "eye",
+          "slug": "eye-female-right",
+          "version": "v1.3",
+          "file": "3d-vh-f-eye-r.glb",
+          "bytes": 20697640,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/eye-female-right/v1.3/assets/3d-vh-f-eye-r.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/eye-female-right/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: eye-female-right v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "eye-female-right:VH_F_retina_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_retina_R",
+          "zh": "右视网膜",
+          "en": "Right retina",
+          "la": "Retina",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58302",
+          "fmaId": "",
+          "color": "#D98E54",
+          "defaultOpacity": 0.92,
+          "triangles": 10778,
+          "bounds": [
+            [
+              -0.05227,
+              0.75433,
+              0.00876
+            ],
+            [
+              -0.03038,
+              0.77633,
+              0.02718
+            ]
+          ],
+          "summary": "右眼球壁最内层的感光神经薄膜，由视网膜色素上皮与九层神经感觉层构成，将光信号转化为神经电冲动。",
+          "clinical": "视网膜脱离、糖尿病视网膜病变及视网膜中央动脉阻塞均为常见致盲眼病，眼底照相与OCT可早期检出。"
+        },
+        {
+          "id": "eye-female-right:VH_F_fovea_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_fovea_R",
+          "zh": "右中央凹",
+          "en": "Right fovea centralis",
+          "la": "Fovea centralis",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58661",
+          "fmaId": "",
+          "color": "#F2C95C",
+          "defaultOpacity": 1.0,
+          "triangles": 226,
+          "bounds": [
+            [
+              -0.04197,
+              0.76448,
+              0.00906
+            ],
+            [
+              -0.04089,
+              0.76552,
+              0.00953
+            ]
+          ],
+          "summary": "位于右眼黄斑正中的浅漏斗状凹陷，仅含高密度视锥细胞且无视网膜内层血管遮挡，是全眼视觉最敏锐的点。",
+          "clinical": "中央凹微结构（如椭圆体带）完整性直接决定最佳矫正视力，中心性浆液性脉络膜视网膜病变常致此处积液。"
+        },
+        {
+          "id": "eye-female-right:VH_F_macula_lutea_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_macula_lutea_R",
+          "zh": "右黄斑",
+          "en": "Right macula lutea",
+          "la": "Macula lutea",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58638",
+          "fmaId": "",
+          "color": "#E6B84C",
+          "defaultOpacity": 1.0,
+          "triangles": 2224,
+          "bounds": [
+            [
+              -0.04339,
+              0.76311,
+              0.00907
+            ],
+            [
+              -0.0395,
+              0.76691,
+              0.00975
+            ]
+          ],
+          "summary": "位于右眼视神经盘颞侧约3.5毫米处的椭圆形富叶黄素区，视锥细胞高度密集，主司中心视力与色觉。",
+          "clinical": "年龄相关性黄斑变性（AMD）、黄斑水肿与黄斑前膜可迅速导致视物变形及中心视力丧失。"
+        },
+        {
+          "id": "eye-female-right:VH_F_optic_disc_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_optic_disc_R",
+          "zh": "右视神经盘（视乳头）",
+          "en": "Right optic disc",
+          "la": "Discus nervi optici",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58635",
+          "fmaId": "",
+          "color": "#F0D68A",
+          "defaultOpacity": 1.0,
+          "triangles": 12418,
+          "bounds": [
+            [
+              -0.03899,
+              0.76402,
+              0.00905
+            ],
+            [
+              -0.03658,
+              0.76669,
+              0.0103
+            ]
+          ],
+          "summary": "位于右眼后极部偏鼻侧的淡红色圆盘，系视网膜神经节细胞轴突汇集穿出眼球形成视神经之处，无感光细胞故称生理盲点。",
+          "clinical": "青光眼表现为视杯扩大（杯盘比C/D增大），颅内压增高则引起双侧视乳头水肿，是眼底必查标志。"
+        },
+        {
+          "id": "eye-female-right:VH_F_palpebral_conjunctiva_of_right_upper_eyelid",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_palpebral_conjunctiva_of_right_upper_eyelid",
+          "zh": "右上睑结膜",
+          "en": "Palpebral conjunctiva of right upper eyelid",
+          "la": "Tunica conjunctiva palpebrarum",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:223076",
+          "fmaId": "",
+          "color": "#E6AEAE",
+          "defaultOpacity": 0.5,
+          "triangles": 8984,
+          "bounds": [
+            [
+              -0.05069,
+              0.76559,
+              0.0281
+            ],
+            [
+              -0.03328,
+              0.77384,
+              0.03306
+            ]
+          ],
+          "summary": "紧密附着于右侧上睑板内面的光滑黏膜，表面湿润，眨眼时协助泪膜均匀涂布角膜。",
+          "clinical": "眼表异物极易嵌顿于上睑结膜睑板下沟，沙眼瘢痕与巨乳头性结膜炎也主要累及上睑结膜。"
+        },
+        {
+          "id": "eye-female-right:VH_F_palpebral_conjunctiva_of_right_lower_eyelid",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_palpebral_conjunctiva_of_right_lower_eyelid",
+          "zh": "右下睑结膜",
+          "en": "Palpebral conjunctiva of right lower eyelid",
+          "la": "Tunica conjunctiva palpebrarum",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:223074",
+          "fmaId": "",
+          "color": "#E3A8A8",
+          "defaultOpacity": 0.5,
+          "triangles": 8694,
+          "bounds": [
+            [
+              -0.05088,
+              0.75651,
+              0.02817
+            ],
+            [
+              -0.03307,
+              0.7659,
+              0.03323
+            ]
+          ],
+          "summary": "紧贴右侧下眼睑内面的半透明黏膜，富含毛细血管网，向下移行至下结膜穹隆。",
+          "clinical": "临床常轻翻下睑观察下睑结膜色泽，苍白提示贫血，充血或滤泡增生见于结膜炎与沙眼。"
+        },
+        {
+          "id": "eye-female-right:VH_F_sclera_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_sclera_R",
+          "zh": "右巩膜",
+          "en": "Right sclera",
+          "la": "Sclera",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58271",
+          "fmaId": "",
+          "color": "#EAE6DF",
+          "defaultOpacity": 0.52,
+          "triangles": 12192,
+          "bounds": [
+            [
+              -0.05363,
+              0.75315,
+              0.00748
+            ],
+            [
+              -0.02917,
+              0.77756,
+              0.03
+            ]
+          ],
+          "summary": "构成右眼球纤维膜后5/6的乳白色致密胶原纤维膜，坚韧不透明，维持眼球形态并供眼外肌附着。",
+          "clinical": "巩膜外伤破裂多发生在直肌止点后方等薄弱区；高度近视眼轴拉长可致后极部巩膜变薄形成后巩膜葡萄肿。"
+        },
+        {
+          "id": "eye-female-right:VH_F_optic_choroid_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_optic_choroid_R",
+          "zh": "右脉络膜",
+          "en": "Right choroid",
+          "la": "Choroidea",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58299",
+          "fmaId": "",
+          "color": "#7D3F42",
+          "defaultOpacity": 0.72,
+          "triangles": 12100,
+          "bounds": [
+            [
+              -0.05257,
+              0.75416,
+              0.00856
+            ],
+            [
+              -0.0302,
+              0.77648,
+              0.0277
+            ]
+          ],
+          "summary": "位于右眼巩膜与视网膜之间的棕色富血管色素膜，占葡萄膜后2/3，为视网膜外层及黄斑提供营养并吸收散射光。",
+          "clinical": "脉络膜新生血管（CNV）是湿性年龄相关性黄斑变性与病理性近视致盲的主要机制，抗VEGF治疗效果显著。"
+        },
+        {
+          "id": "eye-female-right:VH_F_pupil_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_pupil_R",
+          "zh": "右瞳孔",
+          "en": "Right pupil",
+          "la": "Pupilla",
+          "groupId": "vascular_coat",
+          "layer": 2,
+          "uberonId": "UBERON:0010224",
+          "fmaId": "FMA58253",
+          "color": "#2E2D33",
+          "defaultOpacity": 0.95,
+          "triangles": 960,
+          "bounds": [
+            [
+              -0.04349,
+              0.76385,
+              0.0294
+            ],
+            [
+              -0.04029,
+              0.76705,
+              0.02954
+            ]
+          ],
+          "summary": "右眼虹膜中央的圆形孔洞，作为光线进入眼内的光阑，正常直径约2.5–4毫米，随光照与调节反射动态变化。",
+          "clinical": "双侧瞳孔大小、对称性及直接/间接对光反射是评估颅内压增高、脑疝及动眼神经损伤的核心神经体征。"
+        },
+        {
+          "id": "eye-female-right:VH_F_ciliary_processes_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_ciliary_processes_R",
+          "zh": "睫状突",
+          "en": "Ciliary processes",
+          "la": "Processus ciliares",
+          "groupId": "vascular_coat",
+          "layer": 2,
+          "uberonId": "UBERON:0010427",
+          "fmaId": "FMA76551",
+          "color": "#B06A62",
+          "defaultOpacity": 0.95,
+          "triangles": 25536,
+          "bounds": [
+            [
+              -0.04837,
+              0.7593,
+              0.02681
+            ],
+            [
+              -0.03544,
+              0.77217,
+              0.02819
+            ]
+          ],
+          "summary": "位于睫状体前部内表面、呈放射状排列的70–80条血管性皱襞，表面无色素上皮主动分泌房水至后房。",
+          "clinical": "碳酸酐酶抑制剂与β受体阻滞剂通过抑制睫状突上皮房水生成而成为青光眼一线降眼压药物。"
+        },
+        {
+          "id": "eye-female-right:VH_F_suspensory_ligament_of_lens_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_suspensory_ligament_of_lens_R",
+          "zh": "右晶状体悬韧带（睫状小带）",
+          "en": "Suspensory ligament of right lens",
+          "la": "Zonula ciliaris",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58839",
+          "fmaId": "",
+          "color": "#D4CFC2",
+          "defaultOpacity": 0.9,
+          "triangles": 10456,
+          "bounds": [
+            [
+              -0.04931,
+              0.75831,
+              0.0265
+            ],
+            [
+              -0.03453,
+              0.7731,
+              0.0282
+            ]
+          ],
+          "summary": "环绕右眼晶状体赤道部、呈放射状连接睫状体的透明微原纤维束，将睫状肌张力传递至晶状体囊膜。",
+          "clinical": "马凡综合征（FBN1基因突变）或眼球钝挫伤易致悬韧带断裂，引起晶状体脱位与继发性青光眼。"
+        },
+        {
+          "id": "eye-female-right:VH_F_ora_serrata_of_retina_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_ora_serrata_of_retina_R",
+          "zh": "右视网膜锯齿缘",
+          "en": "Right ora serrata",
+          "la": "Ora serrata",
+          "groupId": "retina_lens",
+          "layer": 3,
+          "uberonId": "FMA:58601",
+          "fmaId": "",
+          "color": "#C77A44",
+          "defaultOpacity": 0.95,
+          "triangles": 13326,
+          "bounds": [
+            [
+              -0.04953,
+              0.75807,
+              0.02648
+            ],
+            [
+              -0.0343,
+              0.7733,
+              0.02736
+            ]
+          ],
+          "summary": "右眼视网膜感光视部与前方睫状体盲部之间的锯齿状交界线，附近紧邻玻璃体基底部附着。",
+          "clinical": "眼球钝挫伤易引起锯齿缘离断，导致外伤性视网膜脱离，广角眼底检查或巩膜压陷检查可发现。"
+        },
+        {
+          "id": "eye-female-right:VH_F_corneo_scleral_junction_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_corneo_scleral_junction_R",
+          "zh": "右角膜缘",
+          "en": "Right corneoscleral junction",
+          "la": "Limbus corneae",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58343",
+          "fmaId": "",
+          "color": "#D2DDE0",
+          "defaultOpacity": 0.65,
+          "triangles": 4928,
+          "bounds": [
+            [
+              -0.04816,
+              0.75958,
+              0.02869
+            ],
+            [
+              -0.03596,
+              0.77184,
+              0.03005
+            ]
+          ],
+          "summary": "右眼透明角膜与不透明巩膜之间的环形移行带，宽约1–2毫米，蕴含角膜上皮干细胞，深面对应前房角。",
+          "clinical": "角膜缘干细胞缺乏会导致角膜结膜化与新生血管；白内障及青光眼内眼手术切口常选在角膜缘。"
+        },
+        {
+          "id": "eye-female-right:VH_F_lens_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_lens_R",
+          "zh": "右晶状体",
+          "en": "Right lens",
+          "la": "Lens",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58242",
+          "fmaId": "",
+          "color": "#DCEBF0",
+          "defaultOpacity": 0.75,
+          "triangles": 1684,
+          "bounds": [
+            [
+              -0.04573,
+              0.76151,
+              0.02572
+            ],
+            [
+              -0.03801,
+              0.76942,
+              0.02951
+            ]
+          ],
+          "summary": "位于右眼虹膜与玻璃体之间的双凸透明弹性体，无血管神经，借悬韧带悬吊于睫状体，随年龄增长弹性逐渐下降。",
+          "clinical": "晶状体蛋白质变性混浊即形成白内障，超声乳化吸除联合人工晶状体植入术是目前最成熟有效的复明手术。"
+        },
+        {
+          "id": "eye-female-right:VH_F_schlemms_canal_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_schlemms_canal_R",
+          "zh": "右巩膜静脉窦（Schlemm管）",
+          "en": "Right scleral venous sinus (Schlemm's canal)",
+          "la": "Sinus venosus sclerae",
+          "groupId": "outer_coat",
+          "layer": 1,
+          "uberonId": "FMA:51874",
+          "fmaId": "",
+          "color": "#6D8FB3",
+          "defaultOpacity": 0.95,
+          "triangles": 25232,
+          "bounds": [
+            [
+              -0.04726,
+              0.76018,
+              0.02842
+            ],
+            [
+              -0.03668,
+              0.77075,
+              0.02891
+            ]
+          ],
+          "summary": "环绕右眼角膜缘深部巩膜内沟的环形内皮管道，接收经小梁网滤过的房水并经集液管汇入巩膜表面静脉。",
+          "clinical": "Schlemm管塌陷或外流阻力增高是原发性开角型青光眼眼压升高的重要机制，微创青光眼手术（MIGS）常以此为靶点。"
+        },
+        {
+          "id": "eye-female-right:VH_F_aqueous_humor_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_aqueous_humor_R",
+          "zh": "右眼房水",
+          "en": "Aqueous humor of right eyeball",
+          "la": "Humor aquosus",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:58820",
+          "fmaId": "",
+          "color": "#B8DCE8",
+          "defaultOpacity": 0.5,
+          "triangles": 5697,
+          "bounds": [
+            [
+              -0.0469,
+              0.76024,
+              0.02815
+            ],
+            [
+              -0.03688,
+              0.77093,
+              0.03137
+            ]
+          ],
+          "summary": "充满右眼前房与后房的无色透明液体，由睫状突产生，经瞳孔流至前房角排出，维持眼内压并营养角膜与晶状体。",
+          "clinical": "房水生成与排出失衡导致眼压升高即青光眼；前葡萄膜炎时房水出现丁达尔现象（房水闪辉）。"
+        },
+        {
+          "id": "eye-female-right:VH_F_ciliary_body_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_ciliary_body_R",
+          "zh": "右睫状体",
+          "en": "Right ciliary body",
+          "la": "Corpus ciliare",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58296",
+          "fmaId": "",
+          "color": "#8F5652",
+          "defaultOpacity": 0.85,
+          "triangles": 15886,
+          "bounds": [
+            [
+              -0.0494,
+              0.75816,
+              0.02642
+            ],
+            [
+              -0.03437,
+              0.77317,
+              0.02853
+            ]
+          ],
+          "summary": "位于右眼虹膜根部与脉络膜之间的环形增厚葡萄膜结构，前部为睫状冠、后部为睫状体平坦部，兼具分泌房水与调节焦距功能。",
+          "clinical": "玻璃体腔注药及玻璃体切割术穿刺口常选在睫状体平坦部（角膜缘后3.5–4毫米）以避免损伤视网膜与晶状体。"
+        },
+        {
+          "id": "eye-female-right:VH_F_ciliary_muscle_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_ciliary_muscle_R",
+          "zh": "右睫状肌",
+          "en": "Right ciliary muscle",
+          "la": "Musculus ciliaris",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:49152",
+          "fmaId": "",
+          "color": "#A35E58",
+          "defaultOpacity": 0.88,
+          "triangles": 54614,
+          "bounds": [
+            [
+              -0.04942,
+              0.75807,
+              0.02669
+            ],
+            [
+              -0.03453,
+              0.77297,
+              0.02865
+            ]
+          ],
+          "summary": "右眼睫状体内的平滑肌群，由纵行、放射状与环形纤维构成，受动眼神经副交感纤维支配，收缩时放松悬韧带使晶状体变凸。",
+          "clinical": "长时间近距离用眼可致睫状肌持续痉挛引起假性近视，阿托品等睫状肌麻痹剂常用于儿童散瞳验光。"
+        },
+        {
+          "id": "eye-female-right:VH_F_trabecular_meshwork_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_trabecular_meshwork_R",
+          "zh": "眼小梁网",
+          "en": "Eye trabecular meshwork",
+          "la": "Reticulum trabeculare",
+          "groupId": "outer_coat",
+          "layer": 1,
+          "uberonId": "UBERON:0005969",
+          "fmaId": "FMA77660",
+          "color": "#B5C7B8",
+          "defaultOpacity": 0.92,
+          "triangles": 24552,
+          "bounds": [
+            [
+              -0.0474,
+              0.76014,
+              0.02821
+            ],
+            [
+              -0.03647,
+              0.771,
+              0.0289
+            ]
+          ],
+          "summary": "位于前房角内壁、呈多孔海绵状的结缔组织滤网，覆盖于Schlemm管内侧，承担绝大部分房水外流滤过。",
+          "clinical": "小梁网细胞外基质沉积致房水外流受阻是开角型青光眼的核心病理基础，选择性激光小梁成形术（SLT）可有效降压。"
+        },
+        {
+          "id": "eye-female-right:VH_F_iris_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_iris_R",
+          "zh": "右虹膜",
+          "en": "Right iris",
+          "la": "Iris",
+          "groupId": "vascular_coat",
+          "layer": 1,
+          "uberonId": "FMA:58236",
+          "fmaId": "",
+          "color": "#7A634E",
+          "defaultOpacity": 0.92,
+          "triangles": 32829,
+          "bounds": [
+            [
+              -0.04712,
+              0.76022,
+              0.0281
+            ],
+            [
+              -0.03663,
+              0.7707,
+              0.02941
+            ]
+          ],
+          "summary": "右眼葡萄膜最前部的环形有色薄膜，将眼前段分为前房与后房，内含瞳孔括约肌与开大肌以调节进光量。",
+          "clinical": "急性前葡萄膜炎（虹膜睫状体炎）可致虹膜后粘连与瞳孔变形，需及时散瞳与抗炎治疗。"
+        },
+        {
+          "id": "eye-female-right:VH_F_bulbar_conjunctiva_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_bulbar_conjunctiva_R",
+          "zh": "右球结膜",
+          "en": "Right bulbar conjunctiva",
+          "la": "Tunica conjunctiva bulbi",
+          "groupId": "conjunctiva",
+          "layer": 0,
+          "uberonId": "FMA:59028",
+          "fmaId": "",
+          "color": "#EBC4C4",
+          "defaultOpacity": 0.48,
+          "triangles": 16062,
+          "bounds": [
+            [
+              -0.05082,
+              0.7566,
+              0.0276
+            ],
+            [
+              -0.03329,
+              0.77395,
+              0.03002
+            ]
+          ],
+          "summary": "疏松覆盖于右眼球前部巩膜表面的透明黏膜，止于角膜缘并与角膜上皮相续。",
+          "clinical": "结膜炎时球结膜血管呈鲜红色充血且可推动；球结膜下出血虽外观鲜红但多为良性自限。"
+        },
+        {
+          "id": "eye-female-right:VH_F_cornea_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_cornea_R",
+          "zh": "右角膜",
+          "en": "Right cornea",
+          "la": "Cornea",
+          "groupId": "outer_coat",
+          "layer": 0,
+          "uberonId": "FMA:58239",
+          "fmaId": "",
+          "color": "#C7DFEB",
+          "defaultOpacity": 0.48,
+          "triangles": 9788,
+          "bounds": [
+            [
+              -0.04815,
+              0.75957,
+              0.02877
+            ],
+            [
+              -0.03598,
+              0.77182,
+              0.03252
+            ]
+          ],
+          "summary": "位于右眼球纤维膜前1/6的无血管透明屈光组织，胶原纤维排列高度规则，富含三叉神经末梢，承担全眼约2/3屈光力。",
+          "clinical": "角膜溃疡、圆锥角膜及角膜白斑严重影响视力；准分子/飞秒激光屈光手术即通过重塑角膜基质矫正近视。"
+        },
+        {
+          "id": "eye-female-right:VH_F_vitreous_humor_R",
+          "assetId": "eye-female-right@v1.3",
+          "nodeName": "VH_F_vitreous_humor_R",
+          "zh": "右玻璃体液",
+          "en": "Humor of right vitreous body",
+          "la": "Humor vitreus",
+          "groupId": "refractive_media",
+          "layer": 2,
+          "uberonId": "FMA:261236",
+          "fmaId": "",
+          "color": "#C9E0E6",
+          "defaultOpacity": 0.48,
+          "triangles": 37464,
+          "bounds": [
+            [
+              -0.05226,
+              0.75486,
+              0.00905
+            ],
+            [
+              -0.03122,
+              0.77593,
+              0.02738
+            ]
+          ],
+          "summary": "充填右眼晶状体后方玻璃体腔的透明凝胶状物质，含水约99%及透明质酸与胶原网，支撑视网膜紧贴脉络膜。",
+          "clinical": "玻璃体液化与后脱离常引起“飞蚊症”和闪光感，若牵拉视网膜周边裂孔可诱发孔源性视网膜脱离。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            -0.0478,
+            1.56583,
+            0.01904
+          ],
+          [
+            0.03739,
+            1.61508,
+            0.06631
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ1695",
+            "partId": "FJ1695",
+            "zh": "右眼动脉",
+            "en": "Right ophthalmic artery",
+            "la": "Arteria ophthalmica",
+            "fmaId": "FMA49869",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "眼动脉起自颈内动脉，经视神经管入眶，发出视网膜中央动脉及睫状动脉为眼球与眼外肌供血。",
+            "clinical": "视网膜中央动脉阻塞（CRAO）属眼科急症，表现为突发无痛性视力丧失与眼底黄斑樱桃红斑。"
+          },
+          {
+            "id": "atlas:FJ1364",
+            "partId": "FJ1364",
+            "zh": "右视神经",
+            "en": "Right optic nerve",
+            "la": "Nervus opticus (II)",
+            "fmaId": "FMA50875",
+            "groupId": "overlay_nerve",
+            "layer": 3,
+            "color": "#e3c368",
+            "defaultOpacity": 1.0,
+            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
+            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
+          },
+          {
+            "id": "atlas:FJ1819",
+            "partId": "FJ1819",
+            "zh": "右视神经",
+            "en": "Right optic nerve",
+            "la": "Nervus opticus (II)",
+            "fmaId": "FMA50875",
+            "groupId": "overlay_nerve",
+            "layer": 3,
+            "color": "#e3c368",
+            "defaultOpacity": 1.0,
+            "summary": "视神经（CN II）由视网膜神经节细胞轴突汇集而成，经视神经管向后入颅汇入视交叉。",
+            "clinical": "青光眼视神经杯盘比增大、视神经炎或颅内高压致视乳头水肿均直接累及视神经。"
+          }
+        ]
+      }
+    }
+  ],
+  "defaultVariantByTrigger": {
+    "FMA12514": "right",
+    "FMA12515": "left",
+    "FJ1340": "right",
+    "FJ1336": "right",
+    "FJ1382": "right",
+    "FJ1348": "right",
+    "FJ1337": "right",
+    "FJ1368": "right",
+    "FJ1371": "right",
+    "FJ1356": "right",
+    "FJ1317": "left",
+    "FJ1282": "left",
+    "FJ1305": "left",
+    "FJ1297": "left",
+    "FJ1285": "left",
+    "FJ1320": "left",
+    "FJ1289": "left",
+    "FJ1331": "left",
+    "FJ1286": "left"
+  },
+  "deepPresetLabelZh": "视网膜 · 视神经与眼动脉"
+}

@@ -1,0 +1,2539 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "knee",
+  "mode": "standalone-glb",
+  "titleZh": "膝关节骨性结构、半月板与韧带精细解剖",
+  "titleEn": "Detailed Knee Joint Anatomy",
+  "subtitleZh": "股骨远端髁面 · 髌骨 · 胫骨平台 · 关节软骨 · 半月板 · 前后交叉韧带止点",
+  "system": "skeletal",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ3275",
+    "FJ3381"
+  ],
+  "triggerConceptIds": [
+    "FMA24977",
+    "FMA24978"
+  ],
+  "groups": [
+    {
+      "id": "bone",
+      "zh": "膝关节骨骼",
+      "en": "Bone",
+      "layer": 0,
+      "color": "#CEC5AD"
+    },
+    {
+      "id": "bone_landmark",
+      "zh": "股骨远端骨性标志",
+      "en": "Bone Landmark",
+      "layer": 1,
+      "color": "#C1B8A3"
+    },
+    {
+      "id": "ligament",
+      "zh": "膝关节韧带止点",
+      "en": "Ligament",
+      "layer": 1,
+      "color": "#DDD5BE"
+    },
+    {
+      "id": "cartilage_meniscus",
+      "zh": "半月板与关节软骨",
+      "en": "Cartilage Meniscus",
+      "layer": 2,
+      "color": "#9AB4C7"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-left",
+      "sex": "male",
+      "side": "left",
+      "labelZh": "男性 · 左膝关节",
+      "labelEn": "Male · Left Knee",
+      "totalBytes": 440020,
+      "meshCount": 20,
+      "focusBounds": [
+        [
+          0.07,
+          -0.83347,
+          -0.11364
+        ],
+        [
+          0.24342,
+          0.054,
+          0.05091
+        ]
+      ],
+      "assets": [
+        {
+          "id": "knee-male-left@v1.2",
+          "role": "knee",
+          "slug": "knee-male-left",
+          "version": "v1.2",
+          "file": "3d-vh-m-knee-l.glb",
+          "bytes": 440020,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/knee-male-left/v1.2/assets/3d-vh-m-knee-l.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/knee-male-left/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: knee-male-left v1.2, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "knee-male-left:VH_M_meniscus_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_meniscus_L",
+          "zh": "膝关节半月板",
+          "en": "Articular disk of knee joint (Meniscus)",
+          "la": "Meniscus genus",
+          "groupId": "cartilage_meniscus",
+          "layer": 3,
+          "uberonId": "FMA:64019",
+          "fmaId": "",
+          "color": "#9AB4C7",
+          "defaultOpacity": 1.0,
+          "triangles": 1488,
+          "bounds": [
+            [
+              0.10659,
+              -0.43459,
+              -0.04507
+            ],
+            [
+              0.18478,
+              -0.41492,
+              0.00264
+            ]
+          ],
+          "summary": "位于股骨髁与胫骨平台之间的成对纤维软骨盘（内侧呈C形、外侧呈O形），加深关节窝、分散压力并稳定膝关节。",
+          "clinical": "半月板撕裂常表现为关节间隙压痛与交锁感；外周“红区”有血供适合缝合修复，内侧“白区”愈合困难。"
+        },
+        {
+          "id": "knee-male-left:VH_M_fibula_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_fibula_L",
+          "zh": "左腓骨",
+          "en": "Left fibula",
+          "la": "Fibula sinistra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24481",
+          "fmaId": "",
+          "color": "#CEC5AD",
+          "defaultOpacity": 0.85,
+          "triangles": 3150,
+          "bounds": [
+            [
+              0.17788,
+              -0.83347,
+              -0.11364
+            ],
+            [
+              0.24342,
+              -0.43409,
+              -0.0268
+            ]
+          ],
+          "summary": "位于左侧小腿外侧的细长骨，上端腓骨头与胫骨外侧髁构成微动关节，主要起稳定外侧软组织与踝穴作用。",
+          "clinical": "腓骨头撕脱骨折（弓形征）高度提示膝关节后外侧复合体（PLC）及交叉韧带严重损伤。"
+        },
+        {
+          "id": "knee-male-left:VH_M_femur_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_femur_L",
+          "zh": "左股骨",
+          "en": "Left femur",
+          "la": "Femur sinistrum",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24475",
+          "fmaId": "",
+          "color": "#E0D8C2",
+          "defaultOpacity": 0.78,
+          "triangles": 11974,
+          "bounds": [
+            [
+              0.07,
+              -0.4265,
+              -0.05249
+            ],
+            [
+              0.18137,
+              0.054,
+              0.01978
+            ]
+          ],
+          "summary": "左侧大腿的承重长骨，骨干微向前凸，远端与胫骨平台及髌骨分别构成股胫关节与髌股关节。",
+          "clinical": "股骨远端是骨肉瘤等原发恶性骨肿瘤的好发部位，膝部持续静息痛需及时行X线与MRI排查。"
+        },
+        {
+          "id": "knee-male-left:VH_M_articular_cartilage_of_knee_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_articular_cartilage_of_knee_L",
+          "zh": "左股骨远端关节软骨",
+          "en": "Articular cartilage of distal epiphysis of left femur",
+          "la": "Cartilago articularis",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "FMA:33190",
+          "fmaId": "",
+          "color": "#AEC3D0",
+          "defaultOpacity": 0.92,
+          "triangles": 409,
+          "bounds": [
+            [
+              0.10258,
+              -0.43076,
+              -0.05451
+            ],
+            [
+              0.18193,
+              -0.37855,
+              0.01715
+            ]
+          ],
+          "summary": "被覆于左股骨远端关节面的蓝白色透明软骨，由Ⅱ型胶原网与蛋白聚糖构成，靠关节滑液弥散营养。",
+          "clinical": "膝关节MRI（质子密度压脂序列）及ICRS分级是无创评估软骨软化、裂隙与剥脱的主要依据。"
+        },
+        {
+          "id": "knee-male-left:VH_M_intercondylar_fossa_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_intercondylar_fossa_L",
+          "zh": "左股骨髁间窝",
+          "en": "Intercondylar fossa of left femur",
+          "la": "Fossa intercondylaris femoris",
+          "groupId": "bone_landmark",
+          "layer": 2,
+          "uberonId": "FMA:43750",
+          "fmaId": "",
+          "color": "#C1B8A3",
+          "defaultOpacity": 0.95,
+          "triangles": 124,
+          "bounds": [
+            [
+              0.12616,
+              -0.42129,
+              -0.05017
+            ],
+            [
+              0.13409,
+              -0.39188,
+              -0.02865
+            ]
+          ],
+          "summary": "左股骨内外侧髁后部之间的深窝，其内外侧壁分别为后交叉韧带与前交叉韧带的股骨止点区。",
+          "clinical": "关节镜下前交叉韧带重建术中，髁间窝顶与外侧壁住院医师嵴是定位股骨隧道的关键解剖标志。"
+        },
+        {
+          "id": "knee-male-left:VH_M_anterior_cruciate_enthesis_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_anterior_cruciate_enthesis_L",
+          "zh": "前交叉韧带止点",
+          "en": "Anterior cruciate ligament enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 3,
+          "uberonId": "HRA:anterior_cruciate_enthesis",
+          "fmaId": "",
+          "color": "#DDD5BE",
+          "defaultOpacity": 1.0,
+          "triangles": 98,
+          "bounds": [
+            [
+              0.13933,
+              -0.4144,
+              -0.04883
+            ],
+            [
+              0.15032,
+              -0.38937,
+              -0.02474
+            ]
+          ],
+          "summary": "前交叉韧带（ACL）经纤维软骨移行附着于股骨外侧髁内侧面后部与胫骨髁间前区的骨-韧带结合部，限制胫骨前移与旋转。",
+          "clinical": "ACL撕裂是急停变向运动中最常见的严重膝伤，解剖重建术要求隧道精准落于原生止点足印区内。"
+        },
+        {
+          "id": "knee-male-left:VH_M_posterior_cruciate_enthesis_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_posterior_cruciate_enthesis_L",
+          "zh": "后交叉韧带止点",
+          "en": "Posterior cruciate ligament enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 3,
+          "uberonId": "HRA:posterior_cruciate_enthesis",
+          "fmaId": "",
+          "color": "#D2C9B0",
+          "defaultOpacity": 1.0,
+          "triangles": 90,
+          "bounds": [
+            [
+              0.12633,
+              -0.42005,
+              -0.03902
+            ],
+            [
+              0.1472,
+              -0.3911,
+              -0.02143
+            ]
+          ],
+          "summary": "后交叉韧带（PCL）附着于股骨内侧髁外侧面及胫骨后方髁间凹的致密止点区，是防止胫骨向后移位的核心约束。",
+          "clinical": "屈膝位胫骨近端受直接撞击（如“仪表盘损伤”）易致PCL断裂或胫骨止点撕脱骨折，后抽屉试验阳性。"
+        },
+        {
+          "id": "knee-male-left:VH_M_lateral_condyle_of_femur_frontal_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_lateral_condyle_of_femur_frontal_L",
+          "zh": "左股骨外侧髁 #1",
+          "en": "Lateral condyle of left femur #1",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32861",
+          "fmaId": "",
+          "color": "#D7CCB2",
+          "defaultOpacity": 0.9,
+          "triangles": 72,
+          "bounds": [
+            [
+              0.14672,
+              -0.42005,
+              -0.03916
+            ],
+            [
+              0.18069,
+              -0.41347,
+              -0.0107
+            ]
+          ],
+          "summary": "左股骨下端外侧的圆形骨突，表面覆盖关节软骨，与胫骨外侧平台及外侧半月板共同负重滑动。",
+          "clinical": "股骨外侧髁发育不良或滑车浅平是髌骨不稳的重要解剖危险因素。"
+        },
+        {
+          "id": "knee-male-left:VH_M_lateral_condyle_of_femur_inf_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_lateral_condyle_of_femur_inf_L",
+          "zh": "左股骨外侧髁 #2",
+          "en": "Lateral condyle of left femur #2",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32861",
+          "fmaId": "",
+          "color": "#D7CCB2",
+          "defaultOpacity": 0.9,
+          "triangles": 175,
+          "bounds": [
+            [
+              0.14531,
+              -0.41269,
+              -0.05509
+            ],
+            [
+              0.18153,
+              -0.37882,
+              -0.04109
+            ]
+          ],
+          "summary": "左股骨下端外侧的圆形骨突，表面覆盖关节软骨，与胫骨外侧平台及外侧半月板共同负重滑动。",
+          "clinical": "股骨外侧髁发育不良或滑车浅平是髌骨不稳的重要解剖危险因素。"
+        },
+        {
+          "id": "knee-male-left:VH_M_lateral_condyle_of_femur_sup_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_lateral_condyle_of_femur_sup_L",
+          "zh": "左股骨外侧髁 #3",
+          "en": "Lateral condyle of left femur #3",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32861",
+          "fmaId": "",
+          "color": "#D7CCB2",
+          "defaultOpacity": 0.9,
+          "triangles": 122,
+          "bounds": [
+            [
+              0.14254,
+              -0.41773,
+              -0.00508
+            ],
+            [
+              0.16933,
+              -0.39004,
+              0.01743
+            ]
+          ],
+          "summary": "左股骨下端外侧的圆形骨突，表面覆盖关节软骨，与胫骨外侧平台及外侧半月板共同负重滑动。",
+          "clinical": "股骨外侧髁发育不良或滑车浅平是髌骨不稳的重要解剖危险因素。"
+        },
+        {
+          "id": "knee-male-left:VH_M_lateral_epicondylar_enthesis_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_lateral_epicondylar_enthesis_L",
+          "zh": "股骨外上髁韧带止点",
+          "en": "Lateral epicondylar enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 1,
+          "uberonId": "HRA:lateral_epicondylar_enthesis",
+          "fmaId": "",
+          "color": "#CFC7B2",
+          "defaultOpacity": 0.95,
+          "triangles": 38,
+          "bounds": [
+            [
+              0.17323,
+              -0.39427,
+              -0.03478
+            ],
+            [
+              0.18141,
+              -0.37857,
+              -0.01553
+            ]
+          ],
+          "summary": "位于股骨外上髁的韧带肌腱附着区，为外侧副韧带（LCL）及腘肌腱等后外侧稳定结构的股骨起点。",
+          "clinical": "髂胫束摩擦综合征及外侧副韧带止点炎常在股骨外上髁处出现明显压痛，严重内翻暴力可致止点撕脱。"
+        },
+        {
+          "id": "knee-male-left:VH_M_lateral_perichondular_surface_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_lateral_perichondular_surface_L",
+          "zh": "外侧软骨膜面",
+          "en": "Lateral perichondral surface",
+          "la": "",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "HRA:lateral_perichondular_surface",
+          "fmaId": "",
+          "color": "#A9C0CF",
+          "defaultOpacity": 0.95,
+          "triangles": 86,
+          "bounds": [
+            [
+              0.17395,
+              -0.398,
+              -0.03183
+            ],
+            [
+              0.18141,
+              -0.38074,
+              -0.01362
+            ]
+          ],
+          "summary": "膝关节外侧股骨髁软骨边缘与骨膜相移行的软骨膜覆盖区，参与外侧关节囊滑膜反折与营养供应。",
+          "clinical": "膝关节退变早期常在软骨与软骨膜移行边缘出现反应性骨赘增生，关节镜下需与外侧半月板边缘鉴别。"
+        },
+        {
+          "id": "knee-male-left:VH_M_distal_most_point_of_medial_condyle_of_femur_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_distal_most_point_of_medial_condyle_of_femur_L",
+          "zh": "股骨内侧髁最远端",
+          "en": "Distal-most point of medial condyle of femur",
+          "la": "",
+          "groupId": "bone_landmark",
+          "layer": 2,
+          "uberonId": "UBERON:7500033",
+          "fmaId": "",
+          "color": "#D4BFA0",
+          "defaultOpacity": 1.0,
+          "triangles": 97,
+          "bounds": [
+            [
+              0.10873,
+              -0.43142,
+              -0.03955
+            ],
+            [
+              0.13616,
+              -0.41843,
+              -0.01156
+            ]
+          ],
+          "summary": "股骨内侧髁在伸膝负重位向下延伸的最低解剖点，与胫骨内侧平台直接承重接触，决定股骨机械轴远端基准。",
+          "clinical": "全膝关节置换术（TKA）术前规划与机器人导航截骨常以此点作为评估关节线高度与远端截骨厚度的核心参考。"
+        },
+        {
+          "id": "knee-male-left:VH_M_medial_condyle_of_left_femur_inf",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_medial_condyle_of_left_femur_inf",
+          "zh": "左股骨内侧髁 #1",
+          "en": "Medial condyle of left femur #1",
+          "la": "Condylus medialis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32863",
+          "fmaId": "",
+          "color": "#DAD0B6",
+          "defaultOpacity": 0.9,
+          "triangles": 271,
+          "bounds": [
+            [
+              0.1027,
+              -0.42464,
+              -0.06056
+            ],
+            [
+              0.13155,
+              -0.38735,
+              -0.0463
+            ]
+          ],
+          "summary": "左股骨远端内侧突出的大型关节髁，与胫骨内侧平台及内侧半月板构成膝关节内侧间室。",
+          "clinical": "膝关节骨关节炎最常首累内侧间室，X线负重位可见股骨内侧髁软骨下硬化、骨赘形成及间隙变窄。"
+        },
+        {
+          "id": "knee-male-left:VH_M_medial_condyle_of_left_femur_sup",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_medial_condyle_of_left_femur_sup",
+          "zh": "左股骨内侧髁 #2",
+          "en": "Medial condyle of left femur #2",
+          "la": "Condylus medialis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32863",
+          "fmaId": "",
+          "color": "#DAD0B6",
+          "defaultOpacity": 0.9,
+          "triangles": 118,
+          "bounds": [
+            [
+              0.11754,
+              -0.42218,
+              -0.00615
+            ],
+            [
+              0.14019,
+              -0.39634,
+              0.01174
+            ]
+          ],
+          "summary": "左股骨远端内侧突出的大型关节髁，与胫骨内侧平台及内侧半月板构成膝关节内侧间室。",
+          "clinical": "膝关节骨关节炎最常首累内侧间室，X线负重位可见股骨内侧髁软骨下硬化、骨赘形成及间隙变窄。"
+        },
+        {
+          "id": "knee-male-left:VH_M_medial_epicondylar_enthesis_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_medial_epicondylar_enthesis_L",
+          "zh": "股骨内上髁韧带止点",
+          "en": "Medial epicondylar enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 1,
+          "uberonId": "HRA:medial_epicondylar_enthesis",
+          "fmaId": "",
+          "color": "#D6CEB8",
+          "defaultOpacity": 0.95,
+          "triangles": 18,
+          "bounds": [
+            [
+              0.09128,
+              -0.40298,
+              -0.03918
+            ],
+            [
+              0.09496,
+              -0.38816,
+              -0.01777
+            ]
+          ],
+          "summary": "位于股骨内上髁的骨-韧带附着区，为内侧副韧带（MCL）浅层与内侧髌股韧带（MPFL）的主要股骨止点。",
+          "clinical": "膝外翻损伤常致MCL股骨止点撕裂，慢性愈合期可在内上髁附近形成钙化斑（Pellegrini-Stieda病）。"
+        },
+        {
+          "id": "knee-male-left:VH_M_medial_perichondular_surface_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_medial_perichondular_surface_L",
+          "zh": "内侧软骨膜面",
+          "en": "Medial perichondral surface",
+          "la": "",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "HRA:medial_perichondular_surface",
+          "fmaId": "",
+          "color": "#A2B9C8",
+          "defaultOpacity": 0.95,
+          "triangles": 114,
+          "bounds": [
+            [
+              0.09099,
+              -0.41072,
+              -0.03823
+            ],
+            [
+              0.0966,
+              -0.39234,
+              -0.01596
+            ]
+          ],
+          "summary": "膝关节内侧股骨髁关节软骨边缘向骨膜过渡的移行面，邻近内侧滑膜皱襞与内侧副韧带深层。",
+          "clinical": "内侧滑膜皱襞综合征或内侧骨关节炎骨赘常沿此边缘摩擦刺激，引发膝内侧局限性疼痛。"
+        },
+        {
+          "id": "knee-male-left:VH_M_patellar_surface_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_patellar_surface_L",
+          "zh": "左股骨髌面（滑车沟）",
+          "en": "Patellar surface of left femur",
+          "la": "Facies patellaris femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:43747",
+          "fmaId": "",
+          "color": "#D0C8B8",
+          "defaultOpacity": 0.92,
+          "triangles": 32,
+          "bounds": [
+            [
+              0.13896,
+              -0.4164,
+              -0.00615
+            ],
+            [
+              0.14865,
+              -0.39684,
+              0.01134
+            ]
+          ],
+          "summary": "左股骨下端前侧的凹陷关节面，外侧壁较内侧壁高耸，与髌骨后面构成髌股关节。",
+          "clinical": "髌股关节疼痛综合征及滑车软骨磨损常见于长跑与深蹲人群，MRI轴位可精确测量滑车沟角。"
+        },
+        {
+          "id": "knee-male-left:VH_M_tibia_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_tibia_L",
+          "zh": "左胫骨",
+          "en": "Left tibia",
+          "la": "Tibia sinistra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24478",
+          "fmaId": "",
+          "color": "#D7CEB6",
+          "defaultOpacity": 0.8,
+          "triangles": 3512,
+          "bounds": [
+            [
+              0.10755,
+              -0.82892,
+              -0.10769
+            ],
+            [
+              0.22271,
+              -0.41862,
+              0.0132
+            ]
+          ],
+          "summary": "左侧小腿内侧的承重骨干，上端关节面承载股骨髁与半月板，外侧下方与腓骨头形成上胫腓关节。",
+          "clinical": "膝关节骨关节炎内翻畸形时，胫骨近端高位截骨术（HTO）可有效纠正力线、延缓关节置换。"
+        },
+        {
+          "id": "knee-male-left:VH_M_patella_L",
+          "assetId": "knee-male-left@v1.2",
+          "nodeName": "VH_M_patella_L",
+          "zh": "左髌骨",
+          "en": "Left patella",
+          "la": "Patella sinistra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24487",
+          "fmaId": "",
+          "color": "#E6DFCB",
+          "defaultOpacity": 0.68,
+          "triangles": 904,
+          "bounds": [
+            [
+              0.12638,
+              -0.40737,
+              0.02537
+            ],
+            [
+              0.17694,
+              -0.36128,
+              0.05091
+            ]
+          ],
+          "summary": "位于左侧膝关节前方的扁三角形籽骨，保护膝前结构并借髌韧带连于胫骨粗隆，高效传导股四头肌伸膝力量。",
+          "clinical": "急性外侧髌骨脱位常伴内侧髌股韧带（MPFL）撕裂，MRI可清晰评估软骨骨挫伤与韧带连续性。"
+        }
+      ]
+    },
+    {
+      "id": "male-right",
+      "sex": "male",
+      "side": "right",
+      "labelZh": "男性 · 右膝关节",
+      "labelEn": "Male · Right Knee",
+      "totalBytes": 440080,
+      "meshCount": 20,
+      "focusBounds": [
+        [
+          -0.23816,
+          -0.83232,
+          -0.10987
+        ],
+        [
+          -0.06475,
+          0.05514,
+          0.05469
+        ]
+      ],
+      "assets": [
+        {
+          "id": "knee-male-right@v1.2",
+          "role": "knee",
+          "slug": "knee-male-right",
+          "version": "v1.2",
+          "file": "3d-vh-m-knee-r.glb",
+          "bytes": 440080,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/knee-male-right/v1.2/assets/3d-vh-m-knee-r.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/knee-male-right/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: knee-male-right v1.2, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "knee-male-right:VH_M_tibia_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_tibia_R",
+          "zh": "右胫骨",
+          "en": "Right tibia",
+          "la": "Tibia dextra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24477",
+          "fmaId": "",
+          "color": "#DDD4BC",
+          "defaultOpacity": 0.8,
+          "triangles": 3512,
+          "bounds": [
+            [
+              -0.21745,
+              -0.82777,
+              -0.10391
+            ],
+            [
+              -0.10229,
+              -0.41747,
+              0.01697
+            ]
+          ],
+          "summary": "右侧小腿内侧的主要承重长骨，上端膨大形成内外侧髁及近似水平的胫骨平台，前方有胫骨粗隆供髌韧带附着。",
+          "clinical": "胫骨平台骨折多由高能量轴向暴力引起，易合并半月板及韧带损伤；青少年胫骨结节骨软骨炎好发于胫骨粗隆。"
+        },
+        {
+          "id": "knee-male-right:VH_M_fibula_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_fibula_R",
+          "zh": "右腓骨",
+          "en": "Right fibula",
+          "la": "Fibula dextra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24480",
+          "fmaId": "",
+          "color": "#D4CBB3",
+          "defaultOpacity": 0.85,
+          "triangles": 3150,
+          "bounds": [
+            [
+              -0.23816,
+              -0.83232,
+              -0.10987
+            ],
+            [
+              -0.17262,
+              -0.43295,
+              -0.02303
+            ]
+          ],
+          "summary": "位于右侧小腿外侧的细长骨，不直接参与膝关节负重，腓骨头为外侧副韧带与股二头肌腱的附着点。",
+          "clinical": "腓总神经紧贴腓骨颈外侧绕行，腓骨近端骨折或外侧石膏压迫极易导致腓总神经损伤而出现足下垂。"
+        },
+        {
+          "id": "knee-male-right:VH_M_patella_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_patella_R",
+          "zh": "右髌骨",
+          "en": "Right patella",
+          "la": "Patella dextra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24486",
+          "fmaId": "",
+          "color": "#ECE5D1",
+          "defaultOpacity": 0.68,
+          "triangles": 904,
+          "bounds": [
+            [
+              -0.17168,
+              -0.40623,
+              0.02914
+            ],
+            [
+              -0.12112,
+              -0.36013,
+              0.05469
+            ]
+          ],
+          "summary": "包埋于右侧股四头肌腱内的人体最大籽骨，呈倒三角形，后面覆厚层关节软骨与股骨滑车对合，增大伸膝力臂。",
+          "clinical": "髌骨骨折、复发性髌骨脱位及髌骨软化症常见于运动人群，上下楼梯膝前痛是典型表现。"
+        },
+        {
+          "id": "knee-male-right:VH_M_femur_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_femur_R",
+          "zh": "右股骨",
+          "en": "Right femur",
+          "la": "Femur dextrum",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24474",
+          "fmaId": "",
+          "color": "#E6DEC8",
+          "defaultOpacity": 0.78,
+          "triangles": 11974,
+          "bounds": [
+            [
+              -0.17611,
+              -0.42535,
+              -0.04872
+            ],
+            [
+              -0.06475,
+              0.05514,
+              0.02355
+            ]
+          ],
+          "summary": "右侧大腿的长骨，为人体最长最粗壮的骨骼，下端膨大形成内外侧髁参与构成右膝关节。",
+          "clinical": "股骨远端骨折常累及膝关节面，需解剖复位内固定以防创伤性关节炎；全膝置换术需精确截骨恢复下肢力线。"
+        },
+        {
+          "id": "knee-male-right:VH_M_articular_cartilage_of_knee_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_articular_cartilage_of_knee_R",
+          "zh": "右股骨远端关节软骨",
+          "en": "Articular cartilage of distal epiphysis of right femur",
+          "la": "Cartilago articularis",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "FMA:33189",
+          "fmaId": "",
+          "color": "#B5C9D6",
+          "defaultOpacity": 0.92,
+          "triangles": 409,
+          "bounds": [
+            [
+              -0.17667,
+              -0.42961,
+              -0.05073
+            ],
+            [
+              -0.09732,
+              -0.37741,
+              0.02093
+            ]
+          ],
+          "summary": "光滑覆盖于右股骨内外侧髁及滑车表面的透明软骨层，无血管神经，极低摩擦系数并可缓冲冲击载荷。",
+          "clinical": "透明软骨自我修复能力极弱，全层缺损易进展为骨关节炎，可行微骨折术或自体软骨细胞移植修复。"
+        },
+        {
+          "id": "knee-male-right:VH_M_intercondylar_fossa_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_intercondylar_fossa_R",
+          "zh": "右股骨髁间窝",
+          "en": "Intercondylar fossa of right femur",
+          "la": "Fossa intercondylaris femoris",
+          "groupId": "bone_landmark",
+          "layer": 2,
+          "uberonId": "FMA:43749",
+          "fmaId": "",
+          "color": "#C7BEA9",
+          "defaultOpacity": 0.95,
+          "triangles": 124,
+          "bounds": [
+            [
+              -0.12883,
+              -0.42015,
+              -0.04639
+            ],
+            [
+              -0.1209,
+              -0.39074,
+              -0.02487
+            ]
+          ],
+          "summary": "位于右股骨内外侧髁后下方之间的深凹切迹，容纳前、后交叉韧带及其股骨侧附着点。",
+          "clinical": "髁间窝狭窄（髁间窝宽度指数偏低）是前交叉韧带非接触性损伤及重建后移植物撞击的危险因素。"
+        },
+        {
+          "id": "knee-male-right:VH_M_anterior_cruciate_enthesis_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_anterior_cruciate_enthesis_R",
+          "zh": "前交叉韧带止点",
+          "en": "Anterior cruciate ligament enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 3,
+          "uberonId": "HRA:anterior_cruciate_enthesis",
+          "fmaId": "",
+          "color": "#DDD5BE",
+          "defaultOpacity": 1.0,
+          "triangles": 98,
+          "bounds": [
+            [
+              -0.14507,
+              -0.41325,
+              -0.04506
+            ],
+            [
+              -0.13407,
+              -0.38823,
+              -0.02097
+            ]
+          ],
+          "summary": "前交叉韧带（ACL）经纤维软骨移行附着于股骨外侧髁内侧面后部与胫骨髁间前区的骨-韧带结合部，限制胫骨前移与旋转。",
+          "clinical": "ACL撕裂是急停变向运动中最常见的严重膝伤，解剖重建术要求隧道精准落于原生止点足印区内。"
+        },
+        {
+          "id": "knee-male-right:VH_M_posterior_cruciate_enthesis_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_posterior_cruciate_enthesis_R",
+          "zh": "后交叉韧带止点",
+          "en": "Posterior cruciate ligament enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 3,
+          "uberonId": "HRA:posterior_cruciate_enthesis",
+          "fmaId": "",
+          "color": "#D2C9B0",
+          "defaultOpacity": 1.0,
+          "triangles": 90,
+          "bounds": [
+            [
+              -0.14194,
+              -0.41891,
+              -0.03525
+            ],
+            [
+              -0.12107,
+              -0.38996,
+              -0.01766
+            ]
+          ],
+          "summary": "后交叉韧带（PCL）附着于股骨内侧髁外侧面及胫骨后方髁间凹的致密止点区，是防止胫骨向后移位的核心约束。",
+          "clinical": "屈膝位胫骨近端受直接撞击（如“仪表盘损伤”）易致PCL断裂或胫骨止点撕脱骨折，后抽屉试验阳性。"
+        },
+        {
+          "id": "knee-male-right:VH_M_lateral_condyle_of_femur_frontal_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_lateral_condyle_of_femur_frontal_R",
+          "zh": "右股骨外侧髁 #1",
+          "en": "Lateral condyle of right femur #1",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32860",
+          "fmaId": "",
+          "color": "#DDD2B8",
+          "defaultOpacity": 0.9,
+          "triangles": 72,
+          "bounds": [
+            [
+              -0.17543,
+              -0.4189,
+              -0.03539
+            ],
+            [
+              -0.14146,
+              -0.41232,
+              -0.00692
+            ]
+          ],
+          "summary": "右股骨远端外侧的膨大关节突，前后径较短但更宽平，前方高耸的滑车外侧嵴有助于防止髌骨向外侧脱位。",
+          "clinical": "前交叉韧带撕裂时，胫骨外侧平台撞击股骨外侧髁常在MRI上形成特征性“对吻性骨挫伤”。"
+        },
+        {
+          "id": "knee-male-right:VH_M_lateral_condyle_of_femur_inf_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_lateral_condyle_of_femur_inf_R",
+          "zh": "右股骨外侧髁 #2",
+          "en": "Lateral condyle of right femur #2",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32860",
+          "fmaId": "",
+          "color": "#DDD2B8",
+          "defaultOpacity": 0.9,
+          "triangles": 175,
+          "bounds": [
+            [
+              -0.17627,
+              -0.41154,
+              -0.05131
+            ],
+            [
+              -0.14006,
+              -0.37767,
+              -0.03731
+            ]
+          ],
+          "summary": "右股骨远端外侧的膨大关节突，前后径较短但更宽平，前方高耸的滑车外侧嵴有助于防止髌骨向外侧脱位。",
+          "clinical": "前交叉韧带撕裂时，胫骨外侧平台撞击股骨外侧髁常在MRI上形成特征性“对吻性骨挫伤”。"
+        },
+        {
+          "id": "knee-male-right:VH_M_lateral_condyle_of_femur_sup_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_lateral_condyle_of_femur_sup_R",
+          "zh": "右股骨外侧髁 #3",
+          "en": "Lateral condyle of right femur #3",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32860",
+          "fmaId": "",
+          "color": "#DDD2B8",
+          "defaultOpacity": 0.9,
+          "triangles": 122,
+          "bounds": [
+            [
+              -0.16407,
+              -0.41658,
+              -0.0013
+            ],
+            [
+              -0.13729,
+              -0.3889,
+              0.0212
+            ]
+          ],
+          "summary": "右股骨远端外侧的膨大关节突，前后径较短但更宽平，前方高耸的滑车外侧嵴有助于防止髌骨向外侧脱位。",
+          "clinical": "前交叉韧带撕裂时，胫骨外侧平台撞击股骨外侧髁常在MRI上形成特征性“对吻性骨挫伤”。"
+        },
+        {
+          "id": "knee-male-right:VH_M_lateral_epicondylar_enthesis_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_lateral_epicondylar_enthesis_R",
+          "zh": "股骨外上髁韧带止点",
+          "en": "Lateral epicondylar enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 1,
+          "uberonId": "HRA:lateral_epicondylar_enthesis",
+          "fmaId": "",
+          "color": "#CFC7B2",
+          "defaultOpacity": 0.95,
+          "triangles": 38,
+          "bounds": [
+            [
+              -0.17615,
+              -0.39313,
+              -0.031
+            ],
+            [
+              -0.16797,
+              -0.37742,
+              -0.01176
+            ]
+          ],
+          "summary": "位于股骨外上髁的韧带肌腱附着区，为外侧副韧带（LCL）及腘肌腱等后外侧稳定结构的股骨起点。",
+          "clinical": "髂胫束摩擦综合征及外侧副韧带止点炎常在股骨外上髁处出现明显压痛，严重内翻暴力可致止点撕脱。"
+        },
+        {
+          "id": "knee-male-right:VH_M_lateral_perichondular_surface_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_lateral_perichondular_surface_R",
+          "zh": "外侧软骨膜面",
+          "en": "Lateral perichondral surface",
+          "la": "",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "HRA:lateral_perichondular_surface",
+          "fmaId": "",
+          "color": "#A9C0CF",
+          "defaultOpacity": 0.95,
+          "triangles": 86,
+          "bounds": [
+            [
+              -0.17615,
+              -0.39685,
+              -0.02806
+            ],
+            [
+              -0.1687,
+              -0.37959,
+              -0.00984
+            ]
+          ],
+          "summary": "膝关节外侧股骨髁软骨边缘与骨膜相移行的软骨膜覆盖区，参与外侧关节囊滑膜反折与营养供应。",
+          "clinical": "膝关节退变早期常在软骨与软骨膜移行边缘出现反应性骨赘增生，关节镜下需与外侧半月板边缘鉴别。"
+        },
+        {
+          "id": "knee-male-right:VH_M_distal_most_point_of_medial_condyle_of_femur_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_distal_most_point_of_medial_condyle_of_femur_R",
+          "zh": "股骨内侧髁最远端",
+          "en": "Distal-most point of medial condyle of femur",
+          "la": "",
+          "groupId": "bone_landmark",
+          "layer": 2,
+          "uberonId": "UBERON:7500033",
+          "fmaId": "",
+          "color": "#D4BFA0",
+          "defaultOpacity": 1.0,
+          "triangles": 97,
+          "bounds": [
+            [
+              -0.1309,
+              -0.43027,
+              -0.03577
+            ],
+            [
+              -0.10347,
+              -0.41728,
+              -0.00778
+            ]
+          ],
+          "summary": "股骨内侧髁在伸膝负重位向下延伸的最低解剖点，与胫骨内侧平台直接承重接触，决定股骨机械轴远端基准。",
+          "clinical": "全膝关节置换术（TKA）术前规划与机器人导航截骨常以此点作为评估关节线高度与远端截骨厚度的核心参考。"
+        },
+        {
+          "id": "knee-male-right:VH_M_medial_condyle_of_right_femur_inf",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_medial_condyle_of_right_femur_inf",
+          "zh": "右股骨内侧髁 #1",
+          "en": "Medial condyle of right femur #1",
+          "la": "Condylus medialis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32862",
+          "fmaId": "",
+          "color": "#E0D6BC",
+          "defaultOpacity": 0.9,
+          "triangles": 271,
+          "bounds": [
+            [
+              -0.12629,
+              -0.4235,
+              -0.05678
+            ],
+            [
+              -0.09745,
+              -0.3862,
+              -0.04253
+            ]
+          ],
+          "summary": "右股骨远端内侧较大的膨大关节突，较外侧髁更长且向下延伸更低，承担站立步行时膝关节大部分内侧载荷。",
+          "clinical": "剥脱性骨软骨炎（OCD）与特发性骨坏死（SONK）均最好发于股骨内侧髁负重区。"
+        },
+        {
+          "id": "knee-male-right:VH_M_medial_condyle_of_right_femur_sup",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_medial_condyle_of_right_femur_sup",
+          "zh": "右股骨内侧髁 #2",
+          "en": "Medial condyle of right femur #2",
+          "la": "Condylus medialis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32862",
+          "fmaId": "",
+          "color": "#E0D6BC",
+          "defaultOpacity": 0.9,
+          "triangles": 118,
+          "bounds": [
+            [
+              -0.13493,
+              -0.42103,
+              -0.00237
+            ],
+            [
+              -0.11228,
+              -0.39519,
+              0.01552
+            ]
+          ],
+          "summary": "右股骨远端内侧较大的膨大关节突，较外侧髁更长且向下延伸更低，承担站立步行时膝关节大部分内侧载荷。",
+          "clinical": "剥脱性骨软骨炎（OCD）与特发性骨坏死（SONK）均最好发于股骨内侧髁负重区。"
+        },
+        {
+          "id": "knee-male-right:VH_M_medial_epicondylar_enthesis_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_medial_epicondylar_enthesis_R",
+          "zh": "股骨内上髁韧带止点",
+          "en": "Medial epicondylar enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 1,
+          "uberonId": "HRA:medial_epicondylar_enthesis",
+          "fmaId": "",
+          "color": "#D6CEB8",
+          "defaultOpacity": 0.95,
+          "triangles": 18,
+          "bounds": [
+            [
+              -0.0897,
+              -0.40183,
+              -0.03541
+            ],
+            [
+              -0.08603,
+              -0.38702,
+              -0.014
+            ]
+          ],
+          "summary": "位于股骨内上髁的骨-韧带附着区，为内侧副韧带（MCL）浅层与内侧髌股韧带（MPFL）的主要股骨止点。",
+          "clinical": "膝外翻损伤常致MCL股骨止点撕裂，慢性愈合期可在内上髁附近形成钙化斑（Pellegrini-Stieda病）。"
+        },
+        {
+          "id": "knee-male-right:VH_M_medial_perichondular_surface_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_medial_perichondular_surface_R",
+          "zh": "内侧软骨膜面",
+          "en": "Medial perichondral surface",
+          "la": "",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "HRA:medial_perichondular_surface",
+          "fmaId": "",
+          "color": "#A2B9C8",
+          "defaultOpacity": 0.95,
+          "triangles": 114,
+          "bounds": [
+            [
+              -0.09135,
+              -0.40957,
+              -0.03445
+            ],
+            [
+              -0.08573,
+              -0.39119,
+              -0.01218
+            ]
+          ],
+          "summary": "膝关节内侧股骨髁关节软骨边缘向骨膜过渡的移行面，邻近内侧滑膜皱襞与内侧副韧带深层。",
+          "clinical": "内侧滑膜皱襞综合征或内侧骨关节炎骨赘常沿此边缘摩擦刺激，引发膝内侧局限性疼痛。"
+        },
+        {
+          "id": "knee-male-right:VH_M_patellar_surface_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_patellar_surface_R",
+          "zh": "右股骨髌面（滑车沟）",
+          "en": "Patellar surface of right femur",
+          "la": "Facies patellaris femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:43746",
+          "fmaId": "",
+          "color": "#D6CEBE",
+          "defaultOpacity": 0.92,
+          "triangles": 32,
+          "bounds": [
+            [
+              -0.14339,
+              -0.41525,
+              -0.00237
+            ],
+            [
+              -0.13371,
+              -0.39569,
+              0.01512
+            ]
+          ],
+          "summary": "位于右股骨远端前方、连接内外侧髁的鞍状光滑沟槽，屈伸膝时引导髌骨沿稳定轨迹上下滑动。",
+          "clinical": "股骨滑车发育不良（滑车沟变浅或平坦）是青少年复发性髌骨脱位的核心解剖诱因。"
+        },
+        {
+          "id": "knee-male-right:VH_M_meniscus_R",
+          "assetId": "knee-male-right@v1.2",
+          "nodeName": "VH_M_meniscus_R",
+          "zh": "膝关节半月板",
+          "en": "Articular disk of knee joint (Meniscus)",
+          "la": "Meniscus genus",
+          "groupId": "cartilage_meniscus",
+          "layer": 3,
+          "uberonId": "FMA:64019",
+          "fmaId": "",
+          "color": "#9AB4C7",
+          "defaultOpacity": 1.0,
+          "triangles": 1488,
+          "bounds": [
+            [
+              -0.17952,
+              -0.43344,
+              -0.04129
+            ],
+            [
+              -0.10134,
+              -0.41377,
+              0.00641
+            ]
+          ],
+          "summary": "位于股骨髁与胫骨平台之间的成对纤维软骨盘（内侧呈C形、外侧呈O形），加深关节窝、分散压力并稳定膝关节。",
+          "clinical": "半月板撕裂常表现为关节间隙压痛与交锁感；外周“红区”有血供适合缝合修复，内侧“白区”愈合困难。"
+        }
+      ]
+    },
+    {
+      "id": "female-left",
+      "sex": "female",
+      "side": "left",
+      "labelZh": "女性 · 左膝关节",
+      "labelEn": "Female · Left Knee",
+      "totalBytes": 348328,
+      "meshCount": 20,
+      "focusBounds": [
+        [
+          0.06781,
+          -0.73306,
+          -0.12327
+        ],
+        [
+          0.16945,
+          0.03873,
+          -0.01279
+        ]
+      ],
+      "assets": [
+        {
+          "id": "knee-female-left@v1.3",
+          "role": "knee",
+          "slug": "knee-female-left",
+          "version": "v1.3",
+          "file": "3d-vh-f-knee-l.glb",
+          "bytes": 348328,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/knee-female-left/v1.3/assets/3d-vh-f-knee-l.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/knee-female-left/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: knee-female-left v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "knee-female-left:VH_F_meniscus_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_meniscus_L",
+          "zh": "膝关节半月板",
+          "en": "Articular disk of knee joint (Meniscus)",
+          "la": "Meniscus genus",
+          "groupId": "cartilage_meniscus",
+          "layer": 3,
+          "uberonId": "FMA:64019",
+          "fmaId": "",
+          "color": "#9AB4C7",
+          "defaultOpacity": 1.0,
+          "triangles": 2384,
+          "bounds": [
+            [
+              0.08133,
+              -0.39527,
+              -0.11137
+            ],
+            [
+              0.15424,
+              -0.37523,
+              -0.05242
+            ]
+          ],
+          "summary": "位于股骨髁与胫骨平台之间的成对纤维软骨盘（内侧呈C形、外侧呈O形），加深关节窝、分散压力并稳定膝关节。",
+          "clinical": "半月板撕裂常表现为关节间隙压痛与交锁感；外周“红区”有血供适合缝合修复，内侧“白区”愈合困难。"
+        },
+        {
+          "id": "knee-female-left:VH_F_femur_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_femur_L",
+          "zh": "左股骨",
+          "en": "Left femur",
+          "la": "Femur sinistrum",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24475",
+          "fmaId": "",
+          "color": "#E0D8C2",
+          "defaultOpacity": 0.78,
+          "triangles": 8916,
+          "bounds": [
+            [
+              0.06781,
+              -0.38207,
+              -0.10239
+            ],
+            [
+              0.16589,
+              0.03873,
+              -0.03732
+            ]
+          ],
+          "summary": "左侧大腿的承重长骨，骨干微向前凸，远端与胫骨平台及髌骨分别构成股胫关节与髌股关节。",
+          "clinical": "股骨远端是骨肉瘤等原发恶性骨肿瘤的好发部位，膝部持续静息痛需及时行X线与MRI排查。"
+        },
+        {
+          "id": "knee-female-left:VH_F_intercondylar_fossa_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_intercondylar_fossa_L",
+          "zh": "左股骨髁间窝",
+          "en": "Intercondylar fossa of left femur",
+          "la": "Fossa intercondylaris femoris",
+          "groupId": "bone_landmark",
+          "layer": 2,
+          "uberonId": "FMA:43750",
+          "fmaId": "",
+          "color": "#C1B8A3",
+          "defaultOpacity": 0.95,
+          "triangles": 58,
+          "bounds": [
+            [
+              0.09808,
+              -0.37579,
+              -0.09505
+            ],
+            [
+              0.10504,
+              -0.34724,
+              -0.08167
+            ]
+          ],
+          "summary": "左股骨内外侧髁后部之间的深窝，其内外侧壁分别为后交叉韧带与前交叉韧带的股骨止点区。",
+          "clinical": "关节镜下前交叉韧带重建术中，髁间窝顶与外侧壁住院医师嵴是定位股骨隧道的关键解剖标志。"
+        },
+        {
+          "id": "knee-female-left:VH_F_anterior_cruciate_enthesis_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_anterior_cruciate_enthesis_L",
+          "zh": "前交叉韧带止点",
+          "en": "Anterior cruciate ligament enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 3,
+          "uberonId": "HRA:anterior_cruciate_enthesis",
+          "fmaId": "",
+          "color": "#DDD5BE",
+          "defaultOpacity": 1.0,
+          "triangles": 78,
+          "bounds": [
+            [
+              0.11582,
+              -0.37332,
+              -0.09815
+            ],
+            [
+              0.12605,
+              -0.34632,
+              -0.0784
+            ]
+          ],
+          "summary": "前交叉韧带（ACL）经纤维软骨移行附着于股骨外侧髁内侧面后部与胫骨髁间前区的骨-韧带结合部，限制胫骨前移与旋转。",
+          "clinical": "ACL撕裂是急停变向运动中最常见的严重膝伤，解剖重建术要求隧道精准落于原生止点足印区内。"
+        },
+        {
+          "id": "knee-female-left:VH_F_posterior_cruciate_enthesis_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_posterior_cruciate_enthesis_L",
+          "zh": "后交叉韧带止点",
+          "en": "Posterior cruciate ligament enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 3,
+          "uberonId": "HRA:posterior_cruciate_enthesis",
+          "fmaId": "",
+          "color": "#D2C9B0",
+          "defaultOpacity": 1.0,
+          "triangles": 80,
+          "bounds": [
+            [
+              0.10222,
+              -0.37578,
+              -0.08834
+            ],
+            [
+              0.12207,
+              -0.3469,
+              -0.07578
+            ]
+          ],
+          "summary": "后交叉韧带（PCL）附着于股骨内侧髁外侧面及胫骨后方髁间凹的致密止点区，是防止胫骨向后移位的核心约束。",
+          "clinical": "屈膝位胫骨近端受直接撞击（如“仪表盘损伤”）易致PCL断裂或胫骨止点撕脱骨折，后抽屉试验阳性。"
+        },
+        {
+          "id": "knee-female-left:VH_F_lateral_perichondular_surface_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_lateral_perichondular_surface_L",
+          "zh": "外侧软骨膜面",
+          "en": "Lateral perichondral surface",
+          "la": "",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "HRA:lateral_perichondular_surface",
+          "fmaId": "",
+          "color": "#A9C0CF",
+          "defaultOpacity": 0.95,
+          "triangles": 75,
+          "bounds": [
+            [
+              0.15194,
+              -0.36183,
+              -0.08871
+            ],
+            [
+              0.15615,
+              -0.34513,
+              -0.06501
+            ]
+          ],
+          "summary": "膝关节外侧股骨髁软骨边缘与骨膜相移行的软骨膜覆盖区，参与外侧关节囊滑膜反折与营养供应。",
+          "clinical": "膝关节退变早期常在软骨与软骨膜移行边缘出现反应性骨赘增生，关节镜下需与外侧半月板边缘鉴别。"
+        },
+        {
+          "id": "knee-female-left:VH_F_lateral_epicondylar_enthesis_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_lateral_epicondylar_enthesis_L",
+          "zh": "股骨外上髁韧带止点",
+          "en": "Lateral epicondylar enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 1,
+          "uberonId": "HRA:lateral_epicondylar_enthesis",
+          "fmaId": "",
+          "color": "#CFC7B2",
+          "defaultOpacity": 0.95,
+          "triangles": 40,
+          "bounds": [
+            [
+              0.14892,
+              -0.35734,
+              -0.09191
+            ],
+            [
+              0.15468,
+              -0.34054,
+              -0.06723
+            ]
+          ],
+          "summary": "位于股骨外上髁的韧带肌腱附着区，为外侧副韧带（LCL）及腘肌腱等后外侧稳定结构的股骨起点。",
+          "clinical": "髂胫束摩擦综合征及外侧副韧带止点炎常在股骨外上髁处出现明显压痛，严重内翻暴力可致止点撕脱。"
+        },
+        {
+          "id": "knee-female-left:VH_F_medial_epicondylar_enthesis_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_medial_epicondylar_enthesis_L",
+          "zh": "股骨内上髁韧带止点",
+          "en": "Medial epicondylar enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 1,
+          "uberonId": "HRA:medial_epicondylar_enthesis",
+          "fmaId": "",
+          "color": "#D6CEB8",
+          "defaultOpacity": 0.95,
+          "triangles": 47,
+          "bounds": [
+            [
+              0.07055,
+              -0.36674,
+              -0.09011
+            ],
+            [
+              0.07786,
+              -0.34765,
+              -0.06159
+            ]
+          ],
+          "summary": "位于股骨内上髁的骨-韧带附着区，为内侧副韧带（MCL）浅层与内侧髌股韧带（MPFL）的主要股骨止点。",
+          "clinical": "膝外翻损伤常致MCL股骨止点撕裂，慢性愈合期可在内上髁附近形成钙化斑（Pellegrini-Stieda病）。"
+        },
+        {
+          "id": "knee-female-left:VH_F_trochlear_groove_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_trochlear_groove_L",
+          "zh": "左股骨髌面（滑车沟）",
+          "en": "Patellar surface of left femur",
+          "la": "Facies patellaris femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:43747",
+          "fmaId": "",
+          "color": "#D0C8B8",
+          "defaultOpacity": 0.92,
+          "triangles": 26,
+          "bounds": [
+            [
+              0.11502,
+              -0.37727,
+              -0.07377
+            ],
+            [
+              0.12502,
+              -0.35789,
+              -0.0422
+            ]
+          ],
+          "summary": "左股骨下端前侧的凹陷关节面，外侧壁较内侧壁高耸，与髌骨后面构成髌股关节。",
+          "clinical": "髌股关节疼痛综合征及滑车软骨磨损常见于长跑与深蹲人群，MRI轴位可精确测量滑车沟角。"
+        },
+        {
+          "id": "knee-female-left:VH_F_medial_perichondular_surface_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_medial_perichondular_surface_L",
+          "zh": "内侧软骨膜面",
+          "en": "Medial perichondral surface",
+          "la": "",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "HRA:medial_perichondular_surface",
+          "fmaId": "",
+          "color": "#A2B9C8",
+          "defaultOpacity": 0.95,
+          "triangles": 66,
+          "bounds": [
+            [
+              0.07034,
+              -0.37264,
+              -0.08548
+            ],
+            [
+              0.07823,
+              -0.35267,
+              -0.05987
+            ]
+          ],
+          "summary": "膝关节内侧股骨髁关节软骨边缘向骨膜过渡的移行面，邻近内侧滑膜皱襞与内侧副韧带深层。",
+          "clinical": "内侧滑膜皱襞综合征或内侧骨关节炎骨赘常沿此边缘摩擦刺激，引发膝内侧局限性疼痛。"
+        },
+        {
+          "id": "knee-female-left:VH_F_articular_cartilage_of_knee_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_articular_cartilage_of_knee_L",
+          "zh": "左股骨远端关节软骨",
+          "en": "Articular cartilage of distal epiphysis of left femur",
+          "la": "Cartilago articularis",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "FMA:33190",
+          "fmaId": "",
+          "color": "#AEC3D0",
+          "defaultOpacity": 0.92,
+          "triangles": 328,
+          "bounds": [
+            [
+              0.07319,
+              -0.38505,
+              -0.09939
+            ],
+            [
+              0.15249,
+              -0.34085,
+              -0.03839
+            ]
+          ],
+          "summary": "被覆于左股骨远端关节面的蓝白色透明软骨，由Ⅱ型胶原网与蛋白聚糖构成，靠关节滑液弥散营养。",
+          "clinical": "膝关节MRI（质子密度压脂序列）及ICRS分级是无创评估软骨软化、裂隙与剥脱的主要依据。"
+        },
+        {
+          "id": "knee-female-left:VH_F_medial_condyle_of_left_femur_inf",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_medial_condyle_of_left_femur_inf",
+          "zh": "左股骨内侧髁 #1",
+          "en": "Medial condyle of left femur #1",
+          "la": "Condylus medialis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32863",
+          "fmaId": "",
+          "color": "#DAD0B6",
+          "defaultOpacity": 0.9,
+          "triangles": 158,
+          "bounds": [
+            [
+              0.07362,
+              -0.37927,
+              -0.10448
+            ],
+            [
+              0.10049,
+              -0.3446,
+              -0.0917
+            ]
+          ],
+          "summary": "左股骨远端内侧突出的大型关节髁，与胫骨内侧平台及内侧半月板构成膝关节内侧间室。",
+          "clinical": "膝关节骨关节炎最常首累内侧间室，X线负重位可见股骨内侧髁软骨下硬化、骨赘形成及间隙变窄。"
+        },
+        {
+          "id": "knee-female-left:VH_F_lateral_condyle_of_femur_inf_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_lateral_condyle_of_femur_inf_L",
+          "zh": "左股骨外侧髁 #1",
+          "en": "Lateral condyle of left femur #1",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32861",
+          "fmaId": "",
+          "color": "#D7CCB2",
+          "defaultOpacity": 0.9,
+          "triangles": 140,
+          "bounds": [
+            [
+              0.12512,
+              -0.37415,
+              -0.10579
+            ],
+            [
+              0.15249,
+              -0.34098,
+              -0.09194
+            ]
+          ],
+          "summary": "左股骨下端外侧的圆形骨突，表面覆盖关节软骨，与胫骨外侧平台及外侧半月板共同负重滑动。",
+          "clinical": "股骨外侧髁发育不良或滑车浅平是髌骨不稳的重要解剖危险因素。"
+        },
+        {
+          "id": "knee-female-left:VH_F_lateral_condyle_of_femur_frontal_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_lateral_condyle_of_femur_frontal_L",
+          "zh": "左股骨外侧髁 #2",
+          "en": "Lateral condyle of left femur #2",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32861",
+          "fmaId": "",
+          "color": "#D7CCB2",
+          "defaultOpacity": 0.9,
+          "triangles": 88,
+          "bounds": [
+            [
+              0.12099,
+              -0.37887,
+              -0.09033
+            ],
+            [
+              0.15161,
+              -0.37246,
+              -0.06607
+            ]
+          ],
+          "summary": "左股骨下端外侧的圆形骨突，表面覆盖关节软骨，与胫骨外侧平台及外侧半月板共同负重滑动。",
+          "clinical": "股骨外侧髁发育不良或滑车浅平是髌骨不稳的重要解剖危险因素。"
+        },
+        {
+          "id": "knee-female-left:VH_F_distal_most_point_of_medial_condyle_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_distal_most_point_of_medial_condyle_L",
+          "zh": "股骨内侧髁最远端",
+          "en": "Distal-most point of medial condyle of femur",
+          "la": "",
+          "groupId": "bone_landmark",
+          "layer": 2,
+          "uberonId": "UBERON:7500033",
+          "fmaId": "",
+          "color": "#D4BFA0",
+          "defaultOpacity": 1.0,
+          "triangles": 88,
+          "bounds": [
+            [
+              0.07714,
+              -0.38607,
+              -0.08909
+            ],
+            [
+              0.1106,
+              -0.37638,
+              -0.05979
+            ]
+          ],
+          "summary": "股骨内侧髁在伸膝负重位向下延伸的最低解剖点，与胫骨内侧平台直接承重接触，决定股骨机械轴远端基准。",
+          "clinical": "全膝关节置换术（TKA）术前规划与机器人导航截骨常以此点作为评估关节线高度与远端截骨厚度的核心参考。"
+        },
+        {
+          "id": "knee-female-left:VH_F_lateral_condyle_of_femur_sup_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_lateral_condyle_of_femur_sup_L",
+          "zh": "左股骨外侧髁 #3",
+          "en": "Lateral condyle of left femur #3",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32861",
+          "fmaId": "",
+          "color": "#D7CCB2",
+          "defaultOpacity": 0.9,
+          "triangles": 68,
+          "bounds": [
+            [
+              0.12345,
+              -0.37721,
+              -0.06276
+            ],
+            [
+              0.14831,
+              -0.35634,
+              -0.0388
+            ]
+          ],
+          "summary": "左股骨下端外侧的圆形骨突，表面覆盖关节软骨，与胫骨外侧平台及外侧半月板共同负重滑动。",
+          "clinical": "股骨外侧髁发育不良或滑车浅平是髌骨不稳的重要解剖危险因素。"
+        },
+        {
+          "id": "knee-female-left:VH_F_medial_condyle_of_left_femur_sup",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_medial_condyle_of_left_femur_sup",
+          "zh": "左股骨内侧髁 #2",
+          "en": "Medial condyle of left femur #2",
+          "la": "Condylus medialis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32863",
+          "fmaId": "",
+          "color": "#DAD0B6",
+          "defaultOpacity": 0.9,
+          "triangles": 90,
+          "bounds": [
+            [
+              0.09507,
+              -0.38172,
+              -0.06267
+            ],
+            [
+              0.11978,
+              -0.35865,
+              -0.03839
+            ]
+          ],
+          "summary": "左股骨远端内侧突出的大型关节髁，与胫骨内侧平台及内侧半月板构成膝关节内侧间室。",
+          "clinical": "膝关节骨关节炎最常首累内侧间室，X线负重位可见股骨内侧髁软骨下硬化、骨赘形成及间隙变窄。"
+        },
+        {
+          "id": "knee-female-left:VH_F_patella_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_patella_L",
+          "zh": "左髌骨",
+          "en": "Left patella",
+          "la": "Patella sinistra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24487",
+          "fmaId": "",
+          "color": "#E6DFCB",
+          "defaultOpacity": 0.68,
+          "triangles": 414,
+          "bounds": [
+            [
+              0.10343,
+              -0.37744,
+              -0.03895
+            ],
+            [
+              0.14897,
+              -0.33026,
+              -0.01279
+            ]
+          ],
+          "summary": "位于左侧膝关节前方的扁三角形籽骨，保护膝前结构并借髌韧带连于胫骨粗隆，高效传导股四头肌伸膝力量。",
+          "clinical": "急性外侧髌骨脱位常伴内侧髌股韧带（MPFL）撕裂，MRI可清晰评估软骨骨挫伤与韧带连续性。"
+        },
+        {
+          "id": "knee-female-left:VH_F_tibia_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_tibia_L",
+          "zh": "左胫骨",
+          "en": "Left tibia",
+          "la": "Tibia sinistra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24478",
+          "fmaId": "",
+          "color": "#D7CEB6",
+          "defaultOpacity": 0.8,
+          "triangles": 3490,
+          "bounds": [
+            [
+              0.07906,
+              -0.72063,
+              -0.11189
+            ],
+            [
+              0.15815,
+              -0.37716,
+              -0.04947
+            ]
+          ],
+          "summary": "左侧小腿内侧的承重骨干，上端关节面承载股骨髁与半月板，外侧下方与腓骨头形成上胫腓关节。",
+          "clinical": "膝关节骨关节炎内翻畸形时，胫骨近端高位截骨术（HTO）可有效纠正力线、延缓关节置换。"
+        },
+        {
+          "id": "knee-female-left:VH_F_fibula_L",
+          "assetId": "knee-female-left@v1.3",
+          "nodeName": "VH_F_fibula_L",
+          "zh": "左腓骨",
+          "en": "Left fibula",
+          "la": "Fibula sinistra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24481",
+          "fmaId": "",
+          "color": "#CEC5AD",
+          "defaultOpacity": 0.85,
+          "triangles": 1210,
+          "bounds": [
+            [
+              0.14116,
+              -0.73306,
+              -0.12327
+            ],
+            [
+              0.16945,
+              -0.39583,
+              -0.0915
+            ]
+          ],
+          "summary": "位于左侧小腿外侧的细长骨，上端腓骨头与胫骨外侧髁构成微动关节，主要起稳定外侧软组织与踝穴作用。",
+          "clinical": "腓骨头撕脱骨折（弓形征）高度提示膝关节后外侧复合体（PLC）及交叉韧带严重损伤。"
+        }
+      ]
+    },
+    {
+      "id": "female-right",
+      "sex": "female",
+      "side": "right",
+      "labelZh": "女性 · 右膝关节",
+      "labelEn": "Female · Right Knee",
+      "totalBytes": 348376,
+      "meshCount": 20,
+      "focusBounds": [
+        [
+          -0.19032,
+          -0.73306,
+          -0.11954
+        ],
+        [
+          -0.08869,
+          0.03873,
+          -0.00906
+        ]
+      ],
+      "assets": [
+        {
+          "id": "knee-female-right@v1.3",
+          "role": "knee",
+          "slug": "knee-female-right",
+          "version": "v1.3",
+          "file": "3d-vh-f-knee-r.glb",
+          "bytes": 348376,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/knee-female-right/v1.3/assets/3d-vh-f-knee-r.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/knee-female-right/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: knee-female-right v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "knee-female-right:VH_F_meniscus_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_meniscus_R",
+          "zh": "膝关节半月板",
+          "en": "Articular disk of knee joint (Meniscus)",
+          "la": "Meniscus genus",
+          "groupId": "cartilage_meniscus",
+          "layer": 3,
+          "uberonId": "FMA:64019",
+          "fmaId": "",
+          "color": "#9AB4C7",
+          "defaultOpacity": 1.0,
+          "triangles": 2384,
+          "bounds": [
+            [
+              -0.17512,
+              -0.39527,
+              -0.10764
+            ],
+            [
+              -0.1022,
+              -0.37523,
+              -0.04869
+            ]
+          ],
+          "summary": "位于股骨髁与胫骨平台之间的成对纤维软骨盘（内侧呈C形、外侧呈O形），加深关节窝、分散压力并稳定膝关节。",
+          "clinical": "半月板撕裂常表现为关节间隙压痛与交锁感；外周“红区”有血供适合缝合修复，内侧“白区”愈合困难。"
+        },
+        {
+          "id": "knee-female-right:VH_F_femur_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_femur_R",
+          "zh": "右股骨",
+          "en": "Right femur",
+          "la": "Femur dextrum",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24474",
+          "fmaId": "",
+          "color": "#E6DEC8",
+          "defaultOpacity": 0.78,
+          "triangles": 8916,
+          "bounds": [
+            [
+              -0.18677,
+              -0.38207,
+              -0.09866
+            ],
+            [
+              -0.08869,
+              0.03873,
+              -0.03358
+            ]
+          ],
+          "summary": "右侧大腿的长骨，为人体最长最粗壮的骨骼，下端膨大形成内外侧髁参与构成右膝关节。",
+          "clinical": "股骨远端骨折常累及膝关节面，需解剖复位内固定以防创伤性关节炎；全膝置换术需精确截骨恢复下肢力线。"
+        },
+        {
+          "id": "knee-female-right:VH_F_trochlear_groove_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_trochlear_groove_R",
+          "zh": "右股骨髌面（滑车沟）",
+          "en": "Patellar surface of right femur",
+          "la": "Facies patellaris femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:43746",
+          "fmaId": "",
+          "color": "#D6CEBE",
+          "defaultOpacity": 0.92,
+          "triangles": 26,
+          "bounds": [
+            [
+              -0.1459,
+              -0.37727,
+              -0.07004
+            ],
+            [
+              -0.13589,
+              -0.35789,
+              -0.03846
+            ]
+          ],
+          "summary": "位于右股骨远端前方、连接内外侧髁的鞍状光滑沟槽，屈伸膝时引导髌骨沿稳定轨迹上下滑动。",
+          "clinical": "股骨滑车发育不良（滑车沟变浅或平坦）是青少年复发性髌骨脱位的核心解剖诱因。"
+        },
+        {
+          "id": "knee-female-right:VH_F_medial_perichondular_surface_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_medial_perichondular_surface_R",
+          "zh": "内侧软骨膜面",
+          "en": "Medial perichondral surface",
+          "la": "",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "HRA:medial_perichondular_surface",
+          "fmaId": "",
+          "color": "#A2B9C8",
+          "defaultOpacity": 0.95,
+          "triangles": 66,
+          "bounds": [
+            [
+              -0.09911,
+              -0.37264,
+              -0.08174
+            ],
+            [
+              -0.09122,
+              -0.35267,
+              -0.05613
+            ]
+          ],
+          "summary": "膝关节内侧股骨髁关节软骨边缘向骨膜过渡的移行面，邻近内侧滑膜皱襞与内侧副韧带深层。",
+          "clinical": "内侧滑膜皱襞综合征或内侧骨关节炎骨赘常沿此边缘摩擦刺激，引发膝内侧局限性疼痛。"
+        },
+        {
+          "id": "knee-female-right:VH_F_articular_cartilage_of_knee_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_articular_cartilage_of_knee_R",
+          "zh": "右股骨远端关节软骨",
+          "en": "Articular cartilage of distal epiphysis of right femur",
+          "la": "Cartilago articularis",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "FMA:33189",
+          "fmaId": "",
+          "color": "#B5C9D6",
+          "defaultOpacity": 0.92,
+          "triangles": 328,
+          "bounds": [
+            [
+              -0.17336,
+              -0.38505,
+              -0.09566
+            ],
+            [
+              -0.09407,
+              -0.34085,
+              -0.03466
+            ]
+          ],
+          "summary": "光滑覆盖于右股骨内外侧髁及滑车表面的透明软骨层，无血管神经，极低摩擦系数并可缓冲冲击载荷。",
+          "clinical": "透明软骨自我修复能力极弱，全层缺损易进展为骨关节炎，可行微骨折术或自体软骨细胞移植修复。"
+        },
+        {
+          "id": "knee-female-right:VH_F_medial_condyle_of_right_femur_sup",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_medial_condyle_of_right_femur_sup",
+          "zh": "右股骨内侧髁 #1",
+          "en": "Medial condyle of right femur #1",
+          "la": "Condylus medialis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32862",
+          "fmaId": "",
+          "color": "#E0D6BC",
+          "defaultOpacity": 0.9,
+          "triangles": 90,
+          "bounds": [
+            [
+              -0.14065,
+              -0.38172,
+              -0.05894
+            ],
+            [
+              -0.11595,
+              -0.35865,
+              -0.03466
+            ]
+          ],
+          "summary": "右股骨远端内侧较大的膨大关节突，较外侧髁更长且向下延伸更低，承担站立步行时膝关节大部分内侧载荷。",
+          "clinical": "剥脱性骨软骨炎（OCD）与特发性骨坏死（SONK）均最好发于股骨内侧髁负重区。"
+        },
+        {
+          "id": "knee-female-right:VH_F_lateral_condyle_of_femur_sup_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_lateral_condyle_of_femur_sup_R",
+          "zh": "右股骨外侧髁 #1",
+          "en": "Lateral condyle of right femur #1",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32860",
+          "fmaId": "",
+          "color": "#DDD2B8",
+          "defaultOpacity": 0.9,
+          "triangles": 68,
+          "bounds": [
+            [
+              -0.16918,
+              -0.37721,
+              -0.05903
+            ],
+            [
+              -0.14432,
+              -0.35634,
+              -0.03507
+            ]
+          ],
+          "summary": "右股骨远端外侧的膨大关节突，前后径较短但更宽平，前方高耸的滑车外侧嵴有助于防止髌骨向外侧脱位。",
+          "clinical": "前交叉韧带撕裂时，胫骨外侧平台撞击股骨外侧髁常在MRI上形成特征性“对吻性骨挫伤”。"
+        },
+        {
+          "id": "knee-female-right:VH_F_medial_condyle_of_right_femur_inf",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_medial_condyle_of_right_femur_inf",
+          "zh": "右股骨内侧髁 #2",
+          "en": "Medial condyle of right femur #2",
+          "la": "Condylus medialis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32862",
+          "fmaId": "",
+          "color": "#E0D6BC",
+          "defaultOpacity": 0.9,
+          "triangles": 158,
+          "bounds": [
+            [
+              -0.12136,
+              -0.37927,
+              -0.10075
+            ],
+            [
+              -0.09449,
+              -0.3446,
+              -0.08797
+            ]
+          ],
+          "summary": "右股骨远端内侧较大的膨大关节突，较外侧髁更长且向下延伸更低，承担站立步行时膝关节大部分内侧载荷。",
+          "clinical": "剥脱性骨软骨炎（OCD）与特发性骨坏死（SONK）均最好发于股骨内侧髁负重区。"
+        },
+        {
+          "id": "knee-female-right:VH_F_lateral_condyle_of_femur_inf_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_lateral_condyle_of_femur_inf_R",
+          "zh": "右股骨外侧髁 #2",
+          "en": "Lateral condyle of right femur #2",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32860",
+          "fmaId": "",
+          "color": "#DDD2B8",
+          "defaultOpacity": 0.9,
+          "triangles": 140,
+          "bounds": [
+            [
+              -0.17336,
+              -0.37415,
+              -0.10206
+            ],
+            [
+              -0.146,
+              -0.34098,
+              -0.08821
+            ]
+          ],
+          "summary": "右股骨远端外侧的膨大关节突，前后径较短但更宽平，前方高耸的滑车外侧嵴有助于防止髌骨向外侧脱位。",
+          "clinical": "前交叉韧带撕裂时，胫骨外侧平台撞击股骨外侧髁常在MRI上形成特征性“对吻性骨挫伤”。"
+        },
+        {
+          "id": "knee-female-right:VH_F_lateral_condyle_of_femur_frontal_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_lateral_condyle_of_femur_frontal_R",
+          "zh": "右股骨外侧髁 #3",
+          "en": "Lateral condyle of right femur #3",
+          "la": "Condylus lateralis femoris",
+          "groupId": "bone_landmark",
+          "layer": 1,
+          "uberonId": "FMA:32860",
+          "fmaId": "",
+          "color": "#DDD2B8",
+          "defaultOpacity": 0.9,
+          "triangles": 88,
+          "bounds": [
+            [
+              -0.17249,
+              -0.37887,
+              -0.0866
+            ],
+            [
+              -0.14186,
+              -0.37246,
+              -0.06234
+            ]
+          ],
+          "summary": "右股骨远端外侧的膨大关节突，前后径较短但更宽平，前方高耸的滑车外侧嵴有助于防止髌骨向外侧脱位。",
+          "clinical": "前交叉韧带撕裂时，胫骨外侧平台撞击股骨外侧髁常在MRI上形成特征性“对吻性骨挫伤”。"
+        },
+        {
+          "id": "knee-female-right:VH_F_distal_most_point_of_medial_condyle_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_distal_most_point_of_medial_condyle_R",
+          "zh": "股骨内侧髁最远端",
+          "en": "Distal-most point of medial condyle of femur",
+          "la": "",
+          "groupId": "bone_landmark",
+          "layer": 2,
+          "uberonId": "UBERON:7500033",
+          "fmaId": "",
+          "color": "#D4BFA0",
+          "defaultOpacity": 1.0,
+          "triangles": 88,
+          "bounds": [
+            [
+              -0.13148,
+              -0.38607,
+              -0.08536
+            ],
+            [
+              -0.09802,
+              -0.37638,
+              -0.05606
+            ]
+          ],
+          "summary": "股骨内侧髁在伸膝负重位向下延伸的最低解剖点，与胫骨内侧平台直接承重接触，决定股骨机械轴远端基准。",
+          "clinical": "全膝关节置换术（TKA）术前规划与机器人导航截骨常以此点作为评估关节线高度与远端截骨厚度的核心参考。"
+        },
+        {
+          "id": "knee-female-right:VH_F_intercondylar_fossa_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_intercondylar_fossa_R",
+          "zh": "右股骨髁间窝",
+          "en": "Intercondylar fossa of right femur",
+          "la": "Fossa intercondylaris femoris",
+          "groupId": "bone_landmark",
+          "layer": 2,
+          "uberonId": "FMA:43749",
+          "fmaId": "",
+          "color": "#C7BEA9",
+          "defaultOpacity": 0.95,
+          "triangles": 58,
+          "bounds": [
+            [
+              -0.12592,
+              -0.37579,
+              -0.09132
+            ],
+            [
+              -0.11896,
+              -0.34724,
+              -0.07794
+            ]
+          ],
+          "summary": "位于右股骨内外侧髁后下方之间的深凹切迹，容纳前、后交叉韧带及其股骨侧附着点。",
+          "clinical": "髁间窝狭窄（髁间窝宽度指数偏低）是前交叉韧带非接触性损伤及重建后移植物撞击的危险因素。"
+        },
+        {
+          "id": "knee-female-right:VH_F_posterior_cruciate_enthesis_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_posterior_cruciate_enthesis_R",
+          "zh": "后交叉韧带止点",
+          "en": "Posterior cruciate ligament enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 3,
+          "uberonId": "HRA:posterior_cruciate_enthesis",
+          "fmaId": "",
+          "color": "#D2C9B0",
+          "defaultOpacity": 1.0,
+          "triangles": 80,
+          "bounds": [
+            [
+              -0.14294,
+              -0.37578,
+              -0.08461
+            ],
+            [
+              -0.12309,
+              -0.3469,
+              -0.07205
+            ]
+          ],
+          "summary": "后交叉韧带（PCL）附着于股骨内侧髁外侧面及胫骨后方髁间凹的致密止点区，是防止胫骨向后移位的核心约束。",
+          "clinical": "屈膝位胫骨近端受直接撞击（如“仪表盘损伤”）易致PCL断裂或胫骨止点撕脱骨折，后抽屉试验阳性。"
+        },
+        {
+          "id": "knee-female-right:VH_F_anterior_cruciate_enthesis_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_anterior_cruciate_enthesis_R",
+          "zh": "前交叉韧带止点",
+          "en": "Anterior cruciate ligament enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 3,
+          "uberonId": "HRA:anterior_cruciate_enthesis",
+          "fmaId": "",
+          "color": "#DDD5BE",
+          "defaultOpacity": 1.0,
+          "triangles": 78,
+          "bounds": [
+            [
+              -0.14692,
+              -0.37332,
+              -0.09442
+            ],
+            [
+              -0.13669,
+              -0.34632,
+              -0.07466
+            ]
+          ],
+          "summary": "前交叉韧带（ACL）经纤维软骨移行附着于股骨外侧髁内侧面后部与胫骨髁间前区的骨-韧带结合部，限制胫骨前移与旋转。",
+          "clinical": "ACL撕裂是急停变向运动中最常见的严重膝伤，解剖重建术要求隧道精准落于原生止点足印区内。"
+        },
+        {
+          "id": "knee-female-right:VH_F_lateral_perichondular_surface_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_lateral_perichondular_surface_R",
+          "zh": "外侧软骨膜面",
+          "en": "Lateral perichondral surface",
+          "la": "",
+          "groupId": "cartilage_meniscus",
+          "layer": 2,
+          "uberonId": "HRA:lateral_perichondular_surface",
+          "fmaId": "",
+          "color": "#A9C0CF",
+          "defaultOpacity": 0.95,
+          "triangles": 75,
+          "bounds": [
+            [
+              -0.17703,
+              -0.36183,
+              -0.08497
+            ],
+            [
+              -0.17282,
+              -0.34513,
+              -0.06127
+            ]
+          ],
+          "summary": "膝关节外侧股骨髁软骨边缘与骨膜相移行的软骨膜覆盖区，参与外侧关节囊滑膜反折与营养供应。",
+          "clinical": "膝关节退变早期常在软骨与软骨膜移行边缘出现反应性骨赘增生，关节镜下需与外侧半月板边缘鉴别。"
+        },
+        {
+          "id": "knee-female-right:VH_F_lateral_epicondylar_enthesis_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_lateral_epicondylar_enthesis_R",
+          "zh": "股骨外上髁韧带止点",
+          "en": "Lateral epicondylar enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 1,
+          "uberonId": "HRA:lateral_epicondylar_enthesis",
+          "fmaId": "",
+          "color": "#CFC7B2",
+          "defaultOpacity": 0.95,
+          "triangles": 40,
+          "bounds": [
+            [
+              -0.17556,
+              -0.35734,
+              -0.08817
+            ],
+            [
+              -0.1698,
+              -0.34054,
+              -0.0635
+            ]
+          ],
+          "summary": "位于股骨外上髁的韧带肌腱附着区，为外侧副韧带（LCL）及腘肌腱等后外侧稳定结构的股骨起点。",
+          "clinical": "髂胫束摩擦综合征及外侧副韧带止点炎常在股骨外上髁处出现明显压痛，严重内翻暴力可致止点撕脱。"
+        },
+        {
+          "id": "knee-female-right:VH_F_medial_epicondylar_enthesis_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_medial_epicondylar_enthesis_R",
+          "zh": "股骨内上髁韧带止点",
+          "en": "Medial epicondylar enthesis",
+          "la": "",
+          "groupId": "ligament",
+          "layer": 1,
+          "uberonId": "HRA:medial_epicondylar_enthesis",
+          "fmaId": "",
+          "color": "#D6CEB8",
+          "defaultOpacity": 0.95,
+          "triangles": 47,
+          "bounds": [
+            [
+              -0.09874,
+              -0.36674,
+              -0.08638
+            ],
+            [
+              -0.09143,
+              -0.34765,
+              -0.05786
+            ]
+          ],
+          "summary": "位于股骨内上髁的骨-韧带附着区，为内侧副韧带（MCL）浅层与内侧髌股韧带（MPFL）的主要股骨止点。",
+          "clinical": "膝外翻损伤常致MCL股骨止点撕裂，慢性愈合期可在内上髁附近形成钙化斑（Pellegrini-Stieda病）。"
+        },
+        {
+          "id": "knee-female-right:VH_F_tibia_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_tibia_R",
+          "zh": "右胫骨",
+          "en": "Right tibia",
+          "la": "Tibia dextra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24477",
+          "fmaId": "",
+          "color": "#DDD4BC",
+          "defaultOpacity": 0.8,
+          "triangles": 3490,
+          "bounds": [
+            [
+              -0.17972,
+              -0.72063,
+              -0.10815
+            ],
+            [
+              -0.10063,
+              -0.37716,
+              -0.04574
+            ]
+          ],
+          "summary": "右侧小腿内侧的主要承重长骨，上端膨大形成内外侧髁及近似水平的胫骨平台，前方有胫骨粗隆供髌韧带附着。",
+          "clinical": "胫骨平台骨折多由高能量轴向暴力引起，易合并半月板及韧带损伤；青少年胫骨结节骨软骨炎好发于胫骨粗隆。"
+        },
+        {
+          "id": "knee-female-right:VH_F_fibula_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_fibula_R",
+          "zh": "右腓骨",
+          "en": "Right fibula",
+          "la": "Fibula dextra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24480",
+          "fmaId": "",
+          "color": "#D4CBB3",
+          "defaultOpacity": 0.85,
+          "triangles": 1210,
+          "bounds": [
+            [
+              -0.19032,
+              -0.73306,
+              -0.11954
+            ],
+            [
+              -0.16204,
+              -0.39583,
+              -0.08777
+            ]
+          ],
+          "summary": "位于右侧小腿外侧的细长骨，不直接参与膝关节负重，腓骨头为外侧副韧带与股二头肌腱的附着点。",
+          "clinical": "腓总神经紧贴腓骨颈外侧绕行，腓骨近端骨折或外侧石膏压迫极易导致腓总神经损伤而出现足下垂。"
+        },
+        {
+          "id": "knee-female-right:VH_F_patella_R",
+          "assetId": "knee-female-right@v1.3",
+          "nodeName": "VH_F_patella_R",
+          "zh": "右髌骨",
+          "en": "Right patella",
+          "la": "Patella dextra",
+          "groupId": "bone",
+          "layer": 0,
+          "uberonId": "FMA:24486",
+          "fmaId": "",
+          "color": "#ECE5D1",
+          "defaultOpacity": 0.68,
+          "triangles": 414,
+          "bounds": [
+            [
+              -0.16985,
+              -0.37744,
+              -0.03522
+            ],
+            [
+              -0.1243,
+              -0.33026,
+              -0.00906
+            ]
+          ],
+          "summary": "包埋于右侧股四头肌腱内的人体最大籽骨，呈倒三角形，后面覆厚层关节软骨与股骨滑车对合，增大伸膝力臂。",
+          "clinical": "髌骨骨折、复发性髌骨脱位及髌骨软化症常见于运动人群，上下楼梯膝前痛是典型表现。"
+        }
+      ]
+    }
+  ],
+  "defaultVariantByTrigger": {
+    "FMA24977": "right",
+    "FMA24978": "left",
+    "FJ3381": "right",
+    "FJ3275": "left"
+  },
+  "deepPresetLabelZh": "半月板与韧带止点"
+}

@@ -1,0 +1,1009 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "airway",
+  "mode": "standalone-glb",
+  "titleZh": "喉、气管与主支气管精细解剖",
+  "titleEn": "Detailed Larynx, Trachea & Main Bronchi Anatomy",
+  "subtitleZh": "甲状软骨 · 环状软骨 · 杓状软骨 · 气管软骨环 · 气管隆嵴 · 左右主支气管",
+  "system": "respiratory",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ2440",
+    "FJ2450",
+    "FJ2541",
+    "FJ2769",
+    "FJ2773",
+    "FJ2775",
+    "FJ2776",
+    "FJ2792",
+    "FJ2793",
+    "FJ2795",
+    "FJ2808"
+  ],
+  "triggerConceptIds": [
+    "FMA55099",
+    "FMA55108",
+    "FMA55109",
+    "FMA55110",
+    "FMA55113",
+    "FMA55114",
+    "FMA55115",
+    "FMA55116",
+    "FMA7394",
+    "FMA7405",
+    "FMA9615"
+  ],
+  "groups": [
+    {
+      "id": "cartilage",
+      "zh": "喉软骨支架",
+      "en": "Cartilage",
+      "layer": 1,
+      "color": "#6A8EB5"
+    },
+    {
+      "id": "airway",
+      "zh": "气管与隆嵴",
+      "en": "Airway",
+      "layer": 2,
+      "color": "#D4969E"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 喉·气管·主支气管",
+      "labelEn": "Male · Larynx, Trachea & Main Bronchi",
+      "totalBytes": 1942748,
+      "meshCount": 14,
+      "focusBounds": [
+        [
+          -0.02845,
+          0.50381,
+          -0.02584
+        ],
+        [
+          0.04751,
+          0.70019,
+          0.06034
+        ]
+      ],
+      "assets": [
+        {
+          "id": "larynx-male@v1.1",
+          "role": "larynx",
+          "slug": "larynx-male",
+          "version": "v1.1",
+          "file": "3d-vh-m-larynx.glb",
+          "bytes": 335576,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/larynx-male/v1.1/assets/3d-vh-m-larynx.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/larynx-male/v1.1/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: larynx-male v1.1, HuBMAP / CNS Indiana University"
+        },
+        {
+          "id": "trachea-male@v1.1",
+          "role": "trachea",
+          "slug": "trachea-male",
+          "version": "v1.1",
+          "file": "3d-vh-m-trachea.glb",
+          "bytes": 1184848,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/trachea-male/v1.1/assets/3d-vh-m-trachea.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/trachea-male/v1.1/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: trachea-male v1.1, HuBMAP / CNS Indiana University"
+        },
+        {
+          "id": "main-bronchus-male@v1.1",
+          "role": "main-bronchus",
+          "slug": "main-bronchus-male",
+          "version": "v1.1",
+          "file": "3d-vh-m-main-bronchus.glb",
+          "bytes": 422324,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/main-bronchus-male/v1.1/assets/3d-vh-m-main-bronchus.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/main-bronchus-male/v1.1/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: main-bronchus-male v1.1, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "larynx-male:VH_M_arytenoid_cartilage_R",
+          "assetId": "larynx-male@v1.1",
+          "nodeName": "VH_M_arytenoid_cartilage_R",
+          "zh": "右杓状软骨",
+          "en": "Right arytenoid cartilage",
+          "la": "Cartilago arytenoidea dextra",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "FMA:55113",
+          "fmaId": "",
+          "color": "#6A8EB5",
+          "defaultOpacity": 1.0,
+          "triangles": 1206,
+          "bounds": [
+            [
+              -0.01316,
+              0.65042,
+              0.02867
+            ],
+            [
+              -0.00261,
+              0.6651,
+              0.04358
+            ]
+          ],
+          "summary": "成对的三棱锥形喉软骨右侧部，底面与环状软骨板形成环杓关节；前方声带突附着声韧带，外侧肌突为环杓后肌与环杓侧肌的止点。",
+          "clinical": "气管插管损伤或右侧喉返神经麻痹可致右环杓关节脱位或声带固定，表现为持续声嘶及发声费力。"
+        },
+        {
+          "id": "larynx-male:VH_M_arytenoid_cartilage_L",
+          "assetId": "larynx-male@v1.1",
+          "nodeName": "VH_M_arytenoid_cartilage_L",
+          "zh": "左杓状软骨",
+          "en": "Left arytenoid cartilage",
+          "la": "Cartilago arytenoidea sinistra",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "FMA:55114",
+          "fmaId": "",
+          "color": "#7397BD",
+          "defaultOpacity": 1.0,
+          "triangles": 1320,
+          "bounds": [
+            [
+              0.00208,
+              0.65012,
+              0.02747
+            ],
+            [
+              0.01104,
+              0.66495,
+              0.04338
+            ]
+          ],
+          "summary": "成对三棱锥形喉软骨的左侧部，借环杓关节在环状软骨上缘滑动与旋转，精确控制左侧声带的开合与张力调节。",
+          "clinical": "左喉返神经绕行主动脉弓下方、行程较长，胸腔或颈部病变易累及之，频闪喉镜下可见左杓状软骨运动受限。"
+        },
+        {
+          "id": "larynx-male:VH_M_epiglottic_cartilage",
+          "assetId": "larynx-male@v1.1",
+          "nodeName": "VH_M_epiglottic_cartilage",
+          "zh": "会厌软骨",
+          "en": "Epiglottic cartilage",
+          "la": "Cartilago epiglottica",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "UBERON:0001742",
+          "fmaId": "FMA55112",
+          "color": "#A4C2DE",
+          "defaultOpacity": 1.0,
+          "triangles": 814,
+          "bounds": [
+            [
+              -0.01665,
+              0.66494,
+              0.02757
+            ],
+            [
+              0.00963,
+              0.70019,
+              0.04702
+            ]
+          ],
+          "summary": "形似树叶状的弹性软骨，下端借甲状会厌韧带附于甲状软骨前角内面，表面覆以黏膜构成会厌。吞咽时会厌向后下倾倒遮盖喉口，防止食物误入气管。",
+          "clinical": "急性会厌炎可引起会厌黏膜迅速高度水肿，短时间内导致吸气性呼吸困难甚至窒息，属耳鼻喉科急危重症。"
+        },
+        {
+          "id": "larynx-male:VH_M_cricoid_cartilage",
+          "assetId": "larynx-male@v1.1",
+          "nodeName": "VH_M_cricoid_cartilage",
+          "zh": "环状软骨",
+          "en": "Cricoid cartilage",
+          "la": "Cartilago cricoidea",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "UBERON:0002375",
+          "fmaId": "FMA9615",
+          "color": "#799EC4",
+          "defaultOpacity": 0.95,
+          "triangles": 2130,
+          "bounds": [
+            [
+              -0.01634,
+              0.62756,
+              0.02389
+            ],
+            [
+              0.01304,
+              0.65492,
+              0.05098
+            ]
+          ],
+          "summary": "位于甲状软骨下方、气管上端的透明软骨，前部窄称环状软骨弓，后部宽称环状软骨板，是整个呼吸道中唯一呈完整环形封闭的软骨支架。",
+          "clinical": "环状软骨对维持喉下腔通畅至关重要，其损伤或瘢痕挛缩极易导致难以处理的喉气管狭窄；其平对第6颈椎，也是食管与气管起始的解剖标志。"
+        },
+        {
+          "id": "larynx-male:VH_M_thyroid_cartilage",
+          "assetId": "larynx-male@v1.1",
+          "nodeName": "VH_M_thyroid_cartilage",
+          "zh": "甲状软骨",
+          "en": "Thyroid cartilage",
+          "la": "Cartilago thyroidea",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "UBERON:0001738",
+          "fmaId": "FMA55099",
+          "color": "#8CAFD1",
+          "defaultOpacity": 0.9,
+          "triangles": 7176,
+          "bounds": [
+            [
+              -0.02845,
+              0.63739,
+              0.02171
+            ],
+            [
+              0.02531,
+              0.68179,
+              0.06034
+            ]
+          ],
+          "summary": "喉部最大的透明软骨，由左右两块四边形软骨板在前正中线汇合而成，上部向前突出形成喉结，保护后方的声带及喉腔结构。",
+          "clinical": "甲状软骨下缘与环状软骨弓之间的环甲膜位置表浅，是急性上呼吸道梗阻时行紧急环甲膜穿刺或切开的体表定位标志。"
+        },
+        {
+          "id": "larynx-male:VH_M_corniculate_cartilage_L",
+          "assetId": "larynx-male@v1.1",
+          "nodeName": "VH_M_corniculate_cartilage_L",
+          "zh": "左小角软骨",
+          "en": "Left corniculate cartilage",
+          "la": "Cartilago corniculata sinistra",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "FMA:55116",
+          "fmaId": "",
+          "color": "#6387AE",
+          "defaultOpacity": 1.0,
+          "triangles": 254,
+          "bounds": [
+            [
+              0.00075,
+              0.66483,
+              0.02739
+            ],
+            [
+              0.00585,
+              0.66816,
+              0.03176
+            ]
+          ],
+          "summary": "附着于左杓状软骨尖部的细小弹性软骨，构成左侧杓会厌襞后缘的支撑点，与右侧对称分布于喉入口后方。",
+          "clinical": "喉镜评估声门上区病变及吞咽保护功能时，常通过观察左、右小角软骨区黏膜形态排除水肿或占位。"
+        },
+        {
+          "id": "larynx-male:VH_M_corniculate_cartilage_R",
+          "assetId": "larynx-male@v1.1",
+          "nodeName": "VH_M_corniculate_cartilage_R",
+          "zh": "右小角软骨",
+          "en": "Right corniculate cartilage",
+          "la": "Cartilago corniculata dextra",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "FMA:55115",
+          "fmaId": "",
+          "color": "#5C7FA6",
+          "defaultOpacity": 1.0,
+          "triangles": 338,
+          "bounds": [
+            [
+              -0.0087,
+              0.66507,
+              0.02765
+            ],
+            [
+              -0.0034,
+              0.66816,
+              0.0331
+            ]
+          ],
+          "summary": "位于右杓状软骨尖端的小圆锥形弹性软骨，向后内侧弯曲，包埋于右侧杓会厌襞后下端黏膜内，形成小角结节。",
+          "clinical": "电子喉镜检查时，双侧小角结节与杓间切迹是判断喉口后缘对称性及咽喉反流性水肿的重要标志。"
+        },
+        {
+          "id": "trachea-male:VH_M_trachea",
+          "assetId": "trachea-male@v1.1",
+          "nodeName": "VH_M_trachea",
+          "zh": "气管",
+          "en": "Trachea",
+          "la": "Trachea",
+          "groupId": "airway",
+          "layer": 2,
+          "uberonId": "UBERON:0003126",
+          "fmaId": "FMA7394",
+          "color": "#D4969E",
+          "defaultOpacity": 0.85,
+          "triangles": 16558,
+          "bounds": [
+            [
+              -0.01753,
+              0.53502,
+              -0.01301
+            ],
+            [
+              0.01119,
+              0.66014,
+              0.05422
+            ]
+          ],
+          "summary": "上接环状软骨下缘（约平C6）、下至胸骨角平面（约平T4）分叉为左右主支气管的弹力肌性管道，长约10至12厘米，后壁为紧贴食管的平滑肌膜壁。",
+          "clinical": "气管切开术常规在第2至第4气管软骨环前壁进行，既可避开高位环状软骨防止喉狭窄，又可避免低位损伤头臂干动脉。"
+        },
+        {
+          "id": "trachea-male:VH_M_tracheal_cartilage",
+          "assetId": "trachea-male@v1.1",
+          "nodeName": "VH_M_tracheal_cartilage",
+          "zh": "气管软骨环",
+          "en": "Tracheal cartilage",
+          "la": "Cartilagines tracheales",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "UBERON:0003604",
+          "fmaId": "FMA7434",
+          "color": "#8EB2D4",
+          "defaultOpacity": 1.0,
+          "triangles": 26528,
+          "bounds": [
+            [
+              -0.01653,
+              0.54607,
+              -0.00703
+            ],
+            [
+              0.01245,
+              0.63164,
+              0.04766
+            ]
+          ],
+          "summary": "由14至16个马蹄形（“C”形）透明软骨环叠加排列构成气管前外侧壁支架，后方缺口由气管肌与纤维膜封闭，既保持气道通畅又允许吞咽时食管向前膨隆。",
+          "clinical": "长期带套囊气管插管若气囊压力过高，可压迫气管黏膜与软骨环导致缺血坏死、软骨软化及拔管后气管狭窄。"
+        },
+        {
+          "id": "trachea-male:VH_M_carina",
+          "assetId": "trachea-male@v1.1",
+          "nodeName": "VH_M_carina",
+          "zh": "气管隆嵴",
+          "en": "Carina of trachea",
+          "la": "Carina tracheae",
+          "groupId": "airway",
+          "layer": 3,
+          "uberonId": "UBERON:0006679",
+          "fmaId": "FMA7465",
+          "color": "#C77D88",
+          "defaultOpacity": 1.0,
+          "triangles": 956,
+          "bounds": [
+            [
+              -0.01931,
+              0.53415,
+              -0.01225
+            ],
+            [
+              0.0083,
+              0.54899,
+              0.00416
+            ]
+          ],
+          "summary": "位于气管下端分叉处内面、由最末气管软骨环向管腔内突出形成的矢状嵴，通常略偏中线左侧，表面黏膜神经末梢极为敏感，受刺激即诱发强烈咳嗽反射。",
+          "clinical": "支气管镜检查以气管隆嵴锐利居中为正常标志；隆嵴增宽、变钝或固定常提示隆嵴下（7区）淋巴结肿大或中央型肺癌浸润。"
+        },
+        {
+          "id": "main-bronchus-male:VH_M_left_main_bronchus",
+          "assetId": "main-bronchus-male@v1.1",
+          "nodeName": "VH_M_left_main_bronchus",
+          "zh": "左主支气管",
+          "en": "Left main bronchus",
+          "la": "Bronchus principalis sinister",
+          "groupId": "airway",
+          "layer": 2,
+          "uberonId": "UBERON:0002178",
+          "fmaId": "FMA7396",
+          "color": "#C4808A",
+          "defaultOpacity": 0.88,
+          "triangles": 2408,
+          "bounds": [
+            [
+              -0.00405,
+              0.50381,
+              -0.02584
+            ],
+            [
+              0.04751,
+              0.54805,
+              -0.00024
+            ]
+          ],
+          "summary": "由气管隆嵴向左侧发出的初级支气管，较右侧细而长，走行较为水平（与气管中轴夹角约40°至55°），穿行于主动脉弓下方及食管前方。",
+          "clinical": "胸外科单肺通气常优先选择左侧双腔支气管导管，因左主支气管较长，能为右上叶支气管开口留出更安全的定位余地。"
+        },
+        {
+          "id": "main-bronchus-male:VH_M_cartilage_of_the_main_bronchus_L",
+          "assetId": "main-bronchus-male@v1.1",
+          "nodeName": "VH_M_cartilage_of_the_main_bronchus_L",
+          "zh": "左主支气管软骨环",
+          "en": "Cartilage of left main bronchus",
+          "la": "Cartilagines bronchi principalis sinistri",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "FMA:13144",
+          "fmaId": "",
+          "color": "#779BC0",
+          "defaultOpacity": 1.0,
+          "triangles": 2106,
+          "bounds": [
+            [
+              -0.00067,
+              0.50461,
+              -0.02379
+            ],
+            [
+              0.04007,
+              0.54062,
+              -0.00102
+            ]
+          ],
+          "summary": "构成左主支气管壁支架的透明软骨环，较右侧排布更长、管径相对较细，走行于主动脉弓下方。软骨环之间借环状韧带相连，兼具支撑与随呼吸伸缩的弹性。",
+          "clinical": "主动脉弓动脉瘤或左心房显著增大可压迫左主支气管软骨环，引起左肺通气受限或阻塞性肺不张。"
+        },
+        {
+          "id": "main-bronchus-male:VH_M_right_main_bronchus",
+          "assetId": "main-bronchus-male@v1.1",
+          "nodeName": "VH_M_right_main_bronchus",
+          "zh": "右主支气管",
+          "en": "Right main bronchus",
+          "la": "Bronchus principalis dexter",
+          "groupId": "airway",
+          "layer": 2,
+          "uberonId": "UBERON:0002177",
+          "fmaId": "FMA7395",
+          "color": "#D18E97",
+          "defaultOpacity": 0.88,
+          "triangles": 774,
+          "bounds": [
+            [
+              -0.02721,
+              0.52387,
+              -0.01686
+            ],
+            [
+              -0.00648,
+              0.54795,
+              0.00168
+            ]
+          ],
+          "summary": "由气管隆嵴向右侧发出的初级支气管，较左侧粗而短，走行相对陡直（与气管中轴夹角约20°至30°），上方有奇静脉弓跨过。",
+          "clinical": "因右主支气管粗短陡直，误吸异物更易坠入右侧气道；气管插管过深也最常误入右主支气管导致左肺不张。"
+        },
+        {
+          "id": "main-bronchus-male:VH_M_cartilage_of_the_main_bronchus_R",
+          "assetId": "main-bronchus-male@v1.1",
+          "nodeName": "VH_M_cartilage_of_the_main_bronchus_R",
+          "zh": "右主支气管软骨环",
+          "en": "Cartilage of right main bronchus",
+          "la": "Cartilagines bronchi principalis dextri",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "FMA:13143",
+          "fmaId": "",
+          "color": "#85A9CC",
+          "defaultOpacity": 1.0,
+          "triangles": 735,
+          "bounds": [
+            [
+              -0.02609,
+              0.52393,
+              -0.01402
+            ],
+            [
+              -0.00756,
+              0.54183,
+              0.00059
+            ]
+          ],
+          "summary": "包绕右主支气管前外侧壁的透明软骨环，呈不完整的“C”形排列，后壁由平滑肌与纤维膜封闭。其主要功能是维持右主支气管管腔在呼吸周期中持续开放而不塌陷。",
+          "clinical": "气管支气管软化症或外压性纵隔肿瘤可致软骨环支撑力减弱，支气管镜下可见呼气相管腔动态塌陷。"
+        }
+      ]
+    },
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 喉·气管·主支气管",
+      "labelEn": "Female · Larynx, Trachea & Main Bronchi",
+      "totalBytes": 4051776,
+      "meshCount": 14,
+      "focusBounds": [
+        [
+          -0.04654,
+          0.48094,
+          -0.10442
+        ],
+        [
+          0.04628,
+          0.66388,
+          -0.00328
+        ]
+      ],
+      "assets": [
+        {
+          "id": "larynx-female@v1.1",
+          "role": "larynx",
+          "slug": "larynx-female",
+          "version": "v1.1",
+          "file": "3d-vh-f-larynx.glb",
+          "bytes": 463320,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/larynx-female/v1.1/assets/3d-vh-f-larynx.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/larynx-female/v1.1/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: larynx-female v1.1, HuBMAP / CNS Indiana University"
+        },
+        {
+          "id": "trachea-female@v1.1",
+          "role": "trachea",
+          "slug": "trachea-female",
+          "version": "v1.1",
+          "file": "3d-vh-f-trachea.glb",
+          "bytes": 729604,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/trachea-female/v1.1/assets/3d-vh-f-trachea.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/trachea-female/v1.1/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: trachea-female v1.1, HuBMAP / CNS Indiana University"
+        },
+        {
+          "id": "main-bronchus-female@v1.1",
+          "role": "main-bronchus",
+          "slug": "main-bronchus-female",
+          "version": "v1.1",
+          "file": "3d-vh-f-main-bronchus.glb",
+          "bytes": 2858852,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/main-bronchus-female/v1.1/assets/3d-vh-f-main-bronchus.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/main-bronchus-female/v1.1/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: main-bronchus-female v1.1, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "larynx-female:VH_F_arytenoid_cartilage_R",
+          "assetId": "larynx-female@v1.1",
+          "nodeName": "VH_F_arytenoid_cartilage_R",
+          "zh": "右杓状软骨",
+          "en": "Right arytenoid cartilage",
+          "la": "Cartilago arytenoidea dextra",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "FMA:55113",
+          "fmaId": "",
+          "color": "#6A8EB5",
+          "defaultOpacity": 1.0,
+          "triangles": 2384,
+          "bounds": [
+            [
+              -0.02083,
+              0.62367,
+              -0.0348
+            ],
+            [
+              -0.01065,
+              0.6422,
+              -0.02214
+            ]
+          ],
+          "summary": "成对的三棱锥形喉软骨右侧部，底面与环状软骨板形成环杓关节；前方声带突附着声韧带，外侧肌突为环杓后肌与环杓侧肌的止点。",
+          "clinical": "气管插管损伤或右侧喉返神经麻痹可致右环杓关节脱位或声带固定，表现为持续声嘶及发声费力。"
+        },
+        {
+          "id": "larynx-female:VH_F_arytenoid_cartilage_L",
+          "assetId": "larynx-female@v1.1",
+          "nodeName": "VH_F_arytenoid_cartilage_L",
+          "zh": "左杓状软骨",
+          "en": "Left arytenoid cartilage",
+          "la": "Cartilago arytenoidea sinistra",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "FMA:55114",
+          "fmaId": "",
+          "color": "#7397BD",
+          "defaultOpacity": 1.0,
+          "triangles": 2400,
+          "bounds": [
+            [
+              -0.00734,
+              0.62353,
+              -0.03569
+            ],
+            [
+              0.00291,
+              0.64224,
+              -0.02274
+            ]
+          ],
+          "summary": "成对三棱锥形喉软骨的左侧部，借环杓关节在环状软骨上缘滑动与旋转，精确控制左侧声带的开合与张力调节。",
+          "clinical": "左喉返神经绕行主动脉弓下方、行程较长，胸腔或颈部病变易累及之，频闪喉镜下可见左杓状软骨运动受限。"
+        },
+        {
+          "id": "larynx-female:VH_F_epiglotic_cartilage",
+          "assetId": "larynx-female@v1.1",
+          "nodeName": "VH_F_epiglotic_cartilage",
+          "zh": "会厌软骨",
+          "en": "Epiglottic cartilage",
+          "la": "Cartilago epiglottica",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "UBERON:0001742",
+          "fmaId": "FMA55112",
+          "color": "#A4C2DE",
+          "defaultOpacity": 1.0,
+          "triangles": 3394,
+          "bounds": [
+            [
+              -0.02042,
+              0.63207,
+              -0.02491
+            ],
+            [
+              -0.00028,
+              0.66388,
+              -0.01383
+            ]
+          ],
+          "summary": "形似树叶状的弹性软骨，下端借甲状会厌韧带附于甲状软骨前角内面，表面覆以黏膜构成会厌。吞咽时会厌向后下倾倒遮盖喉口，防止食物误入气管。",
+          "clinical": "急性会厌炎可引起会厌黏膜迅速高度水肿，短时间内导致吸气性呼吸困难甚至窒息，属耳鼻喉科急危重症。"
+        },
+        {
+          "id": "larynx-female:VH_F_cricoid_cartilage",
+          "assetId": "larynx-female@v1.1",
+          "nodeName": "VH_F_cricoid_cartilage",
+          "zh": "环状软骨",
+          "en": "Cricoid cartilage",
+          "la": "Cartilago cricoidea",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "UBERON:0002375",
+          "fmaId": "FMA9615",
+          "color": "#799EC4",
+          "defaultOpacity": 0.95,
+          "triangles": 3403,
+          "bounds": [
+            [
+              -0.02562,
+              0.6035,
+              -0.04334
+            ],
+            [
+              0.00557,
+              0.63,
+              -0.01866
+            ]
+          ],
+          "summary": "位于甲状软骨下方、气管上端的透明软骨，前部窄称环状软骨弓，后部宽称环状软骨板，是整个呼吸道中唯一呈完整环形封闭的软骨支架。",
+          "clinical": "环状软骨对维持喉下腔通畅至关重要，其损伤或瘢痕挛缩极易导致难以处理的喉气管狭窄；其平对第6颈椎，也是食管与气管起始的解剖标志。"
+        },
+        {
+          "id": "larynx-female:VH_F_thyroid_cartilage",
+          "assetId": "larynx-female@v1.1",
+          "nodeName": "VH_F_thyroid_cartilage",
+          "zh": "甲状软骨",
+          "en": "Thyroid cartilage",
+          "la": "Cartilago thyroidea",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "UBERON:0001738",
+          "fmaId": "FMA55099",
+          "color": "#8CAFD1",
+          "defaultOpacity": 0.9,
+          "triangles": 4560,
+          "bounds": [
+            [
+              -0.03258,
+              0.61485,
+              -0.03825
+            ],
+            [
+              0.01388,
+              0.66217,
+              -0.00328
+            ]
+          ],
+          "summary": "喉部最大的透明软骨，由左右两块四边形软骨板在前正中线汇合而成，上部向前突出形成喉结，保护后方的声带及喉腔结构。",
+          "clinical": "甲状软骨下缘与环状软骨弓之间的环甲膜位置表浅，是急性上呼吸道梗阻时行紧急环甲膜穿刺或切开的体表定位标志。"
+        },
+        {
+          "id": "larynx-female:VH_F_corniculate_cartilage_L",
+          "assetId": "larynx-female@v1.1",
+          "nodeName": "VH_F_corniculate_cartilage_L",
+          "zh": "左小角软骨",
+          "en": "Left corniculate cartilage",
+          "la": "Cartilago corniculata sinistra",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "FMA:55116",
+          "fmaId": "",
+          "color": "#6387AE",
+          "defaultOpacity": 1.0,
+          "triangles": 574,
+          "bounds": [
+            [
+              -0.00662,
+              0.64089,
+              -0.02856
+            ],
+            [
+              -0.00283,
+              0.64649,
+              -0.02467
+            ]
+          ],
+          "summary": "附着于左杓状软骨尖部的细小弹性软骨，构成左侧杓会厌襞后缘的支撑点，与右侧对称分布于喉入口后方。",
+          "clinical": "喉镜评估声门上区病变及吞咽保护功能时，常通过观察左、右小角软骨区黏膜形态排除水肿或占位。"
+        },
+        {
+          "id": "larynx-female:VH_F_corniculate_cartilage_R",
+          "assetId": "larynx-female@v1.1",
+          "nodeName": "VH_F_corniculate_cartilage_R",
+          "zh": "右小角软骨",
+          "en": "Right corniculate cartilage",
+          "la": "Cartilago corniculata dextra",
+          "groupId": "cartilage",
+          "layer": 2,
+          "uberonId": "FMA:55115",
+          "fmaId": "",
+          "color": "#5C7FA6",
+          "defaultOpacity": 1.0,
+          "triangles": 776,
+          "bounds": [
+            [
+              -0.01546,
+              0.64158,
+              -0.02681
+            ],
+            [
+              -0.00926,
+              0.64717,
+              -0.02226
+            ]
+          ],
+          "summary": "位于右杓状软骨尖端的小圆锥形弹性软骨，向后内侧弯曲，包埋于右侧杓会厌襞后下端黏膜内，形成小角结节。",
+          "clinical": "电子喉镜检查时，双侧小角结节与杓间切迹是判断喉口后缘对称性及咽喉反流性水肿的重要标志。"
+        },
+        {
+          "id": "trachea-female:VH_F_trachea",
+          "assetId": "trachea-female@v1.1",
+          "nodeName": "VH_F_trachea",
+          "zh": "气管",
+          "en": "Trachea",
+          "la": "Trachea",
+          "groupId": "airway",
+          "layer": 2,
+          "uberonId": "UBERON:0003126",
+          "fmaId": "FMA7394",
+          "color": "#D4969E",
+          "defaultOpacity": 0.85,
+          "triangles": 2268,
+          "bounds": [
+            [
+              -0.02103,
+              0.51584,
+              -0.09112
+            ],
+            [
+              0.00327,
+              0.62375,
+              -0.01451
+            ]
+          ],
+          "summary": "上接环状软骨下缘（约平C6）、下至胸骨角平面（约平T4）分叉为左右主支气管的弹力肌性管道，长约10至12厘米，后壁为紧贴食管的平滑肌膜壁。",
+          "clinical": "气管切开术常规在第2至第4气管软骨环前壁进行，既可避开高位环状软骨防止喉狭窄，又可避免低位损伤头臂干动脉。"
+        },
+        {
+          "id": "trachea-female:VH_F_tracheal_cartilage",
+          "assetId": "trachea-female@v1.1",
+          "nodeName": "VH_F_tracheal_cartilage",
+          "zh": "气管软骨环",
+          "en": "Tracheal cartilage",
+          "la": "Cartilagines tracheales",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "UBERON:0003604",
+          "fmaId": "FMA7434",
+          "color": "#8EB2D4",
+          "defaultOpacity": 1.0,
+          "triangles": 21180,
+          "bounds": [
+            [
+              -0.02172,
+              0.53606,
+              -0.07919
+            ],
+            [
+              0.00291,
+              0.60448,
+              -0.02664
+            ]
+          ],
+          "summary": "由14至16个马蹄形（“C”形）透明软骨环叠加排列构成气管前外侧壁支架，后方缺口由气管肌与纤维膜封闭，既保持气道通畅又允许吞咽时食管向前膨隆。",
+          "clinical": "长期带套囊气管插管若气囊压力过高，可压迫气管黏膜与软骨环导致缺血坏死、软骨软化及拔管后气管狭窄。"
+        },
+        {
+          "id": "trachea-female:VH_F_carina",
+          "assetId": "trachea-female@v1.1",
+          "nodeName": "VH_F_carina",
+          "zh": "气管隆嵴",
+          "en": "Carina of trachea",
+          "la": "Carina tracheae",
+          "groupId": "airway",
+          "layer": 3,
+          "uberonId": "UBERON:0006679",
+          "fmaId": "FMA7465",
+          "color": "#C77D88",
+          "defaultOpacity": 1.0,
+          "triangles": 4272,
+          "bounds": [
+            [
+              -0.02091,
+              0.51495,
+              -0.09052
+            ],
+            [
+              0.00493,
+              0.53757,
+              -0.07183
+            ]
+          ],
+          "summary": "位于气管下端分叉处内面、由最末气管软骨环向管腔内突出形成的矢状嵴，通常略偏中线左侧，表面黏膜神经末梢极为敏感，受刺激即诱发强烈咳嗽反射。",
+          "clinical": "支气管镜检查以气管隆嵴锐利居中为正常标志；隆嵴增宽、变钝或固定常提示隆嵴下（7区）淋巴结肿大或中央型肺癌浸润。"
+        },
+        {
+          "id": "main-bronchus-female:VH_F_right_main_bronchus",
+          "assetId": "main-bronchus-female@v1.1",
+          "nodeName": "VH_F_right_main_bronchus",
+          "zh": "右主支气管",
+          "en": "Right main bronchus",
+          "la": "Bronchus principalis dexter",
+          "groupId": "airway",
+          "layer": 2,
+          "uberonId": "UBERON:0002177",
+          "fmaId": "FMA7395",
+          "color": "#D18E97",
+          "defaultOpacity": 0.88,
+          "triangles": 374,
+          "bounds": [
+            [
+              -0.04654,
+              0.48094,
+              -0.10178
+            ],
+            [
+              -0.011,
+              0.53326,
+              -0.07388
+            ]
+          ],
+          "summary": "由气管隆嵴向右侧发出的初级支气管，较左侧粗而短，走行相对陡直（与气管中轴夹角约20°至30°），上方有奇静脉弓跨过。",
+          "clinical": "因右主支气管粗短陡直，误吸异物更易坠入右侧气道；气管插管过深也最常误入右主支气管导致左肺不张。"
+        },
+        {
+          "id": "main-bronchus-female:VH_F_cartilage_of_main_bronchus_R",
+          "assetId": "main-bronchus-female@v1.1",
+          "nodeName": "VH_F_cartilage_of_main_bronchus_R",
+          "zh": "右主支气管软骨环",
+          "en": "Cartilage of right main bronchus",
+          "la": "Cartilagines bronchi principalis dextri",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "FMA:13143",
+          "fmaId": "",
+          "color": "#85A9CC",
+          "defaultOpacity": 1.0,
+          "triangles": 17854,
+          "bounds": [
+            [
+              -0.04453,
+              0.48104,
+              -0.102
+            ],
+            [
+              -0.01115,
+              0.53194,
+              -0.07394
+            ]
+          ],
+          "summary": "包绕右主支气管前外侧壁的透明软骨环，呈不完整的“C”形排列，后壁由平滑肌与纤维膜封闭。其主要功能是维持右主支气管管腔在呼吸周期中持续开放而不塌陷。",
+          "clinical": "气管支气管软化症或外压性纵隔肿瘤可致软骨环支撑力减弱，支气管镜下可见呼气相管腔动态塌陷。"
+        },
+        {
+          "id": "main-bronchus-female:VH_F_left_main_bronchus",
+          "assetId": "main-bronchus-female@v1.1",
+          "nodeName": "VH_F_left_main_bronchus",
+          "zh": "左主支气管",
+          "en": "Left main bronchus",
+          "la": "Bronchus principalis sinister",
+          "groupId": "airway",
+          "layer": 2,
+          "uberonId": "UBERON:0002178",
+          "fmaId": "FMA7396",
+          "color": "#C4808A",
+          "defaultOpacity": 0.88,
+          "triangles": 495,
+          "bounds": [
+            [
+              -0.00686,
+              0.49092,
+              -0.10442
+            ],
+            [
+              0.04628,
+              0.53558,
+              -0.07334
+            ]
+          ],
+          "summary": "由气管隆嵴向左侧发出的初级支气管，较右侧细而长，走行较为水平（与气管中轴夹角约40°至55°），穿行于主动脉弓下方及食管前方。",
+          "clinical": "胸外科单肺通气常优先选择左侧双腔支气管导管，因左主支气管较长，能为右上叶支气管开口留出更安全的定位余地。"
+        },
+        {
+          "id": "main-bronchus-female:VH_F_cartilage_of_main_bronchus_L",
+          "assetId": "main-bronchus-female@v1.1",
+          "nodeName": "VH_F_cartilage_of_main_bronchus_L",
+          "zh": "左主支气管软骨环",
+          "en": "Cartilage of left main bronchus",
+          "la": "Cartilagines bronchi principalis sinistri",
+          "groupId": "cartilage",
+          "layer": 1,
+          "uberonId": "FMA:13144",
+          "fmaId": "",
+          "color": "#779BC0",
+          "defaultOpacity": 1.0,
+          "triangles": 15142,
+          "bounds": [
+            [
+              -0.00218,
+              0.49074,
+              -0.10266
+            ],
+            [
+              0.04574,
+              0.53547,
+              -0.0758
+            ]
+          ],
+          "summary": "构成左主支气管壁支架的透明软骨环，较右侧排布更长、管径相对较细，走行于主动脉弓下方。软骨环之间借环状韧带相连，兼具支撑与随呼吸伸缩的弹性。",
+          "clinical": "主动脉弓动脉瘤或左心房显著增大可压迫左主支气管软骨环，引起左肺通气受限或阻塞性肺不张。"
+        }
+      ]
+    }
+  ],
+  "deepPresetLabelZh": "气管与隆嵴"
+}

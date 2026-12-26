@@ -14,7 +14,7 @@ import {
 import './motion-panel.css';
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
-import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {
   Activity,
   ArrowLeftRight,
@@ -41,6 +41,7 @@ import {
   RotateCw,
   Scissors,
   Search,
+  Sparkles,
   Trash2,
   Undo2,
   X,
@@ -52,6 +53,12 @@ import {Switch} from '@/components/ui/switch';
 import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui/sheet';
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene from './scene';
+import {fetchDetailedRegistry, matchDetailedOrgan} from './detailed-anatomy/loader';
+import type {DetailedRegistry, DetailedRegistryOrgan, Laterality} from './detailed-anatomy/types';
+import './detailed-anatomy/detailed-anatomy.css';
+
+const DetailedAnatomyModal = lazy(() => import('./detailed-anatomy/DetailedAnatomyModal'));
+const DetailedCatalogModal = lazy(() => import('./detailed-anatomy/DetailedCatalogModal'));
 import {fetchJsonWithRetry} from './model-download';
 import {relationGraph, highlight, type Mode} from './organ-relations';
 import {RelationCard} from './relation-card';
@@ -158,6 +165,20 @@ export default function Home() {
   const [systemFilter, setSystemFilter] = useState('');
   const [lmSearch, setLmSearch] = useState('');
   const [details, setDetails] = useState(false);
+  const [detailedRegistry, setDetailedRegistry] = useState<DetailedRegistry | null>(null);
+  const [detailedCatalogOpen, setDetailedCatalogOpen] = useState(false);
+  const [activeDetailed, setActiveDetailed] = useState<{
+    organ: DetailedRegistryOrgan;
+    side?: Laterality;
+  } | null>(null);
+
+  useEffect(() => {
+    fetchDetailedRegistry()
+      .then(setDetailedRegistry)
+      .catch(() => {
+        // Non-blocking: detailed registry is optional enhancement
+      });
+  }, []);
   const [about, setAbout] = useState(false);
   const [installTip, setInstallTip] = useState(false);
   const [deferredInstall, setDeferredInstall] = useState<any>(null);
@@ -189,6 +210,12 @@ export default function Home() {
   const [chosenSupplement, setChosenSupplement] = useState<SupplementalItem | null>(null);
   const [autoClippedNotice, setAutoClippedNotice] = useState(false);
   const [activeRelMode, setActiveRelMode] = useState<Mode>('none');
+  const [selectedListExpanded, setSelectedListExpanded] = useState(false);
+
+  // Collapse "已选结构" by default whenever switching to a different structure
+  useEffect(() => {
+    setSelectedListExpanded(false);
+  }, [chosen?.id, chosenSupplement?.id, chosenLandmark?.id]);
 
   // 3D Pin Calibrator draft state
   const [pendingPinPos, setPendingPinPos] = useState<[number, number, number] | null>(null);
@@ -1703,6 +1730,17 @@ export default function Home() {
           >
             眼部
           </Button>
+          {detailedRegistry && detailedRegistry.organs.length > 0 && (
+            <Button
+              variant="ghost"
+              className={`detailed-catalog-trigger ${detailedCatalogOpen || activeDetailed ? 'preset-active' : ''}`}
+              onClick={() => setDetailedCatalogOpen(true)}
+            >
+              <Sparkles size={13} />
+              <span>精细器官库</span>
+              <span className="detailed-catalog-trigger-badge">{detailedRegistry.organs.length}</span>
+            </Button>
+          )}
         </div>
 
         <div className="system-list">
@@ -2875,38 +2913,81 @@ export default function Home() {
               </div>
 
               <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`}>
+                {(() => {
+                  const matched = matchDetailedOrgan(detailedRegistry, state.selected, chosen?.id);
+                  if (!matched) return null;
+                  return (
+                    <div className="detailed-entry-banner">
+                      <div className="detailed-entry-info">
+                        <div className="detailed-entry-title">{matched.organ.titleZh}</div>
+                        <div className="detailed-entry-sub">
+                          支持内部结构分层、剖切与独立点选 · 按需加载 ~{matched.organ.approxDownloadMb} MB
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className="detailed-entry-btn"
+                        onClick={() =>
+                          setActiveDetailed({
+                            organ: matched.organ,
+                            side: matched.preferredSide,
+                          })
+                        }
+                      >
+                        进入精细解剖 <ChevronRight size={14} />
+                      </button>
+                    </div>
+                  );
+                })()}
                 {(selectedEntries.length > 1 || (state.multiSelect && selectedEntries.length > 0)) && (
                   <div className="member-list selected-member-top">
-                    <h3>已选结构 ({selectedEntries.length})</h3>
-                    {selectedEntries.slice(0, 50).map(item => (
-                      <div className="selected-member-row" key={item.id}>
-                        <Button
-                          variant="ghost"
-                          className="selected-member-pick"
-                          onClick={() => {
-                            if (item.isPart) {
-                              choosePart(item.id, true, false);
-                            } else {
-                              const sp = supById.get(item.id);
-                              if (sp) chooseSupplement(sp, false);
-                            }
-                          }}
-                        >
-                          <span>{item.zh}</span>
-                          <ChevronRight size={14} />
-                        </Button>
-                        <button
-                          type="button"
-                          className="selected-member-remove"
-                          aria-label={`取消选中 ${item.zh}`}
-                          title="取消选中"
-                          onClick={() => removeSelectedPart(item.id)}
-                        >
-                          <X size={13} />
-                        </button>
-                      </div>
-                    ))}
-                    {selectedEntries.length > 50 && <p>另有 {selectedEntries.length - 50} 个三维结构。</p>}
+                    <button
+                      type="button"
+                      className="selected-member-toggle"
+                      aria-expanded={selectedListExpanded}
+                      onClick={() => setSelectedListExpanded(v => !v)}
+                    >
+                      <span className="selected-member-toggle-title">
+                        {selectedListExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                        已选结构 ({selectedEntries.length})
+                      </span>
+                      <span className="selected-member-toggle-hint">
+                        {selectedListExpanded ? '收起' : '点击展开'}
+                      </span>
+                    </button>
+                    {selectedListExpanded && (
+                      <>
+                        {selectedEntries.slice(0, 50).map(item => (
+                          <div className="selected-member-row" key={item.id}>
+                            <Button
+                              variant="ghost"
+                              className="selected-member-pick"
+                              onClick={() => {
+                                if (item.isPart) {
+                                  choosePart(item.id, true, false);
+                                } else {
+                                  const sp = supById.get(item.id);
+                                  if (sp) chooseSupplement(sp, false);
+                                }
+                              }}
+                            >
+                              <span>{item.zh}</span>
+                              <ChevronRight size={14} />
+                            </Button>
+                            <button
+                              type="button"
+                              className="selected-member-remove"
+                              aria-label={`取消选中 ${item.zh}`}
+                              title="取消选中"
+                              onClick={() => removeSelectedPart(item.id)}
+                            >
+                              <X size={13} />
+                            </button>
+                          </div>
+                        ))}
+                        {selectedEntries.length > 50 && <p>另有 {selectedEntries.length - 50} 个三维结构。</p>}
+                      </>
+                    )}
                   </div>
                 )}
 
@@ -3080,6 +3161,38 @@ export default function Home() {
           </div>
         </SheetContent>
       </Sheet>
+      {activeDetailed && (
+        <Suspense fallback={null}>
+          <DetailedAnatomyModal
+            atlas={atlas}
+            organ={activeDetailed.organ}
+            initialSex={sex}
+            initialSide={activeDetailed.side}
+            onClose={() => setActiveDetailed(null)}
+            onOpenCatalog={
+              detailedRegistry && detailedRegistry.organs.length > 0
+                ? () => setDetailedCatalogOpen(true)
+                : undefined
+            }
+            catalogCount={detailedRegistry?.organs.length}
+            disableEscape={detailedCatalogOpen}
+          />
+        </Suspense>
+      )}
+      {detailedCatalogOpen && detailedRegistry && (
+        <Suspense fallback={null}>
+          <DetailedCatalogModal
+            organs={detailedRegistry.organs}
+            activeOrganId={activeDetailed?.organ.id}
+            onSelect={organ => {
+              setActiveDetailed({organ});
+              setDetailedCatalogOpen(false);
+              setPanel(null);
+            }}
+            onClose={() => setDetailedCatalogOpen(false)}
+          />
+        </Suspense>
+      )}
     </main>
   );
 }

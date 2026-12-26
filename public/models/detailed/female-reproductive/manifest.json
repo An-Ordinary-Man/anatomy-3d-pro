@@ -1,0 +1,800 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "female-reproductive",
+  "mode": "standalone-glb",
+  "titleZh": "子宫、输卵管与卵巢精细解剖",
+  "titleEn": "Detailed Uterus, Fallopian Tubes & Ovaries",
+  "subtitleZh": "子宫底 · 子宫体 · 子宫角 · 子宫颈 · 宫颈内外口 · 输卵管各段与伞 · 双侧卵巢",
+  "system": "reproductive",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "HRAF0407",
+    "HRAF0408",
+    "HRAF0409",
+    "HRAF0410",
+    "HRAF0411",
+    "HRAF0412",
+    "HRAF0413",
+    "HRAF0414",
+    "HRAF0415",
+    "HRAF0432",
+    "HRAF0433",
+    "HRAF0434",
+    "HRAF0435",
+    "HRAF0436",
+    "HRAF0437",
+    "HRAF0438",
+    "HRAF0439",
+    "HRAF0440",
+    "HRAF0441",
+    "HRAF0442",
+    "HRAF0443"
+  ],
+  "triggerConceptIds": [
+    "HRA:abdominal_ostium_of_uterine_tube",
+    "HRA:ampulla_of_uterine_tube_L",
+    "HRA:ampulla_of_uterine_tube_R",
+    "HRA:anterior_wall_of_uterus",
+    "HRA:body_of_uterus",
+    "HRA:cervicovaginal_junction",
+    "HRA:cervix",
+    "HRA:cornua",
+    "HRA:external_cervical_os",
+    "HRA:fibria_of_uterine_tube_L",
+    "HRA:fibria_of_uterine_tube_R",
+    "HRA:fundus_of_uterus",
+    "HRA:internal_cervical_os",
+    "HRA:isthmus_of_fallopian_tube_L",
+    "HRA:isthmus_of_fallopian_tube_R",
+    "HRA:left_ovary",
+    "HRA:lower_uterine_segment",
+    "HRA:posterior_wall_of_uterus",
+    "HRA:right_ovary",
+    "HRA:uterine_tube_infundibulum_L",
+    "HRA:uterine_tube_infundibulum_R"
+  ],
+  "groups": [
+    {
+      "id": "uterus",
+      "zh": "子宫结构",
+      "en": "Uterus",
+      "layer": 0,
+      "color": "#C25E6D"
+    },
+    {
+      "id": "uterus_wall",
+      "zh": "子宫壁",
+      "en": "Uterus Wall",
+      "layer": 0,
+      "color": "#B85A68"
+    },
+    {
+      "id": "adnexa",
+      "zh": "输卵管与卵巢",
+      "en": "Adnexa",
+      "layer": 2,
+      "color": "#E3A58A"
+    },
+    {
+      "id": "cervix",
+      "zh": "子宫颈与宫口",
+      "en": "Cervix",
+      "layer": 2,
+      "color": "#9C4D61"
+    }
+  ],
+  "variants": [
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 子宫·输卵管·卵巢",
+      "labelEn": "Female · Uterus, Fallopian Tubes & Ovaries",
+      "totalBytes": 1662400,
+      "meshCount": 21,
+      "focusBounds": [
+        [
+          -0.07672,
+          0.0024,
+          -0.09039
+        ],
+        [
+          0.05069,
+          0.08536,
+          -0.0275
+        ]
+      ],
+      "assets": [
+        {
+          "id": "uterus-female@v1.2",
+          "role": "uterus",
+          "slug": "uterus-female",
+          "version": "v1.2",
+          "file": "3d-vh-f-uterus.glb",
+          "bytes": 980408,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/uterus-female/v1.2/assets/3d-vh-f-uterus.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/uterus-female/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: uterus-female v1.2, HuBMAP / CNS Indiana University"
+        },
+        {
+          "id": "fallopian-tube-female-left@v1.2",
+          "role": "fallopian-tube",
+          "slug": "fallopian-tube-female-left",
+          "version": "v1.2",
+          "file": "3d-vh-f-fallopian-tube-l.glb",
+          "bytes": 336732,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/fallopian-tube-female-left/v1.2/assets/3d-vh-f-fallopian-tube-l.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/fallopian-tube-female-left/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: fallopian-tube-female-left v1.2, HuBMAP / CNS Indiana University"
+        },
+        {
+          "id": "fallopian-tube-female-right@v1.2",
+          "role": "fallopian-tube",
+          "slug": "fallopian-tube-female-right",
+          "version": "v1.2",
+          "file": "3d-vh-f-fallopian-tube-r.glb",
+          "bytes": 327504,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/fallopian-tube-female-right/v1.2/assets/3d-vh-f-fallopian-tube-r.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/fallopian-tube-female-right/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: fallopian-tube-female-right v1.2, HuBMAP / CNS Indiana University"
+        },
+        {
+          "id": "ovary-female-left@v1.3",
+          "role": "ovary",
+          "slug": "ovary-female-left",
+          "version": "v1.3",
+          "file": "3d-vh-f-ovary-l.glb",
+          "bytes": 9000,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/ovary-female-left/v1.3/assets/3d-vh-f-ovary-l.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/ovary-female-left/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: ovary-female-left v1.3, HuBMAP / CNS Indiana University"
+        },
+        {
+          "id": "ovary-female-right@v1.3",
+          "role": "ovary",
+          "slug": "ovary-female-right",
+          "version": "v1.3",
+          "file": "3d-vh-f-ovary-r.glb",
+          "bytes": 8756,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/ovary-female-right/v1.3/assets/3d-vh-f-ovary-r.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/ovary-female-right/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: ovary-female-right v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "uterus-female:VH_F_cervicovaginal_junction",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_cervicovaginal_junction",
+          "zh": "宫颈阴道交界处",
+          "en": "Cervicovaginal junction",
+          "la": "",
+          "groupId": "cervix",
+          "layer": 2,
+          "uberonId": "HRA:cervicovaginal_junction",
+          "fmaId": "",
+          "color": "#9C4D61",
+          "defaultOpacity": 0.9,
+          "triangles": 3766,
+          "bounds": [
+            [
+              -0.03144,
+              0.0024,
+              -0.09039
+            ],
+            [
+              0.00682,
+              0.02568,
+              -0.06506
+            ]
+          ],
+          "summary": "子宫颈阴道部与阴道壁相接并形成阴道穹的移行区域，周围有主韧带与宫骶韧带提供盆底支持。",
+          "clinical": "宫颈癌FIGO分期中，评估肿瘤是否侵犯阴道穹及宫颈阴道交界处对决定手术范围至关重要。"
+        },
+        {
+          "id": "uterus-female:VH_F_abdominal_ostium_of_uterine_tube",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_abdominal_ostium_of_uterine_tube",
+          "zh": "输卵管腹腔口",
+          "en": "Abdominal ostium of uterine tube",
+          "la": "Ostium abdominale tubae uterinae",
+          "groupId": "adnexa",
+          "layer": 3,
+          "uberonId": "FMA:77049",
+          "fmaId": "",
+          "color": "#E3A58A",
+          "defaultOpacity": 1.0,
+          "triangles": 546,
+          "bounds": [
+            [
+              -0.03975,
+              0.03947,
+              -0.04211
+            ],
+            [
+              0.01274,
+              0.04312,
+              -0.03988
+            ]
+          ],
+          "summary": "位于输卵管漏斗底部、直接开口于腹膜腔的细小孔道，使女性生殖道与腹膜腔相通。",
+          "clinical": "排出的卵母细胞经此口进入输卵管，同时盆腔炎性疾病或经血逆流也可借此通道播散至腹腔。"
+        },
+        {
+          "id": "uterus-female:VH_F_body_of_uterus",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_body_of_uterus",
+          "zh": "子宫体",
+          "en": "Body of uterus",
+          "la": "Corpus uteri",
+          "groupId": "uterus",
+          "layer": 0,
+          "uberonId": "UBERON:0009853",
+          "fmaId": "FMA17739",
+          "color": "#C25E6D",
+          "defaultOpacity": 0.6,
+          "triangles": 5344,
+          "bounds": [
+            [
+              -0.03418,
+              0.02146,
+              -0.0657
+            ],
+            [
+              0.00894,
+              0.05153,
+              -0.03805
+            ]
+          ],
+          "summary": "子宫底与子宫峡之间的主体部分，内含倒三角形子宫腔，壁由内膜、厚层平滑肌（肌层）及浆膜构成。",
+          "clinical": "子宫肌瘤、子宫腺肌病及子宫内膜癌均主要发生于子宫体，超声与盆腔MRI为首选评估手段。"
+        },
+        {
+          "id": "uterus-female:VH_F_fundus_of_uterus",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_fundus_of_uterus",
+          "zh": "子宫底",
+          "en": "Fundus of uterus",
+          "la": "Fundus uteri",
+          "groupId": "uterus",
+          "layer": 1,
+          "uberonId": "FMA:17561",
+          "fmaId": "",
+          "color": "#C96B78",
+          "defaultOpacity": 0.75,
+          "triangles": 3062,
+          "bounds": [
+            [
+              -0.03337,
+              0.0321,
+              -0.04956
+            ],
+            [
+              0.00804,
+              0.05321,
+              -0.0275
+            ]
+          ],
+          "summary": "子宫上部高出于两侧输卵管子宫口连线以上的圆隆部分，肌层肥厚，表面被覆盆腔腹膜。",
+          "clinical": "妊娠期产科常通过触诊宫底高度评估胎儿生长与孕周，产后按压宫底可促进子宫收缩止血。"
+        },
+        {
+          "id": "uterus-female:VH_F_cornua",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_cornua",
+          "zh": "子宫角",
+          "en": "Uterine cornu",
+          "la": "Cornu uteri",
+          "groupId": "uterus",
+          "layer": 2,
+          "uberonId": "HRA:cornua",
+          "fmaId": "",
+          "color": "#D98591",
+          "defaultOpacity": 0.95,
+          "triangles": 660,
+          "bounds": [
+            [
+              -0.03974,
+              0.03705,
+              -0.04592
+            ],
+            [
+              0.01273,
+              0.04637,
+              -0.03626
+            ]
+          ],
+          "summary": "子宫底两侧与输卵管相连的角部区域，同时为子宫圆韧带与卵巢固有韧带的附着处，血供极为丰富。",
+          "clinical": "宫角妊娠虽罕见但极易在孕早中期发生子宫破裂及致命性腹腔内大出血，需尽早超声鉴别。"
+        },
+        {
+          "id": "uterus-female:VH_F_lower_uterine_segment",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_lower_uterine_segment",
+          "zh": "子宫下段",
+          "en": "Lower uterine segment",
+          "la": "Isthmus uteri",
+          "groupId": "uterus",
+          "layer": 1,
+          "uberonId": "FMA:17752",
+          "fmaId": "",
+          "color": "#BA6574",
+          "defaultOpacity": 0.8,
+          "triangles": 1408,
+          "bounds": [
+            [
+              -0.02089,
+              0.01768,
+              -0.07143
+            ],
+            [
+              -0.00286,
+              0.03803,
+              -0.05686
+            ]
+          ],
+          "summary": "非孕期称子宫峡，位于子宫体与子宫颈交界处；妊娠晚期伸展拉长至7–10厘米形成肌层较薄的子宫下段。",
+          "clinical": "现代剖宫产术首选子宫下段横切口，出血较少且再次妊娠时子宫破裂风险低于古典式切口。"
+        },
+        {
+          "id": "uterus-female:VH_F_posterior_wall_of_uterus",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_posterior_wall_of_uterus",
+          "zh": "子宫后壁",
+          "en": "Posterior wall of uterus",
+          "la": "Paries posterior uteri",
+          "groupId": "uterus_wall",
+          "layer": 0,
+          "uberonId": "FMA:224878",
+          "fmaId": "",
+          "color": "#B85A68",
+          "defaultOpacity": 0.58,
+          "triangles": 12022,
+          "bounds": [
+            [
+              -0.03402,
+              0.0214,
+              -0.06137
+            ],
+            [
+              0.00884,
+              0.04733,
+              -0.02769
+            ]
+          ],
+          "summary": "子宫体朝向后上方的凸隆壁面，腹膜覆盖范围较前壁更低，与直肠之间形成直肠子宫陷凹（Douglas腔）。",
+          "clinical": "子宫内膜异位症常累及子宫后壁及直肠子宫陷凹，引起深部浸润痛经及盆腔粘连。"
+        },
+        {
+          "id": "uterus-female:VH_F_anterior_wall_of_uterus",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_anterior_wall_of_uterus",
+          "zh": "子宫前壁",
+          "en": "Anterior wall of uterus",
+          "la": "Paries anterior uteri",
+          "groupId": "uterus_wall",
+          "layer": 0,
+          "uberonId": "FMA:224876",
+          "fmaId": "",
+          "color": "#D47A86",
+          "defaultOpacity": 0.55,
+          "triangles": 10148,
+          "bounds": [
+            [
+              -0.03402,
+              0.02841,
+              -0.0657
+            ],
+            [
+              0.00884,
+              0.05297,
+              -0.02973
+            ]
+          ],
+          "summary": "子宫体朝向前下方的壁面，贴近膀胱上面，两者之间形成膀胱子宫陷凹。",
+          "clinical": "剖宫产切口瘢痕位于子宫前壁下段，瘢痕妊娠及前置胎盘植入多累及此壁。"
+        },
+        {
+          "id": "uterus-female:VH_F_cervix",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_cervix",
+          "zh": "子宫颈",
+          "en": "Uterine cervix",
+          "la": "Cervix uteri",
+          "groupId": "cervix",
+          "layer": 2,
+          "uberonId": "UBERON:0000002",
+          "fmaId": "FMA17740",
+          "color": "#A95466",
+          "defaultOpacity": 0.9,
+          "triangles": 3508,
+          "bounds": [
+            [
+              -0.0246,
+              0.00622,
+              -0.08619
+            ],
+            [
+              0.00269,
+              0.03515,
+              -0.06191
+            ]
+          ],
+          "summary": "子宫下部较狭长的圆柱形部分，富含致密结缔组织与黏液腺，分为阴道上部与突入阴道的阴道部。",
+          "clinical": "宫颈鳞柱交界区是人乳头瘤病毒（HPV）感染及宫颈癌的好发部位，宫颈机能不全可致中期流产或早产。"
+        },
+        {
+          "id": "uterus-female:VH_F_internal_cervical_os",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_internal_cervical_os",
+          "zh": "子宫颈内口",
+          "en": "Internal cervical os",
+          "la": "Ostium anatomicum uteri internum",
+          "groupId": "cervix",
+          "layer": 3,
+          "uberonId": "UBERON:0013759",
+          "fmaId": "FMA17747",
+          "color": "#E39DA6",
+          "defaultOpacity": 1.0,
+          "triangles": 216,
+          "bounds": [
+            [
+              -0.01253,
+              0.02315,
+              -0.06962
+            ],
+            [
+              -0.00907,
+              0.02693,
+              -0.06537
+            ]
+          ],
+          "summary": "子宫腔向下通向子宫颈管的上端开口，非孕期呈紧密闭合状态，构成维持妊娠的机械屏障。",
+          "clinical": "经阴道超声测量宫颈长度及内口是否呈漏斗状扩张是预测早产的重要指标。"
+        },
+        {
+          "id": "uterus-female:VH_F_external_cervical_os",
+          "assetId": "uterus-female@v1.2",
+          "nodeName": "VH_F_external_cervical_os",
+          "zh": "子宫颈外口",
+          "en": "External cervical os",
+          "la": "Ostium uteri",
+          "groupId": "cervix",
+          "layer": 3,
+          "uberonId": "UBERON:0013760",
+          "fmaId": "FMA76836",
+          "color": "#D68795",
+          "defaultOpacity": 1.0,
+          "triangles": 270,
+          "bounds": [
+            [
+              -0.01422,
+              0.01305,
+              -0.08413
+            ],
+            [
+              -0.00686,
+              0.02011,
+              -0.07833
+            ]
+          ],
+          "summary": "子宫颈管通向阴道的下端开口，未产妇多呈圆形，经产妇因分娩撕裂常呈横裂状。",
+          "clinical": "妇科窥阴器检查、宫颈液基细胞学（TCT）取材及阴道镜活检均围绕宫颈外口转化区进行。"
+        },
+        {
+          "id": "fallopian-tube-female-left:VH_F_uterine_tube_infundibulum_L",
+          "assetId": "fallopian-tube-female-left@v1.2",
+          "nodeName": "VH_F_uterine_tube_infundibulum_L",
+          "zh": "左输卵管漏斗",
+          "en": "Infundibulum of left uterine tube",
+          "la": "Infundibulum tubae uterinae sinistrae",
+          "groupId": "adnexa",
+          "layer": 2,
+          "uberonId": "FMA:18490",
+          "fmaId": "",
+          "color": "#DF9C87",
+          "defaultOpacity": 0.95,
+          "triangles": 2116,
+          "bounds": [
+            [
+              0.03648,
+              0.07414,
+              -0.05167
+            ],
+            [
+              0.04494,
+              0.08518,
+              -0.04407
+            ]
+          ],
+          "summary": "左侧输卵管最外端膨大如漏斗的部分，紧邻左侧卵巢表面，引导排出的卵母细胞进入管腔。",
+          "clinical": "腹腔镜检查中输卵管漏斗与伞端的形态完整性是评估输卵管拾卵功能的关键。"
+        },
+        {
+          "id": "fallopian-tube-female-left:VH_F_fibria_of_uterine_tube_L",
+          "assetId": "fallopian-tube-female-left@v1.2",
+          "nodeName": "VH_F_fibria_of_uterine_tube_L",
+          "zh": "左输卵管伞",
+          "en": "Fimbriae of left uterine tube",
+          "la": "Fimbriae tubae uterinae sinistrae",
+          "groupId": "adnexa",
+          "layer": 3,
+          "uberonId": "FMA:18498",
+          "fmaId": "",
+          "color": "#E6A899",
+          "defaultOpacity": 1.0,
+          "triangles": 2871,
+          "bounds": [
+            [
+              0.03547,
+              0.07101,
+              -0.05203
+            ],
+            [
+              0.04285,
+              0.07621,
+              -0.04379
+            ]
+          ],
+          "summary": "左侧输卵管漏斗边缘的游离指状突起，富含纤毛细胞，在排卵时覆盖卵巢表面完成拾卵作用。",
+          "clinical": "腹腔镜下伞端造口术可用于治疗远端输卵管粘连阻塞；高危人群预防性双侧输卵管切除可降低卵巢癌风险。"
+        },
+        {
+          "id": "fallopian-tube-female-left:VH_F_isthmus_of_fallopian_tube_L",
+          "assetId": "fallopian-tube-female-left@v1.2",
+          "nodeName": "VH_F_isthmus_of_fallopian_tube_L",
+          "zh": "左输卵管峡",
+          "en": "Isthmus of left uterine tube",
+          "la": "Isthmus tubae uterinae sinistrae",
+          "groupId": "adnexa",
+          "layer": 2,
+          "uberonId": "FMA:18494",
+          "fmaId": "",
+          "color": "#D28375",
+          "defaultOpacity": 0.95,
+          "triangles": 1870,
+          "bounds": [
+            [
+              0.01207,
+              0.04089,
+              -0.04178
+            ],
+            [
+              0.02218,
+              0.04516,
+              -0.03785
+            ]
+          ],
+          "summary": "左侧输卵管靠近子宫角端短而细直的狭窄段，管壁肌层发达，连接子宫部与壶腹部。",
+          "clinical": "子宫输卵管造影（HSG）可明确评估峡部通畅性及是否存在炎症所致管腔闭塞。"
+        },
+        {
+          "id": "fallopian-tube-female-left:VH_F_ampulla_of_uterine_tube_L",
+          "assetId": "fallopian-tube-female-left@v1.2",
+          "nodeName": "VH_F_ampulla_of_uterine_tube_L",
+          "zh": "左输卵管壶腹",
+          "en": "Ampulla of left uterine tube",
+          "la": "Ampulla tubae uterinae sinistrae",
+          "groupId": "adnexa",
+          "layer": 2,
+          "uberonId": "FMA:18492",
+          "fmaId": "",
+          "color": "#D98F7D",
+          "defaultOpacity": 0.95,
+          "triangles": 11424,
+          "bounds": [
+            [
+              0.02176,
+              0.04284,
+              -0.04863
+            ],
+            [
+              0.05069,
+              0.08536,
+              -0.03348
+            ]
+          ],
+          "summary": "左侧输卵管最长、管腔最宽敞的弯曲部，占输卵管全长一半以上，负责卵子受精及早期胚胎运送。",
+          "clinical": "慢性盆腔炎导致壶腹部纤毛受损或管腔粘连，是继发性不孕与输卵管妊娠的重要病因。"
+        },
+        {
+          "id": "fallopian-tube-female-right:VH_F_ampulla_of_uterine_tube_R",
+          "assetId": "fallopian-tube-female-right@v1.2",
+          "nodeName": "VH_F_ampulla_of_uterine_tube_R",
+          "zh": "右输卵管壶腹",
+          "en": "Ampulla of right uterine tube",
+          "la": "Ampulla tubae uterinae dextrae",
+          "groupId": "adnexa",
+          "layer": 2,
+          "uberonId": "FMA:18491",
+          "fmaId": "",
+          "color": "#E09684",
+          "defaultOpacity": 0.95,
+          "triangles": 10440,
+          "bounds": [
+            [
+              -0.07373,
+              0.04275,
+              -0.05197
+            ],
+            [
+              -0.04723,
+              0.0845,
+              -0.03711
+            ]
+          ],
+          "summary": "右侧输卵管最长、最宽且弯曲的中外侧段，黏膜皱襞丰富并具纤毛上皮，是正常受精发生的场所。",
+          "clinical": "约70%–80%的输卵管异位妊娠着床于壶腹部，腹腔镜下可行开窗取胚或输卵管切除术。"
+        },
+        {
+          "id": "fallopian-tube-female-right:VH_F_isthmus_of_fallopian_tube_R",
+          "assetId": "fallopian-tube-female-right@v1.2",
+          "nodeName": "VH_F_isthmus_of_fallopian_tube_R",
+          "zh": "右输卵管峡",
+          "en": "Isthmus of right uterine tube",
+          "la": "Isthmus tubae uterinae dextrae",
+          "groupId": "adnexa",
+          "layer": 2,
+          "uberonId": "FMA:18493",
+          "fmaId": "",
+          "color": "#D98A7C",
+          "defaultOpacity": 0.95,
+          "triangles": 1600,
+          "bounds": [
+            [
+              -0.04785,
+              0.03989,
+              -0.04232
+            ],
+            [
+              -0.03932,
+              0.04443,
+              -0.03857
+            ]
+          ],
+          "summary": "右侧输卵管靠近子宫角端短而细直的狭窄段，管腔窄而肌层厚，负责调控精子与受精卵通行。",
+          "clinical": "输卵管峡部管腔狭小，是女性输卵管结扎术的常用部位，峡部异位妊娠破裂时间往往较早。"
+        },
+        {
+          "id": "fallopian-tube-female-right:VH_F_fibria_of_uterine_tube_R",
+          "assetId": "fallopian-tube-female-right@v1.2",
+          "nodeName": "VH_F_fibria_of_uterine_tube_R",
+          "zh": "右输卵管伞",
+          "en": "Fimbriae of right uterine tube",
+          "la": "Fimbriae tubae uterinae dextrae",
+          "groupId": "adnexa",
+          "layer": 3,
+          "uberonId": "FMA:18497",
+          "fmaId": "",
+          "color": "#EDAFA0",
+          "defaultOpacity": 1.0,
+          "triangles": 3530,
+          "bounds": [
+            [
+              -0.07175,
+              0.07095,
+              -0.0575
+            ],
+            [
+              -0.06473,
+              0.07534,
+              -0.05172
+            ]
+          ],
+          "summary": "右侧输卵管漏斗周缘的指状黏膜突起，其中最长的卵巢伞贴近卵巢，排卵期借纤毛摆动拾取卵子。",
+          "clinical": "研究表明相当比例的高级别浆液性卵巢癌起源于输卵管伞端上皮内癌（STIC）。"
+        },
+        {
+          "id": "fallopian-tube-female-right:VH_F_uterine_tube_infundibulum_R",
+          "assetId": "fallopian-tube-female-right@v1.2",
+          "nodeName": "VH_F_uterine_tube_infundibulum_R",
+          "zh": "右输卵管漏斗",
+          "en": "Infundibulum of right uterine tube",
+          "la": "Infundibulum tubae uterinae dextrae",
+          "groupId": "adnexa",
+          "layer": 2,
+          "uberonId": "FMA:18489",
+          "fmaId": "",
+          "color": "#E6A38E",
+          "defaultOpacity": 0.95,
+          "triangles": 2200,
+          "bounds": [
+            [
+              -0.07248,
+              0.07343,
+              -0.05798
+            ],
+            [
+              -0.0649,
+              0.08441,
+              -0.05087
+            ]
+          ],
+          "summary": "右侧输卵管最外端呈漏斗状膨大的部分，开口于腹膜腔，周缘延伸出众多指状突起。",
+          "clinical": "漏斗部炎症粘连可导致输卵管远端闭锁并形成输卵管积水，显著降低辅助生殖着床率。"
+        },
+        {
+          "id": "ovary-female-left:VH_F_left_ovary",
+          "assetId": "ovary-female-left@v1.3",
+          "nodeName": "VH_F_left_ovary",
+          "zh": "左侧卵巢",
+          "en": "Left ovary",
+          "la": "Ovarium sinistrum",
+          "groupId": "adnexa",
+          "layer": 2,
+          "uberonId": "UBERON:0002119",
+          "fmaId": "FMA7214",
+          "color": "#E0C198",
+          "defaultOpacity": 1.0,
+          "triangles": 424,
+          "bounds": [
+            [
+              0.03822,
+              0.04898,
+              -0.05074
+            ],
+            [
+              0.05049,
+              0.07292,
+              -0.0402
+            ]
+          ],
+          "summary": "位于盆腔左侧卵巢窝内的扁卵圆形女性性腺，借卵巢悬韧带与卵巢固有韧带固定，周期性发育排卵并分泌雌孕激素。",
+          "clinical": "多囊卵巢综合征、卵巢子宫内膜异位囊肿（巧克力囊肿）及卵巢肿瘤均需结合超声与肿瘤标志物评估。"
+        },
+        {
+          "id": "ovary-female-right:VH_F_right_ovary",
+          "assetId": "ovary-female-right@v1.3",
+          "nodeName": "VH_F_right_ovary",
+          "zh": "右侧卵巢",
+          "en": "Right ovary",
+          "la": "Ovarium dextrum",
+          "groupId": "adnexa",
+          "layer": 2,
+          "uberonId": "UBERON:0002118",
+          "fmaId": "FMA7213",
+          "color": "#E8C9A0",
+          "defaultOpacity": 1.0,
+          "triangles": 410,
+          "bounds": [
+            [
+              -0.07672,
+              0.04891,
+              -0.05082
+            ],
+            [
+              -0.06441,
+              0.0729,
+              -0.04019
+            ]
+          ],
+          "summary": "位于盆腔右侧卵巢窝内的扁卵圆形性腺，外为含卵泡的皮质、内为富含血管的髓质，兼具排卵与分泌性激素功能。",
+          "clinical": "右侧卵巢囊肿蒂扭转或黄体破裂易与急性阑尾炎混淆，需急诊超声与多普勒血流鉴别。"
+        }
+      ]
+    }
+  ],
+  "deepPresetLabelZh": "宫颈与附件核心"
+}

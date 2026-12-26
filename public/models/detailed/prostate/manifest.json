@@ -1,0 +1,602 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "prostate",
+  "mode": "standalone-glb",
+  "titleZh": "前列腺分区与精道精细解剖",
+  "titleEn": "Detailed Prostate Zones & Ejaculatory Ducts",
+  "subtitleZh": "外周带 · 移行带 · 中央带 · 前纤维肌质 · 精囊 · 射精管 · 精阜 · 输精管",
+  "system": "reproductive",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ3137",
+    "FJ3139",
+    "FJ3143"
+  ],
+  "triggerConceptIds": [
+    "FMA19386",
+    "FMA9600"
+  ],
+  "groups": [
+    {
+      "id": "prostate_zone",
+      "zh": "前列腺分区与外形",
+      "en": "Prostate Zone",
+      "layer": 0,
+      "color": "#BD8079"
+    },
+    {
+      "id": "prostate_duct",
+      "zh": "前列腺管道与精囊",
+      "en": "Prostate Duct",
+      "layer": 2,
+      "color": "#C49F64"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 前列腺与精囊",
+      "labelEn": "Male · Prostate & Seminal Vesicles",
+      "totalBytes": 4086520,
+      "meshCount": 18,
+      "focusBounds": [
+        [
+          -0.03744,
+          -0.00828,
+          -0.0426
+        ],
+        [
+          0.04553,
+          0.06233,
+          0.00024
+        ]
+      ],
+      "assets": [
+        {
+          "id": "prostate-male@v1.2",
+          "role": "prostate",
+          "slug": "prostate-male",
+          "version": "v1.2",
+          "file": "3d-vh-m-prostate.glb",
+          "bytes": 4086520,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/prostate-male/v1.2/assets/3d-vh-m-prostate.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/prostate-male/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: prostate-male v1.2, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "prostate-male:VH_M_vas_deferens_L",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_vas_deferens_L",
+          "zh": "输精管（左）",
+          "en": "Ductus deferens (L)",
+          "la": "Ductus deferens",
+          "groupId": "prostate_duct",
+          "layer": 2,
+          "uberonId": "UBERON:0001000",
+          "fmaId": "FMA19234",
+          "color": "#C49F64",
+          "defaultOpacity": 0.95,
+          "triangles": 992,
+          "bounds": [
+            [
+              -0.03744,
+              0.03795,
+              -0.0426
+            ],
+            [
+              -0.00127,
+              0.06233,
+              -0.00382
+            ]
+          ],
+          "summary": "连接附睾尾与射精管的厚壁肌性管道，盆部绕行膀胱后方并膨大成输精管壶腹，负责输送成熟精子。",
+          "clinical": "双侧输精管结扎术是可靠的男性绝育方法；先天性双侧输精管缺如（CBAVD）常与CFTR基因突变相关。"
+        },
+        {
+          "id": "prostate-male:VH_M_vas_deferens_R",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_vas_deferens_R",
+          "zh": "输精管（右）",
+          "en": "Ductus deferens (R)",
+          "la": "Ductus deferens",
+          "groupId": "prostate_duct",
+          "layer": 2,
+          "uberonId": "UBERON:0001000",
+          "fmaId": "FMA19234",
+          "color": "#C49F64",
+          "defaultOpacity": 0.95,
+          "triangles": 870,
+          "bounds": [
+            [
+              -0.00041,
+              0.03772,
+              -0.04014
+            ],
+            [
+              0.04553,
+              0.05498,
+              -0.00232
+            ]
+          ],
+          "summary": "连接附睾尾与射精管的厚壁肌性管道，盆部绕行膀胱后方并膨大成输精管壶腹，负责输送成熟精子。",
+          "clinical": "双侧输精管结扎术是可靠的男性绝育方法；先天性双侧输精管缺如（CBAVD）常与CFTR基因突变相关。"
+        },
+        {
+          "id": "prostate-male:VH_M_seminal_vesicle",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_seminal_vesicle",
+          "zh": "精囊",
+          "en": "Seminal vesicle",
+          "la": "Glandula vesiculosa",
+          "groupId": "prostate_duct",
+          "layer": 2,
+          "uberonId": "UBERON:0000998",
+          "fmaId": "FMA19386",
+          "color": "#D6B47E",
+          "defaultOpacity": 0.92,
+          "triangles": 15895,
+          "bounds": [
+            [
+              -0.02662,
+              0.02024,
+              -0.04017
+            ],
+            [
+              0.0249,
+              0.04694,
+              -0.01714
+            ]
+          ],
+          "summary": "位于膀胱底后方、前列腺底上方的成对迂曲管状腺体，分泌富含果糖的弱碱性液体，占精液体积大部分。",
+          "clinical": "精囊炎常表现为顽固性血精；前列腺癌侵犯精囊（T3b期）是判断预后与放疗/手术策略的重要分期依据。"
+        },
+        {
+          "id": "prostate-male:VH_M_ejaculatory_duct",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_ejaculatory_duct",
+          "zh": "射精管",
+          "en": "Ejaculatory duct",
+          "la": "Ductus ejaculatorius",
+          "groupId": "prostate_duct",
+          "layer": 3,
+          "uberonId": "UBERON:0000999",
+          "fmaId": "FMA19325",
+          "color": "#CFA45B",
+          "defaultOpacity": 1.0,
+          "triangles": 66688,
+          "bounds": [
+            [
+              -0.00112,
+              0.00089,
+              -0.02429
+            ],
+            [
+              0.00226,
+              0.02122,
+              -0.01131
+            ]
+          ],
+          "summary": "由输精管壶腹末端与精囊排泄管汇合而成，长约2厘米，斜向前下方穿经前列腺开口于精阜两侧。",
+          "clinical": "射精管梗阻是男性梗阻性无精症与少精症的可治性原因之一，可经尿道射精管切开术（TURED）解除。"
+        },
+        {
+          "id": "prostate-male:VH_M_prostatic_utricle",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_prostatic_utricle",
+          "zh": "前列腺小囊",
+          "en": "Prostatic utricle",
+          "la": "Utriculus prostaticus",
+          "groupId": "prostate_duct",
+          "layer": 3,
+          "uberonId": "UBERON:0011199",
+          "fmaId": "FMA19702",
+          "color": "#D99D66",
+          "defaultOpacity": 1.0,
+          "triangles": 60178,
+          "bounds": [
+            [
+              -7e-05,
+              0.00235,
+              -0.01591
+            ],
+            [
+              0.00083,
+              0.00838,
+              -0.0103
+            ]
+          ],
+          "summary": "位于精阜中央向后上方伸入前列腺实质的小盲囊，系胚胎期副中肾管（苗勒管）退化后的残迹。",
+          "clinical": "前列腺小囊扩张形成囊肿时可在中线压迫射精管，引起血精、排尿异常或梗阻性无精症。"
+        },
+        {
+          "id": "prostate-male:VH_M_seminal_colliculus",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_seminal_colliculus",
+          "zh": "精阜",
+          "en": "Seminal colliculus",
+          "la": "Colliculus seminalis",
+          "groupId": "prostate_duct",
+          "layer": 3,
+          "uberonId": "FMA:19719",
+          "fmaId": "",
+          "color": "#E3AE78",
+          "defaultOpacity": 1.0,
+          "triangles": 240,
+          "bounds": [
+            [
+              -0.00179,
+              -0.00153,
+              -0.01356
+            ],
+            [
+              0.00254,
+              0.00624,
+              -0.01033
+            ]
+          ],
+          "summary": "位于尿道前列腺部后壁尿道嵴中段的椭圆形隆起，中央有前列腺小囊开口，两侧有左右射精管开口。",
+          "clinical": "经尿道前列腺电切术（TURP）中，精阜是绝对不可逾越的远端安全标志，以防损伤尿道外括约肌导致尿失禁。"
+        },
+        {
+          "id": "prostate-male:VH_M_prostate_duct_R",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_prostate_duct_R",
+          "zh": "前列腺管（右）",
+          "en": "Prostatic duct (R)",
+          "la": "Ductuli prostatici",
+          "groupId": "prostate_duct",
+          "layer": 3,
+          "uberonId": "UBERON:0002485",
+          "fmaId": "FMA19580",
+          "color": "#E0C088",
+          "defaultOpacity": 1.0,
+          "triangles": 32004,
+          "bounds": [
+            [
+              -0.00607,
+              -0.00453,
+              -0.0141
+            ],
+            [
+              -0.00111,
+              0.0062,
+              -0.01214
+            ]
+          ],
+          "summary": "由前列腺腺泡汇合而成的20–30条细小排泄管，开口于尿道前列腺部精阜两侧的前列腺窦内。",
+          "clinical": "前列腺液经前列腺管排入尿道构成精液重要成分；导管阻塞伴反流可诱发慢性前列腺炎及前列腺结石。"
+        },
+        {
+          "id": "prostate-male:VH_M_prostate_duct_L",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_prostate_duct_L",
+          "zh": "前列腺管（左）",
+          "en": "Prostatic duct (L)",
+          "la": "Ductuli prostatici",
+          "groupId": "prostate_duct",
+          "layer": 3,
+          "uberonId": "UBERON:0002485",
+          "fmaId": "FMA19580",
+          "color": "#E0C088",
+          "defaultOpacity": 1.0,
+          "triangles": 32004,
+          "bounds": [
+            [
+              0.002,
+              -0.00472,
+              -0.0136
+            ],
+            [
+              0.00713,
+              0.0067,
+              -0.01112
+            ]
+          ],
+          "summary": "由前列腺腺泡汇合而成的20–30条细小排泄管，开口于尿道前列腺部精阜两侧的前列腺窦内。",
+          "clinical": "前列腺液经前列腺管排入尿道构成精液重要成分；导管阻塞伴反流可诱发慢性前列腺炎及前列腺结石。"
+        },
+        {
+          "id": "prostate-male:VH_M_apex_of_prostate",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_apex_of_prostate",
+          "zh": "前列腺尖",
+          "en": "Apex of prostate",
+          "la": "Apex prostatae",
+          "groupId": "prostate_zone",
+          "layer": 0,
+          "uberonId": "UBERON:0035441",
+          "fmaId": "FMA19594",
+          "color": "#BD8079",
+          "defaultOpacity": 0.65,
+          "triangles": 500,
+          "bounds": [
+            [
+              -0.0072,
+              -0.00818,
+              -0.02159
+            ],
+            [
+              0.00698,
+              0.00252,
+              -0.00492
+            ]
+          ],
+          "summary": "前列腺向下逐渐变细的尖端，坐落于尿生殖膈上面，紧邻尿道膜部及尿道外括约肌。",
+          "clinical": "前列腺癌根治术中保护前列腺尖部周围的尿道外括约肌与神经血管束是预防术后尿失禁的关键。"
+        },
+        {
+          "id": "prostate-male:VH_M_base_of_prostate",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_base_of_prostate",
+          "zh": "前列腺底",
+          "en": "Base of prostate",
+          "la": "Basis prostatae",
+          "groupId": "prostate_zone",
+          "layer": 0,
+          "uberonId": "UBERON:0035331",
+          "fmaId": "FMA19595",
+          "color": "#C78B84",
+          "defaultOpacity": 0.62,
+          "triangles": 2145,
+          "bounds": [
+            [
+              -0.01059,
+              0.00431,
+              -0.01538
+            ],
+            [
+              0.01006,
+              0.02203,
+              0.00017
+            ]
+          ],
+          "summary": "前列腺向上较宽的平面，紧贴膀胱颈，后上方邻接精囊与输精管壶腹，尿道由此穿入前列腺。",
+          "clinical": "前列腺中叶增生常自前列腺底向膀胱内突入，加重下尿路梗阻；根治性前列腺切除需精细分离膀胱颈。"
+        },
+        {
+          "id": "prostate-male:VH_M_peripheral_zone_of_prostate_R",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_peripheral_zone_of_prostate_R",
+          "zh": "前列腺外周带（右）",
+          "en": "Peripheral zone of prostate (R)",
+          "la": "Zona peripherica prostatae",
+          "groupId": "prostate_zone",
+          "layer": 1,
+          "uberonId": "UBERON:8410026",
+          "fmaId": "",
+          "color": "#CC7D76",
+          "defaultOpacity": 0.68,
+          "triangles": 3012,
+          "bounds": [
+            [
+              -0.01438,
+              -0.00828,
+              -0.03035
+            ],
+            [
+              0.00124,
+              0.02721,
+              -0.00251
+            ]
+          ],
+          "summary": "包绕前列腺后方及两侧的最大腺体分区，约占正常前列腺腺体体积的70%，紧邻直肠前壁。",
+          "clinical": "约70%–75%的前列腺癌起源于外周带，直肠指检与多参数MRI（PI-RADS评分）重点筛查此区域。"
+        },
+        {
+          "id": "prostate-male:VH_M_peripheral_zone_of_prostate_L",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_peripheral_zone_of_prostate_L",
+          "zh": "前列腺外周带（左）",
+          "en": "Peripheral zone of prostate (L)",
+          "la": "Zona peripherica prostatae",
+          "groupId": "prostate_zone",
+          "layer": 1,
+          "uberonId": "UBERON:8410026",
+          "fmaId": "",
+          "color": "#CC7D76",
+          "defaultOpacity": 0.68,
+          "triangles": 2978,
+          "bounds": [
+            [
+              0.00028,
+              -0.00814,
+              -0.03034
+            ],
+            [
+              0.01522,
+              0.02725,
+              -0.00257
+            ]
+          ],
+          "summary": "包绕前列腺后方及两侧的最大腺体分区，约占正常前列腺腺体体积的70%，紧邻直肠前壁。",
+          "clinical": "约70%–75%的前列腺癌起源于外周带，直肠指检与多参数MRI（PI-RADS评分）重点筛查此区域。"
+        },
+        {
+          "id": "prostate-male:VH_M_transition_zone__of_prostate_L",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_transition_zone__of_prostate_L",
+          "zh": "前列腺移行带（左）",
+          "en": "Transition zone of prostate (L)",
+          "la": "Zona transitionis prostatae",
+          "groupId": "prostate_zone",
+          "layer": 2,
+          "uberonId": "UBERON:8410025",
+          "fmaId": "",
+          "color": "#D99386",
+          "defaultOpacity": 0.9,
+          "triangles": 738,
+          "bounds": [
+            [
+              0.0006,
+              0.00358,
+              -0.01852
+            ],
+            [
+              0.01062,
+              0.0189,
+              -0.00669
+            ]
+          ],
+          "summary": "位于尿道前列腺部近端两侧的两个对称小叶区，年轻时仅占腺体5%左右，随年龄增长易显著增生。",
+          "clinical": "良性前列腺增生（BPH）几乎全部起源于移行带，压迫尿道引发尿频、尿急及排尿困难。"
+        },
+        {
+          "id": "prostate-male:VH_M_transition_zone_of_prostate_R",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_transition_zone_of_prostate_R",
+          "zh": "前列腺移行带（右）",
+          "en": "Transition zone of prostate (R)",
+          "la": "Zona transitionis prostatae",
+          "groupId": "prostate_zone",
+          "layer": 2,
+          "uberonId": "UBERON:8410025",
+          "fmaId": "",
+          "color": "#D99386",
+          "defaultOpacity": 0.9,
+          "triangles": 834,
+          "bounds": [
+            [
+              -0.00983,
+              0.00349,
+              -0.01846
+            ],
+            [
+              0.00103,
+              0.01907,
+              -0.00658
+            ]
+          ],
+          "summary": "位于尿道前列腺部近端两侧的两个对称小叶区，年轻时仅占腺体5%左右，随年龄增长易显著增生。",
+          "clinical": "良性前列腺增生（BPH）几乎全部起源于移行带，压迫尿道引发尿频、尿急及排尿困难。"
+        },
+        {
+          "id": "prostate-male:VH_M_central_zone_of_prostate_R",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_central_zone_of_prostate_R",
+          "zh": "前列腺中央带（右）",
+          "en": "Central zone of prostate (R)",
+          "la": "Zona centralis prostatae",
+          "groupId": "prostate_zone",
+          "layer": 2,
+          "uberonId": "UBERON:8410027",
+          "fmaId": "",
+          "color": "#B86A66",
+          "defaultOpacity": 0.85,
+          "triangles": 1590,
+          "bounds": [
+            [
+              -0.01206,
+              0.00772,
+              -0.02921
+            ],
+            [
+              0.00096,
+              0.02753,
+              -0.00952
+            ]
+          ],
+          "summary": "呈锥形位于前列腺后上部、包绕射精管走行至精阜的区域，约占腺体体积的25%。",
+          "clinical": "中央带原发前列腺癌较少见（约5%–10%），但一旦发生往往侵袭性较强且易侵犯精囊。"
+        },
+        {
+          "id": "prostate-male:VH_M_central_zone_of_prostate_L",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_central_zone_of_prostate_L",
+          "zh": "前列腺中央带（左）",
+          "en": "Central zone of prostate (L)",
+          "la": "Zona centralis prostatae",
+          "groupId": "prostate_zone",
+          "layer": 2,
+          "uberonId": "UBERON:8410027",
+          "fmaId": "",
+          "color": "#B86A66",
+          "defaultOpacity": 0.85,
+          "triangles": 1436,
+          "bounds": [
+            [
+              0.00064,
+              0.00772,
+              -0.02932
+            ],
+            [
+              0.01286,
+              0.02755,
+              -0.00958
+            ]
+          ],
+          "summary": "呈锥形位于前列腺后上部、包绕射精管走行至精阜的区域，约占腺体体积的25%。",
+          "clinical": "中央带原发前列腺癌较少见（约5%–10%），但一旦发生往往侵袭性较强且易侵犯精囊。"
+        },
+        {
+          "id": "prostate-male:VH_M_anterior_fibromuscular_stroma_L",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_anterior_fibromuscular_stroma_L",
+          "zh": "前列腺前纤维肌基质（左）",
+          "en": "Anterior fibromuscular stroma of prostate (L)",
+          "la": "Stroma fibromusculare anterius prostatae",
+          "groupId": "prostate_zone",
+          "layer": 0,
+          "uberonId": "FMA:74238",
+          "fmaId": "",
+          "color": "#D4A198",
+          "defaultOpacity": 0.55,
+          "triangles": 1294,
+          "bounds": [
+            [
+              9e-05,
+              -0.00714,
+              -0.0112
+            ],
+            [
+              0.01012,
+              0.01797,
+              9e-05
+            ]
+          ],
+          "summary": "覆盖前列腺前表面的非腺体区，由致密平滑肌与纤维结缔组织构成，向下与尿道外括约肌相续。",
+          "clinical": "多参数MRI（T2WI）上表现为前部均匀低信号带，前纤维肌基质本身少发原发癌，但可被前部移行带肿瘤侵犯。"
+        },
+        {
+          "id": "prostate-male:VH_M_anterior_fibromuscular_stroma_R",
+          "assetId": "prostate-male@v1.2",
+          "nodeName": "VH_M_anterior_fibromuscular_stroma_R",
+          "zh": "前列腺前纤维肌基质（右）",
+          "en": "Anterior fibromuscular stroma of prostate (R)",
+          "la": "Stroma fibromusculare anterius prostatae",
+          "groupId": "prostate_zone",
+          "layer": 0,
+          "uberonId": "FMA:74238",
+          "fmaId": "",
+          "color": "#D4A198",
+          "defaultOpacity": 0.55,
+          "triangles": 1278,
+          "bounds": [
+            [
+              -0.00931,
+              -0.00721,
+              -0.01142
+            ],
+            [
+              0.00117,
+              0.01772,
+              0.00024
+            ]
+          ],
+          "summary": "覆盖前列腺前表面的非腺体区，由致密平滑肌与纤维结缔组织构成，向下与尿道外括约肌相续。",
+          "clinical": "多参数MRI（T2WI）上表现为前部均匀低信号带，前纤维肌基质本身少发原发癌，但可被前部移行带肿瘤侵犯。"
+        }
+      ]
+    }
+  ],
+  "deepPresetLabelZh": "射精管与尿道嵴"
+}

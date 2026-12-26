@@ -3,6 +3,7 @@ import type {LandmarksDataset} from './landmarks';
 import female from './relations/female.json' with {type:'json'};
 import pairs from './relations/pairs.json' with {type:'json'};
 import clinical from './relations/curated.json' with {type:'json'};
+import conceptClinical from './relations/concepts.json' with {type:'json'};
 import ontology from './relations/fma.json' with {type:'json'};
 
 export const labels = {
@@ -20,6 +21,7 @@ type Edge = {to:string[]; note:string; ref:string};
 type RecordByType = Partial<Record<Kind,Edge>> & {region?:string};
 const pairIds=new Set<string>(pairs);
 const records:Record<string,RecordByType> = clinical;
+const conceptRecords:Record<string,RecordByType> = conceptClinical;
 const fma:Record<string,Record<string,Record<string,string>>> = ontology;
 const kinds:Record<string,Kind>={
   arterial_supply:'artery', nerve_supply:'nerve', sensory_nerve_supply:'sensory', venous_drainage:'vein',
@@ -54,6 +56,7 @@ export function relationGraph(atlas:Atlas, supplemental:LandmarksDataset|null) {
     exact.get(p.conceptId)!.push(p.id);
   }
   for(const p of supplemental?.supplements??[]) mesh.set(p.id,{name:p.zh,system:p.system});
+  const groups=new Map(atlas.concepts.map(c=>[c.id,c.elements]));
   const rows=new Map<string,Map<Kind,Section>>();
   const add=(id:string,kind:Kind,ids:string[],note:string,ref:string)=>{
     const targets=ids.filter(t=>t!==id && mesh.has(t) && (!systems[kind] || mesh.get(t)?.system===systems[kind]));
@@ -71,7 +74,13 @@ export function relationGraph(atlas:Atlas, supplemental:LandmarksDataset|null) {
       const kind=kinds[prop];
       if(!kind || entry?.[kind] || (kind==='nerve' && (entry?.motor||entry?.sensory||entry?.autonomic))) continue;
       for(const [dst,name] of Object.entries(linked)){
-        const ids=exact.get(dst)??[];
+        let ids=exact.get(dst)??[];
+        if(!ids.length && !mesh.has(id) && kind!=='contains' && kind!=='container'){
+          const cEls=groups.get(dst);
+          if(cEls && cEls.length>0 && cEls.length<=24 && (!systems[kind] || cEls.every(t=>mesh.get(t)?.system===systems[kind]))){
+            ids=cEls;
+          }
+        }
         if(ids.length && systems[kind] && ids.some(t=>mesh.get(t)?.system!==systems[kind]))continue;
         add(id,kind,ids,ids.length?'':name+' · '+dst,'FMA');
       }
@@ -90,10 +99,16 @@ export function relationGraph(atlas:Atlas, supplemental:LandmarksDataset|null) {
     const k=inverse[row.kind];
     if(k) for(const t of row.ids) for(const ref of row.refs) add(t,k,[id],'',ref);
   }
-  for(const c of atlas.concepts) addOntology(c.id,c.id);
+  for(const c of atlas.concepts){
+    const entry=conceptRecords[c.id];
+    if(entry) for(const kind of Object.keys(labels) as Kind[]){
+      const e=entry[kind];
+      if(e) add(c.id,kind,e.to,e.note,e.ref);
+    }
+    addOntology(c.id,c.id,entry);
+  }
   // Large collections (e.g. the whole heart) must not inherit supply or
   // reverse links from unrelated member meshes. Use their own FMA record.
-  const groups=new Map(atlas.concepts.map(c=>[c.id,c.elements]));
   function select(ids:string[],cid?:string){
     const compound=!!cid && ids.length>1 && (groups.get(cid)?.length===ids.length) &&
       ids.some(id=>mesh.get(id)?.concept!==cid) && !pairIds.has(cid);

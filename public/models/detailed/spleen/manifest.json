@@ -1,0 +1,593 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "spleen",
+  "mode": "standalone-glb",
+  "titleZh": "脾脏与脾门精细解剖",
+  "titleEn": "Detailed Spleen Anatomy",
+  "subtitleZh": "脾被膜 · 红髓与白髓 · 脾门 · 脾动脉与脾静脉",
+  "system": "lymphatic",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ2561"
+  ],
+  "triggerConceptIds": [
+    "FMA7196"
+  ],
+  "groups": [
+    {
+      "id": "surface",
+      "zh": "脾表面与脏面压迹",
+      "en": "Surface",
+      "layer": 0,
+      "color": "#9B566F"
+    },
+    {
+      "id": "hilum",
+      "zh": "脾门结构",
+      "en": "Hilum",
+      "layer": 3,
+      "color": "#B86E7D"
+    },
+    {
+      "id": "overlay_artery",
+      "zh": "器官供血动脉系统",
+      "en": "Organ Arterial Supply",
+      "layer": 3,
+      "color": "#d64e44"
+    },
+    {
+      "id": "overlay_vein",
+      "zh": "器官静脉回流系统",
+      "en": "Organ Venous Drainage",
+      "layer": 3,
+      "color": "#4f83b8"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 脾脏",
+      "labelEn": "Male · Spleen",
+      "totalBytes": 540348,
+      "meshCount": 5,
+      "focusBounds": [
+        [
+          0.02589,
+          0.31074,
+          -0.08084
+        ],
+        [
+          0.1363,
+          0.42938,
+          0.00779
+        ]
+      ],
+      "assets": [
+        {
+          "id": "spleen-male@v1.3",
+          "role": "spleen",
+          "slug": "spleen-male",
+          "version": "v1.3",
+          "file": "3d-vh-m-spleen.glb",
+          "bytes": 540348,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/spleen-male/v1.3/assets/3d-vh-m-spleen.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/spleen-male/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: spleen-male v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "spleen-male:VH_M_colic_surface_of_spleen",
+          "assetId": "spleen-male@v1.3",
+          "nodeName": "VH_M_colic_surface_of_spleen",
+          "zh": "脾结肠面",
+          "en": "Colic surface of spleen",
+          "la": "Facies colica splenis",
+          "groupId": "surface",
+          "layer": 1,
+          "uberonId": "FMA:15838",
+          "fmaId": "",
+          "color": "#9B566F",
+          "defaultOpacity": 0.92,
+          "triangles": 1040,
+          "bounds": [
+            [
+              0.11083,
+              0.31111,
+              -0.01859
+            ],
+            [
+              0.13236,
+              0.36285,
+              0.00779
+            ]
+          ],
+          "summary": "位于脾脏面前下端、紧邻脾下极的三角形小凹面，直接与结肠左曲（脾曲）及膈结肠韧带接触。",
+          "clinical": "结肠脾曲癌根治术或脾切除术中，过度牵拉膈结肠韧带容易撕裂脾下极被膜引发难控性渗血。"
+        },
+        {
+          "id": "spleen-male:VH_M_diaphragmatic_surface_of_spleen",
+          "assetId": "spleen-male@v1.3",
+          "nodeName": "VH_M_diaphragmatic_surface_of_spleen",
+          "zh": "脾膈面",
+          "en": "Diaphragmatic surface of spleen",
+          "la": "Facies diaphragmatica splenis",
+          "groupId": "surface",
+          "layer": 0,
+          "uberonId": "FMA:15828",
+          "fmaId": "",
+          "color": "#8E4B63",
+          "defaultOpacity": 0.65,
+          "triangles": 6320,
+          "bounds": [
+            [
+              0.02589,
+              0.31074,
+              -0.08084
+            ],
+            [
+              0.1363,
+              0.42938,
+              0.00685
+            ]
+          ],
+          "summary": "脾脏朝向外后上方的光滑隆凸面，隔膈肌与左肺下缘、左肋膈隐窝及第9至第11肋相邻。脾膈面完全由腹膜覆盖，可随呼吸上下移动。",
+          "clinical": "左侧第9至第11肋骨骨折极易刺伤脾膈面导致脾破裂，引起危及生命的腹腔内大出血。"
+        },
+        {
+          "id": "spleen-male:VH_M_gastric_surface_of_spleen",
+          "assetId": "spleen-male@v1.3",
+          "nodeName": "VH_M_gastric_surface_of_spleen",
+          "zh": "脾胃面",
+          "en": "Gastric surface of spleen",
+          "la": "Facies gastrica splenis",
+          "groupId": "surface",
+          "layer": 1,
+          "uberonId": "FMA:15837",
+          "fmaId": "",
+          "color": "#7E3F56",
+          "defaultOpacity": 0.92,
+          "triangles": 2384,
+          "bounds": [
+            [
+              0.02791,
+              0.35568,
+              -0.05741
+            ],
+            [
+              0.12932,
+              0.42914,
+              0.00526
+            ]
+          ],
+          "summary": "位于脾脏面脾门前上方的凹面，宽大而朝向前内侧，与胃底后壁紧密相贴，两者之间借胃脾韧带相连，韧带内走行胃短血管。",
+          "clinical": "脾切除或胃癌根治术离断胃脾韧带时需细致结扎胃短动脉，避免胃底大弯侧缺血坏死或术中大出血。"
+        },
+        {
+          "id": "spleen-male:VH_M_hilum_of_spleen",
+          "assetId": "spleen-male@v1.3",
+          "nodeName": "VH_M_hilum_of_spleen",
+          "zh": "脾门",
+          "en": "Hilum of spleen",
+          "la": "Hilum splenicum",
+          "groupId": "hilum",
+          "layer": 3,
+          "uberonId": "UBERON:0001248",
+          "fmaId": "FMA15841",
+          "color": "#B86E7D",
+          "defaultOpacity": 1.0,
+          "triangles": 5339,
+          "bounds": [
+            [
+              0.02965,
+              0.32843,
+              -0.0594
+            ],
+            [
+              0.12538,
+              0.3906,
+              -0.00562
+            ]
+          ],
+          "summary": "位于脾脏面中央的纵行裂隙，介于脾胃面与脾肾面之间，是脾动脉分支、脾静脉属支、淋巴管及神经进出脾实质的门户，紧邻胰尾末端。",
+          "clinical": "门静脉高压常导致脾门区静脉曲张及侧支循环丰富，脾切除或脾部分切除术中需紧贴脾门二级血管细致处理以防误伤胰尾。"
+        },
+        {
+          "id": "spleen-male:VH_M_renal_surface_of_spleen",
+          "assetId": "spleen-male@v1.3",
+          "nodeName": "VH_M_renal_surface_of_spleen",
+          "zh": "脾肾面",
+          "en": "Renal surface of spleen",
+          "la": "Facies renalis splenis",
+          "groupId": "surface",
+          "layer": 1,
+          "uberonId": "FMA:15839",
+          "fmaId": "",
+          "color": "#73374D",
+          "defaultOpacity": 0.92,
+          "triangles": 1789,
+          "bounds": [
+            [
+              0.03418,
+              0.31074,
+              -0.07624
+            ],
+            [
+              0.11962,
+              0.3783,
+              -0.01517
+            ]
+          ],
+          "summary": "位于脾脏面脾门后下方的略凹面，向内下方贴附左肾上极前外侧面及左侧肾上腺，两者之间借脾肾韧带相连。",
+          "clinical": "脾脏与左肾毗邻紧密，超声与CT鉴别左上腹占位时需清晰分辨病变源自脾肾面还是左肾上极。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            0.05563,
+            1.12972,
+            -0.0538
+          ],
+          [
+            0.11387,
+            1.19995,
+            0.04126
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ2562",
+            "partId": "FJ2562",
+            "zh": "脾动脉",
+            "en": "Splenic artery",
+            "la": "Arteria splenica",
+            "fmaId": "FMA14773",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+          },
+          {
+            "id": "atlas:FJ3420",
+            "partId": "FJ3420",
+            "zh": "脾动脉",
+            "en": "Splenic artery",
+            "la": "Arteria splenica",
+            "fmaId": "FMA14773",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+          },
+          {
+            "id": "atlas:FJ3544",
+            "partId": "FJ3544",
+            "zh": "脾动脉",
+            "en": "Splenic artery",
+            "la": "Arteria splenica",
+            "fmaId": "FMA14773",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+          },
+          {
+            "id": "atlas:FJ3640",
+            "partId": "FJ3640",
+            "zh": "脾动脉",
+            "en": "Splenic artery",
+            "la": "Arteria splenica",
+            "fmaId": "FMA14773",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+          },
+          {
+            "id": "atlas:FJ3641",
+            "partId": "FJ3641",
+            "zh": "脾静脉",
+            "en": "Splenic vein",
+            "la": "Vena splenica",
+            "fmaId": "FMA14331",
+            "groupId": "overlay_vein",
+            "layer": 3,
+            "color": "#4f83b8",
+            "defaultOpacity": 1.0,
+            "summary": "脾静脉自脾门出脾后沿胰后方右行，与肠系膜上静脉汇合构成肝门静脉主干。",
+            "clinical": "胰腺炎或胰体尾肿瘤压迫脾静脉可导致区域性（左侧）门静脉高压与孤立性胃底静脉曲张。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 脾脏",
+      "labelEn": "Female · Spleen",
+      "totalBytes": 276824,
+      "meshCount": 5,
+      "focusBounds": [
+        [
+          0.03677,
+          0.28555,
+          -0.15319
+        ],
+        [
+          0.12633,
+          0.38786,
+          -0.08225
+        ]
+      ],
+      "assets": [
+        {
+          "id": "spleen-female@v1.3",
+          "role": "spleen",
+          "slug": "spleen-female",
+          "version": "v1.3",
+          "file": "3d-vh-f-spleen.glb",
+          "bytes": 276824,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/spleen-female/v1.3/assets/3d-vh-f-spleen.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/spleen-female/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: spleen-female v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "spleen-female:VH_F_gastric_surface_of_spleen",
+          "assetId": "spleen-female@v1.3",
+          "nodeName": "VH_F_gastric_surface_of_spleen",
+          "zh": "脾胃面",
+          "en": "Gastric surface of spleen",
+          "la": "Facies gastrica splenis",
+          "groupId": "surface",
+          "layer": 1,
+          "uberonId": "FMA:15837",
+          "fmaId": "",
+          "color": "#7E3F56",
+          "defaultOpacity": 0.92,
+          "triangles": 1778,
+          "bounds": [
+            [
+              0.04168,
+              0.30539,
+              -0.129
+            ],
+            [
+              0.12411,
+              0.38617,
+              -0.08231
+            ]
+          ],
+          "summary": "位于脾脏面脾门前上方的凹面，宽大而朝向前内侧，与胃底后壁紧密相贴，两者之间借胃脾韧带相连，韧带内走行胃短血管。",
+          "clinical": "脾切除或胃癌根治术离断胃脾韧带时需细致结扎胃短动脉，避免胃底大弯侧缺血坏死或术中大出血。"
+        },
+        {
+          "id": "spleen-female:VH_F_diaphragmatic_surface_of_spleen",
+          "assetId": "spleen-female@v1.3",
+          "nodeName": "VH_F_diaphragmatic_surface_of_spleen",
+          "zh": "脾膈面",
+          "en": "Diaphragmatic surface of spleen",
+          "la": "Facies diaphragmatica splenis",
+          "groupId": "surface",
+          "layer": 0,
+          "uberonId": "FMA:15828",
+          "fmaId": "",
+          "color": "#8E4B63",
+          "defaultOpacity": 0.65,
+          "triangles": 4338,
+          "bounds": [
+            [
+              0.03677,
+              0.28555,
+              -0.15319
+            ],
+            [
+              0.12633,
+              0.38786,
+              -0.08311
+            ]
+          ],
+          "summary": "脾脏朝向外后上方的光滑隆凸面，隔膈肌与左肺下缘、左肋膈隐窝及第9至第11肋相邻。脾膈面完全由腹膜覆盖，可随呼吸上下移动。",
+          "clinical": "左侧第9至第11肋骨骨折极易刺伤脾膈面导致脾破裂，引起危及生命的腹腔内大出血。"
+        },
+        {
+          "id": "spleen-female:VH_F_colic_surface_of_spleen",
+          "assetId": "spleen-female@v1.3",
+          "nodeName": "VH_F_colic_surface_of_spleen",
+          "zh": "脾结肠面",
+          "en": "Colic surface of spleen",
+          "la": "Facies colica splenis",
+          "groupId": "surface",
+          "layer": 1,
+          "uberonId": "FMA:15838",
+          "fmaId": "",
+          "color": "#9B566F",
+          "defaultOpacity": 0.92,
+          "triangles": 130,
+          "bounds": [
+            [
+              0.10665,
+              0.29087,
+              -0.09164
+            ],
+            [
+              0.12321,
+              0.30876,
+              -0.08225
+            ]
+          ],
+          "summary": "位于脾脏面前下端、紧邻脾下极的三角形小凹面，直接与结肠左曲（脾曲）及膈结肠韧带接触。",
+          "clinical": "结肠脾曲癌根治术或脾切除术中，过度牵拉膈结肠韧带容易撕裂脾下极被膜引发难控性渗血。"
+        },
+        {
+          "id": "spleen-female:VH_F_hilum_of_spleen",
+          "assetId": "spleen-female@v1.3",
+          "nodeName": "VH_F_hilum_of_spleen",
+          "zh": "脾门",
+          "en": "Hilum of spleen",
+          "la": "Hilum splenicum",
+          "groupId": "hilum",
+          "layer": 3,
+          "uberonId": "UBERON:0001248",
+          "fmaId": "FMA15841",
+          "color": "#B86E7D",
+          "defaultOpacity": 1.0,
+          "triangles": 1506,
+          "bounds": [
+            [
+              0.05695,
+              0.29669,
+              -0.12513
+            ],
+            [
+              0.10941,
+              0.35911,
+              -0.08728
+            ]
+          ],
+          "summary": "位于脾脏面中央的纵行裂隙，介于脾胃面与脾肾面之间，是脾动脉分支、脾静脉属支、淋巴管及神经进出脾实质的门户，紧邻胰尾末端。",
+          "clinical": "门静脉高压常导致脾门区静脉曲张及侧支循环丰富，脾切除或脾部分切除术中需紧贴脾门二级血管细致处理以防误伤胰尾。"
+        },
+        {
+          "id": "spleen-female:VH_F_renal_surface_of_spleen",
+          "assetId": "spleen-female@v1.3",
+          "nodeName": "VH_F_renal_surface_of_spleen",
+          "zh": "脾肾面",
+          "en": "Renal surface of spleen",
+          "la": "Facies renalis splenis",
+          "groupId": "surface",
+          "layer": 1,
+          "uberonId": "FMA:15839",
+          "fmaId": "",
+          "color": "#73374D",
+          "defaultOpacity": 0.92,
+          "triangles": 792,
+          "bounds": [
+            [
+              0.04078,
+              0.28728,
+              -0.13478
+            ],
+            [
+              0.11156,
+              0.34087,
+              -0.08997
+            ]
+          ],
+          "summary": "位于脾脏面脾门后下方的略凹面，向内下方贴附左肾上极前外侧面及左侧肾上腺，两者之间借脾肾韧带相连。",
+          "clinical": "脾脏与左肾毗邻紧密，超声与CT鉴别左上腹占位时需清晰分辨病变源自脾肾面还是左肾上极。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            0.05563,
+            1.12972,
+            -0.0538
+          ],
+          [
+            0.11387,
+            1.19995,
+            0.04126
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ2562",
+            "partId": "FJ2562",
+            "zh": "脾动脉",
+            "en": "Splenic artery",
+            "la": "Arteria splenica",
+            "fmaId": "FMA14773",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+          },
+          {
+            "id": "atlas:FJ3420",
+            "partId": "FJ3420",
+            "zh": "脾动脉",
+            "en": "Splenic artery",
+            "la": "Arteria splenica",
+            "fmaId": "FMA14773",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+          },
+          {
+            "id": "atlas:FJ3544",
+            "partId": "FJ3544",
+            "zh": "脾动脉",
+            "en": "Splenic artery",
+            "la": "Arteria splenica",
+            "fmaId": "FMA14773",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+          },
+          {
+            "id": "atlas:FJ3640",
+            "partId": "FJ3640",
+            "zh": "脾动脉",
+            "en": "Splenic artery",
+            "la": "Arteria splenica",
+            "fmaId": "FMA14773",
+            "groupId": "overlay_artery",
+            "layer": 3,
+            "color": "#d64e44",
+            "defaultOpacity": 1.0,
+            "summary": "脾动脉起自腹腔干，沿胰上缘迂曲左行至脾门分为终末脾段动脉分支，为脾实质提供富氧血供。",
+            "clinical": "脾动脉迂曲粗大，易发生脾动脉瘤；外伤性脾破裂行介入栓塞术（SAE）即以脾动脉主干或分支为靶点。"
+          },
+          {
+            "id": "atlas:FJ3641",
+            "partId": "FJ3641",
+            "zh": "脾静脉",
+            "en": "Splenic vein",
+            "la": "Vena splenica",
+            "fmaId": "FMA14331",
+            "groupId": "overlay_vein",
+            "layer": 3,
+            "color": "#4f83b8",
+            "defaultOpacity": 1.0,
+            "summary": "脾静脉自脾门出脾后沿胰后方右行，与肠系膜上静脉汇合构成肝门静脉主干。",
+            "clinical": "胰腺炎或胰体尾肿瘤压迫脾静脉可导致区域性（左侧）门静脉高压与孤立性胃底静脉曲张。"
+          }
+        ]
+      }
+    }
+  ],
+  "deepPresetLabelZh": "脾动静脉与脾门"
+}

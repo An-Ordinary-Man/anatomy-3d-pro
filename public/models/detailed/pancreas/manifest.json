@@ -1,0 +1,498 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pancreas",
+  "mode": "standalone-glb",
+  "titleZh": "胰腺与胰管精细解剖",
+  "titleEn": "Detailed Pancreas & Duct Anatomy",
+  "subtitleZh": "胰头 · 胰颈 · 胰体 · 胰尾 · 钩突 · 主胰管与胰管树（外分泌道）",
+  "system": "digestive",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ1895",
+    "FJ1896",
+    "FJ2629",
+    "FJ2630"
+  ],
+  "triggerConceptIds": [
+    "FMA7198"
+  ],
+  "groups": [
+    {
+      "id": "region",
+      "zh": "胰腺分区",
+      "en": "Region",
+      "layer": 2,
+      "color": "#D9B26B"
+    },
+    {
+      "id": "overlay_duct",
+      "zh": "外分泌导管系统（胆道 / 胰管）",
+      "en": "Exocrine Ductal System",
+      "layer": 3,
+      "color": "#6aa86e"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 胰腺",
+      "labelEn": "Male · Pancreas",
+      "totalBytes": 2110316,
+      "meshCount": 5,
+      "focusBounds": [
+        [
+          -0.03409,
+          0.30359,
+          -0.03252
+        ],
+        [
+          0.07734,
+          0.3756,
+          0.0511
+        ]
+      ],
+      "assets": [
+        {
+          "id": "pancreas-male@v1.3",
+          "role": "pancreas",
+          "slug": "pancreas-male",
+          "version": "v1.3",
+          "file": "3d-vh-m-pancreas.glb",
+          "bytes": 2110316,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/pancreas-male/v1.3/assets/3d-vh-m-pancreas.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/pancreas-male/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: pancreas-male v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "pancreas-male:VH_M_body_of_pancreas",
+          "assetId": "pancreas-male@v1.3",
+          "nodeName": "VH_M_body_of_pancreas",
+          "zh": "胰体",
+          "en": "Body of pancreas",
+          "la": "Corpus pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "UBERON:0001150",
+          "fmaId": "FMA14518",
+          "color": "#D9B26B",
+          "defaultOpacity": 1.0,
+          "triangles": 12807,
+          "bounds": [
+            [
+              -0.00538,
+              0.33137,
+              0.00338
+            ],
+            [
+              0.045,
+              0.3695,
+              0.04893
+            ]
+          ],
+          "summary": "位于胰颈与胰尾之间、横过第1腰椎与腹主动脉前方的三棱柱形实质部分，前面隔网膜囊与胃后壁相邻，后面紧贴脾静脉、左肾上腺及左肾。",
+          "clinical": "胰体癌早期症状隐匿，肿瘤向后侵犯腹腔神经丛时可引起顽固性上腹及腰背部放射痛。"
+        },
+        {
+          "id": "pancreas-male:VH_M_tail_of_pancreas",
+          "assetId": "pancreas-male@v1.3",
+          "nodeName": "VH_M_tail_of_pancreas",
+          "zh": "胰尾",
+          "en": "Tail of pancreas",
+          "la": "Cauda pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "UBERON:0001151",
+          "fmaId": "FMA14519",
+          "color": "#CCA258",
+          "defaultOpacity": 1.0,
+          "triangles": 19539,
+          "bounds": [
+            [
+              0.0247,
+              0.34055,
+              -0.03252
+            ],
+            [
+              0.07734,
+              0.3756,
+              0.0172
+            ]
+          ],
+          "summary": "胰腺最左侧逐渐变细的末端，走行于脾肾韧带两层腹膜之间并直抵脾门，胰岛分布密度在胰尾相对较高，与脾动静脉紧密伴行。",
+          "clinical": "脾切除术结扎脾蒂时易误伤紧贴脾门的胰尾导致术后胰瘘；胰体尾切除术则需评估是否保留脾脏血管（Kimura法）。"
+        },
+        {
+          "id": "pancreas-male:VH_M_head_of_pancreas",
+          "assetId": "pancreas-male@v1.3",
+          "nodeName": "VH_M_head_of_pancreas",
+          "zh": "胰头",
+          "en": "Head of pancreas",
+          "la": "Caput pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "UBERON:0001069",
+          "fmaId": "FMA10468",
+          "color": "#E0BA74",
+          "defaultOpacity": 1.0,
+          "triangles": 4617,
+          "bounds": [
+            [
+              -0.03409,
+              0.30633,
+              0.00841
+            ],
+            [
+              0.0084,
+              0.35395,
+              0.0511
+            ]
+          ],
+          "summary": "胰腺右端最宽大肥厚的部分，被十二指肠“C”形肠袢紧密环抱，后方紧贴下腔静脉与右肾静脉，胆总管下段常行经胰头后沟或穿行实质内。",
+          "clinical": "胰头癌占胰腺癌大多数，因早期压迫胆总管下段常以无痛性进行性阻塞性黄疸为首发表现。"
+        },
+        {
+          "id": "pancreas-male:VH_M_neck_of_pancreas",
+          "assetId": "pancreas-male@v1.3",
+          "nodeName": "VH_M_neck_of_pancreas",
+          "zh": "胰颈",
+          "en": "Neck of pancreas",
+          "la": "Collum pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "FMA:14517",
+          "fmaId": "",
+          "color": "#E6C584",
+          "defaultOpacity": 1.0,
+          "triangles": 765,
+          "bounds": [
+            [
+              -0.01348,
+              0.32924,
+              0.02436
+            ],
+            [
+              0.00609,
+              0.35763,
+              0.05104
+            ]
+          ],
+          "summary": "连接胰头与胰体的狭短过渡部，宽约2厘米，其后面有肠系膜上静脉与脾静脉汇合成肝门静脉的浅沟。胰颈前方覆以腹膜，毗邻胃幽门部。",
+          "clinical": "胰十二指肠切除术（Whipple手术）中常沿胰颈后方门静脉前方间隙建立隧道并离断胰腺，侵犯门静脉是术前评估可切除性的关键。"
+        },
+        {
+          "id": "pancreas-male:VH_M_uncinate_process_of_the_pancreas",
+          "assetId": "pancreas-male@v1.3",
+          "nodeName": "VH_M_uncinate_process_of_the_pancreas",
+          "zh": "胰钩突",
+          "en": "Uncinate process of pancreas",
+          "la": "Processus uncinatus pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "UBERON:0010373",
+          "fmaId": "FMA15857",
+          "color": "#D1A85F",
+          "defaultOpacity": 1.0,
+          "triangles": 1202,
+          "bounds": [
+            [
+              -0.02738,
+              0.30359,
+              0.00877
+            ],
+            [
+              0.00389,
+              0.32148,
+              0.04251
+            ]
+          ],
+          "summary": "由胰头下份向左后方延伸形成的钩状突起，穿行于肠系膜上动静脉后方与腹主动脉、下腔静脉前方之间，表面血供丰富并邻近肠系膜上动脉神经丛。",
+          "clinical": "胰头钩突部肿瘤因紧贴肠系膜上动脉（SMA），完整切除钩突系膜并确保SMA切缘阴性是胰十二指肠切除术最具技术挑战的步骤。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            -0.05671,
+            1.08247,
+            -0.00459
+          ],
+          [
+            0.07267,
+            1.15621,
+            0.04638
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ1896",
+            "partId": "FJ1896",
+            "zh": "胰管",
+            "en": "Pancreatic duct",
+            "la": "Ductus pancreaticus",
+            "fmaId": "FMA10419",
+            "groupId": "overlay_duct",
+            "layer": 3,
+            "color": "#6aa86e",
+            "defaultOpacity": 1.0,
+            "summary": "胰管系统（主胰管 Wirsung 管及分支树）属胰腺外分泌管道，收集胰腺腺泡分泌的胰液并经十二指肠大乳头排入十二指肠。",
+            "clinical": "胆总管下端或壶腹部结石/肿瘤阻塞胰管开口时，可诱发急性胆源性胰腺炎或胰管扩张（双管征）。"
+          },
+          {
+            "id": "atlas:FJ2630",
+            "partId": "FJ2630",
+            "zh": "胰管树",
+            "en": "Pancreatic duct tree",
+            "la": "",
+            "fmaId": "FMA63103",
+            "groupId": "overlay_duct",
+            "layer": 3,
+            "color": "#6aa86e",
+            "defaultOpacity": 1.0,
+            "summary": "胰管系统（主胰管 Wirsung 管及分支树）属胰腺外分泌管道，收集胰腺腺泡分泌的胰液并经十二指肠大乳头排入十二指肠。",
+            "clinical": "胆总管下端或壶腹部结石/肿瘤阻塞胰管开口时，可诱发急性胆源性胰腺炎或胰管扩张（双管征）。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 胰腺",
+      "labelEn": "Female · Pancreas",
+      "totalBytes": 714832,
+      "meshCount": 5,
+      "focusBounds": [
+        [
+          -0.05395,
+          0.23754,
+          -0.11209
+        ],
+        [
+          0.11808,
+          0.29408,
+          -0.02772
+        ]
+      ],
+      "assets": [
+        {
+          "id": "pancreas-female@v1.3",
+          "role": "pancreas",
+          "slug": "pancreas-female",
+          "version": "v1.3",
+          "file": "3d-vh-f-pancreas.glb",
+          "bytes": 714832,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/pancreas-female/v1.3/assets/3d-vh-f-pancreas.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/pancreas-female/v1.3/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: pancreas-female v1.3, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "pancreas-female:VH_F_tail_of_pancreas",
+          "assetId": "pancreas-female@v1.3",
+          "nodeName": "VH_F_tail_of_pancreas",
+          "zh": "胰尾",
+          "en": "Tail of pancreas",
+          "la": "Cauda pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "UBERON:0001151",
+          "fmaId": "FMA14519",
+          "color": "#CCA258",
+          "defaultOpacity": 1.0,
+          "triangles": 3997,
+          "bounds": [
+            [
+              0.04201,
+              0.24882,
+              -0.11209
+            ],
+            [
+              0.11808,
+              0.28827,
+              -0.04987
+            ]
+          ],
+          "summary": "胰腺最左侧逐渐变细的末端，走行于脾肾韧带两层腹膜之间并直抵脾门，胰岛分布密度在胰尾相对较高，与脾动静脉紧密伴行。",
+          "clinical": "脾切除术结扎脾蒂时易误伤紧贴脾门的胰尾导致术后胰瘘；胰体尾切除术则需评估是否保留脾脏血管（Kimura法）。"
+        },
+        {
+          "id": "pancreas-female:VH_F_body_of_pancreas",
+          "assetId": "pancreas-female@v1.3",
+          "nodeName": "VH_F_body_of_pancreas",
+          "zh": "胰体",
+          "en": "Body of pancreas",
+          "la": "Corpus pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "UBERON:0001150",
+          "fmaId": "FMA14518",
+          "color": "#D9B26B",
+          "defaultOpacity": 1.0,
+          "triangles": 3595,
+          "bounds": [
+            [
+              -0.01058,
+              0.25183,
+              -0.07603
+            ],
+            [
+              0.05372,
+              0.29408,
+              -0.02772
+            ]
+          ],
+          "summary": "位于胰颈与胰尾之间、横过第1腰椎与腹主动脉前方的三棱柱形实质部分，前面隔网膜囊与胃后壁相邻，后面紧贴脾静脉、左肾上腺及左肾。",
+          "clinical": "胰体癌早期症状隐匿，肿瘤向后侵犯腹腔神经丛时可引起顽固性上腹及腰背部放射痛。"
+        },
+        {
+          "id": "pancreas-female:VH_F_ucinate_process1",
+          "assetId": "pancreas-female@v1.3",
+          "nodeName": "VH_F_ucinate_process1",
+          "zh": "胰钩突",
+          "en": "Uncinate process of pancreas",
+          "la": "Processus uncinatus pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "UBERON:0010373",
+          "fmaId": "FMA15857",
+          "color": "#D1A85F",
+          "defaultOpacity": 1.0,
+          "triangles": 831,
+          "bounds": [
+            [
+              -0.04023,
+              0.23754,
+              -0.06941
+            ],
+            [
+              -0.00081,
+              0.25932,
+              -0.04677
+            ]
+          ],
+          "summary": "由胰头下份向左后方延伸形成的钩状突起，穿行于肠系膜上动静脉后方与腹主动脉、下腔静脉前方之间，表面血供丰富并邻近肠系膜上动脉神经丛。",
+          "clinical": "胰头钩突部肿瘤因紧贴肠系膜上动脉（SMA），完整切除钩突系膜并确保SMA切缘阴性是胰十二指肠切除术最具技术挑战的步骤。"
+        },
+        {
+          "id": "pancreas-female:VH_F_head_of_pancreas",
+          "assetId": "pancreas-female@v1.3",
+          "nodeName": "VH_F_head_of_pancreas",
+          "zh": "胰头",
+          "en": "Head of pancreas",
+          "la": "Caput pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "UBERON:0001069",
+          "fmaId": "FMA10468",
+          "color": "#E0BA74",
+          "defaultOpacity": 1.0,
+          "triangles": 3733,
+          "bounds": [
+            [
+              -0.05395,
+              0.24867,
+              -0.07959
+            ],
+            [
+              -1e-05,
+              0.29272,
+              -0.0392
+            ]
+          ],
+          "summary": "胰腺右端最宽大肥厚的部分，被十二指肠“C”形肠袢紧密环抱，后方紧贴下腔静脉与右肾静脉，胆总管下段常行经胰头后沟或穿行实质内。",
+          "clinical": "胰头癌占胰腺癌大多数，因早期压迫胆总管下段常以无痛性进行性阻塞性黄疸为首发表现。"
+        },
+        {
+          "id": "pancreas-female:VH_F_neck_of_pancreas",
+          "assetId": "pancreas-female@v1.3",
+          "nodeName": "VH_F_neck_of_pancreas",
+          "zh": "胰颈",
+          "en": "Neck of pancreas",
+          "la": "Collum pancreatis",
+          "groupId": "region",
+          "layer": 2,
+          "uberonId": "FMA:14517",
+          "fmaId": "",
+          "color": "#E6C584",
+          "defaultOpacity": 1.0,
+          "triangles": 738,
+          "bounds": [
+            [
+              -0.0202,
+              0.25774,
+              -0.0529
+            ],
+            [
+              0.0013,
+              0.28177,
+              -0.03426
+            ]
+          ],
+          "summary": "连接胰头与胰体的狭短过渡部，宽约2厘米，其后面有肠系膜上静脉与脾静脉汇合成肝门静脉的浅沟。胰颈前方覆以腹膜，毗邻胃幽门部。",
+          "clinical": "胰十二指肠切除术（Whipple手术）中常沿胰颈后方门静脉前方间隙建立隧道并离断胰腺，侵犯门静脉是术前评估可切除性的关键。"
+        }
+      ],
+      "atlasOverlay": {
+        "sourceBounds": [
+          [
+            -0.05671,
+            1.08247,
+            -0.00459
+          ],
+          [
+            0.07267,
+            1.15621,
+            0.04638
+          ]
+        ],
+        "parts": [
+          {
+            "id": "atlas:FJ1896",
+            "partId": "FJ1896",
+            "zh": "胰管",
+            "en": "Pancreatic duct",
+            "la": "Ductus pancreaticus",
+            "fmaId": "FMA10419",
+            "groupId": "overlay_duct",
+            "layer": 3,
+            "color": "#6aa86e",
+            "defaultOpacity": 1.0,
+            "summary": "胰管系统（主胰管 Wirsung 管及分支树）属胰腺外分泌管道，收集胰腺腺泡分泌的胰液并经十二指肠大乳头排入十二指肠。",
+            "clinical": "胆总管下端或壶腹部结石/肿瘤阻塞胰管开口时，可诱发急性胆源性胰腺炎或胰管扩张（双管征）。"
+          },
+          {
+            "id": "atlas:FJ2630",
+            "partId": "FJ2630",
+            "zh": "胰管树",
+            "en": "Pancreatic duct tree",
+            "la": "",
+            "fmaId": "FMA63103",
+            "groupId": "overlay_duct",
+            "layer": 3,
+            "color": "#6aa86e",
+            "defaultOpacity": 1.0,
+            "summary": "胰管系统（主胰管 Wirsung 管及分支树）属胰腺外分泌管道，收集胰腺腺泡分泌的胰液并经十二指肠大乳头排入十二指肠。",
+            "clinical": "胆总管下端或壶腹部结石/肿瘤阻塞胰管开口时，可诱发急性胆源性胰腺炎或胰管扩张（双管征）。"
+          }
+        ]
+      }
+    }
+  ],
+  "deepPresetLabelZh": "胰管外分泌道"
+}

@@ -533,6 +533,36 @@ h1 .edition{font-family:inherit;font-weight:500;font-size:10px;letter-spacing:.0
   margin-top: 0;
   margin-bottom: 12px;
 }
+.member-list .selected-member-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid #18253618;
+  background: #f5f7f9;
+  color: #20242b;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.member-list .selected-member-toggle:hover {
+  background: #eaf0f4;
+  border-color: #1825362e;
+}
+.selected-member-toggle-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.selected-member-toggle-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: #5b6b7a;
+}
 .selected-member-row .selected-member-pick {
   flex: 1 1 auto;
   width: auto;

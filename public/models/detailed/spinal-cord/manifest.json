@@ -1,0 +1,1842 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "spinal-cord",
+  "mode": "standalone-glb",
+  "titleZh": "脊髓全节段（C1–Co1）精细解剖",
+  "titleEn": "Detailed Spinal Cord Segments (C1–Co1)",
+  "subtitleZh": "颈髓 C1–C8 · 胸髓 T1–T12 · 腰髓 L1–L5 · 骶髓 S1–S5 · 尾髓 Co1",
+  "system": "nervous",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ1737"
+  ],
+  "triggerConceptIds": [
+    "FMA7647"
+  ],
+  "groups": [
+    {
+      "id": "cervical",
+      "zh": "颈髓节段",
+      "en": "Cervical",
+      "layer": 2,
+      "color": "#E8C974"
+    },
+    {
+      "id": "lumbar",
+      "zh": "腰髓节段",
+      "en": "Lumbar",
+      "layer": 2,
+      "color": "#D9A758"
+    },
+    {
+      "id": "sacral",
+      "zh": "骶髓节段",
+      "en": "Sacral",
+      "layer": 2,
+      "color": "#CF9650"
+    },
+    {
+      "id": "thoracic",
+      "zh": "胸髓节段",
+      "en": "Thoracic",
+      "layer": 2,
+      "color": "#E0B866"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 脊髓节段",
+      "labelEn": "Male · Spinal Cord",
+      "totalBytes": 490652,
+      "meshCount": 30,
+      "focusBounds": [
+        [
+          -0.01356,
+          0.28449,
+          -0.08152
+        ],
+        [
+          0.00715,
+          0.74968,
+          -0.00189
+        ]
+      ],
+      "assets": [
+        {
+          "id": "spinal-cord-male@v1.1",
+          "role": "spinal-cord",
+          "slug": "spinal-cord-male",
+          "version": "v1.1",
+          "file": "3d-vh-m-spinal-cord.glb",
+          "bytes": 490652,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/spinal-cord-male/v1.1/assets/3d-vh-m-spinal-cord.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/spinal-cord-male/v1.1/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: spinal-cord-male v1.1, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "spinal-cord-male:VH_M_C1_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_C1_segment_of_cervical_spinal_cord",
+          "zh": "第1颈髓节段（C1）",
+          "en": "C1 segment of cervical spinal cord",
+          "la": "Segmentum cervicale I medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006469",
+          "fmaId": "FMA71179",
+          "color": "#E8C974",
+          "defaultOpacity": 0.98,
+          "triangles": 718,
+          "bounds": [
+            [
+              -0.0099,
+              0.74414,
+              -0.01346
+            ],
+            [
+              0.00388,
+              0.74968,
+              -0.0023
+            ]
+          ],
+          "summary": "脊髓最上端节段，紧接延髓下端，位于枕骨大孔与寰椎水平，发出第1对颈神经主要支配枕下肌群，几乎无皮节分布。",
+          "clinical": "C1高颈髓损伤常累及呼吸中枢下行通路与四肢全部运动感觉，可迅速导致呼吸骤停，危及生命。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_C2_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_C2_segment_of_cervical_spinal_cord",
+          "zh": "第2颈髓节段（C2）",
+          "en": "C2 segment of cervical spinal cord",
+          "la": "Segmentum cervicale II medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006489",
+          "fmaId": "FMA71180",
+          "color": "#DCB960",
+          "defaultOpacity": 0.98,
+          "triangles": 210,
+          "bounds": [
+            [
+              -0.00946,
+              0.73774,
+              -0.01338
+            ],
+            [
+              0.00312,
+              0.74628,
+              -0.0023
+            ]
+          ],
+          "summary": "位于枢椎水平的高颈髓节段，发出第2对颈神经（含枕大神经），主司枕部头皮感觉及部分颈深肌运动。",
+          "clinical": "寰枢椎脱位或齿状突骨折可压迫C2节段引起高位截瘫；C2神经根受压常表现为枕大神经痛。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_C3_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_C3_segment_of_cervical_spinal_cord",
+          "zh": "第3颈髓节段（C3）",
+          "en": "C3 segment of cervical spinal cord",
+          "la": "Segmentum cervicale III medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006488",
+          "fmaId": "FMA71181",
+          "color": "#E8C974",
+          "defaultOpacity": 0.98,
+          "triangles": 534,
+          "bounds": [
+            [
+              -0.01065,
+              0.72201,
+              -0.01287
+            ],
+            [
+              0.00241,
+              0.74021,
+              -0.00189
+            ]
+          ],
+          "summary": "参与构成颈丛并贡献膈神经上根的颈髓节段，感觉皮节分布于枕下部及颈外侧区。",
+          "clinical": "C3及以上完全性脊髓损伤因膈神经核心节段受损，患者通常需长期依赖机械通气维持呼吸。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_C4_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_C4_segment_of_cervical_spinal_cord",
+          "zh": "第4颈髓节段（C4）",
+          "en": "C4 segment of cervical spinal cord",
+          "la": "Segmentum cervicale IV medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006490",
+          "fmaId": "FMA71182",
+          "color": "#DCB960",
+          "defaultOpacity": 0.98,
+          "triangles": 460,
+          "bounds": [
+            [
+              -0.01085,
+              0.70612,
+              -0.01394
+            ],
+            [
+              0.00115,
+              0.72446,
+              -0.00375
+            ]
+          ],
+          "summary": "膈神经（C3–C5）最主要的起源节段，支配膈肌与斜方肌上部，感觉皮节覆盖肩峰及锁骨上区。",
+          "clinical": "C4水平损伤常导致膈肌麻痹与四肢瘫痪，急诊脊柱创伤评估时肩部感觉检查可快速定位C4皮节。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_C5_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_C5_segment_of_cervical_spinal_cord",
+          "zh": "第5颈髓节段（C5）",
+          "en": "C5 segment of cervical spinal cord",
+          "la": "Segmentum cervicale V medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006491",
+          "fmaId": "FMA71183",
+          "color": "#E8C974",
+          "defaultOpacity": 0.98,
+          "triangles": 586,
+          "bounds": [
+            [
+              -0.01079,
+              0.68882,
+              -0.01551
+            ],
+            [
+              0.00251,
+              0.71041,
+              -0.00517
+            ]
+          ],
+          "summary": "颈膨大起始节段及臂丛上干主要来源，支配三角肌、肱二头肌并参与构成膈神经，皮节位于上臂外侧。",
+          "clinical": "C4–C5椎间盘突出压迫C5神经根可致肩外展及屈肘无力，并伴肱二头肌反射减弱。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_C6_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_C6_segment_of_cervical_spinal_cord",
+          "zh": "第6颈髓节段（C6）",
+          "en": "C6 segment of cervical spinal cord",
+          "la": "Segmentum cervicale VI medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006492",
+          "fmaId": "FMA71184",
+          "color": "#DCB960",
+          "defaultOpacity": 0.98,
+          "triangles": 516,
+          "bounds": [
+            [
+              -0.01088,
+              0.67383,
+              -0.0164
+            ],
+            [
+              0.0026,
+              0.6911,
+              -0.00516
+            ]
+          ],
+          "summary": "位于颈膨大中部的颈髓节段，发出的神经纤维主要支配伸腕肌与肱桡肌，感觉皮节分布于前臂外侧及拇指。",
+          "clinical": "C5–C6是颈椎病最高发节段，C6受损表现为拇指麻木、伸腕无力及肱桡肌反射减退。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_C7_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_C7_segment_of_cervical_spinal_cord",
+          "zh": "第7颈髓节段（C7）",
+          "en": "C7 segment of cervical spinal cord",
+          "la": "Segmentum cervicale VII medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006493",
+          "fmaId": "FMA71185",
+          "color": "#E8C974",
+          "defaultOpacity": 0.98,
+          "triangles": 416,
+          "bounds": [
+            [
+              -0.01068,
+              0.66106,
+              -0.01907
+            ],
+            [
+              0.00224,
+              0.67552,
+              -0.00722
+            ]
+          ],
+          "summary": "颈膨大核心节段，构成臂丛中干，主要支配肱三头肌与伸指肌群，感觉皮节以中指为代表。",
+          "clinical": "C6–C7椎间盘突出最常累及C7神经根，典型表现为中指麻木、伸肘无力及肱三头肌反射减弱。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_C8_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_C8_segment_of_cervical_spinal_cord",
+          "zh": "第8颈髓节段（C8）",
+          "en": "C8 segment of cervical spinal cord",
+          "la": "Segmentum cervicale VIII medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006470",
+          "fmaId": "FMA71186",
+          "color": "#DCB960",
+          "defaultOpacity": 0.98,
+          "triangles": 520,
+          "bounds": [
+            [
+              -0.0114,
+              0.64544,
+              -0.0237
+            ],
+            [
+              0.00156,
+              0.66341,
+              -0.01041
+            ]
+          ],
+          "summary": "颈髓最末节段，参与构成臂丛下干，支配屈指深肌及部分手内在肌，皮节分布于前臂尺侧与小指。",
+          "clinical": "C8神经根或颈髓下段病变表现为环小指麻木及握力下降，需与肘管综合征尺神经卡压鉴别。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_first_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_first_thoracic_spinal_cord_segment",
+          "zh": "第1胸髓节段（T1）",
+          "en": "First thoracic spinal cord segment",
+          "la": "Segmentum thoracale I medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006457",
+          "fmaId": "FMA62421",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 524,
+          "bounds": [
+            [
+              -0.01148,
+              0.62972,
+              -0.0297
+            ],
+            [
+              -6e-05,
+              0.64883,
+              -0.01569
+            ]
+          ],
+          "summary": "颈膨大下端与交感神经侧角起始节段，参与臂丛下干支配手内在肌，同时发出支配头面部的交感节前纤维。",
+          "clinical": "T1节段或肺尖肿瘤（Pancoast瘤）累及此神经根可同时引起手内在肌萎缩与同侧Horner综合征。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_second_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_second_thoracic_spinal_cord_segment",
+          "zh": "第2胸髓节段（T2）",
+          "en": "Second thoracic spinal cord segment",
+          "la": "Segmentum thoracale II medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006458",
+          "fmaId": "FMA62422",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 828,
+          "bounds": [
+            [
+              -0.01218,
+              0.60795,
+              -0.04115
+            ],
+            [
+              -0.00112,
+              0.63422,
+              -0.02261
+            ]
+          ],
+          "summary": "上胸髓节段，灰质含中间外侧核发出交感节前纤维，第2胸神经发出肋间臂神经分布于腋窝及上臂内侧皮肤。",
+          "clinical": "乳腺癌腋窝淋巴结清扫术中易损伤T2肋间臂神经，导致上臂内侧麻木或神经病理性疼痛。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_third_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_third_thoracic_spinal_cord_segment",
+          "zh": "第3胸髓节段（T3）",
+          "en": "Third thoracic spinal cord segment",
+          "la": "Segmentum thoracale III medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006459",
+          "fmaId": "FMA71169",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 624,
+          "bounds": [
+            [
+              -0.01298,
+              0.59098,
+              -0.04966
+            ],
+            [
+              -0.00359,
+              0.61126,
+              -0.03451
+            ]
+          ],
+          "summary": "上胸髓节段，支配上部肋间肌并发出心肺交感神经纤维，感觉皮节呈带状环绕上胸部。",
+          "clinical": "手汗症微创胸腔镜交感神经链切断术常选择T3或T4交感神经节水平以获得理想止汗效果。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_fourth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_fourth_thoracic_spinal_cord_segment",
+          "zh": "第4胸髓节段（T4）",
+          "en": "Fourth thoracic spinal cord segment",
+          "la": "Segmentum thoracale IV medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006452",
+          "fmaId": "FMA71170",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 934,
+          "bounds": [
+            [
+              -0.01332,
+              0.56493,
+              -0.06116
+            ],
+            [
+              -0.00413,
+              0.59393,
+              -0.04341
+            ]
+          ],
+          "summary": "上中胸髓过渡节段，含丰富心交感节前神经元，其感觉皮节呈环状恰好平齐双侧乳头连线水平。",
+          "clinical": "乳头连线是神经查体定位T4感觉平面的经典标志；T4水平脊髓损伤可致以下躯干及双下肢截瘫。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_fifth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_fifth_thoracic_spinal_cord_segment",
+          "zh": "第5胸髓节段（T5）",
+          "en": "Fifth thoracic spinal cord segment",
+          "la": "Segmentum thoracale V medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006453",
+          "fmaId": "FMA71171",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 706,
+          "bounds": [
+            [
+              -0.01356,
+              0.54402,
+              -0.0686
+            ],
+            [
+              -0.00524,
+              0.56845,
+              -0.05521
+            ]
+          ],
+          "summary": "中胸髓节段，支配第5肋间肌并参与构成内脏大神经起始部，感觉皮节位于乳头下方胸壁。",
+          "clinical": "T4–T8中胸髓处于脊髓前后动脉血供的分水岭区，主动脉手术或低血压时最易发生缺血性脊髓梗死。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_sixth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_sixth_thoracic_spinal_cord_segment",
+          "zh": "第6胸髓节段（T6）",
+          "en": "Sixth thoracic spinal cord segment",
+          "la": "Segmentum thoracale VI medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006454",
+          "fmaId": "FMA71172",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 920,
+          "bounds": [
+            [
+              -0.01354,
+              0.51661,
+              -0.07576
+            ],
+            [
+              -0.00515,
+              0.54584,
+              -0.0617
+            ]
+          ],
+          "summary": "中胸髓节段，侧角发出交感纤维经内脏大神经支配上腹腔脏器，感觉皮节对应胸骨剑突水平。",
+          "clinical": "T6及以上脊髓损伤患者因内脏交感反射失去高位抑制，易在膀胱充盈等刺激下突发致命性自主神经反射异常（AD）。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_seventh_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_seventh_thoracic_spinal_cord_segment",
+          "zh": "第7胸髓节段（T7）",
+          "en": "Seventh thoracic spinal cord segment",
+          "la": "Segmentum thoracale VII medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006455",
+          "fmaId": "FMA71173",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 876,
+          "bounds": [
+            [
+              -0.01332,
+              0.49035,
+              -0.08015
+            ],
+            [
+              -0.00398,
+              0.51948,
+              -0.06901
+            ]
+          ],
+          "summary": "中胸髓节段，支配下部肋间肌与腹直肌上部，感觉皮节位于剑突下方及肋弓上缘，参与上腹壁反射弧。",
+          "clinical": "上腹壁反射（T7–T8）消失伴下肢病理征阳性提示胸髓上运动神经元通路受损。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_eighth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_eighth_thoracic_spinal_cord_segment",
+          "zh": "第8胸髓节段（T8）",
+          "en": "Eighth thoracic spinal cord segment",
+          "la": "Segmentum thoracale VIII medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006456",
+          "fmaId": "FMA71174",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 826,
+          "bounds": [
+            [
+              -0.01211,
+              0.46562,
+              -0.08152
+            ],
+            [
+              -0.00226,
+              0.49203,
+              -0.07348
+            ]
+          ],
+          "summary": "中下胸髓节段，支配下肋间肌及上腹壁肌群，侧角交感纤维支配肝、胆、胃等上腹部脏器。",
+          "clinical": "带状疱疹病毒常潜伏于中下胸段背根神经节，复发时沿T8等胸神经皮节呈单侧带状分布并伴剧痛。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_ninth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_ninth_thoracic_spinal_cord_segment",
+          "zh": "第9胸髓节段（T9）",
+          "en": "Ninth thoracic spinal cord segment",
+          "la": "Segmentum thoracale IX medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006465",
+          "fmaId": "FMA71175",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 624,
+          "bounds": [
+            [
+              -0.01033,
+              0.4464,
+              -0.0815
+            ],
+            [
+              -0.00014,
+              0.46786,
+              -0.07444
+            ]
+          ],
+          "summary": "下胸髓节段，发出的脊神经支配上中腹壁肌肉并参与中腹壁反射，内脏交感纤维投射至腹腔神经节。",
+          "clinical": "椎管内肿瘤或胸椎黄韧带骨化压迫下胸髓常表现为双下肢痉挛性截瘫与束带感。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_tenth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_tenth_thoracic_spinal_cord_segment",
+          "zh": "第10胸髓节段（T10）",
+          "en": "Tenth thoracic spinal cord segment",
+          "la": "Segmentum thoracale X medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006466",
+          "fmaId": "FMA71176",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 832,
+          "bounds": [
+            [
+              -0.0088,
+              0.42095,
+              -0.08105
+            ],
+            [
+              0.00149,
+              0.44863,
+              -0.07123
+            ]
+          ],
+          "summary": "下胸髓节段，感觉皮节准确环绕脐部水平，侧角交感纤维支配小肠、阑尾及肾脏、性腺等脏器。",
+          "clinical": "脐水平是临床神经查体及硬膜外麻醉阻滞平面评估T10的经典体表标志；急性阑尾炎早期内脏牵涉痛亦位于T10脐周。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_eleventh_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_eleventh_thoracic_spinal_cord_segment",
+          "zh": "第11胸髓节段（T11）",
+          "en": "Eleventh thoracic spinal cord segment",
+          "la": "Segmentum thoracale XI medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006467",
+          "fmaId": "FMA71177",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 522,
+          "bounds": [
+            [
+              -0.00681,
+              0.40511,
+              -0.07783
+            ],
+            [
+              0.00251,
+              0.42264,
+              -0.06941
+            ]
+          ],
+          "summary": "下胸髓节段，支配下腹壁肌群并参与下腹壁反射（T11–T12），交感纤维经内脏小神经支配结肠与泌尿系。",
+          "clinical": "下胸段脊髓常由Adamkiewicz大前根动脉供血，胸腹主动脉瘤修复术需重点保护以防截瘫。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_twelfth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_twelfth_thoracic_spinal_cord_segment",
+          "zh": "第12胸髓节段（T12）",
+          "en": "Twelfth thoracic spinal cord segment",
+          "la": "Segmentum thoracale XII medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006468",
+          "fmaId": "FMA71178",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 520,
+          "bounds": [
+            [
+              -0.00571,
+              0.38916,
+              -0.07625
+            ],
+            [
+              0.00353,
+              0.40606,
+              -0.06731
+            ]
+          ],
+          "summary": "胸髓最末节段，位于约第9–10胸椎椎体水平，发出肋下神经支配下腹壁肌，感觉皮节覆盖腹股沟韧带上方。",
+          "clinical": "胸腰段（T11–L2椎体）是脊柱骨折最高发区域，常累及T12至腰骶髓导致下肢瘫痪及二便障碍。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_first_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_first_lumbar_spinal_cord_segment",
+          "zh": "第1腰髓节段（L1）",
+          "en": "First lumbar spinal cord segment",
+          "la": "Segmentum lumbale I medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006448",
+          "fmaId": "FMA71187",
+          "color": "#D9A758",
+          "defaultOpacity": 0.98,
+          "triangles": 524,
+          "bounds": [
+            [
+              -0.00477,
+              0.37269,
+              -0.07418
+            ],
+            [
+              0.00456,
+              0.39023,
+              -0.06473
+            ]
+          ],
+          "summary": "腰髓最上节段，参与构成腰丛（髂腹下、髂腹股沟与生殖股神经），皮节分布于腹股沟区，参与提睾反射。",
+          "clinical": "腹股沟疝修补术易损伤L1分支引起腹股沟区麻木痛；L1水平损害可致提睾反射消失。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_second_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_second_lumbar_spinal_cord_segment",
+          "zh": "第2腰髓节段（L2）",
+          "en": "Second lumbar spinal cord segment",
+          "la": "Segmentum lumbale II medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006450",
+          "fmaId": "FMA71188",
+          "color": "#CC984A",
+          "defaultOpacity": 0.98,
+          "triangles": 502,
+          "bounds": [
+            [
+              -0.00432,
+              0.35748,
+              -0.0716
+            ],
+            [
+              0.00572,
+              0.37449,
+              -0.06167
+            ]
+          ],
+          "summary": "腰骶膨大起始节段及脊髓交感侧角最下限，发出的纤维经股神经与闭孔神经支配髂腰肌屈髋，皮节位于大腿前上部。",
+          "clinical": "L2肌节力量检查以屈髋（髂腰肌）为代表，交感节前纤维止于L2水平，其下无交感侧角。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_third_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_third_lumbar_spinal_cord_segment",
+          "zh": "第3腰髓节段（L3）",
+          "en": "Third lumbar spinal cord segment",
+          "la": "Segmentum lumbale III medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006449",
+          "fmaId": "FMA71189",
+          "color": "#D9A758",
+          "defaultOpacity": 0.98,
+          "triangles": 324,
+          "bounds": [
+            [
+              -0.00366,
+              0.34799,
+              -0.06916
+            ],
+            [
+              0.0059,
+              0.36036,
+              -0.05949
+            ]
+          ],
+          "summary": "腰骶膨大核心节段之一，经股神经与闭孔神经支配股四头肌与髋内收肌，感觉皮节覆盖大腿前下部及膝内侧。",
+          "clinical": "L3神经根受压表现为膝前内侧麻木、伸膝无力及膝腱反射减弱，常见于高位腰椎间盘突出。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_fourth_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_fourth_lumbar_spinal_cord_segment",
+          "zh": "第4腰髓节段（L4）",
+          "en": "Fourth lumbar spinal cord segment",
+          "la": "Segmentum lumbale IV medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006451",
+          "fmaId": "FMA71190",
+          "color": "#CC984A",
+          "defaultOpacity": 0.98,
+          "triangles": 312,
+          "bounds": [
+            [
+              -0.00327,
+              0.33853,
+              -0.06676
+            ],
+            [
+              0.00602,
+              0.35078,
+              -0.05708
+            ]
+          ],
+          "summary": "参与腰丛与腰骶干的过渡节段，主要支配胫骨前肌（足背屈）及股四头肌，感觉皮节延伸至小腿前内侧与内踝。",
+          "clinical": "L3–L4或L4–L5椎间盘突出累及L4时，典型体征为内踝感觉减退、足背屈无力及膝腱反射减弱。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_fifth_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_fifth_lumbar_spinal_cord_segment",
+          "zh": "第5腰髓节段（L5）",
+          "en": "Fifth lumbar spinal cord segment",
+          "la": "Segmentum lumbale V medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006447",
+          "fmaId": "FMA71191",
+          "color": "#D9A758",
+          "defaultOpacity": 0.98,
+          "triangles": 318,
+          "bounds": [
+            [
+              -0.00262,
+              0.32756,
+              -0.06456
+            ],
+            [
+              0.00697,
+              0.34055,
+              -0.05497
+            ]
+          ],
+          "summary": "腰髓最末节段，经腰骶干加入骶丛，核心支配踇长伸肌（足踇趾背伸）及臀中肌，皮节位于小腿前外侧与足背内侧。",
+          "clinical": "L4–L5椎间盘突出是最常见的腰突节段之一，压迫L5神经根引起足背及踇趾麻木与踇背伸无力。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_first_sacral_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_first_sacral_spinal_cord_segment",
+          "zh": "第1骶髓节段（S1）",
+          "en": "First sacral spinal cord segment",
+          "la": "Segmentum sacrale I medullae spinalis",
+          "groupId": "sacral",
+          "layer": 2,
+          "uberonId": "UBERON:0006460",
+          "fmaId": "FMA256625",
+          "color": "#CF9650",
+          "defaultOpacity": 0.98,
+          "triangles": 204,
+          "bounds": [
+            [
+              -0.00198,
+              0.3229,
+              -0.06251
+            ],
+            [
+              0.00715,
+              0.33109,
+              -0.05384
+            ]
+          ],
+          "summary": "位于约T12–L1椎体水平脊髓下部的骶髓起始段，构成坐骨神经主要成分，支配小腿三头肌跖屈，皮节分布于足外侧缘与足底。",
+          "clinical": "L5–S1椎间盘突出压迫S1神经根表现为足外侧缘麻木、足跖屈无力及跟腱反射减弱或消失。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_second_sacral_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_second_sacral_spinal_cord_segment",
+          "zh": "第2骶髓节段（S2）",
+          "en": "Second sacral spinal cord segment",
+          "la": "Segmentum sacrale II medullae spinalis",
+          "groupId": "sacral",
+          "layer": 2,
+          "uberonId": "UBERON:0006461",
+          "fmaId": "FMA256627",
+          "color": "#C28742",
+          "defaultOpacity": 0.98,
+          "triangles": 310,
+          "bounds": [
+            [
+              -0.00134,
+              0.31389,
+              -0.06088
+            ],
+            [
+              0.00707,
+              0.3247,
+              -0.05271
+            ]
+          ],
+          "summary": "位于脊髓圆锥上部的骶髓节段，含骶副交感核起始部，参与支配腘绳肌、盆底肌及下肢后侧皮节。",
+          "clinical": "S2–S4骶副交感核是排尿、排便及勃起反射的低级中枢，损伤后可导致神经源性膀胱。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_third_sacral_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_third_sacral_spinal_cord_segment",
+          "zh": "第3骶髓节段（S3）",
+          "en": "Third sacral spinal cord segment",
+          "la": "Segmentum sacrale III medullae spinalis",
+          "groupId": "sacral",
+          "layer": 2,
+          "uberonId": "UBERON:0006462",
+          "fmaId": "FMA256629",
+          "color": "#CF9650",
+          "defaultOpacity": 0.98,
+          "triangles": 314,
+          "bounds": [
+            [
+              0.00011,
+              0.30474,
+              -0.05764
+            ],
+            [
+              0.00656,
+              0.31633,
+              -0.05092
+            ]
+          ],
+          "summary": "位于脊髓圆锥中部的核心节段，富含骶副交感神经元及阴部神经纤维，支配膀胱逼尿肌与会阴括约肌。",
+          "clinical": "S3神经根是骶神经调控（膀胱起搏器）治疗难治性膀胱过度活动症与排尿障碍的首选植入靶点。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_fourth_sacral_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_fourth_sacral_spinal_cord_segment",
+          "zh": "第4骶髓节段（S4）",
+          "en": "Fourth sacral spinal cord segment",
+          "la": "Segmentum sacrale IV medullae spinalis",
+          "groupId": "sacral",
+          "layer": 2,
+          "uberonId": "UBERON:0006463",
+          "fmaId": "FMA256631",
+          "color": "#C28742",
+          "defaultOpacity": 0.98,
+          "triangles": 312,
+          "bounds": [
+            [
+              0.00164,
+              0.29556,
+              -0.05463
+            ],
+            [
+              0.00616,
+              0.30575,
+              -0.04872
+            ]
+          ],
+          "summary": "位于脊髓圆锥下部的节段，参与构成阴部神经与盆内脏神经，支配肛门外括约肌、盆底肌及肛周鞍区皮肤感觉。",
+          "clinical": "脊髓圆锥综合征或马尾综合征累及S4时可出现鞍区麻木、肛门括约肌松弛及大小便失禁，属骨科/神外急症。"
+        },
+        {
+          "id": "spinal-cord-male:VH_M_fifth_sacral_spinal_cord_segment",
+          "assetId": "spinal-cord-male@v1.1",
+          "nodeName": "VH_M_fifth_sacral_spinal_cord_segment",
+          "zh": "第5骶髓节段（S5）",
+          "en": "Fifth sacral spinal cord segment",
+          "la": "Segmentum sacrale V medullae spinalis",
+          "groupId": "sacral",
+          "layer": 2,
+          "uberonId": "UBERON:0006464",
+          "fmaId": "FMA256633",
+          "color": "#CF9650",
+          "defaultOpacity": 0.98,
+          "triangles": 542,
+          "bounds": [
+            [
+              0.00313,
+              0.28449,
+              -0.0512
+            ],
+            [
+              0.00606,
+              0.29646,
+              -0.04544
+            ]
+          ],
+          "summary": "骶髓最末端节段，位于脊髓圆锥尖端（约L1椎体下缘水平），发出第5骶神经支配尾骨肌及肛门紧邻皮肤感觉。",
+          "clinical": "ASIA脊髓损伤分级中，检查S4–S5肛周感觉与肛门自主收缩（骶段保留）是区分完全性与不完全性脊髓损伤的关键标准。"
+        }
+      ]
+    },
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 脊髓节段",
+      "labelEn": "Female · Spinal Cord",
+      "totalBytes": 7657228,
+      "meshCount": 29,
+      "focusBounds": [
+        [
+          -0.01617,
+          0.30195,
+          -0.14568
+        ],
+        [
+          0.00173,
+          0.71077,
+          -0.06378
+        ]
+      ],
+      "assets": [
+        {
+          "id": "spinal-cord-female@v1.1",
+          "role": "spinal-cord",
+          "slug": "spinal-cord-female",
+          "version": "v1.1",
+          "file": "3d-vh-f-spinal-cord.glb",
+          "bytes": 7657228,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/spinal-cord-female/v1.1/assets/3d-vh-f-spinal-cord.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/spinal-cord-female/v1.1/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: spinal-cord-female v1.1, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "spinal-cord-female:VH_F_C1_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_C1_segment_of_cervical_spinal_cord",
+          "zh": "第1颈髓节段（C1）",
+          "en": "C1 segment of cervical spinal cord",
+          "la": "Segmentum cervicale I medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006469",
+          "fmaId": "FMA71179",
+          "color": "#E8C974",
+          "defaultOpacity": 0.98,
+          "triangles": 9996,
+          "bounds": [
+            [
+              -0.01604,
+              0.69838,
+              -0.07502
+            ],
+            [
+              -0.00544,
+              0.71077,
+              -0.06589
+            ]
+          ],
+          "summary": "脊髓最上端节段，紧接延髓下端，位于枕骨大孔与寰椎水平，发出第1对颈神经主要支配枕下肌群，几乎无皮节分布。",
+          "clinical": "C1高颈髓损伤常累及呼吸中枢下行通路与四肢全部运动感觉，可迅速导致呼吸骤停，危及生命。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_C2_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_C2_segment_of_cervical_spinal_cord",
+          "zh": "第2颈髓节段（C2）",
+          "en": "C2 segment of cervical spinal cord",
+          "la": "Segmentum cervicale II medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006489",
+          "fmaId": "FMA71180",
+          "color": "#DCB960",
+          "defaultOpacity": 0.98,
+          "triangles": 10032,
+          "bounds": [
+            [
+              -0.01617,
+              0.68743,
+              -0.07449
+            ],
+            [
+              -0.00598,
+              0.69865,
+              -0.06508
+            ]
+          ],
+          "summary": "位于枢椎水平的高颈髓节段，发出第2对颈神经（含枕大神经），主司枕部头皮感觉及部分颈深肌运动。",
+          "clinical": "寰枢椎脱位或齿状突骨折可压迫C2节段引起高位截瘫；C2神经根受压常表现为枕大神经痛。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_C3_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_C3_segment_of_cervical_spinal_cord",
+          "zh": "第3颈髓节段（C3）",
+          "en": "C3 segment of cervical spinal cord",
+          "la": "Segmentum cervicale III medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006488",
+          "fmaId": "FMA71181",
+          "color": "#E8C974",
+          "defaultOpacity": 0.98,
+          "triangles": 9996,
+          "bounds": [
+            [
+              -0.01608,
+              0.67234,
+              -0.07384
+            ],
+            [
+              -0.00485,
+              0.68753,
+              -0.06382
+            ]
+          ],
+          "summary": "参与构成颈丛并贡献膈神经上根的颈髓节段，感觉皮节分布于枕下部及颈外侧区。",
+          "clinical": "C3及以上完全性脊髓损伤因膈神经核心节段受损，患者通常需长期依赖机械通气维持呼吸。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_C4_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_C4_segment_of_cervical_spinal_cord",
+          "zh": "第4颈髓节段（C4）",
+          "en": "C4 segment of cervical spinal cord",
+          "la": "Segmentum cervicale IV medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006490",
+          "fmaId": "FMA71182",
+          "color": "#DCB960",
+          "defaultOpacity": 0.98,
+          "triangles": 9964,
+          "bounds": [
+            [
+              -0.01512,
+              0.66002,
+              -0.07182
+            ],
+            [
+              -0.00357,
+              0.67243,
+              -0.06378
+            ]
+          ],
+          "summary": "膈神经（C3–C5）最主要的起源节段，支配膈肌与斜方肌上部，感觉皮节覆盖肩峰及锁骨上区。",
+          "clinical": "C4水平损伤常导致膈肌麻痹与四肢瘫痪，急诊脊柱创伤评估时肩部感觉检查可快速定位C4皮节。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_C5_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_C5_segment_of_cervical_spinal_cord",
+          "zh": "第5颈髓节段（C5）",
+          "en": "C5 segment of cervical spinal cord",
+          "la": "Segmentum cervicale V medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006491",
+          "fmaId": "FMA71183",
+          "color": "#E8C974",
+          "defaultOpacity": 0.98,
+          "triangles": 9984,
+          "bounds": [
+            [
+              -0.01294,
+              0.64733,
+              -0.07415
+            ],
+            [
+              -0.00348,
+              0.6607,
+              -0.06488
+            ]
+          ],
+          "summary": "颈膨大起始节段及臂丛上干主要来源，支配三角肌、肱二头肌并参与构成膈神经，皮节位于上臂外侧。",
+          "clinical": "C4–C5椎间盘突出压迫C5神经根可致肩外展及屈肘无力，并伴肱二头肌反射减弱。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_C6_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_C6_segment_of_cervical_spinal_cord",
+          "zh": "第6颈髓节段（C6）",
+          "en": "C6 segment of cervical spinal cord",
+          "la": "Segmentum cervicale VI medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006492",
+          "fmaId": "FMA71184",
+          "color": "#DCB960",
+          "defaultOpacity": 0.98,
+          "triangles": 9964,
+          "bounds": [
+            [
+              -0.0124,
+              0.63621,
+              -0.07959
+            ],
+            [
+              -0.00313,
+              0.65064,
+              -0.06727
+            ]
+          ],
+          "summary": "位于颈膨大中部的颈髓节段，发出的神经纤维主要支配伸腕肌与肱桡肌，感觉皮节分布于前臂外侧及拇指。",
+          "clinical": "C5–C6是颈椎病最高发节段，C6受损表现为拇指麻木、伸腕无力及肱桡肌反射减退。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_C7_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_C7_segment_of_cervical_spinal_cord",
+          "zh": "第7颈髓节段（C7）",
+          "en": "C7 segment of cervical spinal cord",
+          "la": "Segmentum cervicale VII medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006493",
+          "fmaId": "FMA71185",
+          "color": "#E8C974",
+          "defaultOpacity": 0.98,
+          "triangles": 9856,
+          "bounds": [
+            [
+              -0.01236,
+              0.62126,
+              -0.08707
+            ],
+            [
+              -0.0033,
+              0.63967,
+              -0.07238
+            ]
+          ],
+          "summary": "颈膨大核心节段，构成臂丛中干，主要支配肱三头肌与伸指肌群，感觉皮节以中指为代表。",
+          "clinical": "C6–C7椎间盘突出最常累及C7神经根，典型表现为中指麻木、伸肘无力及肱三头肌反射减弱。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_C8_segment_of_cervical_spinal_cord",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_C8_segment_of_cervical_spinal_cord",
+          "zh": "第8颈髓节段（C8）",
+          "en": "C8 segment of cervical spinal cord",
+          "la": "Segmentum cervicale VIII medullae spinalis",
+          "groupId": "cervical",
+          "layer": 2,
+          "uberonId": "UBERON:0006470",
+          "fmaId": "FMA71186",
+          "color": "#DCB960",
+          "defaultOpacity": 0.98,
+          "triangles": 10044,
+          "bounds": [
+            [
+              -0.01229,
+              0.60738,
+              -0.09352
+            ],
+            [
+              -0.0032,
+              0.62454,
+              -0.08023
+            ]
+          ],
+          "summary": "颈髓最末节段，参与构成臂丛下干，支配屈指深肌及部分手内在肌，皮节分布于前臂尺侧与小指。",
+          "clinical": "C8神经根或颈髓下段病变表现为环小指麻木及握力下降，需与肘管综合征尺神经卡压鉴别。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_first_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_first_thoracic_spinal_cord_segment",
+          "zh": "第1胸髓节段（T1）",
+          "en": "First thoracic spinal cord segment",
+          "la": "Segmentum thoracale I medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006457",
+          "fmaId": "FMA62421",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 10004,
+          "bounds": [
+            [
+              -0.01174,
+              0.59025,
+              -0.1019
+            ],
+            [
+              -0.00286,
+              0.61137,
+              -0.08677
+            ]
+          ],
+          "summary": "颈膨大下端与交感神经侧角起始节段，参与臂丛下干支配手内在肌，同时发出支配头面部的交感节前纤维。",
+          "clinical": "T1节段或肺尖肿瘤（Pancoast瘤）累及此神经根可同时引起手内在肌萎缩与同侧Horner综合征。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_second_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_second_thoracic_spinal_cord_segment",
+          "zh": "第2胸髓节段（T2）",
+          "en": "Second thoracic spinal cord segment",
+          "la": "Segmentum thoracale II medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006458",
+          "fmaId": "FMA62422",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 10030,
+          "bounds": [
+            [
+              -0.01111,
+              0.57396,
+              -0.10948
+            ],
+            [
+              -0.00221,
+              0.59361,
+              -0.09487
+            ]
+          ],
+          "summary": "上胸髓节段，灰质含中间外侧核发出交感节前纤维，第2胸神经发出肋间臂神经分布于腋窝及上臂内侧皮肤。",
+          "clinical": "乳腺癌腋窝淋巴结清扫术中易损伤T2肋间臂神经，导致上臂内侧麻木或神经病理性疼痛。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_third_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_third_thoracic_spinal_cord_segment",
+          "zh": "第3胸髓节段（T3）",
+          "en": "Third thoracic spinal cord segment",
+          "la": "Segmentum thoracale III medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006459",
+          "fmaId": "FMA71169",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 9882,
+          "bounds": [
+            [
+              -0.01182,
+              0.55684,
+              -0.11785
+            ],
+            [
+              -0.00209,
+              0.57743,
+              -0.10223
+            ]
+          ],
+          "summary": "上胸髓节段，支配上部肋间肌并发出心肺交感神经纤维，感觉皮节呈带状环绕上胸部。",
+          "clinical": "手汗症微创胸腔镜交感神经链切断术常选择T3或T4交感神经节水平以获得理想止汗效果。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_fourth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_fourth_thoracic_spinal_cord_segment",
+          "zh": "第4胸髓节段（T4）",
+          "en": "Fourth thoracic spinal cord segment",
+          "la": "Segmentum thoracale IV medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006452",
+          "fmaId": "FMA71170",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 10032,
+          "bounds": [
+            [
+              -0.01182,
+              0.53569,
+              -0.12647
+            ],
+            [
+              -0.00089,
+              0.5593,
+              -0.11128
+            ]
+          ],
+          "summary": "上中胸髓过渡节段，含丰富心交感节前神经元，其感觉皮节呈环状恰好平齐双侧乳头连线水平。",
+          "clinical": "乳头连线是神经查体定位T4感觉平面的经典标志；T4水平脊髓损伤可致以下躯干及双下肢截瘫。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_fifth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_fifth_thoracic_spinal_cord_segment",
+          "zh": "第5胸髓节段（T5）",
+          "en": "Fifth thoracic spinal cord segment",
+          "la": "Segmentum thoracale V medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006453",
+          "fmaId": "FMA71171",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 9984,
+          "bounds": [
+            [
+              -0.01145,
+              0.51407,
+              -0.13309
+            ],
+            [
+              -0.00067,
+              0.53747,
+              -0.12007
+            ]
+          ],
+          "summary": "中胸髓节段，支配第5肋间肌并参与构成内脏大神经起始部，感觉皮节位于乳头下方胸壁。",
+          "clinical": "T4–T8中胸髓处于脊髓前后动脉血供的分水岭区，主动脉手术或低血压时最易发生缺血性脊髓梗死。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_seventh_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_seventh_thoracic_spinal_cord_segment",
+          "zh": "第7胸髓节段（T7）",
+          "en": "Seventh thoracic spinal cord segment",
+          "la": "Segmentum thoracale VII medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006455",
+          "fmaId": "FMA71173",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 9984,
+          "bounds": [
+            [
+              -0.01076,
+              0.46752,
+              -0.14192
+            ],
+            [
+              -0.00054,
+              0.48963,
+              -0.13137
+            ]
+          ],
+          "summary": "中胸髓节段，支配下部肋间肌与腹直肌上部，感觉皮节位于剑突下方及肋弓上缘，参与上腹壁反射弧。",
+          "clinical": "上腹壁反射（T7–T8）消失伴下肢病理征阳性提示胸髓上运动神经元通路受损。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_eigth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_eigth_thoracic_spinal_cord_segment",
+          "zh": "第8胸髓节段（T8）",
+          "en": "Eighth thoracic spinal cord segment",
+          "la": "Segmentum thoracale VIII medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006456",
+          "fmaId": "FMA71174",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 10092,
+          "bounds": [
+            [
+              -0.01102,
+              0.44892,
+              -0.14353
+            ],
+            [
+              -0.00121,
+              0.46761,
+              -0.1345
+            ]
+          ],
+          "summary": "中下胸髓节段，支配下肋间肌及上腹壁肌群，侧角交感纤维支配肝、胆、胃等上腹部脏器。",
+          "clinical": "带状疱疹病毒常潜伏于中下胸段背根神经节，复发时沿T8等胸神经皮节呈单侧带状分布并伴剧痛。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_sixth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_sixth_thoracic_spinal_cord_segment",
+          "zh": "第6胸髓节段（T6）",
+          "en": "Sixth thoracic spinal cord segment",
+          "la": "Segmentum thoracale VI medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006454",
+          "fmaId": "FMA71172",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 9940,
+          "bounds": [
+            [
+              -0.01133,
+              0.48897,
+              -0.13817
+            ],
+            [
+              -0.00077,
+              0.51592,
+              -0.12642
+            ]
+          ],
+          "summary": "中胸髓节段，侧角发出交感纤维经内脏大神经支配上腹腔脏器，感觉皮节对应胸骨剑突水平。",
+          "clinical": "T6及以上脊髓损伤患者因内脏交感反射失去高位抑制，易在膀胱充盈等刺激下突发致命性自主神经反射异常（AD）。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_ninth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_ninth_thoracic_spinal_cord_segment",
+          "zh": "第9胸髓节段（T9）",
+          "en": "Ninth thoracic spinal cord segment",
+          "la": "Segmentum thoracale IX medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006465",
+          "fmaId": "FMA71175",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 10010,
+          "bounds": [
+            [
+              -0.01072,
+              0.42591,
+              -0.14441
+            ],
+            [
+              -0.00107,
+              0.44901,
+              -0.13539
+            ]
+          ],
+          "summary": "下胸髓节段，发出的脊神经支配上中腹壁肌肉并参与中腹壁反射，内脏交感纤维投射至腹腔神经节。",
+          "clinical": "椎管内肿瘤或胸椎黄韧带骨化压迫下胸髓常表现为双下肢痉挛性截瘫与束带感。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_tenth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_tenth_thoracic_spinal_cord_segment",
+          "zh": "第10胸髓节段（T10）",
+          "en": "Tenth thoracic spinal cord segment",
+          "la": "Segmentum thoracale X medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006466",
+          "fmaId": "FMA71176",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 10030,
+          "bounds": [
+            [
+              -0.01094,
+              0.40576,
+              -0.14568
+            ],
+            [
+              -0.001,
+              0.42601,
+              -0.13533
+            ]
+          ],
+          "summary": "下胸髓节段，感觉皮节准确环绕脐部水平，侧角交感纤维支配小肠、阑尾及肾脏、性腺等脏器。",
+          "clinical": "脐水平是临床神经查体及硬膜外麻醉阻滞平面评估T10的经典体表标志；急性阑尾炎早期内脏牵涉痛亦位于T10脐周。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_eleventh_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_eleventh_thoracic_spinal_cord_segment",
+          "zh": "第11胸髓节段（T11）",
+          "en": "Eleventh thoracic spinal cord segment",
+          "la": "Segmentum thoracale XI medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006467",
+          "fmaId": "FMA71177",
+          "color": "#E0B866",
+          "defaultOpacity": 0.98,
+          "triangles": 9936,
+          "bounds": [
+            [
+              -0.0104,
+              0.38856,
+              -0.14568
+            ],
+            [
+              0.00051,
+              0.40586,
+              -0.13636
+            ]
+          ],
+          "summary": "下胸髓节段，支配下腹壁肌群并参与下腹壁反射（T11–T12），交感纤维经内脏小神经支配结肠与泌尿系。",
+          "clinical": "下胸段脊髓常由Adamkiewicz大前根动脉供血，胸腹主动脉瘤修复术需重点保护以防截瘫。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_twelfth_thoracic_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_twelfth_thoracic_spinal_cord_segment",
+          "zh": "第12胸髓节段（T12）",
+          "en": "Twelfth thoracic spinal cord segment",
+          "la": "Segmentum thoracale XII medullae spinalis",
+          "groupId": "thoracic",
+          "layer": 2,
+          "uberonId": "UBERON:0006468",
+          "fmaId": "FMA71178",
+          "color": "#D3A854",
+          "defaultOpacity": 0.98,
+          "triangles": 9964,
+          "bounds": [
+            [
+              -0.00917,
+              0.37119,
+              -0.1451
+            ],
+            [
+              0.00156,
+              0.38866,
+              -0.13561
+            ]
+          ],
+          "summary": "胸髓最末节段，位于约第9–10胸椎椎体水平，发出肋下神经支配下腹壁肌，感觉皮节覆盖腹股沟韧带上方。",
+          "clinical": "胸腰段（T11–L2椎体）是脊柱骨折最高发区域，常累及T12至腰骶髓导致下肢瘫痪及二便障碍。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_first_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_first_lumbar_spinal_cord_segment",
+          "zh": "第1腰髓节段（L1）",
+          "en": "First lumbar spinal cord segment",
+          "la": "Segmentum lumbale I medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006448",
+          "fmaId": "FMA71187",
+          "color": "#D9A758",
+          "defaultOpacity": 0.98,
+          "triangles": 9870,
+          "bounds": [
+            [
+              -0.00993,
+              0.35711,
+              -0.14445
+            ],
+            [
+              0.00173,
+              0.3713,
+              -0.13495
+            ]
+          ],
+          "summary": "腰髓最上节段，参与构成腰丛（髂腹下、髂腹股沟与生殖股神经），皮节分布于腹股沟区，参与提睾反射。",
+          "clinical": "腹股沟疝修补术易损伤L1分支引起腹股沟区麻木痛；L1水平损害可致提睾反射消失。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_second_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_second_lumbar_spinal_cord_segment",
+          "zh": "第2腰髓节段（L2）",
+          "en": "Second lumbar spinal cord segment",
+          "la": "Segmentum lumbale II medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006450",
+          "fmaId": "FMA71188",
+          "color": "#CC984A",
+          "defaultOpacity": 0.98,
+          "triangles": 9990,
+          "bounds": [
+            [
+              -0.01018,
+              0.34836,
+              -0.14312
+            ],
+            [
+              0.00172,
+              0.35721,
+              -0.13404
+            ]
+          ],
+          "summary": "腰骶膨大起始节段及脊髓交感侧角最下限，发出的纤维经股神经与闭孔神经支配髂腰肌屈髋，皮节位于大腿前上部。",
+          "clinical": "L2肌节力量检查以屈髋（髂腰肌）为代表，交感节前纤维止于L2水平，其下无交感侧角。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_third_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_third_lumbar_spinal_cord_segment",
+          "zh": "第3腰髓节段（L3）",
+          "en": "Third lumbar spinal cord segment",
+          "la": "Segmentum lumbale III medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006449",
+          "fmaId": "FMA71189",
+          "color": "#D9A758",
+          "defaultOpacity": 0.98,
+          "triangles": 9828,
+          "bounds": [
+            [
+              -0.01021,
+              0.33898,
+              -0.14191
+            ],
+            [
+              0.00147,
+              0.34846,
+              -0.13369
+            ]
+          ],
+          "summary": "腰骶膨大核心节段之一，经股神经与闭孔神经支配股四头肌与髋内收肌，感觉皮节覆盖大腿前下部及膝内侧。",
+          "clinical": "L3神经根受压表现为膝前内侧麻木、伸膝无力及膝腱反射减弱，常见于高位腰椎间盘突出。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_fourth_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_fourth_lumbar_spinal_cord_segment",
+          "zh": "第4腰髓节段（L4）",
+          "en": "Fourth lumbar spinal cord segment",
+          "la": "Segmentum lumbale IV medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006451",
+          "fmaId": "FMA71190",
+          "color": "#CC984A",
+          "defaultOpacity": 0.98,
+          "triangles": 9840,
+          "bounds": [
+            [
+              -0.0092,
+              0.33058,
+              -0.14068
+            ],
+            [
+              0.00084,
+              0.33906,
+              -0.1337
+            ]
+          ],
+          "summary": "参与腰丛与腰骶干的过渡节段，主要支配胫骨前肌（足背屈）及股四头肌，感觉皮节延伸至小腿前内侧与内踝。",
+          "clinical": "L3–L4或L4–L5椎间盘突出累及L4时，典型体征为内踝感觉减退、足背屈无力及膝腱反射减弱。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_fifth_lumbar_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_fifth_lumbar_spinal_cord_segment",
+          "zh": "第5腰髓节段（L5）",
+          "en": "Fifth lumbar spinal cord segment",
+          "la": "Segmentum lumbale V medullae spinalis",
+          "groupId": "lumbar",
+          "layer": 2,
+          "uberonId": "UBERON:0006447",
+          "fmaId": "FMA71191",
+          "color": "#D9A758",
+          "defaultOpacity": 0.98,
+          "triangles": 10008,
+          "bounds": [
+            [
+              -0.00859,
+              0.32467,
+              -0.14018
+            ],
+            [
+              5e-05,
+              0.33066,
+              -0.13374
+            ]
+          ],
+          "summary": "腰髓最末节段，经腰骶干加入骶丛，核心支配踇长伸肌（足踇趾背伸）及臀中肌，皮节位于小腿前外侧与足背内侧。",
+          "clinical": "L4–L5椎间盘突出是最常见的腰突节段之一，压迫L5神经根引起足背及踇趾麻木与踇背伸无力。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_first_sacral_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_first_sacral_spinal_cord_segment",
+          "zh": "第1骶髓节段（S1）",
+          "en": "First sacral spinal cord segment",
+          "la": "Segmentum sacrale I medullae spinalis",
+          "groupId": "sacral",
+          "layer": 2,
+          "uberonId": "UBERON:0006460",
+          "fmaId": "FMA256625",
+          "color": "#CF9650",
+          "defaultOpacity": 0.98,
+          "triangles": 9906,
+          "bounds": [
+            [
+              -0.00813,
+              0.31849,
+              -0.13978
+            ],
+            [
+              -0.00061,
+              0.32474,
+              -0.13383
+            ]
+          ],
+          "summary": "位于约T12–L1椎体水平脊髓下部的骶髓起始段，构成坐骨神经主要成分，支配小腿三头肌跖屈，皮节分布于足外侧缘与足底。",
+          "clinical": "L5–S1椎间盘突出压迫S1神经根表现为足外侧缘麻木、足跖屈无力及跟腱反射减弱或消失。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_second_sacral_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_second_sacral_spinal_cord_segment",
+          "zh": "第2骶髓节段（S2）",
+          "en": "Second sacral spinal cord segment",
+          "la": "Segmentum sacrale II medullae spinalis",
+          "groupId": "sacral",
+          "layer": 2,
+          "uberonId": "UBERON:0006461",
+          "fmaId": "FMA256627",
+          "color": "#C28742",
+          "defaultOpacity": 0.98,
+          "triangles": 10080,
+          "bounds": [
+            [
+              -0.00755,
+              0.31311,
+              -0.13915
+            ],
+            [
+              -0.0013,
+              0.31855,
+              -0.13386
+            ]
+          ],
+          "summary": "位于脊髓圆锥上部的骶髓节段，含骶副交感核起始部，参与支配腘绳肌、盆底肌及下肢后侧皮节。",
+          "clinical": "S2–S4骶副交感核是排尿、排便及勃起反射的低级中枢，损伤后可导致神经源性膀胱。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_third_sacral_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_third_sacral_spinal_cord_segment",
+          "zh": "第3骶髓节段（S3）",
+          "en": "Third sacral spinal cord segment",
+          "la": "Segmentum sacrale III medullae spinalis",
+          "groupId": "sacral",
+          "layer": 2,
+          "uberonId": "UBERON:0006462",
+          "fmaId": "FMA256629",
+          "color": "#CF9650",
+          "defaultOpacity": 0.98,
+          "triangles": 9976,
+          "bounds": [
+            [
+              -0.00714,
+              0.30765,
+              -0.13852
+            ],
+            [
+              -0.00173,
+              0.31316,
+              -0.13378
+            ]
+          ],
+          "summary": "位于脊髓圆锥中部的核心节段，富含骶副交感神经元及阴部神经纤维，支配膀胱逼尿肌与会阴括约肌。",
+          "clinical": "S3神经根是骶神经调控（膀胱起搏器）治疗难治性膀胱过度活动症与排尿障碍的首选植入靶点。"
+        },
+        {
+          "id": "spinal-cord-female:VH_F_fourth_sacral_spinal_cord_segment",
+          "assetId": "spinal-cord-female@v1.1",
+          "nodeName": "VH_F_fourth_sacral_spinal_cord_segment",
+          "zh": "第4骶髓节段（S4）",
+          "en": "Fourth sacral spinal cord segment",
+          "la": "Segmentum sacrale IV medullae spinalis",
+          "groupId": "sacral",
+          "layer": 2,
+          "uberonId": "UBERON:0006463",
+          "fmaId": "FMA256631",
+          "color": "#C28742",
+          "defaultOpacity": 0.98,
+          "triangles": 9690,
+          "bounds": [
+            [
+              -0.00662,
+              0.30195,
+              -0.13767
+            ],
+            [
+              -0.00212,
+              0.30769,
+              -0.13377
+            ]
+          ],
+          "summary": "位于脊髓圆锥下部的节段，参与构成阴部神经与盆内脏神经，支配肛门外括约肌、盆底肌及肛周鞍区皮肤感觉。",
+          "clinical": "脊髓圆锥综合征或马尾综合征累及S4时可出现鞍区麻木、肛门括约肌松弛及大小便失禁，属骨科/神外急症。"
+        }
+      ]
+    }
+  ],
+  "deepPresetLabelZh": "腰骶与尾髓"
+}

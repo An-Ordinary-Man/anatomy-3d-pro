@@ -1,0 +1,596 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mammary",
+  "mode": "whole-body-subtree",
+  "titleZh": "乳腺与乳房结构",
+  "titleEn": "Mammary Gland",
+  "subtitleZh": "乳腺叶 · 主输乳管与输乳窦 · Cooper 悬韧带 · 乳头乳晕与蒙氏结节（女性专属）",
+  "system": "mammary",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "HuBMAP HRA Mammary Gland Reference Organ (CC-BY-4.0) — built-in female subtree",
+  "triggerPartIds": [
+    "HRAF0004",
+    "HRAF0005",
+    "HRAF0006",
+    "HRAF0007",
+    "HRAF0008",
+    "HRAF0009",
+    "HRAF0010",
+    "HRAF0011",
+    "HRAF0012",
+    "HRAF0013",
+    "HRAF0014",
+    "HRAF0015",
+    "HRAF0016",
+    "HRAF0017",
+    "HRAF0018",
+    "HRAF0019"
+  ],
+  "triggerConceptIds": [],
+  "defaultVariantByTrigger": {
+    "HRAF0004": "left",
+    "HRAF0005": "left",
+    "HRAF0006": "left",
+    "HRAF0007": "left",
+    "HRAF0008": "left",
+    "HRAF0009": "left",
+    "HRAF0010": "left",
+    "HRAF0011": "left",
+    "HRAF0012": "right",
+    "HRAF0013": "right",
+    "HRAF0014": "right",
+    "HRAF0015": "right",
+    "HRAF0016": "right",
+    "HRAF0017": "right",
+    "HRAF0018": "right",
+    "HRAF0019": "right"
+  },
+  "deepPresetLabelZh": "输乳管与输乳窦",
+  "groups": [
+    {
+      "id": "adipose",
+      "zh": "乳房脂肪与外轮廓",
+      "en": "Adipose Tissue",
+      "layer": 0,
+      "color": "#eccb9e"
+    },
+    {
+      "id": "surface_ligament",
+      "zh": "乳头乳晕与 Cooper 悬韧带",
+      "en": "Nipple, Areola & Cooper Ligaments",
+      "layer": 1,
+      "color": "#c98b82"
+    },
+    {
+      "id": "lobes",
+      "zh": "乳腺叶（腺体实质）",
+      "en": "Mammary Lobes",
+      "layer": 2,
+      "color": "#d6949e"
+    },
+    {
+      "id": "ducts",
+      "zh": "主输乳管与输乳窦（外分泌道）",
+      "en": "Lactiferous Ducts & Sinuses",
+      "layer": 3,
+      "color": "#e3ba68"
+    }
+  ],
+  "variants": [
+    {
+      "id": "mammary-female-left",
+      "sex": "female",
+      "side": "left",
+      "labelZh": "女性 · 左乳腺",
+      "labelEn": "Female Left Mammary Gland",
+      "totalBytes": 0,
+      "meshCount": 8,
+      "focusBounds": [
+        [
+          0.012,
+          1.19365,
+          0.04241
+        ],
+        [
+          0.13007,
+          1.35542,
+          0.15023
+        ]
+      ],
+      "atlasSource": "female",
+      "assets": [],
+      "nodes": [
+        {
+          "id": "mammary-female-left:HRAF0004",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0004",
+          "zh": "左乳房脂肪组织",
+          "en": "Mammary adipose tissue (left)",
+          "la": "",
+          "groupId": "adipose",
+          "layer": 0,
+          "uberonId": "HRA:fat_L",
+          "fmaId": "HRA:fat_L",
+          "color": "#eccb9e",
+          "defaultOpacity": 0.36,
+          "triangles": 14608,
+          "bounds": [
+            [
+              0.012000000104308128,
+              1.193650484085083,
+              0.04241328313946724
+            ],
+            [
+              0.13006605207920074,
+              1.355419397354126,
+              0.1502290666103363
+            ]
+          ],
+          "summary": "乳房脂肪组织填充于乳腺叶之间，决定乳房外轮廓与柔软度。",
+          "clinical": "乳腺 X 线摄影（钼靶）中脂肪呈低密度透亮影，与致密腺体形成对比。"
+        },
+        {
+          "id": "mammary-female-left:HRAF0005",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0005",
+          "zh": "左乳晕结节（蒙氏结节）",
+          "en": "Areolar tubercles (Montgomery glands) (left)",
+          "la": "",
+          "groupId": "surface_ligament",
+          "layer": 1,
+          "uberonId": "HRA:areolar_tubercles_L",
+          "fmaId": "HRA:areolar_tubercles_L",
+          "color": "#b8746d",
+          "defaultOpacity": 0.95,
+          "triangles": 1016,
+          "bounds": [
+            [
+              0.08653869479894638,
+              1.2253854274749756,
+              0.1306702047586441
+            ],
+            [
+              0.10523224622011185,
+              1.2451214790344238,
+              0.14491888880729675
+            ]
+          ],
+          "summary": "蒙氏结节为乳晕皮下改良皮脂腺，哺乳期分泌脂性物质润滑并保护乳头乳晕皮肤。",
+          "clinical": "妊娠早期蒙氏结节显著增大是早孕常见体征之一。"
+        },
+        {
+          "id": "mammary-female-left:HRAF0006",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0006",
+          "zh": "左乳头",
+          "en": "Nipple (left)",
+          "la": "",
+          "groupId": "surface_ligament",
+          "layer": 1,
+          "uberonId": "HRA:nipple_L",
+          "fmaId": "HRA:nipple_L",
+          "color": "#b56a66",
+          "defaultOpacity": 1.0,
+          "triangles": 2132,
+          "bounds": [
+            [
+              0.09231334179639816,
+              1.2295665740966797,
+              0.13606998324394226
+            ],
+            [
+              0.1013328954577446,
+              1.2389349937438965,
+              0.1435895413160324
+            ]
+          ],
+          "summary": "乳头位于乳晕中央，表面有 15–20 个输乳管开口，富含平滑肌与感觉神经末梢。",
+          "clinical": "乳腺癌侵犯乳头下大导管可致乳头内陷或血性溢液。"
+        },
+        {
+          "id": "mammary-female-left:HRAF0007",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0007",
+          "zh": "左乳晕",
+          "en": "Areola (left)",
+          "la": "",
+          "groupId": "surface_ligament",
+          "layer": 1,
+          "uberonId": "HRA:areola_L",
+          "fmaId": "HRA:areola_L",
+          "color": "#c47d74",
+          "defaultOpacity": 0.92,
+          "triangles": 5232,
+          "bounds": [
+            [
+              0.08443638682365417,
+              1.2235640287399292,
+              0.12875579297542572
+            ],
+            [
+              0.10671397298574448,
+              1.2460880279541016,
+              0.14514511823654175
+            ]
+          ],
+          "summary": "乳晕为环绕乳头的色素沉着环形皮肤区，含平滑肌与蒙氏腺。",
+          "clinical": "Paget 病（湿疹样乳腺癌）常以乳头乳晕区顽固性糜烂结痂起病。"
+        },
+        {
+          "id": "mammary-female-left:HRAF0008",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0008",
+          "zh": "左乳腺叶",
+          "en": "Mammary lobes (left)",
+          "la": "",
+          "groupId": "lobes",
+          "layer": 2,
+          "uberonId": "HRA:mammary_lobes_L",
+          "fmaId": "HRA:mammary_lobes_L",
+          "color": "#d6949e",
+          "defaultOpacity": 0.94,
+          "triangles": 18064,
+          "bounds": [
+            [
+              0.0545286126434803,
+              1.2044960260391235,
+              0.0807284414768219
+            ],
+            [
+              0.12128216028213501,
+              1.3030635118484497,
+              0.14018920063972473
+            ]
+          ],
+          "summary": "每侧乳房由 15–20 个呈放射状排列的乳腺叶组成，各叶由腺泡小叶构成，负责泌乳。",
+          "clinical": "乳腺增生、纤维腺瘤及浸润性导管/小叶癌均起源于乳腺终末导管小叶单位（TDLU）。"
+        },
+        {
+          "id": "mammary-female-left:HRAF0009",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0009",
+          "zh": "左主输乳管",
+          "en": "Main lactiferous ducts (left)",
+          "la": "",
+          "groupId": "ducts",
+          "layer": 3,
+          "uberonId": "HRA:main_lactiferous_ducts_L",
+          "fmaId": "HRA:main_lactiferous_ducts_L",
+          "color": "#e3ba68",
+          "defaultOpacity": 1.0,
+          "triangles": 7645,
+          "bounds": [
+            [
+              0.06449338793754578,
+              1.207152247428894,
+              0.0897773951292038
+            ],
+            [
+              0.11853296309709549,
+              1.2974600791931152,
+              0.14305047690868378
+            ]
+          ],
+          "summary": "主输乳管汇集各乳腺叶分泌的乳汁，呈放射状向乳头集中走行。",
+          "clinical": "乳腺手术切口常以乳头为中心作放射状切开，以减少横断主输乳管。"
+        },
+        {
+          "id": "mammary-female-left:HRAF0010",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0010",
+          "zh": "左输乳窦",
+          "en": "Lactiferous sinuses (left)",
+          "la": "",
+          "groupId": "ducts",
+          "layer": 3,
+          "uberonId": "HRA:main_lactiferous_sinuses_L",
+          "fmaId": "HRA:main_lactiferous_sinuses_L",
+          "color": "#d9a24c",
+          "defaultOpacity": 1.0,
+          "triangles": 3402,
+          "bounds": [
+            [
+              0.08485662937164307,
+              1.2298548221588135,
+              0.1318570077419281
+            ],
+            [
+              0.1021002009510994,
+              1.2393776178359985,
+              0.14306047558784485
+            ]
+          ],
+          "summary": "输乳窦为乳晕深面输乳管末端膨大部，用于哺乳前短暂贮存乳汁。",
+          "clinical": "导管内乳头状瘤好发于乳晕下大导管及输乳窦，常表现为无痛性血性乳头溢液。"
+        },
+        {
+          "id": "mammary-female-left:HRAF0011",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0011",
+          "zh": "左乳房悬韧带（Cooper 韧带）",
+          "en": "Suspensory ligaments of breast (Cooper ligaments) (left)",
+          "la": "",
+          "groupId": "surface_ligament",
+          "layer": 1,
+          "uberonId": "HRA:suspensory_ligaments_L",
+          "fmaId": "HRA:suspensory_ligaments_L",
+          "color": "#dfd2b8",
+          "defaultOpacity": 0.85,
+          "triangles": 9740,
+          "bounds": [
+            [
+              0.05638577789068222,
+              1.2026182413101196,
+              0.07354572415351868
+            ],
+            [
+              0.12067552655935287,
+              1.2685428857803345,
+              0.1398596167564392
+            ]
+          ],
+          "summary": "Cooper 悬韧带起自胸筋膜浅层，穿过乳腺叶附着于真皮，起悬吊固定乳房的作用。",
+          "clinical": "乳腺癌浸润缩短 Cooper 韧带时可牵拉局部皮肤凹陷，形成典型“酒窝征”。"
+        }
+      ]
+    },
+    {
+      "id": "mammary-female-right",
+      "sex": "female",
+      "side": "right",
+      "labelZh": "女性 · 右乳腺",
+      "labelEn": "Female Right Mammary Gland",
+      "totalBytes": 0,
+      "meshCount": 8,
+      "focusBounds": [
+        [
+          -0.12941,
+          1.19591,
+          0.04084
+        ],
+        [
+          -0.012,
+          1.35607,
+          0.14954
+        ]
+      ],
+      "atlasSource": "female",
+      "assets": [],
+      "nodes": [
+        {
+          "id": "mammary-female-right:HRAF0012",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0012",
+          "zh": "右乳房脂肪组织",
+          "en": "Mammary adipose tissue (right)",
+          "la": "",
+          "groupId": "adipose",
+          "layer": 0,
+          "uberonId": "HRA:fat_R",
+          "fmaId": "HRA:fat_R",
+          "color": "#eccb9e",
+          "defaultOpacity": 0.36,
+          "triangles": 82172,
+          "bounds": [
+            [
+              -0.12941238284111023,
+              1.1959096193313599,
+              0.040838830173015594
+            ],
+            [
+              -0.012000000104308128,
+              1.3560738563537598,
+              0.14953532814979553
+            ]
+          ],
+          "summary": "乳房脂肪组织填充于乳腺叶之间，决定乳房外轮廓与柔软度。",
+          "clinical": "乳腺 X 线摄影（钼靶）中脂肪呈低密度透亮影，与致密腺体形成对比。"
+        },
+        {
+          "id": "mammary-female-right:HRAF0013",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0013",
+          "zh": "右乳晕结节（蒙氏结节）",
+          "en": "Areolar tubercles (Montgomery glands) (right)",
+          "la": "",
+          "groupId": "surface_ligament",
+          "layer": 1,
+          "uberonId": "HRA:areolar_tubercles_R",
+          "fmaId": "HRA:areolar_tubercles_R",
+          "color": "#b8746d",
+          "defaultOpacity": 0.95,
+          "triangles": 1016,
+          "bounds": [
+            [
+              -0.1051514595746994,
+              1.2259246110916138,
+              0.13056392967700958
+            ],
+            [
+              -0.08645377308130264,
+              1.2456732988357544,
+              0.1447000652551651
+            ]
+          ],
+          "summary": "蒙氏结节为乳晕皮下改良皮脂腺，哺乳期分泌脂性物质润滑并保护乳头乳晕皮肤。",
+          "clinical": "妊娠早期蒙氏结节显著增大是早孕常见体征之一。"
+        },
+        {
+          "id": "mammary-female-right:HRAF0014",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0014",
+          "zh": "右乳头",
+          "en": "Nipple (right)",
+          "la": "",
+          "groupId": "surface_ligament",
+          "layer": 1,
+          "uberonId": "HRA:nipple_R",
+          "fmaId": "HRA:nipple_R",
+          "color": "#b56a66",
+          "defaultOpacity": 1.0,
+          "triangles": 2133,
+          "bounds": [
+            [
+              -0.10123487561941147,
+              1.230132818222046,
+              0.13595886528491974
+            ],
+            [
+              -0.09223112463951111,
+              1.239518642425537,
+              0.14341771602630615
+            ]
+          ],
+          "summary": "乳头位于乳晕中央，表面有 15–20 个输乳管开口，富含平滑肌与感觉神经末梢。",
+          "clinical": "乳腺癌侵犯乳头下大导管可致乳头内陷或血性溢液。"
+        },
+        {
+          "id": "mammary-female-right:HRAF0015",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0015",
+          "zh": "右乳晕",
+          "en": "Areola (right)",
+          "la": "",
+          "groupId": "surface_ligament",
+          "layer": 1,
+          "uberonId": "HRA:areola_R",
+          "fmaId": "HRA:areola_R",
+          "color": "#c47d74",
+          "defaultOpacity": 0.92,
+          "triangles": 5232,
+          "bounds": [
+            [
+              -0.10664114356040955,
+              1.224108099937439,
+              0.12865708768367767
+            ],
+            [
+              -0.084344781935215,
+              1.2466260194778442,
+              0.1449071764945984
+            ]
+          ],
+          "summary": "乳晕为环绕乳头的色素沉着环形皮肤区，含平滑肌与蒙氏腺。",
+          "clinical": "Paget 病（湿疹样乳腺癌）常以乳头乳晕区顽固性糜烂结痂起病。"
+        },
+        {
+          "id": "mammary-female-right:HRAF0016",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0016",
+          "zh": "右输乳窦",
+          "en": "Lactiferous sinuses (right)",
+          "la": "",
+          "groupId": "ducts",
+          "layer": 3,
+          "uberonId": "HRA:main_lactiferous_sinuses_R",
+          "fmaId": "HRA:main_lactiferous_sinuses_R",
+          "color": "#d9a24c",
+          "defaultOpacity": 1.0,
+          "triangles": 3434,
+          "bounds": [
+            [
+              -0.10202077776193619,
+              1.2319732904434204,
+              0.13193991780281067
+            ],
+            [
+              -0.08477727323770523,
+              1.2414352893829346,
+              0.14278630912303925
+            ]
+          ],
+          "summary": "输乳窦为乳晕深面输乳管末端膨大部，用于哺乳前短暂贮存乳汁。",
+          "clinical": "导管内乳头状瘤好发于乳晕下大导管及输乳窦，常表现为无痛性血性乳头溢液。"
+        },
+        {
+          "id": "mammary-female-right:HRAF0017",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0017",
+          "zh": "右主输乳管",
+          "en": "Main lactiferous ducts (right)",
+          "la": "",
+          "groupId": "ducts",
+          "layer": 3,
+          "uberonId": "HRA:main_lactiferous_ducts_R",
+          "fmaId": "HRA:main_lactiferous_ducts_R",
+          "color": "#e3ba68",
+          "defaultOpacity": 1.0,
+          "triangles": 7624,
+          "bounds": [
+            [
+              -0.11849930137395859,
+              1.2089029550552368,
+              0.08857107907533646
+            ],
+            [
+              -0.06444543600082397,
+              1.2990394830703735,
+              0.14297814667224884
+            ]
+          ],
+          "summary": "主输乳管汇集各乳腺叶分泌的乳汁，呈放射状向乳头集中走行。",
+          "clinical": "乳腺手术切口常以乳头为中心作放射状切开，以减少横断主输乳管。"
+        },
+        {
+          "id": "mammary-female-right:HRAF0018",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0018",
+          "zh": "右乳腺叶",
+          "en": "Mammary lobes (right)",
+          "la": "",
+          "groupId": "lobes",
+          "layer": 2,
+          "uberonId": "HRA:mammary_lobes_R",
+          "fmaId": "HRA:mammary_lobes_R",
+          "color": "#d6949e",
+          "defaultOpacity": 0.94,
+          "triangles": 18108,
+          "bounds": [
+            [
+              -0.12125769257545471,
+              1.2062087059020996,
+              0.08051124960184097
+            ],
+            [
+              -0.05448178946971893,
+              1.3046528100967407,
+              0.13957537710666656
+            ]
+          ],
+          "summary": "每侧乳房由 15–20 个呈放射状排列的乳腺叶组成，各叶由腺泡小叶构成，负责泌乳。",
+          "clinical": "乳腺增生、纤维腺瘤及浸润性导管/小叶癌均起源于乳腺终末导管小叶单位（TDLU）。"
+        },
+        {
+          "id": "mammary-female-right:HRAF0019",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0019",
+          "zh": "右乳房悬韧带（Cooper 韧带）",
+          "en": "Suspensory ligaments of breast (Cooper ligaments) (right)",
+          "la": "",
+          "groupId": "surface_ligament",
+          "layer": 1,
+          "uberonId": "HRA:suspensory_ligaments_R",
+          "fmaId": "HRA:suspensory_ligaments_R",
+          "color": "#dfd2b8",
+          "defaultOpacity": 0.85,
+          "triangles": 11370,
+          "bounds": [
+            [
+              -0.12046868354082108,
+              1.2045660018920898,
+              0.07429917901754379
+            ],
+            [
+              -0.056601885706186295,
+              1.2700480222702026,
+              0.13923488557338715
+            ]
+          ],
+          "summary": "Cooper 悬韧带起自胸筋膜浅层，穿过乳腺叶附着于真皮，起悬吊固定乳房的作用。",
+          "clinical": "乳腺癌浸润缩短 Cooper 韧带时可牵拉局部皮肤凹陷，形成典型“酒窝征”。"
+        }
+      ]
+    }
+  ]
+}

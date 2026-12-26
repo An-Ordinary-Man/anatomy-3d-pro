@@ -1,0 +1,730 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "small-intestine",
+  "mode": "standalone-glb",
+  "titleZh": "小肠分段精细解剖",
+  "titleEn": "Detailed Small Intestine Anatomy",
+  "subtitleZh": "十二指肠各部 · 十二指肠悬肌 · 肝胰壶腹括约肌 · 空肠 · 回肠 · 回盲瓣",
+  "system": "digestive",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [
+    "FJ2573",
+    "FJ2574",
+    "FJ2575",
+    "FJ2576",
+    "FJ2577",
+    "FJ2578",
+    "FJ2579",
+    "FJ2580",
+    "FJ2581",
+    "FJ2582",
+    "FJ2583",
+    "FJ2584",
+    "FJ2585",
+    "FJ2586",
+    "FJ2587",
+    "FJ2588",
+    "FJ2589",
+    "FJ2590",
+    "FJ2591",
+    "FJ2592",
+    "FJ2593",
+    "FJ2594",
+    "FJ2595",
+    "FJ2596",
+    "FJ2597",
+    "FJ2598",
+    "FJ2599",
+    "FJ2600",
+    "FJ2601",
+    "FJ2602",
+    "FJ2603",
+    "FJ2604",
+    "FJ2605",
+    "FJ2606",
+    "FJ2607",
+    "FJ2608",
+    "FJ2609",
+    "FJ2610",
+    "FJ2611",
+    "FJ2612",
+    "FJ2613",
+    "FJ2614",
+    "FJ2615",
+    "FJ2616",
+    "FJ2617",
+    "FJ2618",
+    "FJ2619",
+    "FJ2620",
+    "FJ2621",
+    "FJ2622",
+    "FJ2623",
+    "FJ2624",
+    "FJ2625",
+    "FJ2626",
+    "FJ2627",
+    "FJ2628"
+  ],
+  "triggerConceptIds": [
+    "FMA7200"
+  ],
+  "groups": [
+    {
+      "id": "duodenum",
+      "zh": "十二指肠分段",
+      "en": "Duodenum",
+      "layer": 2,
+      "color": "#BD7361"
+    },
+    {
+      "id": "jejunum_ileum",
+      "zh": "空肠与回肠",
+      "en": "Jejunum Ileum",
+      "layer": 2,
+      "color": "#C98070"
+    },
+    {
+      "id": "papilla",
+      "zh": "十二指肠乳头与括约肌",
+      "en": "Papilla",
+      "layer": 3,
+      "color": "#D9A452"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 小肠",
+      "labelEn": "Male · Small Intestine",
+      "totalBytes": 618728,
+      "meshCount": 10,
+      "focusBounds": [
+        [
+          -0.06175,
+          0.09983,
+          0.00197
+        ],
+        [
+          0.12623,
+          0.3652,
+          0.12413
+        ]
+      ],
+      "assets": [
+        {
+          "id": "small-intestine-male@v1.2",
+          "role": "small-intestine",
+          "slug": "small-intestine-male",
+          "version": "v1.2",
+          "file": "3d-vh-m-small-intestine.glb",
+          "bytes": 618728,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/small-intestine-male/v1.2/assets/3d-vh-m-small-intestine.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/small-intestine-male/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: small-intestine-male v1.2, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "small-intestine-male:VH_M_ileum",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_ileum",
+          "zh": "回肠",
+          "en": "Ileum",
+          "la": "Ileum",
+          "groupId": "jejunum_ileum",
+          "layer": 2,
+          "uberonId": "UBERON:0002116",
+          "fmaId": "FMA7208",
+          "color": "#C98070",
+          "defaultOpacity": 1.0,
+          "triangles": 7272,
+          "bounds": [
+            [
+              -0.06175,
+              0.09983,
+              0.01762
+            ],
+            [
+              0.08484,
+              0.23576,
+              0.12413
+            ]
+          ],
+          "summary": "约占空回肠远侧3/5的小肠段，多盘曲于右中下腹及盆腔，管径渐细、肠壁较薄、肠系膜血管弓级数多（3至5级）且黏膜下集合淋巴滤泡丰富。",
+          "clinical": "回肠距回盲瓣约30至100厘米处可见先天性梅克尔憩室（Meckel憩室），异位胃黏膜可引起儿童无痛性下消化道出血。"
+        },
+        {
+          "id": "small-intestine-male:VH_M_ileum_terminal",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_ileum_terminal",
+          "zh": "回肠末端",
+          "en": "Distal part of ileum",
+          "la": "Pars terminalis ilei",
+          "groupId": "jejunum_ileum",
+          "layer": 2,
+          "uberonId": "FMA:14966",
+          "fmaId": "",
+          "color": "#BA7162",
+          "defaultOpacity": 1.0,
+          "triangles": 1861,
+          "bounds": [
+            [
+              -0.04856,
+              0.10694,
+              0.02071
+            ],
+            [
+              0.01695,
+              0.19531,
+              0.06591
+            ]
+          ],
+          "summary": "回肠最远端临近盲肠的肠段，管径相对较细，黏膜下层富含集合淋巴滤泡（Peyer斑），向右上方汇入盲肠内侧壁。该段承担维生素B12与胆汁酸重吸收的关键功能。",
+          "clinical": "回肠末端是克罗恩病、肠结核及伤寒溃疡的典型好发部位，切除过长易导致维生素B12缺乏和胆汁酸性腹泻。"
+        },
+        {
+          "id": "small-intestine-male:VH_M_jejunum",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_jejunum",
+          "zh": "空肠",
+          "en": "Jejunum",
+          "la": "Jejunum",
+          "groupId": "jejunum_ileum",
+          "layer": 2,
+          "uberonId": "UBERON:0002115",
+          "fmaId": "FMA7207",
+          "color": "#D68E7E",
+          "defaultOpacity": 1.0,
+          "triangles": 19739,
+          "bounds": [
+            [
+              -0.02444,
+              0.19429,
+              0.00197
+            ],
+            [
+              0.12623,
+              0.36412,
+              0.11813
+            ]
+          ],
+          "summary": "起自十二指肠空肠曲、约占空回肠近侧2/5的小肠段，多位于左中上腹，管径较粗、肠壁较厚、环形皱襞高密且直动脉弓级数较少，是营养物质消化吸收的主要场所。",
+          "clinical": "胃癌或胰十二指肠切除术后常取近端空肠行Roux-en-Y消化道重建，空肠造瘘也是长期肠内营养的重要通路。"
+        },
+        {
+          "id": "small-intestine-male:VH_M_duodenum_ascending",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_duodenum_ascending",
+          "zh": "十二指肠升部",
+          "en": "Ascending part of duodenum",
+          "la": "Pars ascendens duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "FMA:14930",
+          "fmaId": "",
+          "color": "#BD7361",
+          "defaultOpacity": 1.0,
+          "triangles": 982,
+          "bounds": [
+            [
+              0.00891,
+              0.29077,
+              0.02447
+            ],
+            [
+              0.05835,
+              0.35069,
+              0.04944
+            ]
+          ],
+          "summary": "十二指肠第四段，沿腹主动脉左侧斜向左上方走行至第2腰椎左侧，向前下急转形成十二指肠空肠曲。该处借十二指肠悬肌（Treitz韧带）固定于右膈脚。",
+          "clinical": "十二指肠空肠曲及Treitz韧带是临床划分上、下消化道出血的解剖分界标志，也是外科寻找空肠起端的定位点。"
+        },
+        {
+          "id": "small-intestine-male:VH_M_duodenum_descending",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_duodenum_descending",
+          "zh": "十二指肠降部",
+          "en": "Descending part of duodenum",
+          "la": "Pars descendens duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "FMA:14928",
+          "fmaId": "",
+          "color": "#CF8876",
+          "defaultOpacity": 1.0,
+          "triangles": 654,
+          "bounds": [
+            [
+              -0.04935,
+              0.28957,
+              0.01013
+            ],
+            [
+              -0.02235,
+              0.35644,
+              0.03443
+            ]
+          ],
+          "summary": "十二指肠第二段，沿第1至第3腰椎右侧垂直下行，为腹膜外位结构，内侧紧贴胰头。其后内侧壁有十二指肠大乳头与小乳头，是胆总管与胰管的共同开口处。",
+          "clinical": "ERCP（经内镜逆行胰胆管造影）需将十二指肠镜送入降部寻找大乳头插管，该段亦为十二指肠憩室好发部位。"
+        },
+        {
+          "id": "small-intestine-male:VH_M_duodenum_horizonal",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_duodenum_horizonal",
+          "zh": "十二指肠水平部",
+          "en": "Horizontal part of duodenum",
+          "la": "Pars horizontalis duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "FMA:14929",
+          "fmaId": "",
+          "color": "#C77D6B",
+          "defaultOpacity": 1.0,
+          "triangles": 808,
+          "bounds": [
+            [
+              -0.04087,
+              0.27322,
+              0.01268
+            ],
+            [
+              0.02326,
+              0.30418,
+              0.04345
+            ]
+          ],
+          "summary": "十二指肠第三段，横过第3腰椎、下腔静脉及腹主动脉前方自右向左走行，前方被肠系膜上动静脉跨过。该段位于腹膜后隙，位置相对固定。",
+          "clinical": "肠系膜上动脉与腹主动脉夹角过小时可压迫十二指肠水平部，引起肠系膜上动脉压迫综合征（高位肠梗阻）。"
+        },
+        {
+          "id": "small-intestine-male:VH_M_duodenum_superior",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_duodenum_superior",
+          "zh": "十二指肠上部",
+          "en": "Superior part of duodenum",
+          "la": "Pars superior duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "UBERON:0002114",
+          "fmaId": "FMA7206",
+          "color": "#D99582",
+          "defaultOpacity": 1.0,
+          "triangles": 482,
+          "bounds": [
+            [
+              -0.04209,
+              0.34229,
+              0.02001
+            ],
+            [
+              0.00284,
+              0.3652,
+              0.06754
+            ]
+          ],
+          "summary": "十二指肠第一段，起自胃幽门，向后右上方走行至胆囊颈附近急转向下移行为降部。其近端2.5厘米较为膨大、腹膜包裹较完整，称为十二指肠球部。",
+          "clinical": "十二指肠上部前壁溃疡易穿孔致弥漫性腹膜炎，而后壁溃疡侵蚀胃十二指肠动脉可引发凶险的上消化道大出血。"
+        },
+        {
+          "id": "small-intestine-male:VH_M_duodenal_ampulla",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_duodenal_ampulla",
+          "zh": "十二指肠球部（壶腹）",
+          "en": "Duodenal ampulla (Duodenal bulb)",
+          "la": "Ampulla duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "UBERON:0013644",
+          "fmaId": "FMA14927",
+          "color": "#E3A390",
+          "defaultOpacity": 1.0,
+          "triangles": 324,
+          "bounds": [
+            [
+              -0.01225,
+              0.34082,
+              0.05489
+            ],
+            [
+              0.01035,
+              0.36272,
+              0.07806
+            ]
+          ],
+          "summary": "十二指肠上部近幽门端长约2.5厘米的略膨大段，肠壁较薄、黏膜面光滑而缺乏环形皱襞，上消化道造影中常呈饱满的锥形或球形阴影。",
+          "clinical": "十二指肠球部紧接胃幽门，直接承受酸性胃液冲击，是十二指肠溃疡（球部溃疡）最高发的解剖部位，溃疡瘢痕愈合可致球部变形或幽门梗阻。"
+        },
+        {
+          "id": "small-intestine-male:VH_M_sphincter_of_hepatopancreatic_ampulla",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_sphincter_of_hepatopancreatic_ampulla",
+          "zh": "肝胰壶腹括约肌（Oddi括约肌）",
+          "en": "Sphincter of hepatopancreatic ampulla",
+          "la": "Musculus sphincter ampullae hepatopancreaticae",
+          "groupId": "papilla",
+          "layer": 3,
+          "uberonId": "UBERON:0004915",
+          "fmaId": "FMA15077",
+          "color": "#D9A452",
+          "defaultOpacity": 1.0,
+          "triangles": 646,
+          "bounds": [
+            [
+              -0.03897,
+              0.30587,
+              0.01749
+            ],
+            [
+              -0.03202,
+              0.31567,
+              0.02726
+            ]
+          ],
+          "summary": "包绕胆总管末端、主胰管末端及肝胰壶腹的环形平滑肌复合体，位于十二指肠降部后内侧壁内。它精密调控胆汁与胰液的间歇排放，并防止十二指肠内容物反流。",
+          "clinical": "Oddi括约肌功能障碍或结石嵌顿可诱发胆源性胰腺炎，内镜下乳头括约肌切开术（EST）是取石和减压的标准术式。"
+        },
+        {
+          "id": "small-intestine-male:VH_M_papilla_of_santorini",
+          "assetId": "small-intestine-male@v1.2",
+          "nodeName": "VH_M_papilla_of_santorini",
+          "zh": "十二指肠乳头（含副乳头）",
+          "en": "Duodenal papilla",
+          "la": "Papilla duodeni",
+          "groupId": "papilla",
+          "layer": 3,
+          "uberonId": "UBERON:0004914",
+          "fmaId": "FMA15953",
+          "color": "#E6B86A",
+          "defaultOpacity": 1.0,
+          "triangles": 756,
+          "bounds": [
+            [
+              -0.03327,
+              0.33083,
+              0.02251
+            ],
+            [
+              -0.03179,
+              0.33305,
+              0.02448
+            ]
+          ],
+          "summary": "位于十二指肠降部后内侧壁的黏膜隆起结构，包括接纳胆总管与主胰管的十二指肠大乳头，以及其上方约2厘米处接纳副胰管（Santorini管）的十二指肠小乳头。",
+          "clinical": "胰腺分裂症患者背侧胰液主要经副胰管与十二指肠小乳头引流，小乳头狭窄常诱发复发性急性胰腺炎，需内镜下小乳头切开减压。"
+        }
+      ]
+    },
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 小肠",
+      "labelEn": "Female · Small Intestine",
+      "totalBytes": 856536,
+      "meshCount": 9,
+      "focusBounds": [
+        [
+          -0.08713,
+          0.07888,
+          -0.07817
+        ],
+        [
+          0.07444,
+          0.29612,
+          0.02183
+        ]
+      ],
+      "assets": [
+        {
+          "id": "small-intestine-female@v1.2",
+          "role": "small-intestine",
+          "slug": "small-intestine-female",
+          "version": "v1.2",
+          "file": "3d-vh-f-small-intestine.glb",
+          "bytes": 856536,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/small-intestine-female/v1.2/assets/3d-vh-f-small-intestine.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/small-intestine-female/v1.2/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: small-intestine-female v1.2, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "small-intestine-female:VH_F_duodenum_superior",
+          "assetId": "small-intestine-female@v1.2",
+          "nodeName": "VH_F_duodenum_superior",
+          "zh": "十二指肠上部",
+          "en": "Superior part of duodenum",
+          "la": "Pars superior duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "UBERON:0002114",
+          "fmaId": "FMA7206",
+          "color": "#D99582",
+          "defaultOpacity": 1.0,
+          "triangles": 1224,
+          "bounds": [
+            [
+              -0.0497,
+              0.24507,
+              -0.0692
+            ],
+            [
+              -0.01124,
+              0.29612,
+              -0.00023
+            ]
+          ],
+          "summary": "十二指肠第一段，起自胃幽门，向后右上方走行至胆囊颈附近急转向下移行为降部。其近端2.5厘米较为膨大、腹膜包裹较完整，称为十二指肠球部。",
+          "clinical": "十二指肠上部前壁溃疡易穿孔致弥漫性腹膜炎，而后壁溃疡侵蚀胃十二指肠动脉可引发凶险的上消化道大出血。"
+        },
+        {
+          "id": "small-intestine-female:VH_F_duodenal_ampulla",
+          "assetId": "small-intestine-female@v1.2",
+          "nodeName": "VH_F_duodenal_ampulla",
+          "zh": "十二指肠球部（壶腹）",
+          "en": "Duodenal ampulla (Duodenal bulb)",
+          "la": "Ampulla duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "UBERON:0013644",
+          "fmaId": "FMA14927",
+          "color": "#E3A390",
+          "defaultOpacity": 1.0,
+          "triangles": 1116,
+          "bounds": [
+            [
+              -0.0397,
+              0.23337,
+              -0.02348
+            ],
+            [
+              -0.01094,
+              0.26252,
+              0.00646
+            ]
+          ],
+          "summary": "十二指肠上部近幽门端长约2.5厘米的略膨大段，肠壁较薄、黏膜面光滑而缺乏环形皱襞，上消化道造影中常呈饱满的锥形或球形阴影。",
+          "clinical": "十二指肠球部紧接胃幽门，直接承受酸性胃液冲击，是十二指肠溃疡（球部溃疡）最高发的解剖部位，溃疡瘢痕愈合可致球部变形或幽门梗阻。"
+        },
+        {
+          "id": "small-intestine-female:VH_F_duodenum_descending",
+          "assetId": "small-intestine-female@v1.2",
+          "nodeName": "VH_F_duodenum_descending",
+          "zh": "十二指肠降部",
+          "en": "Descending part of duodenum",
+          "la": "Pars descendens duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "FMA:14928",
+          "fmaId": "",
+          "color": "#CF8876",
+          "defaultOpacity": 1.0,
+          "triangles": 936,
+          "bounds": [
+            [
+              -0.06653,
+              0.23279,
+              -0.07817
+            ],
+            [
+              -0.03134,
+              0.29284,
+              -0.05147
+            ]
+          ],
+          "summary": "十二指肠第二段，沿第1至第3腰椎右侧垂直下行，为腹膜外位结构，内侧紧贴胰头。其后内侧壁有十二指肠大乳头与小乳头，是胆总管与胰管的共同开口处。",
+          "clinical": "ERCP（经内镜逆行胰胆管造影）需将十二指肠镜送入降部寻找大乳头插管，该段亦为十二指肠憩室好发部位。"
+        },
+        {
+          "id": "small-intestine-female:VH_F_sphincter_of_heptopancreatic_ampulla",
+          "assetId": "small-intestine-female@v1.2",
+          "nodeName": "VH_F_sphincter_of_heptopancreatic_ampulla",
+          "zh": "肝胰壶腹括约肌（Oddi括约肌）",
+          "en": "Sphincter of hepatopancreatic ampulla",
+          "la": "Musculus sphincter ampullae hepatopancreaticae",
+          "groupId": "papilla",
+          "layer": 3,
+          "uberonId": "UBERON:0004915",
+          "fmaId": "FMA15077",
+          "color": "#D9A452",
+          "defaultOpacity": 1.0,
+          "triangles": 4096,
+          "bounds": [
+            [
+              -0.0471,
+              0.24491,
+              -0.06469
+            ],
+            [
+              -0.04213,
+              0.25008,
+              -0.05966
+            ]
+          ],
+          "summary": "包绕胆总管末端、主胰管末端及肝胰壶腹的环形平滑肌复合体，位于十二指肠降部后内侧壁内。它精密调控胆汁与胰液的间歇排放，并防止十二指肠内容物反流。",
+          "clinical": "Oddi括约肌功能障碍或结石嵌顿可诱发胆源性胰腺炎，内镜下乳头括约肌切开术（EST）是取石和减压的标准术式。"
+        },
+        {
+          "id": "small-intestine-female:VH_F_duodenum_ascending",
+          "assetId": "small-intestine-female@v1.2",
+          "nodeName": "VH_F_duodenum_ascending",
+          "zh": "十二指肠升部",
+          "en": "Ascending part of duodenum",
+          "la": "Pars ascendens duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "FMA:14930",
+          "fmaId": "",
+          "color": "#BD7361",
+          "defaultOpacity": 1.0,
+          "triangles": 504,
+          "bounds": [
+            [
+              -0.00524,
+              0.23058,
+              -0.0662
+            ],
+            [
+              0.02156,
+              0.25614,
+              -0.02476
+            ]
+          ],
+          "summary": "十二指肠第四段，沿腹主动脉左侧斜向左上方走行至第2腰椎左侧，向前下急转形成十二指肠空肠曲。该处借十二指肠悬肌（Treitz韧带）固定于右膈脚。",
+          "clinical": "十二指肠空肠曲及Treitz韧带是临床划分上、下消化道出血的解剖分界标志，也是外科寻找空肠起端的定位点。"
+        },
+        {
+          "id": "small-intestine-female:VH_F_duodenum_horizontal",
+          "assetId": "small-intestine-female@v1.2",
+          "nodeName": "VH_F_duodenum_horizontal",
+          "zh": "十二指肠水平部",
+          "en": "Horizontal part of duodenum",
+          "la": "Pars horizontalis duodeni",
+          "groupId": "duodenum",
+          "layer": 2,
+          "uberonId": "FMA:14929",
+          "fmaId": "",
+          "color": "#C77D6B",
+          "defaultOpacity": 1.0,
+          "triangles": 1080,
+          "bounds": [
+            [
+              -0.05629,
+              0.21867,
+              -0.07272
+            ],
+            [
+              0.00858,
+              0.24616,
+              -0.045
+            ]
+          ],
+          "summary": "十二指肠第三段，横过第3腰椎、下腔静脉及腹主动脉前方自右向左走行，前方被肠系膜上动静脉跨过。该段位于腹膜后隙，位置相对固定。",
+          "clinical": "肠系膜上动脉与腹主动脉夹角过小时可压迫十二指肠水平部，引起肠系膜上动脉压迫综合征（高位肠梗阻）。"
+        },
+        {
+          "id": "small-intestine-female:VH_F_jejenum",
+          "assetId": "small-intestine-female@v1.2",
+          "nodeName": "VH_F_jejenum",
+          "zh": "空肠",
+          "en": "Jejunum",
+          "la": "Jejunum",
+          "groupId": "jejunum_ileum",
+          "layer": 2,
+          "uberonId": "UBERON:0002115",
+          "fmaId": "FMA7207",
+          "color": "#D68E7E",
+          "defaultOpacity": 1.0,
+          "triangles": 11380,
+          "bounds": [
+            [
+              -0.06213,
+              0.11441,
+              -0.07333
+            ],
+            [
+              0.07444,
+              0.25183,
+              -0.00893
+            ]
+          ],
+          "summary": "起自十二指肠空肠曲、约占空回肠近侧2/5的小肠段，多位于左中上腹，管径较粗、肠壁较厚、环形皱襞高密且直动脉弓级数较少，是营养物质消化吸收的主要场所。",
+          "clinical": "胃癌或胰十二指肠切除术后常取近端空肠行Roux-en-Y消化道重建，空肠造瘘也是长期肠内营养的重要通路。"
+        },
+        {
+          "id": "small-intestine-female:VH_F_ileum",
+          "assetId": "small-intestine-female@v1.2",
+          "nodeName": "VH_F_ileum",
+          "zh": "回肠",
+          "en": "Ileum",
+          "la": "Ileum",
+          "groupId": "jejunum_ileum",
+          "layer": 2,
+          "uberonId": "UBERON:0002116",
+          "fmaId": "FMA7208",
+          "color": "#C98070",
+          "defaultOpacity": 1.0,
+          "triangles": 21084,
+          "bounds": [
+            [
+              -0.08713,
+              0.07888,
+              -0.07697
+            ],
+            [
+              0.073,
+              0.21306,
+              0.02183
+            ]
+          ],
+          "summary": "约占空回肠远侧3/5的小肠段，多盘曲于右中下腹及盆腔，管径渐细、肠壁较薄、肠系膜血管弓级数多（3至5级）且黏膜下集合淋巴滤泡丰富。",
+          "clinical": "回肠距回盲瓣约30至100厘米处可见先天性梅克尔憩室（Meckel憩室），异位胃黏膜可引起儿童无痛性下消化道出血。"
+        },
+        {
+          "id": "small-intestine-female:VH_F_ileum_terminal",
+          "assetId": "small-intestine-female@v1.2",
+          "nodeName": "VH_F_ileum_terminal",
+          "zh": "回肠末端",
+          "en": "Distal part of ileum",
+          "la": "Pars terminalis ilei",
+          "groupId": "jejunum_ileum",
+          "layer": 2,
+          "uberonId": "FMA:14966",
+          "fmaId": "",
+          "color": "#BA7162",
+          "defaultOpacity": 1.0,
+          "triangles": 2332,
+          "bounds": [
+            [
+              -0.07948,
+              0.09168,
+              -0.04222
+            ],
+            [
+              -0.0075,
+              0.15927,
+              -0.02697
+            ]
+          ],
+          "summary": "回肠最远端临近盲肠的肠段，管径相对较细，黏膜下层富含集合淋巴滤泡（Peyer斑），向右上方汇入盲肠内侧壁。该段承担维生素B12与胆汁酸重吸收的关键功能。",
+          "clinical": "回肠末端是克罗恩病、肠结核及伤寒溃疡的典型好发部位，切除过长易导致维生素B12缺乏和胆汁酸性腹泻。"
+        }
+      ]
+    }
+  ],
+  "deepPresetLabelZh": "深部与括约肌"
+}

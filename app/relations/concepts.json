@@ -1,0 +1,220 @@
+{
+  "FMA7197": {
+    "artery": {
+      "to": ["FJ3078", "SUP_Proper_hepatic_artery"],
+      "note": "肝总动脉与肝固有动脉（入第一肝门后分为肝左、右动脉）",
+      "ref": "V"
+    },
+    "portal": {
+      "to": ["FJ1853"],
+      "note": "肝门静脉主干（占肝脏约 75% 功能性血供）",
+      "ref": "V"
+    },
+    "vein": {
+      "to": ["FJ1867", "FJ2414", "FJ3441", "FJ3659"],
+      "note": "肝左、中、右静脉汇入下腔静脉（第二肝门）",
+      "ref": "V"
+    },
+    "autonomic": {
+      "to": ["SUP_Vagus_nerve_X_l", "SUP_Vagus_nerve_X_r"],
+      "note": "肝丛（含迷走神经副交感纤维与腹腔丛交感纤维）",
+      "ref": "V"
+    },
+    "lymph": {
+      "to": [
+        "SUP_Coeliac_nodes",
+        "SUP_Inferior_diaphragmatic_nodes",
+        "SUP_Superior_diaphragmatic_nodes",
+        "SUP_Parasternal_nodes_l",
+        "SUP_Parasternal_nodes_r"
+      ],
+      "note": "肝门与腹腔干淋巴结、膈上下淋巴结及胸骨旁淋巴结",
+      "ref": "L"
+    }
+  },
+  "FMA7088": {
+    "artery": {
+      "to": ["FJ3413"],
+      "note": "左右冠状动脉起自升主动脉主动脉窦（心内冠脉可在精细解剖中逐支查看）",
+      "ref": "V"
+    },
+    "vein": {
+      "to": ["FJ3645", "FJ3441", "FJ3659"],
+      "note": "上下腔静脉回流至右心房，心静脉经冠状窦汇入右心房",
+      "ref": "V"
+    },
+    "autonomic": {
+      "to": ["SUP_Vagus_nerve_X_l", "SUP_Vagus_nerve_X_r"],
+      "note": "心丛（迷走神经心支与颈胸交感干心神经共同调节心率与心肌收缩力）",
+      "ref": "V"
+    },
+    "lymph": {
+      "to": [
+        "SUP_Brachiocephalic_nodes",
+        "SUP_Inferior_tracheobronchial_nodes",
+        "SUP_Superior_tracheobronchial_nodes"
+      ],
+      "note": "前纵隔（头臂）淋巴结与气管支气管淋巴结",
+      "ref": "L"
+    }
+  },
+  "FMA7195": {
+    "artery": {
+      "to": ["FJ2966", "FJ3418"],
+      "note": "肺动脉干（功能性血管）与支气管动脉（营养性血管）",
+      "ref": "V"
+    },
+    "autonomic": {
+      "to": ["SUP_Vagus_nerve_X_l", "SUP_Vagus_nerve_X_r"],
+      "note": "肺丛（迷走神经肺支与胸交感神经）",
+      "ref": "V"
+    },
+    "lymph": {
+      "to": [
+        "SUP_Superior_tracheobronchial_nodes",
+        "SUP_Inferior_tracheobronchial_nodes",
+        "SUP_Brachiocephalic_nodes"
+      ],
+      "note": "肺门、隆突下及气管支气管上淋巴结",
+      "ref": "L"
+    }
+  },
+  "FMA7198": {
+    "artery": {
+      "to": ["FJ2562", "FJ3420", "FJ3544", "FJ3640", "FJ3409", "FJ3557", "FJ3401", "FJ3546"],
+      "note": "脾动脉胰支及胰十二指肠上、下动脉",
+      "ref": "V"
+    },
+    "vein": {
+      "to": ["FJ3641", "FJ3647"],
+      "note": "胰静脉汇入脾静脉及肠系膜上静脉",
+      "ref": "V"
+    },
+    "autonomic": {
+      "to": ["SUP_Vagus_nerve_X_l", "SUP_Vagus_nerve_X_r"],
+      "note": "腹腔丛、肠系膜上丛及迷走神经",
+      "ref": "V"
+    },
+    "lymph": {
+      "to": ["SUP_Superior_pancreatic_nodes", "SUP_Inferior_pancreatic_nodes", "SUP_Coeliac_nodes"],
+      "note": "胰上下淋巴结与腹腔干淋巴结",
+      "ref": "L"
+    }
+  },
+  "FMA7203": {
+    "artery": {
+      "to": ["FJ2038", "FJ2046"],
+      "note": "左右肾动脉起自腹主动脉",
+      "ref": "V"
+    },
+    "vein": {
+      "to": ["FJ3477", "FJ3478", "FJ3577", "FJ3578"],
+      "note": "左右肾静脉汇入下腔静脉",
+      "ref": "V"
+    },
+    "lymph": {
+      "to": ["SUP_Lateral_aortic_nodes", "SUP_Precaval_nodes", "SUP_Lateral_caval_nodes"],
+      "note": "主动脉外侧及下腔静脉旁淋巴结",
+      "ref": "L"
+    }
+  },
+  "FMA7200": {
+    "artery": {
+      "to": ["FJ3644", "FJ3437", "FJ3439", "FJ3446", "FJ3542"],
+      "note": "肠系膜上动脉及其空回肠动脉弓分支",
+      "ref": "V"
+    },
+    "autonomic": {
+      "to": ["SUP_Vagus_nerve_X_l", "SUP_Vagus_nerve_X_r"],
+      "note": "肠系膜上丛（迷走神经副交感与内脏大/小神经交感纤维）",
+      "ref": "V"
+    },
+    "lymph": {
+      "to": ["SUP_Juxta_intestinal_mesenteric_nodes", "SUP_Central_superior_mesenteric_nodes"],
+      "note": "肠壁旁及肠系膜上中央淋巴结",
+      "ref": "L"
+    }
+  },
+  "FMA7201": {
+    "artery": {
+      "to": ["FJ3644", "FJ3534", "FJ3638", "FJ3656"],
+      "note": "肠系膜上动脉（升结肠及横结肠右 2/3）与肠系膜下动脉（左半结肠及直肠上部）",
+      "ref": "V"
+    },
+    "autonomic": {
+      "to": ["SUP_Vagus_nerve_X_l", "SUP_Vagus_nerve_X_r"],
+      "note": "肠系膜上/下丛（近端迷走神经，远端盆内脏神经 S2–S4）",
+      "ref": "V"
+    },
+    "lymph": {
+      "to": ["SUP_Paracolic_superior_mesenteric_nodes", "SUP_Central_superior_mesenteric_nodes"],
+      "note": "结肠旁及肠系膜淋巴结",
+      "ref": "L"
+    }
+  },
+  "FMA50801": {
+    "artery": {
+      "to": ["FJ1682", "FJ1725", "FJ1725M"],
+      "note": "颈内动脉系统与椎-基底动脉系统共同构成 Willis 大脑动脉环",
+      "ref": "B"
+    },
+    "vein": {
+      "to": ["FJ3485", "FJ3585"],
+      "note": "脑静脉经硬脑膜静脉窦汇入左右颈内静脉",
+      "ref": "B"
+    }
+  },
+  "FMA54449": {
+    "artery": {
+      "to": ["FJ1695"],
+      "note": "右眼动脉（颈内动脉分支）",
+      "ref": "E"
+    },
+    "sensory": {
+      "to": ["FJ1364", "FJ1819"],
+      "note": "右视神经（CN II）传导视觉冲动",
+      "ref": "E"
+    }
+  },
+  "FMA54450": {
+    "artery": {
+      "to": ["FJ1695M"],
+      "note": "左眼动脉（颈内动脉分支）",
+      "ref": "E"
+    },
+    "sensory": {
+      "to": ["FJ1313", "FJ1772"],
+      "note": "左视神经（CN II）传导视觉冲动",
+      "ref": "E"
+    }
+  },
+  "FMA7394": {
+    "artery": {
+      "to": ["FJ2209", "FJ2210", "FJ3418"],
+      "note": "甲状腺下动脉气管支与支气管动脉分支",
+      "ref": "V"
+    },
+    "autonomic": {
+      "to": ["SUP_Recurrent_laryngeal_nerve_l", "SUP_Recurrent_laryngeal_nerve_r", "SUP_Vagus_nerve_X_l", "SUP_Vagus_nerve_X_r"],
+      "note": "喉返神经及迷走神经气管支",
+      "ref": "V"
+    },
+    "lymph": {
+      "to": ["SUP_Superior_tracheobronchial_nodes", "SUP_Inferior_tracheobronchial_nodes"],
+      "note": "气管旁与气管支气管上下淋巴结",
+      "ref": "L"
+    }
+  },
+  "FMA55097": {
+    "artery": {
+      "to": ["FJ2209", "FJ2210"],
+      "note": "甲状腺上、下动脉的喉上与喉下动脉分支",
+      "ref": "V"
+    },
+    "motor": {
+      "to": ["SUP_Recurrent_laryngeal_nerve_l", "SUP_Recurrent_laryngeal_nerve_r"],
+      "note": "喉返神经支配除环甲肌外的全部喉内肌，喉上神经外支支配环甲肌",
+      "ref": "N"
+    }
+  }
+}

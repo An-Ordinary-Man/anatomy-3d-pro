@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "placenta",
+  "mode": "whole-body-subtree",
+  "titleZh": "胎盘与脐带（妊娠）",
+  "titleEn": "Placenta & Umbilical Cord",
+  "subtitleZh": "羊膜 · 底蜕膜板与绒毛膜板 · 胎盘血管网 · 脐带与双脐动脉/脐静脉（女性专属）",
+  "system": "pregnancy",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "HuBMAP HRA Placenta Reference Organ (CC-BY-4.0) — built-in female subtree",
+  "triggerPartIds": [
+    "HRAF0398",
+    "HRAF0399",
+    "HRAF0400",
+    "HRAF0401",
+    "HRAF0402",
+    "HRAF0403",
+    "HRAF0404",
+    "HRAF0405"
+  ],
+  "triggerConceptIds": [],
+  "deepPresetLabelZh": "胎盘与脐带血管",
+  "groups": [
+    {
+      "id": "membranes",
+      "zh": "羊膜与胎盘界面",
+      "en": "Amnion & Placental Plates",
+      "layer": 0,
+      "color": "#d9c9b8"
+    },
+    {
+      "id": "cord",
+      "zh": "脐带结构",
+      "en": "Umbilical Cord",
+      "layer": 2,
+      "color": "#c9a896"
+    },
+    {
+      "id": "vessels",
+      "zh": "胎盘血管网与脐动静脉",
+      "en": "Placental & Umbilical Vessels",
+      "layer": 3,
+      "color": "#c9534e"
+    }
+  ],
+  "variants": [
+    {
+      "id": "placenta-female",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 妊娠胎盘与脐带",
+      "labelEn": "Female Placenta & Umbilical Cord",
+      "totalBytes": 0,
+      "meshCount": 8,
+      "focusBounds": [
+        [
+          -0.11571,
+          0.93654,
+          0.09564
+        ],
+        [
+          0.1151,
+          1.15325,
+          0.19732
+        ]
+      ],
+      "atlasSource": "female",
+      "assets": [],
+      "nodes": [
+        {
+          "id": "placenta-female:HRAF0398",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0398",
+          "zh": "底蜕膜板（胎盘母体面）",
+          "en": "Basal plate of placenta (maternal surface)",
+          "la": "",
+          "groupId": "membranes",
+          "layer": 1,
+          "uberonId": "HRA:basal_plate",
+          "fmaId": "HRA:basal_plate",
+          "color": "#a85652",
+          "defaultOpacity": 0.85,
+          "triangles": 3800,
+          "bounds": [
+            [
+              -0.09740834683179855,
+              0.9597699642181396,
+              0.09564410150051117
+            ],
+            [
+              0.08429710566997528,
+              1.1477482318878174,
+              0.17623914778232574
+            ]
+          ],
+          "summary": "底蜕膜板构成胎盘母体面，分为多个胎盘小叶，螺旋动脉经此向绒毛间隙灌注母血。",
+          "clinical": "胎盘植入谱系疾病（PAS）因底蜕膜缺损致绒毛异常侵入子宫肌层。"
+        },
+        {
+          "id": "placenta-female:HRAF0399",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0399",
+          "zh": "绒毛膜板（胎盘胎儿面）",
+          "en": "Chorionic plate (fetal surface)",
+          "la": "",
+          "groupId": "membranes",
+          "layer": 1,
+          "uberonId": "HRA:chorionic_plate",
+          "fmaId": "HRA:chorionic_plate",
+          "color": "#c77d76",
+          "defaultOpacity": 0.82,
+          "triangles": 3787,
+          "bounds": [
+            [
+              -0.09683025628328323,
+              0.9596360921859741,
+              0.10877705365419388
+            ],
+            [
+              0.08302375674247742,
+              1.14286208152771,
+              0.17707690596580505
+            ]
+          ],
+          "summary": "绒毛膜板构成胎盘胎儿面，表面光滑，脐血管在此分支形成绒毛膜血管网。",
+          "clinical": "绒毛膜羊膜炎是早产及新生儿败血症的重要原因。"
+        },
+        {
+          "id": "placenta-female:HRAF0400",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0400",
+          "zh": "胎盘血管网",
+          "en": "Placental vascular network",
+          "la": "",
+          "groupId": "vessels",
+          "layer": 3,
+          "uberonId": "HRA:placenta_vessels",
+          "fmaId": "HRA:placenta_vessels",
+          "color": "#b84d62",
+          "defaultOpacity": 1.0,
+          "triangles": 16626,
+          "bounds": [
+            [
+              -0.08709016442298889,
+              0.9890661239624023,
+              0.12244369089603424
+            ],
+            [
+              0.0641106367111206,
+              1.1196610927581787,
+              0.1729051023721695
+            ]
+          ],
+          "summary": "胎盘绒毛膜及干绒毛血管网完成母体-胎儿间的氧气、营养物质与代谢产物交换（胎盘屏障）。",
+          "clinical": "子痫前期常伴螺旋动脉重塑不足与胎盘灌注不良，导致胎儿生长受限（FGR）。"
+        },
+        {
+          "id": "placenta-female:HRAF0401",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0401",
+          "zh": "羊膜",
+          "en": "Amnion",
+          "la": "",
+          "groupId": "membranes",
+          "layer": 0,
+          "uberonId": "HRA:amnion",
+          "fmaId": "HRA:amnion",
+          "color": "#e6dfd3",
+          "defaultOpacity": 0.38,
+          "triangles": 3220,
+          "bounds": [
+            [
+              -0.11570986360311508,
+              0.9365435242652893,
+              0.10142487287521362
+            ],
+            [
+              0.11510197073221207,
+              1.1532485485076904,
+              0.18587584793567657
+            ]
+          ],
+          "summary": "羊膜为包绕胎儿与羊水的透明无血管内层胎膜，紧贴绒毛膜内面。",
+          "clinical": "胎膜早破（PROM）增加宫内感染与早产风险。"
+        },
+        {
+          "id": "placenta-female:HRAF0402",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0402",
+          "zh": "脐带",
+          "en": "Umbilical cord (Wharton jelly)",
+          "la": "",
+          "groupId": "cord",
+          "layer": 2,
+          "uberonId": "HRA:umbilical_cord",
+          "fmaId": "HRA:umbilical_cord",
+          "color": "#d4b5a0",
+          "defaultOpacity": 0.65,
+          "triangles": 6692,
+          "bounds": [
+            [
+              -0.00844847597181797,
+              0.9767656922340393,
+              0.14632588624954224
+            ],
+            [
+              0.012850509025156498,
+              1.027471899986267,
+              0.19731906056404114
+            ]
+          ],
+          "summary": "脐带内含两条脐动脉、一条脐静脉及起缓冲保护作用的华通氏胶（Wharton jelly），连接胎儿脐部与胎盘。",
+          "clinical": "脐带绕颈、脐带脱垂或真结可急性阻断胎儿血供，需严密胎心监护。"
+        },
+        {
+          "id": "placenta-female:HRAF0403",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0403",
+          "zh": "脐动脉 1",
+          "en": "Umbilical artery 1",
+          "la": "",
+          "groupId": "vessels",
+          "layer": 3,
+          "uberonId": "HRA:umbilical_artery_1",
+          "fmaId": "HRA:umbilical_artery_1",
+          "color": "#4f83b8",
+          "defaultOpacity": 1.0,
+          "triangles": 2342,
+          "bounds": [
+            [
+              -0.006931899581104517,
+              0.9785188436508179,
+              0.14860518276691437
+            ],
+            [
+              0.01170375570654869,
+              1.0288946628570557,
+              0.19390738010406494
+            ]
+          ],
+          "summary": "两条脐动脉之一，将胎儿体内含氧量较低的静脉血输送回胎盘进行气体与物质交换。",
+          "clinical": "单脐动脉（SUA）是常见超声软指标，需排查胎儿心血管或泌尿系畸形。"
+        },
+        {
+          "id": "placenta-female:HRAF0404",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0404",
+          "zh": "脐动脉 2",
+          "en": "Umbilical artery 2",
+          "la": "",
+          "groupId": "vessels",
+          "layer": 3,
+          "uberonId": "HRA:umbilical_artery_2",
+          "fmaId": "HRA:umbilical_artery_2",
+          "color": "#4f83b8",
+          "defaultOpacity": 1.0,
+          "triangles": 2732,
+          "bounds": [
+            [
+              -0.00739853922277689,
+              0.9834151864051819,
+              0.14792869985103607
+            ],
+            [
+              0.01069535780698061,
+              1.0365071296691895,
+              0.19046135246753693
+            ]
+          ],
+          "summary": "两条脐动脉之一，与另一支脐动脉呈螺旋状缠绕脐静脉，降低血管受压闭塞风险。",
+          "clinical": "产前超声多普勒测定脐动脉 S/D 比值是评估胎盘阻力的核心指标。"
+        },
+        {
+          "id": "placenta-female:HRAF0405",
+          "assetId": "atlas-female",
+          "nodeName": "HRAF0405",
+          "zh": "脐静脉",
+          "en": "Umbilical vein",
+          "la": "",
+          "groupId": "vessels",
+          "layer": 3,
+          "uberonId": "HRA:umbilical_vein",
+          "fmaId": "HRA:umbilical_vein",
+          "color": "#d64e44",
+          "defaultOpacity": 1.0,
+          "triangles": 2234,
+          "bounds": [
+            [
+              -0.004603285808116198,
+              0.9768659472465515,
+              0.14627495408058167
+            ],
+            [
+              0.009534739889204502,
+              1.031051754951477,
+              0.19601532816886902
+            ]
+          ],
+          "summary": "单支脐静脉将胎盘氧合后的富氧血液输回胎儿肝脏与静脉导管，最终进入下腔静脉。",
+          "clinical": "出生后脐静脉闭锁形成肝圆韧带。"
+        }
+      ]
+    }
+  ]
+}

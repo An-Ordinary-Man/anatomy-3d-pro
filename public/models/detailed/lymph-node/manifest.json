@@ -1,0 +1,533 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "lymph-node",
+  "mode": "standalone-glb",
+  "titleZh": "淋巴结内部结构精细解剖",
+  "titleEn": "Detailed Lymph Node Anatomy",
+  "subtitleZh": "被膜 · 被膜下窦 · 皮质 · 副皮质区 · 髓质 · 淋巴滤泡 · 淋巴门",
+  "system": "lymphatic",
+  "license": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "三维参考模型源自 Human Reference Atlas (HRA, HuBMAP / CNS Indiana University), CC BY 4.0。本体映射依据 HRA crosswalk 与 Uberon SSSOM。",
+  "triggerPartIds": [],
+  "triggerConceptIds": [],
+  "groups": [
+    {
+      "id": "capsule",
+      "zh": "淋巴结被膜",
+      "en": "Capsule",
+      "layer": 0,
+      "color": "#8EB58C"
+    },
+    {
+      "id": "cortex",
+      "zh": "淋巴结皮质与副皮质区",
+      "en": "Cortex",
+      "layer": 1,
+      "color": "#72A378"
+    },
+    {
+      "id": "medulla",
+      "zh": "淋巴结髓质",
+      "en": "Medulla",
+      "layer": 2,
+      "color": "#4B7D58"
+    },
+    {
+      "id": "vessel",
+      "zh": "淋巴管与血管",
+      "en": "Vessel",
+      "layer": 3,
+      "color": "#A3CC8B"
+    }
+  ],
+  "variants": [
+    {
+      "id": "male-midline",
+      "sex": "male",
+      "side": "midline",
+      "labelZh": "男性 · 淋巴结",
+      "labelEn": "Male · Lymph Node",
+      "totalBytes": 7414024,
+      "meshCount": 7,
+      "focusBounds": [
+        [
+          -0.01006,
+          0.32303,
+          0.06508
+        ],
+        [
+          0.00826,
+          0.3337,
+          0.07805
+        ]
+      ],
+      "assets": [
+        {
+          "id": "lymph-node-male@v1.4",
+          "role": "lymph-node",
+          "slug": "lymph-node-male",
+          "version": "v1.4",
+          "file": "3d-nih-m-lymph-node.glb",
+          "bytes": 7414024,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/lymph-node-male/v1.4/assets/3d-nih-m-lymph-node.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/lymph-node-male/v1.4/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: lymph-node-male v1.4, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "lymph-node-male:Yao_afferent_lymphatic_vessel",
+          "assetId": "lymph-node-male@v1.4",
+          "nodeName": "Yao_afferent_lymphatic_vessel",
+          "zh": "输入淋巴管",
+          "en": "Afferent lymphatic vessel",
+          "la": "Vas lymphaticum afferens",
+          "groupId": "vessel",
+          "layer": 3,
+          "uberonId": "UBERON:0010396",
+          "fmaId": "",
+          "color": "#A3CC8B",
+          "defaultOpacity": 1.0,
+          "triangles": 4526,
+          "bounds": [
+            [
+              -0.00708,
+              0.32303,
+              0.06508
+            ],
+            [
+              -0.00077,
+              0.32687,
+              0.07459
+            ]
+          ],
+          "summary": "多支从淋巴结隆凸面穿入被膜并开口于被膜下窦的细小淋巴管，内具单向瓣膜，将外周组织的淋巴液、游离抗原及树突状细胞单向输送至淋巴结内。",
+          "clinical": "前哨淋巴结活检术通过肿瘤周围注射示踪剂，经输入淋巴管首先显影第一站引流淋巴结，从而精准判断肿瘤是否发生淋巴道转移。"
+        },
+        {
+          "id": "lymph-node-male:Yao_capsule_of_lymph_node",
+          "assetId": "lymph-node-male@v1.4",
+          "nodeName": "Yao_capsule_of_lymph_node",
+          "zh": "淋巴结被膜",
+          "en": "Capsule of lymph node",
+          "la": "Capsula nodi lymphoidei",
+          "groupId": "capsule",
+          "layer": 0,
+          "uberonId": "UBERON:0002194",
+          "fmaId": "FMA74604",
+          "color": "#8EB58C",
+          "defaultOpacity": 0.5,
+          "triangles": 9442,
+          "bounds": [
+            [
+              -0.01006,
+              0.32439,
+              0.06517
+            ],
+            [
+              0.00826,
+              0.33257,
+              0.07805
+            ]
+          ],
+          "summary": "包绕淋巴结表面的致密结缔组织膜，含少量平滑肌纤维，并向实质内伸出小梁构成支架；其下方紧贴被膜下窦，多支输入淋巴管穿经被膜注入其中。",
+          "clinical": "恶性肿瘤淋巴结转移若出现包膜外侵犯（ENE），提示局部播散风险显著升高，是肿瘤TNM分期及辅助放化疗决策的重要不良预后指标。"
+        },
+        {
+          "id": "lymph-node-male:Yao_follicles",
+          "assetId": "lymph-node-male@v1.4",
+          "nodeName": "Yao_follicles",
+          "zh": "淋巴结皮质淋巴小结（B细胞区）",
+          "en": "Lymph node follicle",
+          "la": "Folliculus lymphoideus",
+          "groupId": "cortex",
+          "layer": 1,
+          "uberonId": "UBERON:0010748",
+          "fmaId": "",
+          "color": "#72A378",
+          "defaultOpacity": 1.0,
+          "triangles": 5758,
+          "bounds": [
+            [
+              -0.00931,
+              0.32494,
+              0.06602
+            ],
+            [
+              0.00706,
+              0.33129,
+              0.0774
+            ]
+          ],
+          "summary": "位于淋巴结浅层皮质内的球形淋巴组织团块，主要由B淋巴细胞与滤泡树突状细胞构成；受抗原刺激后中央形成明暗分区的生发中心，主导B细胞克隆增殖与亲和力成熟。",
+          "clinical": "滤泡性淋巴瘤即起源于淋巴小结生发中心B细胞，病理切片中可见正常滤泡结构被异常增生的肿瘤性滤泡取代。"
+        },
+        {
+          "id": "lymph-node-male:Yao_efferent_lymph_node",
+          "assetId": "lymph-node-male@v1.4",
+          "nodeName": "Yao_efferent_lymph_node",
+          "zh": "输出淋巴管",
+          "en": "Efferent lymphatic vessel",
+          "la": "Vas lymphaticum efferens",
+          "groupId": "vessel",
+          "layer": 3,
+          "uberonId": "UBERON:0010397",
+          "fmaId": "",
+          "color": "#87B872",
+          "defaultOpacity": 1.0,
+          "triangles": 4154,
+          "bounds": [
+            [
+              -0.00356,
+              0.32901,
+              0.0677
+            ],
+            [
+              0.00295,
+              0.3337,
+              0.07778
+            ]
+          ],
+          "summary": "从淋巴结门部汇出、数量少而管径较粗的淋巴管，内有单向瓣膜防止逆流，将经淋巴结滤过且富含激活淋巴细胞与抗体的淋巴液汇入下一级淋巴结或淋巴干。",
+          "clinical": "肿瘤淋巴结清扫术后若输出淋巴管或主干淋巴管断端闭合不全，易引起持续性淋巴漏或乳糜漏。"
+        },
+        {
+          "id": "lymph-node-male:Yao_medulla_of_lymph_node",
+          "assetId": "lymph-node-male@v1.4",
+          "nodeName": "Yao_medulla_of_lymph_node",
+          "zh": "淋巴结髓质",
+          "en": "Medulla of lymph node",
+          "la": "Medulla nodi lymphoidei",
+          "groupId": "medulla",
+          "layer": 2,
+          "uberonId": "UBERON:0002007",
+          "fmaId": "FMA66254",
+          "color": "#4B7D58",
+          "defaultOpacity": 1.0,
+          "triangles": 88388,
+          "bounds": [
+            [
+              -0.00935,
+              0.32531,
+              0.06545
+            ],
+            [
+              0.00792,
+              0.33226,
+              0.07754
+            ]
+          ],
+          "summary": "位于淋巴结中央靠近淋巴结门的深层实质区，由富含浆细胞与巨噬细胞的髓索及相互通连的髓窦交织构成，负责抗体分泌及滤过淋巴液。",
+          "clinical": "反应性增生或肿瘤微转移时，髓窦内巨噬细胞增生或癌细胞聚集可导致超声下淋巴结门高回声髓质结构变窄或消失。"
+        },
+        {
+          "id": "lymph-node-male:Yao_paracortex",
+          "assetId": "lymph-node-male@v1.4",
+          "nodeName": "Yao_paracortex",
+          "zh": "淋巴结副皮质区（T细胞区）",
+          "en": "Paracortex of lymph node (T cell domain)",
+          "la": "Paracortex nodi lymphoidei",
+          "groupId": "cortex",
+          "layer": 2,
+          "uberonId": "UBERON:0010417",
+          "fmaId": "",
+          "color": "#5C9166",
+          "defaultOpacity": 1.0,
+          "triangles": 10910,
+          "bounds": [
+            [
+              -0.00946,
+              0.32482,
+              0.06705
+            ],
+            [
+              0.00702,
+              0.33147,
+              0.07767
+            ]
+          ],
+          "summary": "位于淋巴结浅层皮质与髓质之间的弥散淋巴组织区，是T淋巴细胞定居与增殖的胸腺依赖区，内部富含交错突细胞及高内皮微静脉。",
+          "clinical": "细胞免疫应答（如病毒感染或接触性皮炎）时副皮质区显著增生，而先天性胸腺发育不全（DiGeorge综合征）患者该区明显发育不良。"
+        },
+        {
+          "id": "lymph-node-male:Yao_blood_vasculature",
+          "assetId": "lymph-node-male@v1.4",
+          "nodeName": "Yao_blood_vasculature",
+          "zh": "淋巴结血管网",
+          "en": "Lymph node vasculature",
+          "la": "Vasa sanguinea nodi lymphoidei",
+          "groupId": "vessel",
+          "layer": 3,
+          "uberonId": "UBERON:0004536",
+          "fmaId": "FMA63815",
+          "color": "#C4636B",
+          "defaultOpacity": 1.0,
+          "triangles": 131485,
+          "bounds": [
+            [
+              -0.00956,
+              0.32522,
+              0.06554
+            ],
+            [
+              0.00783,
+              0.33338,
+              0.07743
+            ]
+          ],
+          "summary": "经淋巴结门进入并沿小梁分支分布于髓质与皮质的微循环血管网，在副皮质区形成特征性的高内皮微静脉（HEV），是血液循环中淋巴细胞归巢迁入淋巴结的主要通道。",
+          "clinical": "彩色多普勒超声中，良性淋巴结多呈门型规则血流，而恶性转移淋巴结常因新生血管紊乱表现为周边型或混合型异常血流信号。"
+        }
+      ]
+    },
+    {
+      "id": "female-midline",
+      "sex": "female",
+      "side": "midline",
+      "labelZh": "女性 · 淋巴结",
+      "labelEn": "Female · Lymph Node",
+      "totalBytes": 4542968,
+      "meshCount": 7,
+      "focusBounds": [
+        [
+          0.01007,
+          0.21688,
+          -0.01759
+        ],
+        [
+          0.02971,
+          0.22822,
+          -0.00507
+        ]
+      ],
+      "assets": [
+        {
+          "id": "lymph-node-female@v1.4",
+          "role": "lymph-node",
+          "slug": "lymph-node-female",
+          "version": "v1.4",
+          "file": "3d-nih-f-lymph-node.glb",
+          "bytes": 4542968,
+          "urls": [
+            "https://cdn.humanatlas.io/digital-objects/ref-organ/lymph-node-female/v1.4/assets/3d-nih-f-lymph-node.glb"
+          ],
+          "sourcePage": "https://lod.humanatlas.io/ref-organ/lymph-node-female/v1.4/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Human Reference Atlas (HRA) 3D Reference Organ: lymph-node-female v1.4, HuBMAP / CNS Indiana University"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "lymph-node-female:Yao_afferent_lymphatic_vessel",
+          "assetId": "lymph-node-female@v1.4",
+          "nodeName": "Yao_afferent_lymphatic_vessel",
+          "zh": "输入淋巴管",
+          "en": "Afferent lymphatic vessel",
+          "la": "Vas lymphaticum afferens",
+          "groupId": "vessel",
+          "layer": 3,
+          "uberonId": "UBERON:0010396",
+          "fmaId": "",
+          "color": "#A3CC8B",
+          "defaultOpacity": 1.0,
+          "triangles": 4526,
+          "bounds": [
+            [
+              0.01286,
+              0.21688,
+              -0.01688
+            ],
+            [
+              0.02204,
+              0.22091,
+              -0.00963
+            ]
+          ],
+          "summary": "多支从淋巴结隆凸面穿入被膜并开口于被膜下窦的细小淋巴管，内具单向瓣膜，将外周组织的淋巴液、游离抗原及树突状细胞单向输送至淋巴结内。",
+          "clinical": "前哨淋巴结活检术通过肿瘤周围注射示踪剂，经输入淋巴管首先显影第一站引流淋巴结，从而精准判断肿瘤是否发生淋巴道转移。"
+        },
+        {
+          "id": "lymph-node-female:Yao_capsule_of_lymph_node",
+          "assetId": "lymph-node-female@v1.4",
+          "nodeName": "Yao_capsule_of_lymph_node",
+          "zh": "淋巴结被膜",
+          "en": "Capsule of lymph node",
+          "la": "Capsula nodi lymphoidei",
+          "groupId": "capsule",
+          "layer": 0,
+          "uberonId": "UBERON:0002194",
+          "fmaId": "FMA74604",
+          "color": "#8EB58C",
+          "defaultOpacity": 0.5,
+          "triangles": 9442,
+          "bounds": [
+            [
+              0.01007,
+              0.21833,
+              -0.01759
+            ],
+            [
+              0.02971,
+              0.22767,
+              -0.00599
+            ]
+          ],
+          "summary": "包绕淋巴结表面的致密结缔组织膜，含少量平滑肌纤维，并向实质内伸出小梁构成支架；其下方紧贴被膜下窦，多支输入淋巴管穿经被膜注入其中。",
+          "clinical": "恶性肿瘤淋巴结转移若出现包膜外侵犯（ENE），提示局部播散风险显著升高，是肿瘤TNM分期及辅助放化疗决策的重要不良预后指标。"
+        },
+        {
+          "id": "lymph-node-female:Yao_follicles",
+          "assetId": "lymph-node-female@v1.4",
+          "nodeName": "Yao_follicles",
+          "zh": "淋巴结皮质淋巴小结（B细胞区）",
+          "en": "Lymph node follicle",
+          "la": "Folliculus lymphoideus",
+          "groupId": "cortex",
+          "layer": 1,
+          "uberonId": "UBERON:0010748",
+          "fmaId": "",
+          "color": "#72A378",
+          "defaultOpacity": 1.0,
+          "triangles": 5758,
+          "bounds": [
+            [
+              0.0113,
+              0.21895,
+              -0.01693
+            ],
+            [
+              0.02827,
+              0.22682,
+              -0.00689
+            ]
+          ],
+          "summary": "位于淋巴结浅层皮质内的球形淋巴组织团块，主要由B淋巴细胞与滤泡树突状细胞构成；受抗原刺激后中央形成明暗分区的生发中心，主导B细胞克隆增殖与亲和力成熟。",
+          "clinical": "滤泡性淋巴瘤即起源于淋巴小结生发中心B细胞，病理切片中可见正常滤泡结构被异常增生的肿瘤性滤泡取代。"
+        },
+        {
+          "id": "lymph-node-female:Yao_efferent_lymph_node",
+          "assetId": "lymph-node-female@v1.4",
+          "nodeName": "Yao_efferent_lymph_node",
+          "zh": "输出淋巴管",
+          "en": "Efferent lymphatic vessel",
+          "la": "Vas lymphaticum efferens",
+          "groupId": "vessel",
+          "layer": 3,
+          "uberonId": "UBERON:0010397",
+          "fmaId": "",
+          "color": "#87B872",
+          "defaultOpacity": 1.0,
+          "triangles": 4154,
+          "bounds": [
+            [
+              0.01576,
+              0.22311,
+              -0.0142
+            ],
+            [
+              0.02472,
+              0.22822,
+              -0.00528
+            ]
+          ],
+          "summary": "从淋巴结门部汇出、数量少而管径较粗的淋巴管，内有单向瓣膜防止逆流，将经淋巴结滤过且富含激活淋巴细胞与抗体的淋巴液汇入下一级淋巴结或淋巴干。",
+          "clinical": "肿瘤淋巴结清扫术后若输出淋巴管或主干淋巴管断端闭合不全，易引起持续性淋巴漏或乳糜漏。"
+        },
+        {
+          "id": "lymph-node-female:Yao_medulla_of_lymph_node",
+          "assetId": "lymph-node-female@v1.4",
+          "nodeName": "Yao_medulla_of_lymph_node",
+          "zh": "淋巴结髓质",
+          "en": "Medulla of lymph node",
+          "la": "Medulla nodi lymphoidei",
+          "groupId": "medulla",
+          "layer": 2,
+          "uberonId": "UBERON:0002007",
+          "fmaId": "FMA66254",
+          "color": "#4B7D58",
+          "defaultOpacity": 1.0,
+          "triangles": 88388,
+          "bounds": [
+            [
+              0.01067,
+              0.21936,
+              -0.01713
+            ],
+            [
+              0.0292,
+              0.22704,
+              -0.00632
+            ]
+          ],
+          "summary": "位于淋巴结中央靠近淋巴结门的深层实质区，由富含浆细胞与巨噬细胞的髓索及相互通连的髓窦交织构成，负责抗体分泌及滤过淋巴液。",
+          "clinical": "反应性增生或肿瘤微转移时，髓窦内巨噬细胞增生或癌细胞聚集可导致超声下淋巴结门高回声髓质结构变窄或消失。"
+        },
+        {
+          "id": "lymph-node-female:Yao_paracortex",
+          "assetId": "lymph-node-female@v1.4",
+          "nodeName": "Yao_paracortex",
+          "zh": "淋巴结副皮质区（T细胞区）",
+          "en": "Paracortex of lymph node (T cell domain)",
+          "la": "Paracortex nodi lymphoidei",
+          "groupId": "cortex",
+          "layer": 2,
+          "uberonId": "UBERON:0010417",
+          "fmaId": "",
+          "color": "#5C9166",
+          "defaultOpacity": 1.0,
+          "triangles": 10910,
+          "bounds": [
+            [
+              0.01082,
+              0.21933,
+              -0.01635
+            ],
+            [
+              0.02837,
+              0.22583,
+              -0.00631
+            ]
+          ],
+          "summary": "位于淋巴结浅层皮质与髓质之间的弥散淋巴组织区，是T淋巴细胞定居与增殖的胸腺依赖区，内部富含交错突细胞及高内皮微静脉。",
+          "clinical": "细胞免疫应答（如病毒感染或接触性皮炎）时副皮质区显著增生，而先天性胸腺发育不全（DiGeorge综合征）患者该区明显发育不良。"
+        },
+        {
+          "id": "lymph-node-female:Yao_blood_vasculature",
+          "assetId": "lymph-node-female@v1.4",
+          "nodeName": "Yao_blood_vasculature",
+          "zh": "淋巴结血管网",
+          "en": "Lymph node vasculature",
+          "la": "Vasa sanguinea nodi lymphoidei",
+          "groupId": "vessel",
+          "layer": 3,
+          "uberonId": "UBERON:0004536",
+          "fmaId": "FMA63815",
+          "color": "#C4636B",
+          "defaultOpacity": 1.0,
+          "triangles": 131485,
+          "bounds": [
+            [
+              0.01074,
+              0.21904,
+              -0.01692
+            ],
+            [
+              0.02914,
+              0.22671,
+              -0.00507
+            ]
+          ],
+          "summary": "经淋巴结门进入并沿小梁分支分布于髓质与皮质的微循环血管网，在副皮质区形成特征性的高内皮微静脉（HEV），是血液循环中淋巴细胞归巢迁入淋巴结的主要通道。",
+          "clinical": "彩色多普勒超声中，良性淋巴结多呈门型规则血流，而恶性转移淋巴结常因新生血管紊乱表现为周边型或混合型异常血流信号。"
+        }
+      ]
+    }
+  ],
+  "deepPresetLabelZh": "髓质与淋巴门"
+}

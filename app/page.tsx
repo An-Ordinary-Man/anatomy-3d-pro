@@ -129,6 +129,13 @@ const CLIP_AXES: {key: ClipKey; label: string; sub: string}[] = [
   {key: 'transverse', label: '横断面', sub: '上下剖切 (Y)'},
 ];
 
+const ICP_BEIAN = import.meta.env.VITE_ICP_BEIAN?.trim() || '';
+const MPS_BEIAN = import.meta.env.VITE_MPS_BEIAN?.trim() || '';
+const MPS_CODE = MPS_BEIAN.replace(/\D/g, '');
+const MPS_HREF = MPS_CODE
+  ? `https://beian.mps.gov.cn/#/query/webSearch?code=${MPS_CODE}`
+  : 'https://beian.mps.gov.cn/#/query/webSearch';
+
 export default function Home() {
   const detailTitle = useRef<HTMLHeadingElement>(null);
   const [sex, setSex] = useState<Sex>('male');
@@ -2578,6 +2585,16 @@ export default function Home() {
           <a className="feedback-link" href="mailto:senki@dotmail.com" title="发送问题反馈或结构补充建议">
             <Mail size={12} /> 反馈：senki@dotmail.com
           </a>
+          {ICP_BEIAN && (
+            <a className="feedback-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">
+              {ICP_BEIAN}
+            </a>
+          )}
+          {MPS_BEIAN && (
+            <a className="feedback-link" href={MPS_HREF} target="_blank" rel="noreferrer">
+              {MPS_BEIAN}
+            </a>
+          )}
           <Button
             variant="ghost"
             onClick={() => {

@@ -150,6 +150,8 @@ for mod_name in ("bpy", "mathutils", "numpy"):
         if mod_name == "mathutils":
             stub.Vector = object
             stub.Matrix = object
+        elif mod_name == "numpy":
+            stub.ndarray = object
         sys.modules[mod_name] = stub
 
 pipeline_dir = Path(sys.argv[1])

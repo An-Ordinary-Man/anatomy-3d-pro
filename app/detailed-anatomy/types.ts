@@ -99,6 +99,8 @@ export interface DetailedVariantSpec {
   focusBounds: [[number, number, number], [number, number, number]];
   /** For Mode A (whole-body-subtree): which main atlas JSON provides the binary chunks */
   atlasSource?: Sex;
+  /** Optional local supplemental GLB (already in main-atlas world space) for outer parenchyma shells */
+  supplementalGlb?: string;
   assets: DetailedAssetSpec[];
   nodes: DetailedNodeSpec[];
   atlasOverlay?: DetailedAtlasOverlaySpec;

@@ -79,7 +79,11 @@ for (const entry of registry.organs) {
       assert(!nodeIds.has(n.id), `Duplicate node id ${n.id} in ${v.id}`);
       nodeIds.add(n.id);
       if (isSubtree) {
-        assert(allPartIds.has(n.nodeName), `Subtree node ${n.id} references unknown part ${n.nodeName}`);
+        if (n.assetId === 'supplemental') {
+          assert(v.supplementalGlb && v.supplementalGlb.length > 0, `Supplemental node ${n.id} requires variant.supplementalGlb`);
+        } else {
+          assert(allPartIds.has(n.nodeName), `Subtree node ${n.id} references unknown part ${n.nodeName}`);
+        }
       } else {
         assert(assetIds.has(n.assetId), `Node ${n.id} references unknown asset ${n.assetId}`);
       }

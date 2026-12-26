@@ -204,10 +204,83 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
     cm_f = {c["id"]: c for c in atlas_f["concepts"]}
 
     groups = [
+        {"id": "parenchyma", "zh": "肺叶实质（半透视外壳）", "en": "Lung Lobes (Parenchyma)", "layer": 0, "color": "#d99aa2"},
         {"id": "bronchus", "zh": "叶与段支气管树", "en": "Bronchial Tree", "layer": 2, "color": "#d9a472"},
         {"id": "pulmonary_artery", "zh": "肺动脉段支（功能性）", "en": "Pulmonary Arterial Tree", "layer": 3, "color": "#4f83b8"},
         {"id": "pulmonary_vein", "zh": "肺静脉属支（富氧回流）", "en": "Pulmonary Venous Tree", "layer": 3, "color": "#c85852"},
     ]
+
+    LUNG_LOBES = {
+        "right": [
+            {
+                "nodeName": "SUP_Superior_lobe_of_right_lung",
+                "zh": "右肺上叶",
+                "en": "Superior lobe of right lung",
+                "la": "Lobus superior pulmonis dextri",
+                "fmaId": "FMA7333",
+                "uberonId": "UBERON:0002170",
+                "color": "#d99aa2",
+                "triangles": 6480,
+                "bounds": [[-0.11342, 1.30242, -0.0681], [-0.00784, 1.43255, 0.07785]],
+                "summary": "位于右肺水平裂上方，肺尖高出锁骨内侧 1/3 上方 2–3 cm，内部包含尖段、后段与前段支气管及伴行肺动静脉。",
+                "clinical": "肺结核与肺上沟瘤（Pancoast 瘤）好发于肺尖及右肺上叶后段。",
+            },
+            {
+                "nodeName": "SUP_Middle_lobe_of_right_lung",
+                "zh": "右肺中叶",
+                "en": "Middle lobe of right lung",
+                "la": "Lobus medius pulmonis dextri",
+                "fmaId": "FMA7383",
+                "uberonId": "UBERON:0002174",
+                "color": "#d5949c",
+                "triangles": 6480,
+                "bounds": [[-0.11904, 1.23293, -0.04498], [-0.0055, 1.32643, 0.10131]],
+                "summary": "右肺特有肺叶，夹于水平裂与斜裂之间，贴邻右心缘，含外侧段与内侧段支气管。",
+                "clinical": "右肺中叶支气管细长且周围淋巴结密集，易受压引起肺不张（右肺中叶综合征）。",
+            },
+            {
+                "nodeName": "SUP_Inferior_lobe_of_right_lung",
+                "zh": "右肺下叶",
+                "en": "Inferior lobe of right lung",
+                "la": "Lobus inferior pulmonis dextri",
+                "fmaId": "FMA7337",
+                "uberonId": "UBERON:0002171",
+                "color": "#d39099",
+                "triangles": 6479,
+                "bounds": [[-0.12608, 1.18551, -0.08219], [-0.00332, 1.35556, 0.09067]],
+                "summary": "位于右肺斜裂后下方，底面经膈肌与肝右叶膈面相隔，含背段及内/前/外/后 4 个底段支气管。",
+                "clinical": "右主支气管粗短陡直，误吸异物与吸入性肺炎最常坠入右肺下叶背段或后底段。",
+            },
+        ],
+        "left": [
+            {
+                "nodeName": "SUP_Superior_lobe_of_left_lung",
+                "zh": "左肺上叶",
+                "en": "Superior lobe of left lung",
+                "la": "Lobus superior pulmonis sinistri",
+                "fmaId": "FMA7370",
+                "uberonId": "UBERON:0008952",
+                "color": "#d99aa2",
+                "triangles": 6478,
+                "bounds": [[0.00813, 1.23762, -0.06603], [0.11758, 1.43376, 0.10017]],
+                "summary": "左肺由斜裂分为上、下两叶，左肺上叶前缘下部有心切迹与左肺小舌，含尖后段、前段及上下舌段支气管与肺血管。",
+                "clinical": "左肺上叶舌段在解剖位置上与右肺中叶对称，紧贴左心室缘。",
+            },
+            {
+                "nodeName": "SUP_Inferior_lobe_of_left_lung",
+                "zh": "左肺下叶",
+                "en": "Inferior lobe of left lung",
+                "la": "Lobus inferior pulmonis sinistri",
+                "fmaId": "FMA7371",
+                "uberonId": "UBERON:0008953",
+                "color": "#d39099",
+                "triangles": 6480,
+                "bounds": [[0.01666, 1.18449, -0.08106], [0.12411, 1.36519, 0.09758]],
+                "summary": "位于左肺斜裂后下方，膈面贴附左侧膈肌，含背段及前内侧/外侧/后底段支气管分支。",
+                "clinical": "左肺下叶紧邻降主动脉与左心室后壁，胸片常需侧位片辨认心后区病灶。",
+            },
+        ],
+    }
 
     variants = []
     trigger_parts: set[str] = set()
@@ -222,6 +295,26 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
         ):
             els = [p_map[pid] for pid in c_map[cid]["elements"] if pid in p_map]
             nodes = []
+            # Outer lung parenchyma lobes (layer 0, translucent in layered mode)
+            for lobe in LUNG_LOBES[side]:
+                nodes.append({
+                    "id": f"lung-{sex}-{side}:{lobe['nodeName']}",
+                    "assetId": "supplemental",
+                    "nodeName": lobe["nodeName"],
+                    "zh": lobe["zh"],
+                    "en": lobe["en"],
+                    "la": lobe["la"],
+                    "groupId": "parenchyma",
+                    "layer": 0,
+                    "uberonId": lobe["uberonId"],
+                    "fmaId": lobe["fmaId"],
+                    "color": lobe["color"],
+                    "defaultOpacity": 0.32,
+                    "triangles": lobe["triangles"],
+                    "bounds": lobe["bounds"],
+                    "summary": lobe["summary"],
+                    "clinical": lobe["clinical"],
+                })
             for p in els:
                 trigger_parts.add(p["id"])
                 default_by_trigger[p["id"]] = side
@@ -263,6 +356,7 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
                     "clinical": clinical,
                 })
 
+            all_bounds_items = els + [{"bounds": l["bounds"]} for l in LUNG_LOBES[side]]
             variants.append({
                 "id": f"lung-{sex}-{side}",
                 "sex": sex,
@@ -271,8 +365,9 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
                 "labelEn": f"{'Male' if sex == 'male' else 'Female'} {en_side}",
                 "totalBytes": 0,
                 "meshCount": len(nodes),
-                "focusBounds": compute_bounds(els),
+                "focusBounds": compute_bounds(all_bounds_items),
                 "atlasSource": sex,
+                "supplementalGlb": "/models/supplemental-organs.glb",
                 "assets": [],
                 "nodes": nodes,
             })
@@ -281,9 +376,9 @@ def build_lung(atlas_m: dict, atlas_f: dict, kb_m: dict, kb_f: dict) -> tuple[di
         "schemaVersion": "1.0.0",
         "id": "lung",
         "mode": "whole-body-subtree",
-        "titleZh": "肺（支气管与肺段脉管）",
+        "titleZh": "肺（肺叶实质 · 支气管与肺段脉管）",
         "titleEn": "Lungs & Bronchopulmonary Tree",
-        "subtitleZh": "叶与段支气管树 · 肺动脉段支 · 肺静脉段间属支（左 124 / 右 154 精细结构）",
+        "subtitleZh": "5 大肺叶实质 · 叶与段支气管树 · 肺动脉段支 · 肺静脉段间属支（左 126 / 右 157 精细结构）",
         "system": "respiratory",
         "license": "CC-BY-4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",

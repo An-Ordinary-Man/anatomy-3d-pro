@@ -3,6 +3,7 @@ import * as T from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/examples/jsm/loaders/DRACOLoader.js';
 import type {Atlas, Sex} from '../anatomy';
 import {fetchJsonWithRetry, fetchModelChunk, resolveModelAssetUrl} from '../model-download';
 import {PointerTap} from '../pointer-tap';
@@ -496,6 +497,78 @@ export default function DetailedSceneCanvas({
               center,
             });
           }
+
+          // Optional local supplemental GLB (e.g., lung parenchyma lobes in exact main-atlas world space)
+          if (variant.supplementalGlb) {
+            const supSpecs = new Map<string, DetailedNodeSpec>();
+            for (const spec of variant.nodes) {
+              if (spec.assetId === 'supplemental') supSpecs.set(spec.nodeName, spec);
+            }
+            if (supSpecs.size > 0) {
+              const draco = new DRACOLoader();
+              draco.setDecoderPath(resolveModelAssetUrl('/draco/'));
+              const supLoader = new GLTFLoader();
+              supLoader.setDRACOLoader(draco);
+              const gltf = await new Promise<{scene: T.Group}>((resolve, reject) => {
+                supLoader.load(resolveModelAssetUrl(variant.supplementalGlb!), resolve, undefined, reject);
+              });
+              draco.dispose();
+              if (disposed) return;
+
+              const matchedMeshes: Array<{spec: DetailedNodeSpec; mesh: T.Mesh}> = [];
+              gltf.scene.traverse(obj => {
+                if (!(obj instanceof T.Mesh)) return;
+                const clean = obj.name.replace(/\.00\d+$/, '');
+                const spec = supSpecs.get(obj.name) ?? supSpecs.get(clean);
+                if (!spec) return;
+                matchedMeshes.push({spec, mesh: obj});
+              });
+
+              for (const {spec, mesh} of matchedMeshes) {
+                const layerOffset = spec.layer === 0 ? -4.0 : spec.layer === 1 ? -2.0 : spec.layer === 2 ? 0.0 : 1.5;
+                const mat = new T.MeshPhysicalMaterial({
+                  color: new T.Color(spec.color),
+                  roughness: spec.layer === 0 ? 0.34 : 0.38,
+                  metalness: 0.03,
+                  clearcoat: spec.layer === 0 ? 0.45 : 0.3,
+                  clearcoatRoughness: 0.24,
+                  transparent: spec.defaultOpacity < 0.99,
+                  opacity: spec.defaultOpacity,
+                  depthWrite: true,
+                  polygonOffset: true,
+                  polygonOffsetFactor: layerOffset,
+                  polygonOffsetUnits: layerOffset * 2.5 + (meshSeq++ % 8) * 0.25,
+                });
+                const clonedGeom = mesh.geometry.clone();
+                mesh.updateWorldMatrix(true, false);
+                clonedGeom.applyMatrix4(mesh.matrixWorld);
+                clonedGeom.computeBoundingBox();
+                clonedGeom.computeBoundingSphere();
+
+                const m = new T.Mesh(clonedGeom, mat);
+                m.userData.detailedNodeId = spec.id;
+                subtreeGroup.add(m);
+                pickables.push(m);
+
+                const bMin = new T.Vector3(...spec.bounds[0]);
+                const bMax = new T.Vector3(...spec.bounds[1]);
+                const center = bMin.add(bMax).multiplyScalar(0.5);
+                const explodeDir = center.clone().sub(focusCenter);
+                if (explodeDir.lengthSq() < 1e-6) explodeDir.set(0, 1, 0);
+                else explodeDir.normalize();
+
+                records.set(spec.id, {
+                  node: spec,
+                  meshes: [m],
+                  materials: [mat],
+                  basePositions: [m.position.clone()],
+                  explodeDir,
+                  center,
+                });
+              }
+            }
+          }
+
           rootGroup.add(subtreeGroup);
         } else {
           // Mode B (standalone HRA GLB): on-demand load + Cache API

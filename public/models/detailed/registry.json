@@ -641,9 +641,9 @@
     {
       "id": "lung",
       "mode": "whole-body-subtree",
-      "titleZh": "肺（支气管与肺段脉管）",
+      "titleZh": "肺（肺叶实质 · 支气管与肺段脉管）",
       "titleEn": "Lungs & Bronchopulmonary Tree",
-      "subtitleZh": "叶与段支气管树 · 肺动脉段支 · 肺静脉段间属支（左 124 / 右 154 精细结构）",
+      "subtitleZh": "5 大肺叶实质 · 叶与段支气管树 · 肺动脉段支 · 肺静脉段间属支（左 126 / 右 157 精细结构）",
       "system": "respiratory",
       "manifestUrl": "models/detailed/lung/manifest.json",
       "triggerPartIds": [
